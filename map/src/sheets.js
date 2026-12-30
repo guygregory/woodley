@@ -1,3 +1,4 @@
+import {surveyMenu,registration} from './surveys.js';
 import * as R from './exhibits.js';
 import * as P from './panels.js';
 import {esc,icon,control,$,put,label,bt} from './html.js';
@@ -52,6 +53,8 @@ export class Sheets{
     const {name,value:v}=p;
     let page;
     switch(name){
+      case 'surveys':case 'all-surveys':page=surveyMenu(s,name==='all-surveys');break;
+      case 'registration':page=registration(s);break;
       case 'pictures':page=R.pictures(s);break;
       case 'teacher':page=R.teacher(s);break;
       case 'zoom-panel':case 'asset':page=R.detail(s,v,name==='asset');break;

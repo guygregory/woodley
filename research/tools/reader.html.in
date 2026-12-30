@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<script>if(location.protocol==='http:'&&location.hostname==='woodley.guygregory.com')location.replace('https://woodley.guygregory.com'+location.pathname+location.search+location.hash)</script>
 <title>Woodley through time · Picture detectives</title>
 <style>
 :root{--night:#0d3839;--ink:#163939;--pine:#006759;--sea:#115a79;--rust:#a83c25;--gold:#ffc151;--paper:#fffdf8;--back:#f3f0e7;--line:#ccd7ce;--small:clamp(.78rem,1.06vw,.97rem)}

@@ -73,6 +73,7 @@ export function yearList(s,side){
 }
 export function mapOptions(s){
   return {title:'Map layers',over:'Choose what to show',style:'compact-sheet',body:
+    '<div class="actions">'+bt('surveys','Lay an old map over the model','layers','','primary')+'</div>'+
     toggle('toggle-labels','Place labels','Select a label to open its clues.',s.labels)+
     toggle('toggle-traces','Evidence outlines','Compare records for this year with estimates.',s.traces)+
     toggle('toggle-proposals','Plans and proposals','Dotted rings identify the general area only.',s.proposals)+
@@ -149,7 +150,7 @@ export function guide(){
     '<div class="actions">'+bt('home-compare','Try the comparison','compare','','primary')+bt('class','Teach a lesson','book')+'</div>'+
     '<h3>On the map</h3><p>Drag to move. Pinch or scroll to zoom. Twist with two fingers to turn. Use the turn control to change your angle. Select the compass to put north at the top.</p>'+
     '<p>Choose Places for an area, or select a number on the map. The small map button shows all eleven places. Tap a building for evidence where available.</p>'+
-    '<h3>Travel through time</h3><p>Choose a date, drag the timeline, or select the large year to type any year. The stops are spaced for teaching, with more in the middle decades. Play shows one still view at a time.</p>'+
+    '<h3>Lay the survey over the model</h3><p>Choose Overlay beneath a map or use Layers. The camera looks down. Move the slider to show the original ink, modern ground or a blend. The timeline changes the model year only. The cross closes the overlay and restores your earlier view.</p><h3>Travel through time</h3><p>Choose a date, drag the timeline, or select the large year to type any year. The stops are spaced for teaching, with more in the middle decades. Play shows one still view at a time.</p>'+
     '<p>Compare years keeps the camera still. Change either year at the top. Slide to an edge to see one date alone. Use the central button to swap sides.</p>'+
     '<h3>Keyboard</h3><p>Focus the map to use these controls. Tab moves between buttons. Escape returns from the current panel.</p>'+
     '<dl class="keys">'+[

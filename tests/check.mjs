@@ -87,3 +87,32 @@ for(const year of [...R.stops,1849,1938,1972,1973,1984,2003,2014]){
 const pond=scene=>scene.areas.find(a=>a.k==='wet'&&a.p[0]===971);
 assert.ok(pond(terrain(data,1959,'normal'))&&!pond(terrain(data,1959,'dry')));
 console.log('Dated school, street, railway, water and road geometry passed');
+
+import {sheetFrame,fitSheet,registered,byPlace,scanTitle,registration,surveyMenu} from '../map/src/surveys.js';
+assert.equal(registered.length,36);
+for(const p of R.places){
+  assert.ok(byPlace(p.id).length>0,p.id);
+  assert.ok(!surveyMenu(read('#place='+p.id)).body.includes('undefined'));
+}
+assert.equal(read('#sheet=__proto__').scan,'');
+for(const img of registered){
+  const frame=sheetFrame(img.id);
+  const s=read('#sheet='+img.id+'&fade=11&compare=1898');
+  assert.equal(s.scan,img.id);
+  assert.equal(s.v.pitch,90);
+  assert.equal(s.compare,false);
+  assert.equal(s.fade,11);
+  assert.equal(s.v.year,fitSheet(img.id)[5]);
+  assert.equal(encode(s),encode(read(encode(s))));
+  assert.ok(img.places.includes(s.id)&&scanTitle(img.id).length>0);
+  assert.ok(!registration(s).body.includes('undefined'));
+  assert.ok(registration(s).body.includes(img.original));
+  const p=frame.at(0,0),q=frame.at(1,1);
+  assert.ok(p[0]<q[0]&&p[1]>q[1]);
+  assert.ok(Math.abs(p[0]+q[0]-frame.x*2)<1e-7);
+  assert.ok(Math.abs(p[1]+q[1]-frame.y*2)<1e-7);
+  assert.ok(frame.s.max_m<1.1);
+}
+const [ex,ny]=sheetFrame('courts-1967').at(.5,.5);
+assert.ok(Math.hypot(ex-813.84,ny-777.46)<.05);
+console.log('36 source-aligned overlays and permanent links passed');

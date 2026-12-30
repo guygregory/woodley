@@ -1,3 +1,4 @@
+import {overlayLink} from './surveys.js';
 import {esc,$,act,bt,control,icon,row,outbound,option,label,put} from './html.js';
 import {places,place,picture,trail,asset,link,event,story,pad,choices,displayYear,
         evidence,trails,history,footnotes,gallery,catalogue,repo,pack,pdf} from './collection.js';
@@ -48,7 +49,7 @@ function panel(p,index){
     '<strong>'+esc(p.label)+'</strong><small>'+esc(typeName(p))+'</small></figcaption>'+
     '<button class="specimen" '+act('zoom-panel',index)+' aria-label="Look closer at '+(index?'B':'A')+', '+esc(p.label)+'">'+
     specimen(p)+'<span class="look">'+icon('zoom',16)+' Look closer</span></button>'+
-    '<div class="caption">'+credit(p)+'</div></figure>';
+    '<div class="caption">'+credit(p)+'</div>'+overlayLink(p)+'</figure>';
 }
 export function pictures(s){
   const q=picture.get(s.pair),t=trail.get(s.trail),c=choices(s.id);
@@ -96,7 +97,7 @@ export function detail(s,value,picOnly=false){
       bt('magnify','Fit','','fit','arrow-text','id="fit"')+control('magnify','Zoom in','plus',1)+
       (a?'':bt('switch-picture','Picture '+(other?'B':'A'),other?'right':'left',other,'quiet'))+'</div>'+
       '<div class="caption">'+credit(p,true)+'</div>'+
-      '<div class="actions">'+(a?
+      '<div class="actions">'+overlayLink(p)+(a?
         '<p class="muted">'+esc(a.alt)+'</p>':
         bt('pictures','See both clues','picture','','quiet')+
         bt('teacher','Teacher & originals','book','','arrow-text')+
@@ -162,7 +163,7 @@ export function classroom(s){
   return {title:'Classroom',over:'Key Stage 1 · teacher led',style:'classroom',body:
     '<div class="intro">'+icon('chat',27)+'<div><h3>Start with a picture</h3><p>Read the question aloud. Ask the class to point to a clue. Try Help, then Reveal when everyone has had a go.</p></div></div>'+
     '<div class="actions">'+bt('pictures','Try this question','picture','','primary')+bt('all-pairs','All 24 activities','book')+
-    bt('archive','Find a record','search','all')+'</div>'+
+    bt('archive','Find a record','search','all')+bt('all-surveys','Historic overlays','layers')+'</div>'+
     '<h3>Take a short trail</h3><div class="trails">'+trailsList()+'</div>'+
     '<h3>Plan a lesson</h3><p>Each trail sets the map at a useful viewpoint. Choose Teacher & originals to preview the external records. You can return to the map without losing your place.</p>'+
     '<div class="actions">'+bt('gallery','Originals for the projector','picture','all')+bt('basis','How certain are we?','info')+'</div>'+

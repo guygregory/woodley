@@ -1,3 +1,5 @@
+import {validScan,fitSheet} from './surveys.js';
+import {asset} from './collection.js';
 import {limits} from './projection.js';
 import {clamp} from './geo.js';
 import {place,trail,picture,event,story,asView,cameras,pairCameras,stops,minYear,maxYear,autoWeather,timePair} from './collection.js';
@@ -11,16 +13,18 @@ export const validYear=(year,def=1967)=>Math.round(numeric(year,def,minYear,maxY
 
 export function read(url=''){
   const args=new URLSearchParams(url.replace(/^#/,''));
+  const scan=validScan(args.get('sheet'))?args.get('sheet'):'';
   const lesson=trail.get(args.get('trail'));
   const step=lesson?Math.round(numeric(args.get('step'),1,1,lesson.cards.length))-1:0;
   const set=picture.get(lesson?.cards[step]||args.get('pair'));
-  const id=set?.place||place.get(args.get('place'))?.id||'school';
-  const v=asView(set?pairCameras[set.id]:cameras[id]);
+  const id=set?.place||place.get(args.get('place'))?.id||asset.get(scan)?.places[0]||'school';
+  const v=asView(scan?fitSheet(scan):set?pairCameras[set.id]:cameras[id]);
   v.year=validYear(args.get('year'),v.year);
   const nums=(args.get('view')||'').split(',').map(Number);
   if(nums.length===5&&nums.every(n=>Number.isFinite(n)&&Math.abs(n)<1000000)){
     v.x=nums[0]-476000;v.y=nums[1]-172000;v.span=nums[2];v.heading=nums[3];v.pitch=nums[4];
   }
+  if(scan)v.pitch=90;
   limits(v);
   const s={
     id,v,
@@ -32,7 +36,8 @@ export function read(url=''){
     traces:args.get('evidence')==='on',
     proposals:args.get('plans')==='on',
     hidden:args.get('card')==='off',
-    compare:args.has('compare'),other:validYear(args.get('compare'),timePair(id,v.year)),
+    scan,fade:Math.round(numeric(args.get('fade'),60,0,100)),
+    compare:!scan&&args.has('compare'),other:validYear(args.get('compare'),timePair(id,v.year)),
     portion:Math.round(numeric(args.get('split'),50,0,100)),
     event:event.get(args.get('event'))?.id,
     basic:false
@@ -54,6 +59,7 @@ export function encode(state,showLesson=false){
   if(proposals)args.set('plans','on');
   if(hidden)args.set('card','off');
   if(compare){args.set('compare',other);args.set('split',portion)}
+  if(state.scan){args.set('sheet',state.scan);args.set('fade',state.fade)}
   if(showLesson)args.set('pictures','on');
   if(state.event)args.set('event',state.event);
   return '#'+args.toString().replaceAll('%2C',',');

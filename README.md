@@ -19,6 +19,8 @@ Which came first, Rivermead Road or the school that now shares its name? Read th
 
 ## Exploring the landscape
 
+Lay the [1967 OS map over the school](https://woodley.guygregory.com/#sheet=courts-1967). Slide from **Map** to **Model**. Can the class find the two courtyards? Change the model year to 1932, leaving the old ink in place. **Classroom → Historic overlays** includes 36 extracts across every place. Read [how we matched the grid](map/surveys/README.md).
+
 The 3.2 km square covers eleven connected places in Woodley and the Loddon valley. Use **Places** for a suggested year or keep the current year. Drag to move, scroll or pinch to zoom, and Shift-drag to turn and tilt. Select the compass for north. **Saved views** includes fourteen overhead frames aligned north and additional close views. Named views stay on the device. **Share** creates a link containing only the public map settings and activity.
 
 Move between 1820 and 2026. Choose the large date to enter any year. Explore [the water at The Moor in 1959](https://woodley.guygregory.com/#pair=pit-or-pond) and [the July 2007 flood by The George](https://woodley.guygregory.com/#place=george&year=2007). Each has a water switch. Earlier history is in the records. A browser without WebGL 2 can use the flat map.

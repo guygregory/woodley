@@ -1,3 +1,5 @@
+import {fitSheet,validScan,opacity} from './surveys.js';
+import {asset} from './collection.js';
 import {act,esc,$,hooks,icon,bt,put,say,title,toast,control} from './html.js';
 import {validYear,read,encode,bookmarks,writeBookmarks,prevNext} from './state.js';
 import {Atlas,pointers,phone,slab} from './renderer.js';
@@ -10,7 +12,7 @@ import {places,place,story,cameras,trail,picture,pairCameras,asView,autoWeather,
 
 hooks();
 const s=read(location.hash);
-let atlas,sheets,timer=null,playing=false,lastHash='',tape=null,painted=false;
+let atlas,sheets,beforeScan='',timer=null,playing=false,lastHash='',tape=null,painted=false;
 const requestedPictures=()=>new URLSearchParams(location.hash.slice(1)).get('pictures')==='on';
 const firstPic=requestedPictures();
 const touchYear=()=>say(place.get(s.id).name+', '+s.v.year+'. '+story(s.id,s.v.year).text);
@@ -33,6 +35,7 @@ function afterRender(){
 }
 
 function draw(){
+  if(s.scan)s.v.pitch=90;
   limits(s.v);
   atlas.map.dataset.moving='false';
   atlas.set();write();
@@ -48,8 +51,10 @@ function home(compare=false){
   refresh();touchYear();
 }
 function resetSource(fresh){
-  endTape();
-  Object.assign(s,fresh,{expanded:false});
+  beforeScan='';endTape();
+  const basic=s.basic||fresh.basic;
+  Object.assign(s,fresh,{expanded:false,basic});
+  if(basic){s.scan='';s.compare=false}
   if(atlas.failed)s.flat=true;
 }
 function openHash(hash){
@@ -96,7 +101,7 @@ function playback(on){
 }
 function stop(){if(playing)playback(false)}
 function visit(id,camera=cameras[id],options={}){
-  endTape();
+  s.scan='';beforeScan='';endTape();
   const {keep=false,pair='',same=false,lesson='',index=0}=options;
   const year=s.v.year;
   if(!same)s.v=asView(camera);
@@ -150,6 +155,36 @@ function modelMatch(){
   endTape();refresh();
 }
 
+function startOverlay(id,area,returnToClue){
+  if(!validScan(id)||s.basic){toast('This map is available in the picture collection.');return}
+  if(!s.scan)beforeScan={hash:encode(s),inActivity:returnToClue,expanded:s.expanded};
+  const a=asset.get(id);
+  endTape();
+  s.id=area||(a.places.includes(s.id)?s.id:a.places[0]);
+  s.scan=id;s.fade=60;s.compare=false;s.expanded=false;s.event=undefined;
+  s.v=asView(fitSheet(id));
+  if(picture.get(s.pair)?.place!==s.id||s.trail){
+    s.pair=story(s.id,s.v.year).pair;s.trail='';s.step=0;
+  }
+  s.weather=autoWeather(s.id,s.v.year);
+  $('sheet-scan').hidden=true;
+  refresh();
+  $('opacity')?.focus({preventScroll:true});
+  say('Historic map over the model. Adjust the slider to compare the two.');
+}
+function finishScan(repaint=true){
+  if(!s.scan)return;
+  const was=beforeScan,flat=s.flat;
+  resetSource(was?read(was.hash):read('#place='+s.id+'&year='+s.v.year));
+  s.flat=flat;
+  if(repaint){
+    s.expanded=!!was?.expanded;
+    refresh();
+    if(was?.inActivity)sheets.open('pictures');
+    else ($('story').querySelector('[data-do=overlay]')||$('map')).focus({preventScroll:true});
+  }
+}
+
 function beginTape(){
   if(s.basic)return;
   s.compare=false;s.expanded=false;s.hidden=true;
@@ -193,7 +228,7 @@ function measure(e,x,y){
 atlas=new Atlas(s,afterRender);
 sheets=new Sheets(s,atlas,{setYear,draw,refresh,write,stop});
 const sheetPages=new Set(['places','saved','share','class','help','credits','layers','angle','years','basis','proposals',
-  'pictures','teacher','zoom-panel','asset','trail-detail','clues','all-pairs','archive','gallery','fact','all-plans']);
+  'pictures','teacher','zoom-panel','asset','trail-detail','clues','all-pairs','surveys','all-surveys','registration','archive','gallery','fact','all-plans']);
 async function copy(){
   const url=$('share-url');
   try{
@@ -207,8 +242,12 @@ async function copy(){
   }
 }
 function changeView(action,tag){
+  if(s.scan&&['overview','home','compare','match','reset','switch-traces','end-trail','measure','home-compare'].includes(action))finishScan(false);
   const v=s.v;
   switch(action){
+    case 'end-overlay':finishScan();return;
+    case 'fit-scan':s.v={...asView(fitSheet(s.scan)),year:v.year};break;
+    case 'blend':s.fade=Number(tag);opacity(s);write();return;
     case 'home':home();return;
     case 'home-compare':home(true);return;
     case 'expand':s.hidden=false;s.expanded=true;break;
@@ -273,6 +312,11 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('button[data-do]');
   if(!b||b.disabled)return;
   const {do:action,val:tag=''}=b.dataset;
+  if(action==='overlay'){
+    const activity=sheets.inActivity;
+    stop();sheets.dismiss(false);
+    startOverlay(tag,b.dataset.area,activity);return;
+  }
   if(action==='play'){playback(!playing);return}
   if(action==='magnify')return;
   stop();
@@ -320,10 +364,12 @@ document.addEventListener('fullscreenchange',()=>{
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 window.addEventListener('hashchange',()=>{if(location.hash!==lastHash)openHash(location.hash)});
 window.addEventListener('keydown',e=>{
-  if(e.ctrlKey||e.metaKey||e.altKey||sheets.live||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+  if(e.ctrlKey||e.metaKey||e.altKey||sheets.live)return;
+  if(e.key!=='Escape'&&/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
   if(e.key==='Escape'){
     if(playing)stop();
     else if(tape){endTape();refresh()}
+    else if(s.scan)finishScan();
     else if(s.compare)compare();
     else if(s.expanded){s.expanded=false;refresh()}
     return;
@@ -350,6 +396,7 @@ window.addEventListener('keydown',e=>{
   else return;
   e.preventDefault();draw();
 });
+$('survey-ui').addEventListener('input',write);
 $('wipe').oninput=e=>{s.portion=Number(e.target.value);atlas.wipe();write()};
 let sizeFrame;
 window.addEventListener('resize',()=>{

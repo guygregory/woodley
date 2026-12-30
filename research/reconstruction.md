@@ -6,6 +6,8 @@ Start with two views of the same school, twenty years and twenty-eight years aft
 
 ## A first measurement at Rivermead
 
+**Update for the 3D map.** Compare [the school directly with the 1967 sheet](https://woodley.guygregory.com/#sheet=courts-1967). The [overlay calibration](../map/surveys/README.md) extends these early hand measurements across 17 National Grid sheets. It keeps the original readings for comparison. The teaching estimates below are still rounded.
+
 | September 1959 | May 1967 |
 |---|---|
 | [![Two courts, the long wing near the top grid line and an outside court to the right](assets/maps/school-1959.jpg)](https://maps.nls.uk/view/144796886) | [![Two courts, the outside court, additional blocks and new housing to the south](assets/maps/school-1967.jpg)](https://maps.nls.uk/view/144796889) |

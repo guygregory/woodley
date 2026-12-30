@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 import struct
 import subprocess
+import sys
 from urllib.parse import urlsplit
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -21,6 +22,12 @@ def models(name):
     return {n['name'] for n in doc['nodes'] if n.get('name')}
 
 def check():
+    sys.path.insert(0,str(ROOT/'tools'/'surveys'))
+    import register
+    sheets=register.solve(data('map/surveys/controls.json'))
+    assert sheets==data('map/surveys/sheets.json')
+    assert sum(s['checks'] for s in sheets.values())==235
+    print('Verified grid calibration of',len(sheets),'Ordnance Survey sheets')
     assert (ROOT/'CNAME').read_text().strip()=='woodley.guygregory.com'
     assert (ROOT/'.nojekyll').exists()
     index=(ROOT/'index.html').read_text()

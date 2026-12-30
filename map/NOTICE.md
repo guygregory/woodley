@@ -5,6 +5,8 @@ This static teaching site includes separately licensed data, pictures, software 
 ## History and geography
 
 - Ordnance Survey. Reproduced with the permission of the [National Library of Scotland](https://maps.nls.uk/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [map register](../research/data/maps.json) records each scan, crop, reduction and source.
+
+  For the 36 National Grid overlays the browser also scales and aligns these extracts to the model. See the [calibration and original sheets](surveys/README.md).
 - Seventeen photographs by the credited Geograph contributors via Wikimedia Commons, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/). The clock and Oakwood Centre photographs dated 5 May 2025 are by Richard Kelly via Wikimedia Commons, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [photograph register](../research/data/photos.json) preserves the original image links, credits and changes. The included frames retain their licences. Cards may show a cropped preview. Look closer displays the full local file.
 - Short extracts are labelled as extracts. Retellings and original teaching prompts are identified separately. See [evidence and permissions](../research/media.md).
 - © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), via Geofabrik. The [derived geographic database and method](data/README.md) are provided under the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).

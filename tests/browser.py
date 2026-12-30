@@ -19,7 +19,7 @@ from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser()
 parser.add_argument('--url')
-parser.add_argument('--suite', choices=['core','flat','small','direct','failure','gallery','all'], default='all')
+parser.add_argument('--suite', choices=['core','registration','flat','small','direct','failure','gallery','all'], default='all')
 parser.add_argument('--screens', action='store_true')
 args=parser.parse_args()
 SHOTS=ROOT/'.test-output'/'screens'
@@ -134,6 +134,63 @@ def test_core(p,base):
     assert 'Private test' not in p.locator('dialog').inner_text()
     click(p,'dismiss')
     print('Core camera, two dates, private saved view, 3D and evidence passed',flush=True)
+
+def test_registration(p,base):
+    p.goto(base);draw(p,1967)
+    initial=fragment(p)
+    click(p,'pictures')
+    click(p,'overlay','courts-1967')
+    draw(p,1967)
+    assert fragment(p)['view'].endswith(',0,90') and fragment(p)['fade']=='60'
+    scan=p.locator('#sheet-scan')
+    check(p,'document.querySelector("#sheet-scan").naturalWidth>0')
+    assert scan.is_visible() and p.locator('#story').is_hidden()
+    shot(p,'overlay')
+    b=scan.bounding_box()
+    click(p,'blend','0')
+    assert scan.evaluate('e=>e.style.opacity')=='0'
+    p.locator('#opacity').focus()
+    p.keyboard.press('End')
+    assert scan.evaluate('e=>e.style.opacity')=='1'
+    assert fragment(p)['fade']=='100'
+    click(p,'year','1932');draw(p,1932)
+    assert scan.bounding_box()==b
+    assert '1967' in p.locator('.which-sheet').inner_text()
+    click(p,'registration')
+    assert 'printed grid' in p.locator('#sheetBody').inner_text()
+    assert p.locator('dialog a[href*="maps.nls.uk"]').count()>0
+    click(p,'dismiss')
+    click(p,'end-overlay');draw(p,1967)
+    assert p.locator('#answer').is_hidden() and p.locator('dialog').is_visible()
+    click(p,'dismiss');assert fragment(p)==initial
+    click(p,'flat');draw(p,1967)
+    click(p,'class');click(p,'all-surveys')
+    lst=p.locator('.map-choice').evaluate_all('a=>a.map(e=>[e.dataset.val,e.dataset.area])')
+    assert len(set(row[0] for row in lst))==36
+    assert len(set(row[1] for row in lst))==11
+    click(p,'overlay','farm-1959');draw(p,1959)
+    assert fragment(p)['place']=='road'
+    click(p,'surveys')
+    click(p,'overlay','junction-1965');draw(p,1965)
+    assert fragment(p)['place']=='road'
+    for id in sorted({row[0] for row in lst}):
+        p.goto(base+'#mode=2d&sheet='+id+'&fade=73');draw(p)
+        check(p,'document.querySelector("#sheet-scan").naturalWidth>0')
+        assert scan.get_attribute('data-id')==id
+        b=scan.bounding_box()
+        assert b['x']>=-2 and b['y']>=0 and b['width']>25 and b['height']>25,(id,b)
+        assert b['x']+b['width']<=p.viewport_size['width']+2,(id,b)
+        assert b['y']+b['height']<=p.locator('#timeline').bounding_box()['y']+1,(id,b)
+        assert scan.evaluate('e=>e.style.opacity')=='0.73'
+    p.set_viewport_size({'width':320,'height':650})
+    p.goto(base+'#mode=2d&sheet=moor-1967-68&fade=66');p.wait_for_timeout(220);draw(p,1968)
+    shot(p,'overlay-small')
+    assert p.locator('.survey-controls').evaluate('e=>e.scrollWidth-e.clientWidth')<3
+    assert p.locator('.survey-controls').bounding_box()['x']>=0
+    p.locator('#opacity').focus();p.keyboard.press('Escape')
+    assert scan.is_hidden()
+    print('Map overlays, history callouts and all 36 extracts at 11 places passed',flush=True)
+
 
 def test_flat(p,base):
     p.goto(base+'#mode=2d');draw(p,1967)
@@ -274,7 +331,7 @@ def test_gallery(p,base):
 with address() as base,sync_playwright() as api:
     browser=api.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH') or shutil.which('chromium'),
                                 args=['--enable-unsafe-swiftshader','--disable-dev-shm-usage'])
-    for suite in ['core','flat','small','direct','failure','gallery']:
+    for suite in ['core','registration','flat','small','direct','failure','gallery']:
         if args.suite not in ('all',suite):continue
         w,h=(390,844) if suite=='small' else (1144,751)
         errors=[]

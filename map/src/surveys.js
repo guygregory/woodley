@@ -1,0 +1,130 @@
+// Licensed NLS extracts in their own grid frame. Each historic image remains
+// intact. Applying this affine transform to CSS pixels leaves the original file
+// untouched. A tilted camera would introduce parallax, so hold the view vertical.
+import sheets from '../surveys/sheets.json' with {type:'json'};
+import {asset,places,place,link,prefix,pad,repo} from './collection.js';
+import {esc,icon,act,bt,control,label,outbound,put,$} from './html.js';
+
+const names={
+  'farm-1959':'Rivermead Farm and the old road','junction-1965':'The new turn',
+  'yard-1959':'The yard and an oval','street-1967':'Houses on the eastern side',
+  'school-1959':'The school grounds','school-1967':'The changing campus',
+  'crossings-1959':'The inn and the two bridges','crossings-1974':'Roads over the river',
+  'corner-1959':'The post office and the pub','corner-1967':'Crockhamwell Road junction',
+  'trees-1967':'Two tree signs','road-overview-1967-68':'From the bend to Norton Road',
+  'railway-1959':'By the railway','ramps-1974':'Ramps and bridges',
+  'reading-road-1959':'Reading Road before the circle','roundabout-1974':'A circle on Reading Road',
+  'stud-1959-65':'The stud and the valley','moor-1967-68':'Water and workings at The Moor',
+  'chequers-1959':'The Chequers and the church','shops-1966':'The eastern shopping row',
+  'shops-1974':'The two shopping rows','posts-1974':'Posts in the precinct',
+  'memorial-1959':'The memorial ground','hall-1966':'Coronation Hall',
+  'park-1974':'Woodford Park across the road','gardens-1959':'Gardens by Headley Road',
+  'pool-1974':'Car park and pool','route-1974':'South along Crockhamwell Road',
+  'farm-clue-1959':'Rivermead on the farm','road-clue-1965':'Rivermead on the road',
+  'courts-1959':'Inside the school outline','courts-1967':'The school and tennis courts',
+  'post-1959':'Telephone box and post office','new-road-1959':'The row beside the railway',
+  'new-road-1965':'New neighbours on the map','new-road-1974':'After New Road'
+};
+export const registered=[...asset.values()].filter(a=>sheets[a.source]&&a.kind==='map');
+export const validScan=id=>!!sheets[asset.get(id)?.source];
+export const dateLabel=source=>({'M14':'1967–68','M18':'1959–65'}[source]||String(sheets[source]?.year||''));
+export const scanTitle=id=>names[id]||asset.get(id)?.alt||'';
+export const byPlace=id=>registered.filter(a=>a.places.includes(id));
+export function sheetFrame(id){
+  const img=asset.get(id),s=sheets[img.source];
+  const [a,b,c]=s.x,[d,e,f]=s.y;
+  const [x,y,w,h]=img.region_px;
+  function at(u,v){
+    const i=x+u*w,j=y+v*h;
+    return [s.origin[0]-476000+100*(i-b*j-c)/a,
+            s.origin[1]-172000-100*(j-e*i-f)/d];
+  }
+  const [cx,cy]=at(.5,.5);
+  return {s,img,at,x:cx,y:cy,w:w*100/a,h:h*100/d};
+}
+export function fitSheet(id){
+  const f=sheetFrame(id);
+  return [f.x,f.y,Math.max(f.w*1.13,f.h*1.89),0,90,f.s.year];
+}
+export function overlayLink(panel,small=false){
+  const id=panel.asset;
+  if(!validScan(id))return '';
+  return bt('overlay',small?'Overlay':'Lay over model',small?'':'layers',id,'arrow-text',
+    'aria-label="Lay the '+esc(panel.label)+' map over the model" title="Line the historic map up with the model"');
+}
+
+export function surveyMenu(s,all=false){
+  const here=place.get(s.id);
+  const list=all?[...places]:[here];
+  const sections=list.map(p=>{
+    const group=byPlace(p.id).sort((a,b)=>sheets[a.source].year-sheets[b.source].year);
+    return '<section><h3>'+pad(p.number)+' · '+esc(p.name)+'</h3><div class="grid-sheets">'+group.map(a=>{
+      return '<button class="map-choice" '+act('overlay',a.id)+' data-area="'+p.id+'" aria-label="Show '+esc(scanTitle(a.id))+' · '+dateLabel(a.source)+'">'+
+      '<img src="'+prefix+a.file+'" alt="" loading="lazy"><span>'+label(dateLabel(a.source)+' · '+sheets[a.source].grid)+
+      '<b>'+esc(scanTitle(a.id))+'</b><small>'+esc(a.source)+' · '+esc(link.get(a.source).title.split('·').pop())+'</small></span>'+icon('right',17)+'</button>';
+    }).join('')+'</div></section>';
+  }).join('');
+  return {title:'Lay an old map over the model',over:'Ordnance Survey · 1959 to 1974',style:'archive',body:
+    '<p>Choose an extract. Slide between the old ink and the roofs, then change the model year. Which shapes still line up?</p>'+
+    '<div class="actions">'+bt(all?'surveys':'all-surveys',all?'Just this place':'All eleven places','map')+
+      bt('registration','How the maps fit','info','','arrow-text')+'</div>'+sections+
+    '<p class="caption">Ordnance Survey. Reproduced with the permission of the National Library of Scotland · '+
+     outbound('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0','inline')+' · cropped and reduced.</p>'};
+}
+export function registration(s){
+  const a=validScan(s.scan)?asset.get(s.scan):byPlace(s.id)[0];
+  const sheet=sheets[a.source],src=link.get(a.source);
+  return {title:'How the maps fit',over:'A guide to the evidence',body:
+    '<div class="intro"><div><h3>Try the corners</h3><p>Place a finger over a corner of the old school, a crossing or a bend. Slide from the survey to the model. Does that corner move?</p></div></div>'+
+    '<p>Map makers printed a numbered grid on these sheets. We measured the printed lines in two directions, allowing for slightly different scales and a small rotation. We kept the middle readings separate to check the fit.</p>'+
+    '<h3>'+esc(scanTitle(a.id))+'</h3><p>'+esc(a.alt)+'</p>'+
+    '<p>'+esc(a.source)+' · '+esc(src.title)+' · '+esc(src.date)+'.</p>'+
+    '<p>'+sheet.fit+' line readings set the fit. Across '+sheet.checks+' separate checks the largest mismatch with a printed line was about '+sheet.max_m.toFixed(1)+' m.</p>'+
+    '<p><b>Allow several metres for individual features.</b> This test measures only the printed grid. Line widths, scan distortion, later mapping, roof overhang and approximate 3D shapes can move a feature. The source picture may include a margin or a neighbouring parish.</p>'+
+    '<p>Only the selected National Grid sheets have this check. We keep earlier county sheets in the picture viewer. The original map keeps its own date even when you move the timeline.</p>'+
+    '<div class="actions">'+outbound(a.original,'Full OS sheet','primary')+outbound(repo+'map/surveys/README.md','Method and checks','quiet')+
+     bt('asset','Inspect the crop','zoom',a.id)+'</div>'+
+    '<p class="muted">Ordnance Survey. Reproduced with the permission of the National Library of Scotland. '+
+    outbound(a.license_url,a.license,'inline')+' · selected region, reduced and aligned to the model.</p>'};
+}
+export function surveyBar(s){
+  document.body.classList.toggle('surveying',!!s.scan);
+  const wrap=$('survey-ui');
+  wrap.hidden=!s.scan;
+  const node=$('sheet-scan');
+  if(!s.scan){node.hidden=true;wrap.replaceChildren();return}
+  const {img}=sheetFrame(s.scan);
+  if(node.dataset.id!==s.scan){
+    node.onerror=()=>{if(s.scan===node.dataset.id){
+      node.hidden=true;
+      $('survey-ui').querySelector('.sheet-origin').textContent='This extract could not load. Close to return to the map.';
+    }};
+    node.src=prefix+img.file;node.dataset.id=s.scan;
+    node.alt=img.alt;
+  }
+  put('survey-ui','<div class="survey-controls paper">'+
+      '<button class="which-sheet" aria-label="Choose an old map. Showing '+esc(scanTitle(s.scan))+' from '+dateLabel(img.source)+'" '+act('surveys')+' title="'+esc(scanTitle(s.scan))+'"><span>OS '+dateLabel(img.source)+'</span>'+icon('down',15)+'</button>'+
+      '<div class="blend"><button '+act('blend',0)+'>Model</button><input id="opacity" type="range" min="0" max="100" step="1" value="'+s.fade+'" aria-label="Opacity of historic map">'+
+      '<button '+act('blend',100)+'>Map</button></div>'+
+      control('fit-scan','Fit this sheet','max')+control('end-overlay','Return to previous view','close')+'</div>'+
+      '<div class="sheet-origin"><button '+act('registration')+'>'+icon('info',14)+' Approximate fit</button> · '+
+      outbound(img.original,'OS / NLS '+img.source,'inline')+' · '+outbound(img.license_url,'CC BY 4.0','inline')+'</div>');
+  $('opacity').oninput=e=>{s.fade=+e.target.value;opacity(s)};
+  opacity(s);
+}
+export function opacity(s){
+  $('sheet-scan').style.opacity=s.fade/100;
+  $('opacity').value=s.fade;
+  $('opacity').setAttribute('aria-valuetext',s.fade+'% map, '+(100-s.fade)+'% model');
+}
+export function layOver(s,f){
+  const node=$('sheet-scan');
+  if(!s.scan||s.basic){node.hidden=true;return}
+  const {at}=sheetFrame(s.scan);
+  const corner=(u,v)=>f.screen(...at(u,v));
+  const [x,y]=corner(0,0),[u,v]=corner(1,0),[a,b]=corner(0,1);
+  // A square CSS box with image coordinates in [0,1] is mapped by two
+  // independent vectors. This avoids rounding the original crop to a ratio.
+  node.style.transform='matrix('+[(u-x)/1000,(v-y)/1000,(a-x)/1000,(b-y)/1000,x,y].join(',')+')';
+  node.hidden=node.complete&&node.naturalWidth===0;
+}

@@ -1,3 +1,4 @@
+import {surveyBar,overlayLink} from './surveys.js';
 import {place,picture,trail,story,asset,prefix,nearestPanel,stops,pad,shortPlaces,choices,autoWeather} from './collection.js';
 import {esc,icon,bt,control,act,$,put,title,buttonFocus} from './html.js';
 import {position,fromPosition,validYear} from './state.js';
@@ -12,6 +13,7 @@ export function specimen(p){
 }
 
 export function card(s,display=true){
+  surveyBar(s);
   const p=place.get(s.id),item=picture.get(s.pair),lesson=trail.get(s.trail),line=story(s.id,s.v.year);
   const panel=nearestPanel(item,s.v.year),index=item.panels.indexOf(panel);
   const aside=$('story');
@@ -34,7 +36,7 @@ export function card(s,display=true){
       '<h2 class="place-title">'+esc(p.name)+'</h2>'+
       '<p class="excerpt">'+esc(line.text)+'</p>'+
       '<button class="clue-thumb" '+act('zoom-panel',index)+' aria-label="Look closer at '+esc(thumbAlt)+'">'+specimen(panel)+'<span class="enlarge">'+icon('zoom',18)+'</span></button>'+
-      '<div class="figure-ref"><span>'+esc(thumbAlt)+'</span><button '+act('teacher')+' title="Teacher notes and credit for this clue">Source</button></div>'+
+      '<div class="figure-ref"><span>'+esc(thumbAlt)+'</span>'+overlayLink(panel,true)+'<button '+act('teacher')+' title="Teacher notes and credit for this clue">Source</button></div>'+
       '<p class="question">'+icon('chat',21)+'<span>'+esc(item.question)+'</span></p>'+
       '<button class="primary" '+act('pictures')+'>'+icon('picture',21)+'Explore evidence'+icon('go')+'</button></div>';
     put('story','<div class="topline">'+head+'<div class="grow"></div>'+arrows+'<span class="sep"></span>'+

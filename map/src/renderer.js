@@ -1,3 +1,4 @@
+import {layOver} from './surveys.js';
 import {Town} from './town.js';
 import {Plan} from './flat.js';
 import {dataFiles,levels,clamp,terrain,inPeriod} from './geo.js';
@@ -145,7 +146,9 @@ export class Atlas{
   }
   fallback(){
     $('working').hidden=true;
-    this.s.basic=true;
+    this.s.basic=true;this.s.scan='';
+    $('survey-ui').hidden=true;$('sheet-scan').hidden=true;
+    document.body.classList.remove('surveying');
     this.started=true;
     this.s.compare=false;
     this.ready=true;
@@ -177,6 +180,14 @@ export class Atlas{
     else if(phone()&&!slab())bottom+=Math.max(50,onScreen($('mini')))+20;
     if(s.compare&&phone()&&!slab())bottom+=Math.max(0,77-onScreen($('mini')));
     bottom=clamp(bottom,0,H*.56);
+    if(s.scan){
+      left=W>600?0:-38;
+      const top=103,base=H-($('timeline').getBoundingClientRect().top-this.map.getBoundingClientRect().top)+46;
+      bottom=Math.max(-18,base-top);
+      const available=Math.min(Math.max(164,W-(W>600?153:86)),Math.max(87,H-base-top)*1.62);
+      v.span*=Math.min(W-left,(H-bottom)*1.62)/available;
+      v.pitch=90;
+    }
     return project(v,Math.max(1,W),Math.max(1,H),left,bottom,s.flat);
   }
   // Account for the smaller working area of a booking on a narrow screen.
@@ -248,6 +259,7 @@ export class Atlas{
     }
     $('working').hidden=true;
     this.frame=f;
+    layOver(state,f);
     this.lastGiven={...v};
     this.map.dataset.view=primary;
     this.plan.hidden=!state.flat;
@@ -267,6 +279,7 @@ export class Atlas{
   }
   decorate(){
     if(!this.ready||this.s.basic||!this.current?.basis)return;
+    if(this.s.scan){put('pins','');put('traces','');return}
     labels(this.s,this.current.basis,this.frame);
     traces(this.s,this.current.basis,this.frame);
   }
@@ -349,7 +362,7 @@ export function pointers(atlas,stop,onCamera,measure){
     }
     if(!base.pair&&base.p1.tilt){
       v.heading=base.v.heading+(mx-base.x)*.308;
-      if(!s.flat)v.pitch=base.v.pitch-(my-base.y)*.23;
+      if(!s.flat&&!s.scan)v.pitch=base.v.pitch-(my-base.y)*.23;
       limits(v);
     }else{
       v.x=base.v.x;v.y=base.v.y;limits(v);
@@ -368,7 +381,7 @@ export function pointers(atlas,stop,onCamera,measure){
   }
   function selectNear(x,y){
     const f=atlas.frame,g=atlas.ground;
-    if(!f||s.compare||!atlas.current?.basis)return;
+    if(!f||s.compare||s.scan||!atlas.current?.basis)return;
     const [e,n]=f.ground(x,y,g);
     let closest=null,distance=Infinity;
     for(const a of atlas.current.basis.sites){

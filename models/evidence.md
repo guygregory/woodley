@@ -6,6 +6,8 @@ The map lets a class ask what changed in the same place. It is a teaching recons
 
 ## Read a date
 
+In [historic overlays](https://woodley.guygregory.com/#sheet=courts-1967), the ink belongs to the selected survey. The timeline controls the model beneath it. The [grid fit and error checks](../map/surveys/README.md) apply to 36 National Grid extracts from 1959 to 1974. A match with the same source used for modelling checks consistency only.
+
 - **Recorded** means a dated record shows or mentions the subject. A solid outline is a simplified locator. It does not certify the boundary, roof or every detail inside it.
 - **Estimated** covers inferred placement, approximate forms and features carried from a dated observation into another year. A hatched outline marks examples. Treat the surrounding street scene and fields as estimates in every year. Thin and distant features may be too small to hatch.
 - **Proposed** is a separate layer. Dotted rings locate an area mentioned in a planning record. The ring has no meaning as a site boundary. A decision can tell us what someone wanted to build without telling us whether the work happened.
