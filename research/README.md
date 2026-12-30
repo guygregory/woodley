@@ -1,6 +1,7 @@
 # Woodley through time · Phase 1
 
 **From the Loddon crossing to Rivermead and Woodford Park, Berkshire**
+
 Research edition · 30 December 2026
 
 [Classroom pack](classroom/README.md) · [Evidence timeline](timeline.md) · [Maps and photographs](media.md) · [Source register](sources.md) · [3D project plan](plan.md)
@@ -19,6 +20,8 @@ Ordnance Survey SU7671NE A and B, cropped. Reproduced with the permission of the
 The street had started to take shape between these two surveys. An outline decision in **1961** and a semi-detached house decision in **1962** appear on a planning card. By **1965** the southern junction was named. A **1966** auctioneer offered land fronting Rivermead Road. By **1967**, further north, houses lined one side with a conspicuous gap opposite. A wartime farm survey had used *Rivermead* as an address long before any of this. The records still leave open exactly when the road was named and the last gap filled. [Follow the street across the sheet edge](rivermead-road.md). [R01](sources.md#r01) [R15](sources.md#r15) [M11](sources.md#m11) [R02](sources.md#r02) [M12](sources.md#m12)
 
 The answer depends on what we mean by *school*. **The building and first school came before the street. The change to primary use came afterwards.** The secondary pupils moved in 1970. A handwritten index records a conversion in stages, naming Rivermead Primary in a 1973 entry. The precise first day for younger pupils remains open. The academy date of 2023 records a legal change. [Read the school story](rivermead-school.md). [A03](sources.md#a03) [A11](sources.md#a11) [A12](sources.md#a12) [S37](sources.md#s37) [A15](sources.md#a15) [S03](sources.md#s03) [S05](sources.md#s05) [S06](sources.md#s06) [S07](sources.md#s07)
+
+**Try it with a class.** [Download the project ZIP](https://github.com/guygregory/woodley/archive/refs/heads/main.zip), extract it and open **research → classroom → woodley.html**. Choose **Short trails → From a farm to a school**. In the [printable edition](classroom/woodley.pdf) start with pages 5, 13, 15 and 17. [The teacher’s guide](classroom/README.md) explains the questions and reveals.
 
 ## Where to look
 

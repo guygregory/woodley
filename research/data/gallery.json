@@ -74,6 +74,32 @@
   {
     "place": "school",
     "pair": "older",
+    "title": "One field, two schools",
+    "cue": "Find Playing Field above the school in the old map. Read the last lines of paragraph 30. What can the report tell us about sharing much later?",
+    "originals": [
+      {
+        "source": "M13",
+        "label": "1967 · Field",
+        "target": "url",
+        "page": null
+      },
+      {
+        "source": "S03",
+        "label": "2003 · Paragraph 30",
+        "target": "url",
+        "page": 17
+      },
+      {
+        "source": "S38",
+        "label": "2004 · Playground concert",
+        "target": "url",
+        "page": 14
+      }
+    ]
+  },
+  {
+    "place": "school",
+    "pair": "older",
     "title": "Two schools, two roofs",
     "cue": "Compare the line of windows and the chimneys. These are different buildings in different streets.",
     "originals": [

@@ -8,9 +8,10 @@ Which came first, Rivermead Road or the school that now shares its name? Find a 
 
 ## Try it with a class
 
-- [Download the interactive picture pack](https://github.com/guygregory/woodley/raw/refs/heads/main/research/classroom/woodley.html). Save the HTML file and open it in a browser. All 24 picture pairs work offline. **Originals** opens a teacher’s selection of historical photographs, maps and documents online.
-- [Open the printable pack](research/classroom/woodley.pdf). Each pupil page is followed by a teacher page with linked records.
-- [Use the teacher’s guide](research/classroom/README.md). Start with a ten-minute Rivermead lesson for ages 5–7, or choose another of seven trails.
+1. [Download the project ZIP](https://github.com/guygregory/woodley/archive/refs/heads/main.zip). Extract it, then open **research → classroom → woodley.html** in a browser. All 24 picture pairs work offline. You can also right-click [the HTML file alone](https://github.com/guygregory/woodley/raw/refs/heads/main/research/classroom/woodley.html) and choose **Save link as**.
+2. Choose **Short trails → From a farm to a school**. Select **Originals** for the teacher’s selection of historical photographs, maps and documents online.
+3. [Open the printable pack](research/classroom/woodley.pdf). Each pupil page is followed by a teacher page with linked records.
+4. [Use the teacher’s guide](research/classroom/README.md). Start with a ten-minute Rivermead lesson for ages 5–7, or choose another of seven trails.
 
 [![Present-day Woodley locator showing the eleven places in the study, from Loddon Bridge to Woodford Park](research/assets/locator.svg)](research/README.md#where-to-look)
 

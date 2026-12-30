@@ -71,6 +71,21 @@ Ordnance Survey SU7672SE A and B, 1:1,250, cropped. Reproduced with the permissi
 | **1967–68 revision, published 1969** | The smaller-scale sheet puts the road, Norton Road, playing fields, neighbouring estates and river land in a single frame. Useful for orientation, it draws on the same survey tradition as the detailed sheets. [M14](sources.md#m14) |
 | **1975 edition** | The south sheet still shows the junction. Its edge cuts off the very ground needed to date the west frontage. A broad property-age summary centres on 1971, with a reported 1958–99 range. That estimate cannot supersede the 1965 map. Leave the later build-out as an interval to investigate. [M15](sources.md#m15) [R08](sources.md#r08) |
 
+### How closely can the paperwork date the street?
+
+The decision dates make an unusually precise search possible. During the building of Rivermead, the relevant district committee was called **Building and Planning**. The Berkshire catalogue identifies the surviving minute books by month. These references locate the next evidence. The contents of the volumes have yet to be checked. [R43](sources.md#r43) [R38](sources.md#r38) [R39](sources.md#r39)
+
+| Question | Minute book to start with | Check against |
+|---|---|---|
+| What did the December 1961 outline cover? | RD/WO/CB16/13 · June 1961–May 1962 | District minutes CA1/43. Look under the farm, adjoining roads and plan number as well as the later street name. [R15](sources.md#r15) [R20](sources.md#r20) |
+| What did the August 1962 approval permit? | RD/WO/CB16/14 · June 1962–May 1964 | Same council volume, plus the period valuation list. [R15](sources.md#r15) [R21](sources.md#r21) [R34](sources.md#r34) |
+| When was a distinct street recognised? | RD/WO/CB16/15 · June 1964–May 1966 | CA1/44, the 1965 revision and the March 1966 auction. Extend the search back into the earlier volumes if they already use the name. [M11](sources.md#m11) [R02](sources.md#r02) |
+| Where were the later terraces? | RD/WO/CB16/16 · June 1966–December 1967 | CA1/45 and the two card entries. Note any street or access conditions. [R11](sources.md#r11) [R23](sources.md#r23) [R24](sources.md#r24) [M12](sources.md#m12) |
+
+**Follow the land without following families.** Compare the Woodley and Sandford assessment for **1897–98** (RD/WO/FR1/55) with the mapped buildings. Then compare the amended **1929–34** volume (FR2/14) with the mapped gravel pit. The **1957–58** rate book (FR3/11) comes just before the detailed survey of the farm. The **[1962]–63** valuation list (FR2/34, date as catalogued) covers the early decisions. By **1972** Woodley has its own volume, FR2/37. Ask for the street headings, amendments and changes of property type. An assessment date alone cannot identify the day anyone moved in. [R36](sources.md#r36) [R35](sources.md#r35) [R27](sources.md#r27) [R34](sources.md#r34) [R37](sources.md#r37) [M02](sources.md#m02) [M05](sources.md#m05) [M08](sources.md#m08)
+
+The Works Committee minutes resume in **November 1963** and continue to **October 1969** in RD/WO/CB20/1. The two district contracts registers overlap in 1962–63. The seal registers CR2/2–5 cover December 1960 to July 1969. A highway agreement may be indexed by the larger estate or the landowner. A missing entry would leave open county and private works. [R40](sources.md#r40) [R41](sources.md#r41) [R42](sources.md#r42) [R03](sources.md#r03)
+
 ### Two different kinds of home
 
 The early decisions recur in histories for **several** sites. They describe two-storey semi-detached houses, a garage in one account and later extensions. The later decisions also recur, this time for terraced homes. A 2007 report compresses the history to “1966” for a terrace elsewhere on the road. The fuller records separate an outline decision in that year from detailed decisions in February 1967. For the ground that still looks open in May, draw a dotted proposal only where supported by an approved plan. Do not assume every house with the same form belonged to that application. [R15](sources.md#r15) [R20](sources.md#r20) [R21](sources.md#r21) [R22](sources.md#r22) [R23](sources.md#r23) [R24](sources.md#r24) [R25](sources.md#r25) [R26](sources.md#r26) [M12](sources.md#m12) [M14](sources.md#m14)

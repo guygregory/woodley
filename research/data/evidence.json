@@ -436,12 +436,12 @@
     "help": "Listen for the word “Secondary” in the old map label. It means a school for older children.",
     "reveal": "The older children moved to another school. The building stayed. It was changed for younger children.",
     "follow_up": "What would you change to help a smaller child?",
-    "teacher_note": "Use “early 1970s” for the change. A 1970 notice, a 1973 phase of work and a 2003 inspection answer different questions. A precise primary opening date is still unknown.",
+    "teacher_note": "Use “early 1970s” for the change. The first primary day remains unknown. Find the field. In 2003 two schools shared it and children visited each other. See paragraph 30 on p. 17.",
     "originals": [
       {
         "source": "S03",
         "label": "Inspection · page 3",
-        "cue": "Read the paragraph about an open plan conversion.",
+        "cue": "Read about the conversion. See also p. 17 for the shared field.",
         "page": 3,
         "target": "url"
       },

@@ -2603,6 +2603,25 @@
     ]
   },
   {
+    "id": "sharing",
+    "start_year": 2003,
+    "end_year": 2003,
+    "date": "1–4 Dec 2003",
+    "basis": "record",
+    "places": [
+      "school"
+    ],
+    "finding": "Inspectors describe two neighbouring schools sharing a field, with pupils visiting one another.",
+    "limit": "The report cannot fix the playing boundaries in 1967.",
+    "sources": [
+      "S03",
+      "M13"
+    ],
+    "pairs": [
+      "older"
+    ]
+  },
+  {
     "id": "oakwood",
     "start_year": 2004,
     "end_year": 2004,
@@ -2637,6 +2656,25 @@
     ],
     "pairs": [
       "appears"
+    ]
+  },
+  {
+    "id": "playground",
+    "start_year": 2004,
+    "end_year": 2004,
+    "date": "17–20 May 2004",
+    "basis": "record",
+    "places": [
+      "school"
+    ],
+    "finding": "Addington inspectors record a playground concert and children learning in a pool.",
+    "limit": "This is the neighbouring school. The report does not locate the pool building.",
+    "sources": [
+      "S38",
+      "S32"
+    ],
+    "pairs": [
+      "older"
     ]
   },
   {
@@ -2757,6 +2795,23 @@
     "pairs": []
   },
   {
+    "id": "relocation",
+    "start_year": 2008,
+    "end_year": 2008,
+    "date": "13–14 Mar 2008",
+    "basis": "record",
+    "places": [
+      "school"
+    ],
+    "finding": "Inspectors at Addington on Loddon Bridge Road expect a move in 2009.",
+    "limit": "A forecast. Check the later report.",
+    "sources": [
+      "S39",
+      "S40"
+    ],
+    "pairs": []
+  },
+  {
     "id": "homes",
     "start_year": 2009,
     "end_year": 2012,
@@ -2771,6 +2826,40 @@
       "S22",
       "S23",
       "S32"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "bank",
+    "start_year": 2009,
+    "end_year": 2009,
+    "date": "Apr 2009",
+    "basis": "record",
+    "places": [
+      "school"
+    ],
+    "finding": "A site assessment describes a pool complex and a bank with about 3 m change in level at the edge of the former Addington site.",
+    "limit": "A local change, measured relative to the bank. Do not apply it across the primary grounds.",
+    "sources": [
+      "S32",
+      "S31"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "neighbours-move",
+    "start_year": 2009,
+    "end_year": 2009,
+    "date": "19 Aug 2009",
+    "basis": "record",
+    "places": [
+      "school"
+    ],
+    "finding": "The committee report says Addington had moved to a site by Bulmershe. The committee resolves to approve housing subject to conditions.",
+    "limit": "This dates the report. The outline planning decision is dated April 2010.",
+    "sources": [
+      "S40",
+      "S22"
     ],
     "pairs": []
   },
@@ -2825,6 +2914,24 @@
     "sources": [
       "P16",
       "T22"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "addington-confirmed",
+    "start_year": 2012,
+    "end_year": 2013,
+    "date": "2012–13",
+    "basis": "record",
+    "places": [
+      "school"
+    ],
+    "finding": "An Ofsted letter and inspection show Addington at Woodlands Avenue in new accommodation.",
+    "limit": "Use the later site only for Addington after the move. Rivermead stayed on Loddon Bridge Road.",
+    "sources": [
+      "S41",
+      "S42",
+      "S40"
     ],
     "pairs": []
   },

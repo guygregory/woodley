@@ -2,13 +2,13 @@
 
 **Local history in Woodley, Berkshire • ages 5–7 • adult-led • 8–10 minutes per trail**
 
-[Download the interactive picture pack](https://github.com/guygregory/woodley/raw/refs/heads/main/research/classroom/woodley.html) · [Open the printable PDF](woodley.pdf) · [Originals for the projector](../media.md#originals-for-the-projector) · [Historical research](../README.md)
+[Project ZIP](https://github.com/guygregory/woodley/archive/refs/heads/main.zip) · [HTML file](https://github.com/guygregory/woodley/raw/refs/heads/main/research/classroom/woodley.html) · [Open the printable PDF](woodley.pdf) · [Originals for the projector](../media.md#originals-for-the-projector) · [Historical research](../README.md)
 
 Start with a puzzle. **Which came first, the school or the road with the same name?** Let children point to something small before telling the story. The aim is to use a clue to support an idea about change. The school itself describes an enquiry-led approach using pictures, texts and questions. [S33](../sources.md#s33)
 
 ## Before the class arrives
 
-1. Save **woodley.html** and open the saved file in a modern browser. Choose **Short trails → From a farm to a school**. Everything in the pair, including the reveal, is inside the file. GitHub’s code preview cannot run it. On a restricted device use [the PDF](woodley.pdf).
+1. Extract the project ZIP. In **research → classroom** open **woodley.html** in a modern browser. For the single file, right-click the HTML link and choose **Save link as**. Keep the .html ending. Choose **Short trails → From a farm to a school**. Everything in the pair, including the reveal, is inside the file. GitHub’s code preview cannot run it. On a restricted device use [the PDF](woodley.pdf).
 2. Select **Originals** for a short list by place. Open the [1939 log page](https://www.woodley.gov.uk/wp-content/uploads/sites/114/2025/09/1900-1939-17.png) in a separate tab and enlarge the left margin. External links require the internet. Check pages before projecting. Some sources include adverts, adult material, private addresses or names. A catalogue gives details of a document, often without a picture of it.
 3. Put up the first pair. Read the question aloud. Give everyone ten seconds to look. Select A or B for a larger view. Give the class a word if they need one. Let them point, draw, use a partner or answer aloud.
 4. Ask **“What makes you think that?”** Select **Reveal** to see a possible answer and a new question. **Teacher & originals** gives the context and a place to look on the original. Keep this panel for the adult. Read it ahead if using one screen.
@@ -31,6 +31,8 @@ Start with a puzzle. **Which came first, the school or the road with the same na
 **Teacher’s answer.** The first school on this site was for older children. Enrolment took place on 5 June and the head recorded opening on 6 June 1939. In 1959 there was still a farm here without the later street on those maps. The road appears by 1965. The change to a primary school came in the early 1970s. The original school is older than the road. The evidence for the road is earlier than the primary conversion. [S01](../sources.md#s01) [M08](../sources.md#m08) [M09](../sources.md#m09) [M11](../sources.md#m11) [A12](../sources.md#a12) [S37](../sources.md#s37)
 
 **Extra minute · spot the spire.** Look just above Lane’s Farm on pair 05. Compare the [1969 view](https://www.woodley.gov.uk/wp-content/uploads/sites/114/2025/09/churches-17.jpg) with the [2004 picture](../assets/photos/chapel-2004.jpg). Use a finger to follow the point above the door, then the two pointed windows. The use of a building can change while the roof looks familiar. [L09](../sources.md#l09) [P15](../sources.md#p15) [C02](../sources.md#c02)
+
+**Extra minute · one field, two schools.** In pair 08 find the words *Playing Field* above the school on the 1967 map. Ask “How many schools used this field?” Wait for someone to say “We can’t tell!” Read the last lines of [paragraph 30, page 17](https://files.ofsted.gov.uk/v1/file/791233#page=17). By 2003 two schools shared a field. What game could two classes play together? The map and report are 36 years apart. Check the date before putting the children into the picture. [S03](../sources.md#s03) [M13](../sources.md#m13)
 
 ## Seven short trails
 

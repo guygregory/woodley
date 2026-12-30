@@ -2046,6 +2046,17 @@
     "accessed": "2026-12-30"
   },
   {
+    "id": "R27",
+    "title": "RD/WO/FR3/11 · Woodley and Sandford rate book",
+    "date": "1957-1958",
+    "by": "Royal Berkshire Archives",
+    "kind": "Catalogue",
+    "url": "https://ww2.berkshirenclosure.org.uk/CalmView/Record.aspx?src=CalmView.Catalog&id=RDWO%2FF%2FR%2F3%2F11",
+    "locator": "A single volume for 1957–58. Test the farm entry and neighbouring properties before the estate. Contents not digitised in this record.",
+    "other_url": "",
+    "accessed": "2026-12-30"
+  },
+  {
     "id": "R28",
     "title": "C/CD/A4/77 · Norton Road · shelter 17/3",
     "date": "1941-1947",
@@ -2112,6 +2123,116 @@
     "accessed": "2026-12-30"
   },
   {
+    "id": "R34",
+    "title": "RD/WO/FR2/34 · Woodley and Sandford valuation list",
+    "date": "[1962]-1963",
+    "by": "Royal Berkshire Archives",
+    "kind": "Catalogue",
+    "url": "https://ww2.berkshirenclosure.org.uk/CalmView/Record.aspx?src=CalmView.Catalog&id=RDWO%2FF%2FR%2F2%2F34",
+    "locator": "One volume. The square brackets on 1962 are in the catalogue. Look for Rivermead Farm, Colemans Moor Road, the Norton works and any added assessments. Uninspected contents.",
+    "other_url": "",
+    "accessed": "2026-12-30"
+  },
+  {
+    "id": "R35",
+    "title": "RD/WO/FR2/14 · Woodley and Sandford valuation list, with amendments",
+    "date": "1929-1934",
+    "by": "Royal Berkshire Archives",
+    "kind": "Catalogue",
+    "url": "https://ww2.berkshirenclosure.org.uk/CalmView/Record.aspx?src=CalmView.Catalog&id=RDWO%2FF%2FR%2F2%2F14",
+    "locator": "1929, with amendments to 1934. Test whether the field, gravel pit and small building cluster had separate assessments.",
+    "other_url": "",
+    "accessed": "2026-12-30"
+  },
+  {
+    "id": "R36",
+    "title": "RD/WO/FR1/55 · Woodley and Sandford valuation list with supplement",
+    "date": "1897-1898",
+    "by": "Royal Berkshire Archives",
+    "kind": "Catalogue",
+    "url": "https://ww2.berkshirenclosure.org.uk/CalmView/Record.aspx?src=CalmView.Catalog&id=RDWO%2FF%2FR%2F1%2F55",
+    "locator": "1897–98. Compare with the first revision of the 25-inch map. Match plots before using any historic name.",
+    "other_url": "",
+    "accessed": "2026-12-30"
+  },
+  {
+    "id": "R37",
+    "title": "RD/WO/FR2 · district valuation lists",
+    "date": "1929–73",
+    "by": "Royal Berkshire Archives",
+    "kind": "Catalogue tree",
+    "url": "https://ww2.berkshirenclosure.org.uk/CalmView/TreeBrowse.aspx?src=CalmView.Catalog&field=RefNo&key=RDWO%2FF%2FR%2F2",
+    "locator": "Expand FR2. See 14, 34 and in particular 37, the separate 1972 Woodley list. Compare Winnersh under 13, 33 and 36. Volume dates only.",
+    "other_url": "",
+    "accessed": "2026-12-30"
+  },
+  {
+    "id": "R38",
+    "title": "RD/WO/CB16 · Building and Planning Committee minutes",
+    "date": "1936–72",
+    "by": "Royal Berkshire Archives",
+    "kind": "Catalogue tree",
+    "url": "https://ww2.berkshirenclosure.org.uk/CalmView/TreeBrowse.aspx?src=CalmView.Catalog&field=RefNo&key=RDWO%2FC%2FB%2F16",
+    "locator": "See volumes 13–16 for the period from June 1961 to December 1967, and volumes 20–22 for the 1971 and 1972 school works. The catalogue tree gives coverage. It does not name every application.",
+    "other_url": "",
+    "accessed": "2026-12-30"
+  },
+  {
+    "id": "R39",
+    "title": "RD/WO/CA1 · district council minutes",
+    "date": "1895–1974, gaps",
+    "by": "Royal Berkshire Archives",
+    "kind": "Catalogue tree",
+    "url": "https://ww2.berkshirenclosure.org.uk/CalmView/TreeBrowse.aspx?src=CalmView.Catalog&field=RefNo&key=RDWO%2FC%2FA%2F1",
+    "locator": "Volumes 43–47 cover June 1961 to December 1970 with a gap in December 1967. See 48–49 for 1971–74. Numbers 40–42 relate to missing minutes.",
+    "other_url": "",
+    "accessed": "2026-12-30"
+  },
+  {
+    "id": "R40",
+    "title": "RD/WO/CB20 · Works Committee minutes",
+    "date": "1940–69, gaps",
+    "by": "Royal Berkshire Archives",
+    "kind": "Catalogue tree",
+    "url": "https://ww2.berkshirenclosure.org.uk/CalmView/TreeBrowse.aspx?src=CalmView.Catalog&field=RefNo&key=RDWO%2FC%2FB%2F20",
+    "locator": "Volume 1 includes November 1963 to October 1969. Earlier portion ends in June 1958.",
+    "other_url": "",
+    "accessed": "2026-12-30"
+  },
+  {
+    "id": "R41",
+    "title": "RD/WO/CR1 · registers of contracts",
+    "date": "1954–70",
+    "by": "Royal Berkshire Archives",
+    "kind": "Catalogue tree",
+    "url": "https://ww2.berkshirenclosure.org.uk/CalmView/TreeBrowse.aspx?src=CalmView.Catalog&field=RefNo&key=RDWO%2FC%2FR%2F1",
+    "locator": "Two volumes overlap in 1962–63. Search for district contracts separately from county work and private schemes.",
+    "other_url": "",
+    "accessed": "2026-12-30"
+  },
+  {
+    "id": "R42",
+    "title": "RD/WO/CR2 · seal registers",
+    "date": "1950–73",
+    "by": "Royal Berkshire Archives",
+    "kind": "Catalogue tree",
+    "url": "https://ww2.berkshirenclosure.org.uk/CalmView/TreeBrowse.aspx?src=CalmView.Catalog&field=RefNo&key=RDWO%2FC%2FR%2F2",
+    "locator": "Volumes 2–5 span December 1960 to July 1969. Look for land transfers and agreements under seal, then trace the instruments.",
+    "other_url": "",
+    "accessed": "2026-12-30"
+  },
+  {
+    "id": "R43",
+    "title": "RD/WO/CB16 · Planning committee series",
+    "date": "1936-1972",
+    "by": "Royal Berkshire Archives",
+    "kind": "Catalogue",
+    "url": "https://ww2.berkshirenclosure.org.uk/CalmView/Record.aspx?src=CalmView.Catalog&id=RDWO%2FC%2FB%2F16",
+    "locator": "See administrative history. The name was Building and Planning Committee from July 1945 until May 1972. For the minute volume sequence use R38.",
+    "other_url": "",
+    "accessed": "2026-12-30"
+  },
+  {
     "id": "S01",
     "title": "Opening log, page 1 · manuscript facsimile",
     "date": "5–6 June 1939",
@@ -2140,7 +2261,7 @@
     "by": "Ofsted",
     "kind": "Published document",
     "url": "https://files.ofsted.gov.uk/v1/file/791233",
-    "locator": "p. 3 for roll, previous inspection, open plan conversion and other school. See paragraphs 20 and 22 for the shared site, halls and new Reception room. Reproduction conditions on p. 2.",
+    "locator": "PDF p. 3 for roll, previous inspection and conversion, paragraphs 20 and 22 for the shared site, halls and new Reception room. PDF p. 17, paragraphs 29–30 for evening use, a shared field and joint activities. PDF pp. 27–28 for history and computing. Reproduction conditions on p. 2.",
     "other_url": "",
     "accessed": "2026-12-30"
   },
@@ -2459,7 +2580,7 @@
     "by": "Wokingham Borough Council",
     "kind": "Planning record",
     "url": "https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=8C80556C84D811E880CF000D3AB5D1F1",
-    "locator": "Sections 1.1 and 2.1.1–2.1.4. Residential proposal, 1.7 ha, shared campus and north/south relationship. Cites earlier relocation proposal. Scanned document.",
+    "locator": "PDF pp. 4 and 6. Sections 1.1 and 2.1.1–2.1.4. Residential proposal, 1.7 ha, shared campus and north/south relationship. Photo 3 and §2.1.3 give evidence of a bank, gravel working nearby and the pool complex. Some pages are sideways. Cover dated April 2009.",
     "other_url": "",
     "accessed": "2026-12-30"
   },
@@ -2515,6 +2636,61 @@
     "kind": "Planning record",
     "url": "https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=0A0A8CEF846111E880CF000D3AB5D1F1",
     "locator": "PDF pp. 39–40. On p. 39 read both cards, especially S14/60, S19/60, S6/67, S11/70, S26/70, 917/71 and 1345/73. On p. 40 see the separate toy stores, pool, temporary classrooms and 43028. Card dates are decisions. See S10 for conflicts. The cards group multiple institutions.",
+    "other_url": "",
+    "accessed": "2026-12-30"
+  },
+  {
+    "id": "S38",
+    "title": "Addington School, Loddon Bridge Road · URN 110187",
+    "date": "17–20 May 2004",
+    "by": "Ofsted",
+    "kind": "Published document",
+    "url": "https://files.ofsted.gov.uk/v1/file/793741",
+    "locator": "PDF p. 3 for address, p. 14 paragraph 21 for the playground concert and visits to local amenities, p. 22 paragraph 47 and p. 29 paragraph 80 for use of a swimming pool. See also p. 34. The inspection names no particular pool building.",
+    "other_url": "",
+    "accessed": "2026-12-30"
+  },
+  {
+    "id": "S39",
+    "title": "Addington School · URN 110187",
+    "date": "13–14 March 2008",
+    "by": "Ofsted",
+    "kind": "Published document",
+    "url": "https://files.ofsted.gov.uk/v1/file/885897",
+    "locator": "PDF pp. 1 and 3. Loddon Bridge Road. Description of the school anticipates a move in 2009.",
+    "other_url": "",
+    "accessed": "2026-12-30"
+  },
+  {
+    "id": "S40",
+    "title": "092203 · Addington School redevelopment, officer and committee papers",
+    "date": "19 August 2009 committee",
+    "by": "Wokingham Borough Council",
+    "kind": "Planning record",
+    "url": "https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=4AC7E73084D311E880CF000D3AB5D1F1",
+    "locator": "PDF pp. 10–11, item 43, committee resolution. PDF p. 16 for report date. PDF pp. 25–26, planning issues, paragraph 1, reports the move to a site next to Bulmershe School. Paragraph 2, 51 homes and density. The section 106 reference to swimming pool provision elsewhere in this bundle is a financial contribution.",
+    "other_url": "",
+    "accessed": "2026-12-30"
+  },
+  {
+    "id": "S41",
+    "title": "Addington School · physical education survey",
+    "date": "21 May 2012",
+    "by": "Ofsted",
+    "kind": "Published document",
+    "url": "https://files.ofsted.gov.uk/v1/file/2011961",
+    "locator": "Address at the top of the letter is Woodlands Avenue. The school name is the same, the site has changed.",
+    "other_url": "",
+    "accessed": "2026-12-30"
+  },
+  {
+    "id": "S42",
+    "title": "Addington School · URN 110187",
+    "date": "2–3 July 2013",
+    "by": "Ofsted",
+    "kind": "Published document",
+    "url": "https://files.ofsted.gov.uk/v1/file/2261417",
+    "locator": "Cover and behaviour and safety section. The school is at Woodlands Avenue in its purpose-built accommodation.",
     "other_url": "",
     "accessed": "2026-12-30"
   },
