@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Woodley through time · Picture detectives</title>
+<style>
+:root{--night:#0d3839;--ink:#163939;--pine:#006759;--sea:#115a79;--rust:#a83c25;--gold:#ffc151;--paper:#fffdf8;--back:#f3f0e7;--line:#ccd7ce;--small:clamp(.78rem,1.06vw,.97rem)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--back);font:1rem/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:var(--paper);font-weight:680;line-height:1.25;padding:.68em 1em;border-radius:.7em;min-height:44px}
+button:focus-visible,select:focus-visible,a:focus-visible,[data-stop]:focus-visible{outline:4px solid #d35c13;outline-offset:4px}
+button:disabled{opacity:.45;cursor:default}
+button:hover:not(:disabled),select:hover{border-color:currentColor}
+a{color:var(--pine);font-weight:700;text-underline-offset:3px;overflow-wrap:anywhere}
+h1,h2,h3,p{margin:0}
+h1,h2{letter-spacing:-.027em;line-height:1.12}
+[hidden]{display:none!important}
+.top{background:var(--night);color:#fff;display:flex;align-items:center;gap:10px;padding:9px max(2.5vw,calc((100vw - 1530px)/2))}
+.top button{background:none;color:white;padding:.5em .8em;border-color:#65918a;font-size:var(--small)}
+.top #brand{display:flex;padding-block:0;align-items:center;gap:11px;font-size:clamp(.95rem,1.6vw,1.3rem);padding-left:0;border:0;text-align:left;line-height:1.08;font-weight:800}
+#brand svg{flex:none}
+.top .rule{height:28px;width:1px;background:#62817c;margin-inline:8px}
+.spacer{flex:1}
+.cap{text-transform:uppercase;letter-spacing:.11em;font-size:.76rem;font-weight:820;color:var(--pine)}
+.top .cap{color:#a8dfcd}
+.home{--g:clamp(16px,3vw,50px);display:grid;grid-template-columns:minmax(340px,1.02fr) 1fr;gap:var(--g);max-width:1350px;margin:auto;align-items:start;padding:clamp(17px,3vh,35px) 3vw}
+.locator{overflow:hidden;border-radius:20px;background:#e0e5dc;box-shadow:0 4px 13px #112f2416;border:1px solid #c8d6ce;max-width:calc((100vh - 118px)*.8295);margin-inline:auto}
+.locator svg{display:block;width:100%;height:auto}
+.locator [data-stop]{cursor:pointer}
+.locator [data-stop]:hover rect:first-of-type,.locator [data-stop]:focus rect:first-of-type{stroke:#d35c13;stroke-width:4px}
+.welcome{padding-top:clamp(4px,2.5vh,36px)}
+.welcome h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.1rem,3.9vw,4.2rem);margin:.12em 0 .22em}
+.welcome>p:not(.cap){max-width:48ch;font-size:clamp(.98rem,1.25vw,1.2rem)}
+.nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.filter{margin:1.25rem 0 1rem;display:flex;gap:5px;border-bottom:1px solid #bccbc4}
+.filter button{border:none;background:transparent;border-radius:9px 9px 0 0;border-bottom:4px solid transparent;color:#466460;padding:.6em .9em}
+.filter button[aria-pressed=true]{color:var(--night);border-bottom-color:var(--pine);background:#dbeae2}
+#picks{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:stretch}
+#picks button{border-radius:11px;display:flex;align-items:center;gap:9px;text-align:left;padding:.7em;font-size:clamp(.88rem,1.02vw,1.04rem)}
+#picks .num{display:inline-grid;place-items:center;width:1.95em;aspect-ratio:1;border-radius:50%;font-weight:800;flex:none;background:var(--night);color:white}
+#picks button:nth-child(n+3):nth-child(-n+4) .num{background:var(--sea)}
+#picks button:nth-child(n+5):nth-child(-n+6) .num{background:var(--pine)}
+#picks button:nth-child(7) .num{background:var(--sea)}
+#picks button:nth-child(n+8) .num{background:var(--rust)}
+#picks small{color:#566d68;font-weight:540;display:block;margin-top:4px;font-size:.85em}
+#picks .wide{grid-column:1/-1}
+.primary, #picks button.primary{background:var(--night);color:white;border:1px solid var(--night)}
+.gold{background:var(--gold);color:var(--night);border:1px solid #d99825}
+.help{font-size:var(--small)!important;color:#3f5b56;margin-top:1rem}
+.stage{margin:0 auto;padding:12px 2.6vw 16px;max-width:1720px}
+.topline{display:flex;align-items:center;gap:10px;font-size:var(--small)}
+.topline button,.topline select{min-height:40px;padding:.5em .8em}
+.topline select{max-width:42vw;min-width:0}
+#counter{white-space:nowrap;font-variant-numeric:tabular-nums}
+#where{font-weight:800;letter-spacing:.02em}
+#question{font-size:clamp(1.9rem,3.45vw,4.1rem);text-align:center;margin:clamp(8px,2vh,25px) 0 .4em;text-wrap:balance}
+#question:focus,#welcome:focus{outline:0}
+#pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.5vw,30px)}
+.panel{min-width:0;height:clamp(266px,calc(100svh - 365px),820px);display:grid;grid-template-rows:auto minmax(0,1fr);padding:0;border-radius:17px;border:1px solid #c0cfc7;overflow:hidden;background:var(--paper);color:var(--ink);text-align:left}
+.panel-top{background:var(--paper);padding:8px 13px;display:flex;gap:.65em;align-items:center}
+.letter{height:1.9em;width:1.9em;display:inline-grid;place-items:center;border-radius:50%;background:var(--pine);color:white;font-weight:800}
+.panel:nth-child(2) .letter{background:var(--rust)}
+.date{font-size:clamp(1.05rem,1.45vw,1.58rem);font-weight:770}
+.expand{font-weight:550;color:#42625d;font-size:.84rem}
+.paper{display:grid;place-items:center;background:#f6f2e6;min-height:0;min-width:0}
+.paper.photo{background:#173837}
+.paper img{display:block;max-height:100%;width:100%;height:100%;min-height:0;object-fit:contain}
+.paper.text{background:repeating-linear-gradient(0deg,transparent,transparent 36px,#24454312 36px,#24454312 37px),#f8f0d8;text-align:center;padding:2.2%;align-content:center;gap:15px}
+.typed{display:block;white-space:pre-line;font-family:Georgia,"Times New Roman",serif;line-height:1.25;font-size:clamp(1.45rem,min(2.6vw,4.8vh),3.3rem);font-weight:550;text-wrap:balance}
+#clue{display:flex;align-items:center;justify-content:center;min-height:65px;padding:12px 0;text-align:center;text-wrap:balance;font-size:clamp(1.05rem,1.59vw,1.55rem)}
+#clue.shown{color:var(--night);font-weight:690}
+#clue small{display:block;font-size:.89em;font-weight:550;color:var(--pine);margin-top:.2em}
+.controls{justify-content:center}
+.controls button{font-size:clamp(.95rem,1.18vw,1.2rem);padding-inline:1.15em}
+#credits{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;text-align:center;font-size:clamp(.72rem,.92vw,.94rem);margin-top:11px;line-height:1.4;color:#3c5853}
+#credits div+div:before{content:" • ";color:#976038}
+dialog{padding:0;background:var(--paper);color:var(--ink);border:0;border-radius:20px;width:min(750px,94vw);max-height:92svh;box-shadow:0 16px 60px #0004}
+dialog::backdrop{background:#052d2ed6}
+.dialoghead{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:2;padding:14px 23px;color:white;background:var(--night)}
+.dialoghead h2{font-size:clamp(1.13rem,2vw,1.5rem)}
+.dialoghead button{font-size:.9rem;background:transparent;color:white;padding:.4em .8em;min-height:40px}
+.dialogbody{padding:clamp(16px,3.4vw,32px)}
+.dialogbody>*+*{margin-top:1rem}
+.dialogbody ol{padding-left:1.45em}
+.dialogbody li{margin-bottom:.6em}
+.dialogbody .lead{font-size:1.22em;font-weight:690}
+.dialogbody article{padding:1em;background:#eff2e9;border-radius:12px}
+.dialogbody article a{display:inline-block;font-size:1.09em}
+.dialogbody article p{margin-top:.3em}
+.dialogbody article small{display:block;margin-top:.3em}
+dialog.zoom{width:97vw;max-height:97svh;background:var(--night);color:white}
+.zoom .dialogbody{padding:0;text-align:center}
+.zoom .paper{min-height:77svh;height:calc(96svh - 135px);color:var(--ink)}
+.zoom .paper.text .typed{font-size:clamp(2rem,5vw,6rem)}
+.zoom p{padding:13px;margin:0;font-size:.9rem}
+.zoom a{color:#b4f1da}
+@media(max-width:940px){
+.home{grid-template-columns:45% minmax(0,1fr);gap:20px}.welcome{padding-top:2px}
+#picks button{font-size:.86rem}.expand{font-size:0}.expand:after{content:'+';font-size:1.12rem}.panel{height:clamp(240px,47svh,520px)}.top .rule,.top .cap{display:none}}
+@media(max-width:730px){
+.home{display:flex;flex-direction:column;align-items:stretch}.locator{width:100%;max-width:min(100%,500px);order:2}.top{padding:8px 12px;gap:5px}
+.top button{font-size:.78rem}.top #brand{font-size:.9rem}.welcome>p{font-size:.98rem}
+.filter{margin:.7em 0}.filter button{font-size:.9rem}
+.topline{flex-wrap:wrap}.topline select{max-width:100%;width:100%;order:5}.topline .spacer{display:none}
+#where{flex:1}#question{font-size:clamp(1.5rem,5.15vw,2rem)}
+.panel{height:clamp(190px,32svh,320px)}.panel-top{gap:.4em;padding:7px}.panel-top .letter{font-size:.78rem}
+.date{font-size:clamp(.83rem,3.3vw,1.15rem)}.typed{font-size:clamp(1.03rem,4vw,1.4rem)}
+.paper.text .cap{font-size:.65rem;letter-spacing:.05em}.controls button{font-size:.9rem;padding:.56em .72em}
+#clue{font-size:1.02rem}.panel-top .expand{display:none}.paper.text{gap:.5em}.top #screen{display:none}
+#credits div+div:before{content:""}.dialoghead{padding:.7em}.dialoghead h2{line-height:1.25}}
+@media(max-width:360px){#pair{grid-template-columns:1fr}.filter button{padding:.5em}.top #brand svg{display:none}#picks{grid-template-columns:1fr}.panel{height:218px}}
+@media(max-height:660px) and (min-width:731px){
+.top{padding-block:3px}.stage{padding-top:5px}#question{margin:.18em 0 .25em;font-size:1.85rem}
+.panel{height:clamp(205px,calc(100svh - 301px),410px)}.panel-top{padding:5px 13px}
+#clue{min-height:50px;padding:6px 0;font-size:1.02rem}.locator{max-width:100%}}
+@media(min-width:731px){
+  .stage{height:calc(100svh - 62px);display:flex;flex-direction:column;padding-bottom:10px}
+  #pair{flex:1 1 0;grid-template-rows:minmax(0,1fr);min-height:220px}
+  .panel{height:auto;min-height:0}
+  #question{font-size:clamp(1.62rem,min(3.45vw,5.5vh),4.1rem)}
+  #clue{font-size:clamp(1.02rem,min(1.59vw,2.6vh),1.55rem)}
+  #credits{margin-top:9px}
+  .home .welcome{padding-top:clamp(0px,1.7vh,31px)}
+}
+@media(min-width:731px) and (max-height:740px){.welcome h1{font-size:2.4rem}.filter{margin:.6em 0}.home{padding-block:12px}#picks button{padding-block:.52em}.welcome #homehint{margin-top:9px}}
+@media(max-width:480px){.controls{display:grid;grid-template-columns:1fr 1.25fr 1fr}.controls #notes{grid-row:2;grid-column:1/4}.controls button{padding:.49em .3em}.panel-top{flex-wrap:nowrap}.date{min-width:0}.typed{hyphens:auto}.paper.text{overflow:auto}.home .filter{gap:0}.filter button{padding:.6em .7em}}
+.index-entry h3{line-height:1.23;margin:.35rem 0}
+.index-entry .links{display:flex;align-items:center;gap:.55em 1em;flex-wrap:wrap;margin:.8em 0 .15em;font-size:.88em}
+.index-entry .links button{font-size:1em;padding:.6em}
+#filter-place{max-width:100%;background:white}
+@media(max-width:500px){.top button{padding:.42em .56em}.top #brand{gap:6px}.top #brand svg{max-width:28px}.top #guide{max-width:76px}}
+@media(max-width:350px){.top #brand svg{display:none}.top #brand{font-size:.76rem}}
+</style>
+</head>
+<body>
+<header class="top">
+<button id="brand" aria-label="Woodley through time, return to start">
+<svg aria-hidden="true" viewBox="0 0 40 40" width="37" height="37"><circle cx="20" cy="20" r="18" fill="#ffc151"/><path d="M20 5L26 20L20 35L14 20Z" fill="#fff"/><path d="M20 5L26 20H14Z" fill="#173a39"/><circle cx="20" cy="20" r="2" fill="#bf4c30"/></svg>
+Woodley through time</button>
+<span class="rule"></span><span class="cap">Picture detectives</span>
+<div class="spacer"></div><button id="originals">Originals</button><button id="guide">Teacher guide</button><button id="screen">Full screen</button>
+</header>
+<main>
+<section class="home" id="home" aria-labelledby="welcome">
+<div class="locator"><!--LOCATOR--></div>
+<div class="welcome">
+<p class="cap">Berkshire &nbsp; / &nbsp; Key Stage 1</p>
+<h1 id="welcome" tabindex="-1">What changed<br>in Woodley?</h1>
+<p>Look at two clues. Tell a partner what you see. What makes you think that?</p>
+<nav class="filter" aria-label="Find a picture pair"><button data-mode="places" aria-pressed="true">Places</button><button data-mode="years" aria-pressed="false">Years</button><button data-mode="trails" aria-pressed="false">Short trails</button></nav>
+<div id="picks"></div>
+<p class="help" id="homehint">Choose a numbered place on the map or in the list. All 24 picture pairs work offline.</p>
+</div>
+</section>
+<section class="stage" id="stage" aria-labelledby="question" hidden>
+<div class="topline"><button id="back">‹ Explore</button><span id="where"></span><span class="spacer"></span><span id="counter"></span><select aria-label="Choose another picture pair" id="jump"></select></div>
+<h1 id="question" tabindex="-1"></h1>
+<div id="pair"></div>
+<div id="clue" aria-live="polite"></div>
+<nav class="nav controls" aria-label="Picture controls"><button id="prev">‹ Back</button><button id="tell" class="gold" aria-pressed="false">Reveal</button><button id="notes" class="primary">Teacher &amp; originals</button><button id="next">Next ›</button></nav>
+<div id="credits"></div>
+</section>
+</main>
+<dialog id="box" aria-labelledby="heading">
+<div class="dialoghead"><h2 id="heading"></h2><span class="spacer"></span><button id="close" autofocus>Close ×</button></div>
+<div id="contents" class="dialogbody"></div>
+</dialog>
+<noscript>Open the classroom PDF if scripts are turned off.</noscript>
+<script type="application/json" id="book"><!--BOOK--></script>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const {cards,places,trails,media,sources,gallery} = JSON.parse(byId('book').textContent);
+const number = n => String(n).padStart(2,'0');
+const letter = i => 'AB'[i];
+const place = id => places.find(p=>p.id===id);
+const match = id => cards.find(c=>c.id===id);
+const esc = s => String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const external = (url,label) => '<a rel="noopener noreferrer" target="_blank" href="'+esc(url)+'">'+esc(label)+'<svg aria-hidden="true" width="15" height="15" style="vertical-align:-.12em;margin-left:3px" viewBox="0 0 16 16"><path d="M4 12L13 3M5 3H13V11" stroke="currentColor" fill="none" stroke-width="1.8"/></svg></a>';
+const modal = byId('box');
+let set=cards, index=0, shown=false, route=null, focusBack=null;
+function showBox(heading,html,zoom=false) {
+  byId('heading').textContent=heading;
+  byId('contents').innerHTML=html;
+  modal.classList.toggle('zoom',zoom);
+  if (!modal.open) modal.showModal();
+  modal.scrollTop=0;
+  byId('close').focus();
+}
+byId('close').onclick=()=>modal.close();
+modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
+modal.addEventListener('close',()=>{if(!modal.open)byId('contents').replaceChildren()});
+function mode(name) {
+  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===name)));
+  const picks=byId('picks');
+  picks.replaceChildren();
+  const btn=(html,click,style='')=>{
+    const el=document.createElement('button');
+    el.className=style; el.innerHTML=html; el.onclick=click;
+    picks.appendChild(el);
+  };
+  if(name==='places') {
+    places.forEach(p=>btn('<span class="num">'+p.number+'</span><span>'+esc(p.name)+'</span>',()=>pick(p.id)));
+    btn('All 24 pairs &nbsp; ›',()=>start(cards),'primary');
+    byId('homehint').textContent='Choose a numbered place on the map or in the list. All 24 picture pairs work offline.';
+  } else if(name==='years') {
+    const cuts=[[1820,1918],[1919,1945],[1946,1959],[1960,1969],[1970,1989],[1990,2006],[2007,2015],[2016,2026]];
+    for (const [lo,hi] of cuts) {
+      const first=c=>Math.min(...c.years.filter(y=>y>=lo&&y<=hi));
+      const items=cards.filter(c=>Number.isFinite(first(c))).sort((a,b)=>first(a)-first(b));
+      btn('<span>'+lo+'–'+hi+'<small>'+items.length+' picture pairs</small></span>',()=>start(items));
+    }
+    byId('homehint').textContent='Each pair touches the chosen period. Look at the dates above the pictures. The second clue may take you forwards or backwards in time.';
+  } else {
+    trails.forEach(t=>btn('<span>'+esc(t.name)+'<small>'+esc(t.time)+' · '+t.cards.length+' pairs</small></span>',()=>trail(t)));
+    byId('homehint').textContent='Choose a short activity to see the teaching idea. Each trail has a final question.';
+  }
+}
+function trail(t){
+  focusBack=document.activeElement;
+  showBox(t.name,'<p class="cap">'+esc(t.time)+' · '+t.cards.length+' picture pairs</p><p class="lead">'+esc(t.aim)+'</p><ol>'+
+    t.cards.map(id=>'<li>'+esc(match(id).name)+' · '+esc(place(match(id).place).name)+'</li>').join('')+
+    '</ol><button id="begin" class="primary">Begin trail ›</button>');
+  byId('begin').onclick=()=>{modal.close();start(t.cards.map(match),t)};
+}
+function home(focus=true) {
+  if(modal.open)modal.close();
+  byId('stage').hidden=true;byId('home').hidden=false;
+  document.title='Woodley through time · Picture detectives';
+  if(focus)(focusBack&&focusBack.isConnected?focusBack:byId('welcome')).focus();
+  window.scrollTo(0,0);
+}
+function pick(id) { start(cards.filter(c=>c.place===id)) }
+function start(items,t=null,pos=0){
+  if(!items.length)return;
+  if(!t)focusBack=document.activeElement;
+  set=items; index=pos; route=t;
+  byId('home').hidden=true;byId('stage').hidden=false;
+  byId('jump').innerHTML=set.map((c,i)=>'<option value="'+i+'">'+number(c.number)+' · '+esc(c.name)+'</option>').join('');
+  render();
+}
+function paper(p) {
+  if (p.kind==='text')return '<span class="paper text"><span class="cap">'+esc(p.style)+'</span><span class="typed">'+esc(p.text)+'</span></span>';
+  return '<span class="paper '+p.kind+'"><img draggable="false" alt="'+esc(p.alt)+'" src="'+media[p.asset].src+'"></span>';
+}
+function credit(p,detailed=false){
+  const s=sources[p.source];
+  const link=external(s.url,p.source+(detailed?' · '+s.title:''));
+  if(p.kind==='text')return link+' · '+esc(s.by)+(detailed?' · '+esc(s.date):'')+' · '+esc(p.style);
+  const m=media[p.asset];
+  let text=link+' · '+esc(m.credit)+' · '+external(m.license_url,m.license);
+  if(p.kind==='map')text+=' · crop';
+  return text;
+}
+function reveal(toggle=false) {
+  if(toggle)shown=!shown;
+  const c=set[index];
+  byId('tell').textContent=shown?'Hide answer':'Reveal';
+  byId('tell').setAttribute('aria-pressed',String(shown));
+  byId('clue').classList.toggle('shown',shown);
+  byId('clue').innerHTML=shown?'<div>'+esc(c.reveal)+'<small>'+esc(c.follow_up)+'</small></div>':'<span>'+esc(c.help)+'</span>';
+}
+function render() {
+  const c=set[index],p=place(c.place);
+  shown=false;
+  byId('where').textContent=p.number+' · '+p.name;
+  byId('counter').textContent=(index+1)+' / '+set.length;
+  byId('jump').value=index;
+  byId('question').textContent=c.question;
+  byId('pair').replaceChildren();
+  c.panels.forEach((panel,i)=>{
+    const el=document.createElement('button');
+    el.className='panel';
+    el.setAttribute('aria-label','Enlarge '+letter(i)+', '+panel.label+'. '+panel.alt);
+    el.innerHTML='<span class="panel-top"><span class="letter">'+letter(i)+'</span><span class="date">'+esc(panel.label)+'</span><span class="spacer"></span><span class="expand">Enlarge +</span></span>'+paper(panel);
+    el.onclick=()=>showBox(letter(i)+' · '+panel.label,paper(panel)+'<p>'+credit(panel,true)+'</p>',true);
+    byId('pair').appendChild(el);
+  });
+  byId('prev').disabled=index===0;
+  byId('next').textContent=index<set.length-1?'Next ›':route?'Finish ›':'All places ›';
+  byId('credits').innerHTML=c.panels.every(p=>p.kind==='map')?'<div>'+c.panels.map((p,i)=>external(sources[p.source].url,letter(i)+' · '+p.source)).join(' &nbsp; ')+' &nbsp; Ordnance Survey crops. Reproduced with the permission of the National Library of Scotland · '+external(media[c.panels[0].asset].license_url,'CC BY 4.0')+'</div>':c.panels.map((p,i)=>'<div>'+letter(i)+' · '+credit(p)+'</div>').join('');
+  document.title='Woodley · '+p.name+' · '+c.name;
+  reveal();
+  byId('question').focus({preventScroll:true});
+  window.scrollTo(0,0);
+}
+function next() {
+  if(index<set.length-1){index++;render();return}
+  if(!route){mode('places');home();return}
+  showBox('One last thing','<p class="cap">'+esc(route.name)+'</p><p class="lead">'+esc(route.finish)+'</p><button id="done" class="primary">Choose another trail</button>');
+  byId('done').onclick=()=>{mode('trails');home()};
+}
+function previous(){if(index>0){index--;render()}}
+function details(){
+  const c=set[index];
+  const links=c.originals.map(l=>{
+    const s=sources[l.source],url=s[l.target]+(l.page?'#page='+l.page:'');
+    return '<article>'+external(url,l.source+' · '+l.label)+'<p>'+esc(l.cue)+'</p><small>'+esc(s.by)+' · '+esc(s.date)+' · '+esc(s.kind)+'</small></article>';
+  }).join('');
+  const rest=c.sources.filter(k=>!c.originals.some(l=>l.source===k)&&!c.panels.some(p=>p.source===k));
+  showBox('Teacher · '+number(c.number)+' · '+c.name,
+    '<p class="lead">'+esc(c.reveal)+'</p><p>'+esc(c.teacher_note)+'</p><h3>Look at the records</h3><p>Open these links online. Check the page before projecting. A catalogue entry describes a document held elsewhere.</p>'+links+
+    '<h3>Sources for the pair</h3>'+c.panels.map((p,i)=>'<p>'+letter(i)+' · '+credit(p,true)+'<br>'+esc(p.alt)+'</p>').join('')+
+    (rest.length?'<h3>Further evidence</h3>'+rest.map(k=>'<p>'+external(sources[k].url,k+' · '+sources[k].title)+'</p>').join(''):'')+
+    '<p class="help">Map regions are from Ordnance Survey sheets. Reproduced with the permission of the '+external('https://maps.nls.uk/','National Library of Scotland')+'. Linked material retains its own rights.</p>');
+}
+function galleryIndex() {
+  showBox('Originals by place',
+    '<p class="cap">Teacher preparation</p><p>Choose a record to open online in a new tab. Check it before projecting. Each activity also has an offline pair.</p>'+
+    '<p><label for="filter-place">Show </label><select id="filter-place"><option value="">All places</option>'+
+    places.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('')+'</select></p>'+
+    gallery.map(g=>'<article class="index-entry" data-place="'+esc(g.place)+'">'+
+        '<div class="cap">'+esc(place(g.place).name)+'</div><h3>'+esc(g.title)+'</h3><p>'+esc(g.cue)+'</p>'+
+        '<div class="links">'+g.originals.map(l=>{
+           const s=sources[l.source];
+           const url=s[l.target]+(l.page?'#page='+l.page:'');
+           return external(url,l.source+' · '+l.label);
+         }).join('')+'</div><div class="links"><button class="primary" data-pair="'+esc(g.pair)+'">Show pair '+number(match(g.pair).number)+' ›</button></div></article>').join(''));
+  const filter=byId('filter-place');
+  filter.onchange=()=>document.querySelectorAll('.index-entry').forEach(e=>{e.hidden=Boolean(filter.value&&e.dataset.place!==filter.value)});
+  if(!byId('stage').hidden){filter.value=set[index].place;filter.onchange()}
+  document.querySelectorAll('[data-pair]').forEach(b=>b.onclick=()=>{
+    const c=match(b.dataset.pair);
+    modal.close();
+    start(cards,null,c.number-1);
+    focusBack=byId('originals');
+  });
+}
+byId('originals').onclick=galleryIndex;
+byId('guide').onclick=()=>showBox('Using the pictures',
+  '<p class="cap">Ages 5–7 · Teacher-led</p><p class="lead">Start with one thing you can point to. Give everyone ten quiet seconds to look.</p>'+
+  '<ol><li>Choose a place, period or trail. The numbers on the locator identify places. The pair numbers identify activities.</li>'+
+  '<li>Read the question aloud. Select A or B for a larger view. On small screens try landscape. Ask “What makes you think that?”</li>'+
+  '<li>Reveal the idea. Accept different explanations when children can show the evidence. Ask what the pictures leave out.</li>'+
+  '<li>Originals lists highlights by place. Teacher &amp; originals gives the source, dates and a precise place to look for this pair. Prepare a linked photo or document before the lesson. Use the supplied version if internet access fails.</li></ol>'+
+  '<h3>Dates and pictures</h3><p>Map dates are survey or revision dates where known. Crops can have different scales. Words in quotation marks are short extracts. A retelling is labelled. Our locator shows the present. A place may look quite different in an older picture.</p>'+
+  '<h3>Controls</h3><p>Left and right arrows move through pairs. R reveals or hides the idea. Escape closes a panel or returns to the choices. The file saves no names or answers and has no remote dependencies.</p>'+
+  '<h3>Sources and access</h3><p>December 2026. Ordnance Survey extracts reproduced with the permission of the '+external('https://maps.nls.uk/','National Library of Scotland')+' · '+external('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')+'. Locator data © '+external('https://www.openstreetmap.org/copyright','OpenStreetMap contributors')+' · ODbL 1.0. Pictures have individual credits. Read the '+external('https://github.com/guygregory/woodley/tree/main/research','research and rights notes')+'.</p>');
+byId('tell').onclick=()=>reveal(true);
+byId('notes').onclick=details;
+byId('next').onclick=next;
+byId('prev').onclick=previous;
+byId('brand').onclick=()=>home(false);
+byId('back').onclick=()=>home();
+byId('jump').onchange=e=>{index=Number(e.target.value);render()};
+document.querySelectorAll('[data-mode]').forEach(el=>el.onclick=()=>mode(el.dataset.mode));
+document.querySelectorAll('[data-stop]').forEach(el=>{
+  const p=place(el.dataset.stop);
+  el.setAttribute('role','button'); el.setAttribute('tabindex','0');
+  el.setAttribute('aria-label','Open '+p.name);
+  el.addEventListener('click',()=>pick(p.id));
+  el.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();pick(p.id)}});
+});
+byId('screen').hidden=!document.fullscreenEnabled;
+byId('screen').onclick=async()=>{
+  try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}
+  catch{byId('screen').hidden=true}
+};
+document.addEventListener('fullscreenchange',()=>byId('screen').textContent=document.fullscreenElement?'Exit full screen':'Full screen');
+document.addEventListener('keydown',e=>{
+  if(modal.open||byId('stage').hidden||e.target.tagName==='SELECT'||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.key==='ArrowLeft')previous();
+  else if(e.key==='ArrowRight')next();
+  else if(e.key.toLowerCase()==='r')reveal(true);
+  else if(e.key==='Escape')home();
+});
+function openReference() {
+  const params=new URLSearchParams(location.hash.slice(1));
+  const pair=match(params.get('pair')),p=place(params.get('place'));
+  const path=trails.find(t=>t.id===params.get('trail'));
+  if(modal.open)modal.close();
+  mode('places');
+  home(false);
+  if(pair)start(cards,null,pair.number-1);
+  else if(p)pick(p.id);
+  else if(path){mode('trails');trail(path)}
+  else if(params.has('originals'))galleryIndex();
+}
+window.addEventListener('hashchange',openReference);
+openReference();
+</script>
+</body>
+</html>

@@ -1,0 +1,300 @@
+{
+  "crs": "EPSG:27700",
+  "method": "Approximate observations of the graticules in the exact classroom JPG files. Pixel coordinates from top left, x right, y down. Independent x and y scale from 100 m grid. Positions and lengths rounded to 5 m. No adjustment for paper or scan distortion. See reconstruction.md for limitations.",
+  "credit": "OS, reproduced with the permission of the National Library of Scotland. CC BY 4.0. Derived measurements from cropped sheets. See maps.json for individual sheet links, image regions and licences.",
+  "frames": [
+    {
+      "asset": "farm-1959",
+      "source": "M08",
+      "place": "road",
+      "size_px": [
+        513,
+        391
+      ],
+      "grid_en_m": [
+        476700,
+        172000
+      ],
+      "grid_px": [
+        62,
+        112
+      ],
+      "step_100m_px": [
+        257,
+        257
+      ],
+      "points": [
+        {
+          "feature": "Irregular block by farm label",
+          "px": [
+            148,
+            145
+          ],
+          "approx_en_m": [
+            476735,
+            171985
+          ]
+        }
+      ],
+      "lines": []
+    },
+    {
+      "asset": "junction-1965",
+      "source": "M11",
+      "place": "road",
+      "size_px": [
+        513,
+        390
+      ],
+      "grid_en_m": [
+        476700,
+        172000
+      ],
+      "grid_px": [
+        44,
+        107
+      ],
+      "step_100m_px": [
+        257,
+        257
+      ],
+      "points": [
+        {
+          "feature": "Similar irregular block",
+          "px": [
+            132,
+            140
+          ],
+          "approx_en_m": [
+            476735,
+            171985
+          ]
+        },
+        {
+          "feature": "Centre of T-junction",
+          "px": [
+            315,
+            203
+          ],
+          "approx_en_m": [
+            476805,
+            171965
+          ]
+        }
+      ],
+      "lines": []
+    },
+    {
+      "asset": "yard-1959",
+      "source": "M09",
+      "place": "road",
+      "size_px": [
+        381,
+        513
+      ],
+      "grid_en_m": [
+        476700,
+        172300
+      ],
+      "grid_px": [
+        93,
+        44
+      ],
+      "step_100m_px": [
+        156,
+        155
+      ],
+      "points": [
+        {
+          "feature": "Oval near Norton Road",
+          "px": [
+            148,
+            165
+          ],
+          "approx_en_m": [
+            476735,
+            172220
+          ]
+        }
+      ],
+      "lines": []
+    },
+    {
+      "asset": "street-1967",
+      "source": "M12",
+      "place": "road",
+      "size_px": [
+        377,
+        512
+      ],
+      "grid_en_m": [
+        476700,
+        172300
+      ],
+      "grid_px": [
+        78,
+        31
+      ],
+      "step_100m_px": [
+        156,
+        156
+      ],
+      "points": [
+        {
+          "feature": "Oval near Norton Road",
+          "px": [
+            133,
+            154
+          ],
+          "approx_en_m": [
+            476735,
+            172220
+          ]
+        }
+      ],
+      "lines": []
+    },
+    {
+      "asset": "school-1959",
+      "source": "M10",
+      "place": "school",
+      "size_px": [
+        512,
+        425
+      ],
+      "grid_en_m": [
+        476700,
+        172800
+      ],
+      "grid_px": [
+        30,
+        121
+      ],
+      "step_100m_px": [
+        181,
+        181
+      ],
+      "points": [
+        {
+          "feature": "West courtyard",
+          "px": [
+            160,
+            157
+          ],
+          "approx_en_m": [
+            476770,
+            172780
+          ]
+        },
+        {
+          "feature": "East courtyard",
+          "px": [
+            205,
+            156
+          ],
+          "approx_en_m": [
+            476795,
+            172780
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "feature": "Span of north range",
+          "from_px": [
+            104,
+            126
+          ],
+          "to_px": [
+            259,
+            126
+          ],
+          "approx_length_m": 85
+        },
+        {
+          "feature": "Courtyard centres",
+          "from_px": [
+            160,
+            157
+          ],
+          "to_px": [
+            205,
+            156
+          ],
+          "approx_length_m": 25
+        }
+      ]
+    },
+    {
+      "asset": "school-1967",
+      "source": "M13",
+      "place": "school",
+      "size_px": [
+        512,
+        424
+      ],
+      "grid_en_m": [
+        476700,
+        172800
+      ],
+      "grid_px": [
+        31,
+        121
+      ],
+      "step_100m_px": [
+        181,
+        181
+      ],
+      "points": [
+        {
+          "feature": "West courtyard",
+          "px": [
+            160,
+            157
+          ],
+          "approx_en_m": [
+            476770,
+            172780
+          ]
+        },
+        {
+          "feature": "East courtyard",
+          "px": [
+            205,
+            156
+          ],
+          "approx_en_m": [
+            476795,
+            172780
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "feature": "Span of north range",
+          "from_px": [
+            105,
+            126
+          ],
+          "to_px": [
+            260,
+            126
+          ],
+          "approx_length_m": 85
+        },
+        {
+          "feature": "Courtyard centres",
+          "from_px": [
+            160,
+            157
+          ],
+          "to_px": [
+            205,
+            156
+          ],
+          "approx_length_m": 25
+        }
+      ]
+    }
+  ]
+}

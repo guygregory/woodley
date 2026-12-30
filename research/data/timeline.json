@@ -1,0 +1,3364 @@
+[
+  {
+    "id": "inn",
+    "start_year": 1700,
+    "end_year": 1799,
+    "date": "18th century",
+    "basis": "account",
+    "places": [
+      "george"
+    ],
+    "finding": "Historic England dates the core of The George to this century.",
+    "limit": "Surviving elevations include later work. Keep the construction year open.",
+    "sources": [
+      "B01",
+      "B05"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "bridge-files",
+    "start_year": 1719,
+    "end_year": 1780,
+    "date": "1719–80",
+    "basis": "catalogue",
+    "places": [
+      "bridge"
+    ],
+    "finding": "The county archive has a series of Loddon Bridge papers.",
+    "limit": "File range only. The structure may have changed within it.",
+    "sources": [
+      "B20"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "crookham",
+    "start_year": 1759,
+    "end_year": 1783,
+    "date": "1759–83",
+    "basis": "account",
+    "places": [
+      "crockhamwell"
+    ],
+    "finding": "A local survey is quoted for a cottage and garden at Crookham Well.",
+    "limit": "Use the locality. The actual well remains unlocated.",
+    "sources": [
+      "L02",
+      "C35",
+      "C36"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "pride",
+    "start_year": 1790,
+    "end_year": 1790,
+    "date": "1790",
+    "basis": "account",
+    "places": [
+      "road",
+      "school",
+      "fields"
+    ],
+    "finding": "The local history describes scattered greens and settlements on Pride’s map. See the 1790 reproduction.",
+    "limit": "Distinguish the 1796 Woodley Park estate plan, further west.",
+    "sources": [
+      "E05",
+      "E07",
+      "E08"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "crossing-works",
+    "start_year": 1795,
+    "end_year": 1802,
+    "date": "1795–1802",
+    "basis": "catalogue",
+    "places": [
+      "bridge"
+    ],
+    "finding": "Estate memoranda include rebuilding notes for the bridge.",
+    "limit": "Check the document for the scope and outcome of the work.",
+    "sources": [
+      "B21"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "enclosure",
+    "start_year": 1820,
+    "end_year": 1820,
+    "date": "1820",
+    "basis": "map",
+    "places": [
+      "road",
+      "school",
+      "bridge",
+      "george",
+      "companions",
+      "fields",
+      "precinct",
+      "crockhamwell",
+      "library",
+      "oakwood"
+    ],
+    "finding": "The Woodley and Sandford landscape is drawn with routes, irregular fields and river meadows.",
+    "limit": "Sonning award enrolled in 1822. Read allocations against the schedules before assigning modern parcels.",
+    "sources": [
+      "E01",
+      "E06",
+      "E03",
+      "E05"
+    ],
+    "pairs": [
+      "well"
+    ]
+  },
+  {
+    "id": "cart-route",
+    "start_year": 1820,
+    "end_year": 1820,
+    "date": "1820",
+    "basis": "account",
+    "places": [
+      "crockhamwell",
+      "precinct"
+    ],
+    "finding": "A route for carts and livestock with a public footpath is described between The Chequers and Letts Green.",
+    "limit": "Later reading of the award. Avoid using the present road width.",
+    "sources": [
+      "L02",
+      "M01",
+      "E01",
+      "E06"
+    ],
+    "pairs": [
+      "well"
+    ]
+  },
+  {
+    "id": "sherman",
+    "start_year": 1834,
+    "end_year": 1834,
+    "date": "1834",
+    "basis": "account",
+    "places": [
+      "school",
+      "companions"
+    ],
+    "finding": "Sherman’s chapel on Loddon Bridge Road followed meetings in a cottage at Wheeler’s Green.",
+    "limit": "Use the 1870s survey for the site and later pictures for comparison.",
+    "sources": [
+      "C02",
+      "M01",
+      "L09",
+      "P15"
+    ],
+    "pairs": [
+      "appears"
+    ]
+  },
+  {
+    "id": "winnersh",
+    "start_year": 1843,
+    "end_year": 1843,
+    "date": "c. 1843",
+    "basis": "map",
+    "places": [
+      "triangle",
+      "fields",
+      "bridge"
+    ],
+    "finding": "The Winnersh plan places the river approach in a second historical jurisdiction.",
+    "limit": "Undated plan associated with enclosure. Align it separately from the Sonning sheet.",
+    "sources": [
+      "E02",
+      "E04"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "market",
+    "start_year": 1847,
+    "end_year": 1847,
+    "date": "1847",
+    "basis": "account",
+    "places": [
+      "george",
+      "bridge"
+    ],
+    "finding": "A Monday cattle market drew butchers from Reading. Railway discussions refer to a market behind the inn.",
+    "limit": "Directory and committee accounts as quoted. Its footprint is open.",
+    "sources": [
+      "E05",
+      "L05"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "train",
+    "start_year": 1849,
+    "end_year": 1849,
+    "date": "July 1849",
+    "basis": "account",
+    "places": [
+      "bridge",
+      "george",
+      "fields",
+      "triangle"
+    ],
+    "finding": "The railway to Redhill was open through the valley. A brick crossing carried it over the Loddon.",
+    "limit": "A halt here was proposed. No station should appear here in this scene.",
+    "sources": [
+      "L05",
+      "B15",
+      "M01"
+    ],
+    "pairs": [
+      "crossings"
+    ]
+  },
+  {
+    "id": "farmer",
+    "start_year": 1851,
+    "end_year": 1851,
+    "date": "1851",
+    "basis": "account",
+    "places": [
+      "george"
+    ],
+    "finding": "The innkeeper also farmed 56 acres and employed two labourers in a census transcription.",
+    "limit": "Do not assign particular fields to this household from the number alone.",
+    "sources": [
+      "L04",
+      "B02"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "church-school",
+    "start_year": 1855,
+    "end_year": 1855,
+    "date": "1855",
+    "basis": "catalogue",
+    "places": [
+      "school"
+    ],
+    "finding": "The archive note dates Woodley’s Church Road school to 1855.",
+    "limit": "Another local walk gives 1854. This is a different school from the Loddon Bridge Road one.",
+    "sources": [
+      "A20",
+      "A21",
+      "L01",
+      "L11",
+      "L13"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "turnpike",
+    "start_year": 1864,
+    "end_year": 1864,
+    "date": "1864",
+    "basis": "catalogue",
+    "places": [
+      "bridge",
+      "george"
+    ],
+    "finding": "A payment towards the crossing by the turnpike trustees is recorded.",
+    "limit": "No proof of toll collection inside The George.",
+    "sources": [
+      "B22",
+      "L04"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "six-inch",
+    "start_year": 1871,
+    "end_year": 1872,
+    "date": "1871–72",
+    "basis": "map",
+    "places": [
+      "road",
+      "school",
+      "companions",
+      "crockhamwell",
+      "precinct",
+      "bridge",
+      "george",
+      "fields"
+    ],
+    "finding": "The OS shows New Farm, the chapel, Wheeler’s Green, Crockham Well, the railway and the inn.",
+    "limit": "1883 is the publication year. Small-scale outlines are approximate.",
+    "sources": [
+      "M01"
+    ],
+    "pairs": [
+      "well"
+    ]
+  },
+  {
+    "id": "recreation",
+    "start_year": 1887,
+    "end_year": 1887,
+    "date": "1887",
+    "basis": "account",
+    "places": [
+      "oakwood"
+    ],
+    "finding": "A walking guide reports a village recreation ground for the Golden Jubilee.",
+    "limit": "Compare the 1919 memorial purchase before equating boundaries.",
+    "sources": [
+      "L11",
+      "C18"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "sale",
+    "start_year": 1896,
+    "end_year": 1896,
+    "date": "1896",
+    "basis": "catalogue",
+    "places": [
+      "george",
+      "bridge",
+      "fields"
+    ],
+    "finding": "The inn, riverside meadows with an island, and Loddon Bridge Farm were different estate lots.",
+    "limit": "An offered lot is not evidence of a completed sale.",
+    "sources": [
+      "B02"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "parcel",
+    "start_year": 1898,
+    "end_year": 1898,
+    "date": "1898",
+    "basis": "map",
+    "places": [
+      "road"
+    ],
+    "finding": "Parcel 393 lies between the roads with a small group of buildings by the western road.",
+    "limit": "The parcel number is an OS reference. No farm name can be assigned from this alone.",
+    "sources": [
+      "M02",
+      "M26"
+    ],
+    "pairs": [
+      "pit"
+    ]
+  },
+  {
+    "id": "lands",
+    "start_year": 1910,
+    "end_year": 1910,
+    "date": "1910",
+    "basis": "map",
+    "places": [
+      "road",
+      "school"
+    ],
+    "finding": "The parcel pattern persists. Lane’s Farm appears near the chapel opposite open fields.",
+    "limit": "The survey predates both the modern street and the new school.",
+    "sources": [
+      "M03",
+      "M04"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "rebuild",
+    "start_year": 1917,
+    "end_year": 1917,
+    "date": "26 Apr 1917",
+    "basis": "catalogue",
+    "places": [
+      "bridge"
+    ],
+    "finding": "A reconstruction contract names Collier and Catley.",
+    "limit": "Consult the specification before deciding which masonry survived.",
+    "sources": [
+      "B07",
+      "B09"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "memorial",
+    "start_year": 1919,
+    "end_year": 1919,
+    "date": "1919",
+    "basis": "account",
+    "places": [
+      "oakwood"
+    ],
+    "finding": "Trustees bought land for the memorial ground.",
+    "limit": "Park, memorial ground, hall and civic centre have different histories.",
+    "sources": [
+      "C18",
+      "L11"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "farmsale",
+    "start_year": 1925,
+    "end_year": 1925,
+    "date": "1925",
+    "basis": "catalogue",
+    "places": [
+      "george",
+      "bridge"
+    ],
+    "finding": "An offer of building land opposite the hotel and particulars for a grass farm show different land uses.",
+    "limit": "Compare the site plans. Keep the farm separate from the inn.",
+    "sources": [
+      "B18",
+      "B19"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "bulmershe",
+    "start_year": 1927,
+    "end_year": 1927,
+    "date": "9 Jun 1927",
+    "basis": "catalogue",
+    "places": [
+      "crockhamwell",
+      "companions",
+      "school"
+    ],
+    "finding": "Crockham Well Cottage, Wheeler’s Green building plots and Foster Lane lots were offered for sale.",
+    "limit": "Check the plan and actual take-up of the plots.",
+    "sources": [
+      "C35"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "coleman",
+    "start_year": 1928,
+    "end_year": 1928,
+    "date": "27 Sep 1928",
+    "basis": "catalogue",
+    "places": [
+      "fields",
+      "road"
+    ],
+    "finding": "Sale particulars survive for the Coleman’s Moor Farm Estate.",
+    "limit": "Different holding from Rivermead Farm.",
+    "sources": [
+      "R04",
+      "R05",
+      "R19"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "aviation",
+    "start_year": 1929,
+    "end_year": 1932,
+    "date": "1929–32",
+    "basis": "account",
+    "places": [
+      "school",
+      "crockhamwell"
+    ],
+    "finding": "A field became a flying ground and the aircraft industry expanded nearby.",
+    "limit": "Context east of the core map. The 1931 aerial does not show a modern housing estate.",
+    "sources": [
+      "L01",
+      "H07",
+      "L02"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "norton",
+    "start_year": 1930,
+    "end_year": 1935,
+    "date": "1930s, by 1935",
+    "basis": "account",
+    "places": [
+      "road",
+      "companions"
+    ],
+    "finding": "Norton Road was named after a proposed alternative was dropped. A butcher traded at the junction according to a directory reading.",
+    "limit": "Council minutes would test the naming story. The wartime files corroborate the street and surname.",
+    "sources": [
+      "L02",
+      "R28",
+      "R29"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "pit",
+    "start_year": 1932,
+    "end_year": 1932,
+    "date": "1932",
+    "basis": "map",
+    "places": [
+      "road"
+    ],
+    "finding": "A gravel pit, tank and windpump appear amid strips of roadside development.",
+    "limit": "Do not use the depth, water history or birdlife of The Moor here.",
+    "sources": [
+      "M05",
+      "M27",
+      "R16",
+      "T21"
+    ],
+    "pairs": [
+      "pit"
+    ]
+  },
+  {
+    "id": "before-school",
+    "start_year": 1932,
+    "end_year": 1932,
+    "date": "1932",
+    "basis": "map",
+    "places": [
+      "school",
+      "companions"
+    ],
+    "finding": "The land near the future school is subdividing. Field 349 lies beyond plots facing the road.",
+    "limit": "Check the title plan before assigning every part of the field to the school.",
+    "sources": [
+      "M06",
+      "M27",
+      "M07"
+    ],
+    "pairs": [
+      "appears"
+    ]
+  },
+  {
+    "id": "river-play",
+    "start_year": 1932,
+    "end_year": 1932,
+    "date": "1932",
+    "basis": "map",
+    "places": [
+      "bridge",
+      "george"
+    ],
+    "finding": "Boat House by The George and tea gardens with a tennis court across the road.",
+    "limit": "The later inventories describe additional facilities.",
+    "sources": [
+      "M05",
+      "B13",
+      "B14"
+    ],
+    "pairs": [
+      "tea"
+    ]
+  },
+  {
+    "id": "recreation-map",
+    "start_year": 1932,
+    "end_year": 1932,
+    "date": "1932",
+    "basis": "map",
+    "places": [
+      "oakwood",
+      "precinct",
+      "crockhamwell"
+    ],
+    "finding": "The memorial recreation ground has tennis courts. A row of homes extends above Crockham Well.",
+    "limit": "These are separate from the courts at school and by the river.",
+    "sources": [
+      "M06",
+      "M05",
+      "M10"
+    ],
+    "pairs": [
+      "well"
+    ]
+  },
+  {
+    "id": "debate",
+    "start_year": 1933,
+    "end_year": 1934,
+    "date": "1933–34",
+    "basis": "catalogue",
+    "places": [
+      "school"
+    ],
+    "finding": "The choice between enlarging the existing school and a new council school reached official files.",
+    "limit": "Check the decision correspondence for the reasons for the chosen site.",
+    "sources": [
+      "A01",
+      "A02",
+      "A03",
+      "A20"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "capacity",
+    "start_year": 1934,
+    "end_year": 1934,
+    "date": "1934",
+    "basis": "proposal",
+    "places": [
+      "school"
+    ],
+    "finding": "Notice for 320 pupils and £475 land loan consent.",
+    "limit": "Capacity differs from actual enrolment.",
+    "sources": [
+      "A03",
+      "S01"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "boat",
+    "start_year": 1936,
+    "end_year": 1936,
+    "date": "1936",
+    "basis": "catalogue",
+    "places": [
+      "george"
+    ],
+    "finding": "A lease of boating and fishing rights is indexed.",
+    "limit": "Boat house already appears on maps. No boat inventory follows from the lease.",
+    "sources": [
+      "B03",
+      "M01",
+      "M05"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "steel",
+    "start_year": 1936,
+    "end_year": 1936,
+    "date": "6 Oct 1936",
+    "basis": "catalogue",
+    "places": [
+      "bridge"
+    ],
+    "finding": "Plans and sections survive for an A329 bridge contract.",
+    "limit": "The amount covers work at two sites. Check which drawings concern this one.",
+    "sources": [
+      "B08",
+      "B09"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "wells",
+    "start_year": 1937,
+    "end_year": 1937,
+    "date": "4 May 1937",
+    "basis": "catalogue",
+    "places": [
+      "crockhamwell"
+    ],
+    "finding": "A cottage with a well and two other cottages sharing a well appear in sale particulars.",
+    "limit": "Several wells may explain the difficulty of identifying the one that gave the place its name.",
+    "sources": [
+      "C36",
+      "L02",
+      "L11"
+    ],
+    "pairs": [
+      "well"
+    ]
+  },
+  {
+    "id": "contract",
+    "start_year": 1938,
+    "end_year": 1938,
+    "date": "6 Apr 1938",
+    "basis": "catalogue",
+    "places": [
+      "school"
+    ],
+    "finding": "Paddick and Sons contracted for the new school at £18,130. Coloured drawings survive.",
+    "limit": "Consult sections and specifications before choosing original heights or materials.",
+    "sources": [
+      "A04",
+      "A05",
+      "A03"
+    ],
+    "pairs": [
+      "appears"
+    ]
+  },
+  {
+    "id": "orchard",
+    "start_year": 1938,
+    "end_year": 1938,
+    "date": "27 Sep 1938",
+    "basis": "catalogue",
+    "places": [
+      "school"
+    ],
+    "finding": "Lane’s Farm House was offered with outbuildings, orchard and enclosure.",
+    "limit": "An orchard is plausible across the road. Exact planting is unknown.",
+    "sources": [
+      "A19",
+      "M06"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "school-map",
+    "start_year": 1938,
+    "end_year": 1938,
+    "date": "1938 additions",
+    "basis": "map",
+    "places": [
+      "school",
+      "road"
+    ],
+    "finding": "A small-scale provisional sheet marks School opposite the farm and gravel pits to the south.",
+    "limit": "Published about 1944. The symbol does not establish a teaching date.",
+    "sources": [
+      "M07",
+      "S01"
+    ],
+    "pairs": [
+      "appears"
+    ]
+  },
+  {
+    "id": "shops",
+    "start_year": 1939,
+    "end_year": 1939,
+    "date": "1939 directory",
+    "basis": "account",
+    "places": [
+      "crockhamwell"
+    ],
+    "finding": "A fried-fish shop is recorded by local historians. A grandson recalled Saturday deliveries to the aerodrome hotel.",
+    "limit": "No verified delivery route or first day of business.",
+    "sources": [
+      "C01",
+      "L01"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "garden-sale",
+    "start_year": 1939,
+    "end_year": 1939,
+    "date": "16 May 1939",
+    "basis": "catalogue",
+    "places": [
+      "bridge"
+    ],
+    "finding": "A café, dance hall, two tennis courts, diving boards and paddock feature in tea garden particulars.",
+    "limit": "Check the enclosed plan or photographs for individual positions.",
+    "sources": [
+      "B13",
+      "M05"
+    ],
+    "pairs": [
+      "tea"
+    ]
+  },
+  {
+    "id": "visit",
+    "start_year": 1939,
+    "end_year": 1939,
+    "date": "5 Jun 1939",
+    "basis": "record",
+    "places": [
+      "school"
+    ],
+    "finding": "The school log records enrolment in the central hall and parents looking around.",
+    "limit": "The head distinguishes this from opening the following day.",
+    "sources": [
+      "S01"
+    ],
+    "pairs": [
+      "first-day"
+    ]
+  },
+  {
+    "id": "first-day",
+    "start_year": 1939,
+    "end_year": 1939,
+    "date": "6 Jun 1939",
+    "basis": "record",
+    "places": [
+      "school"
+    ],
+    "finding": "The head records the opening, five classes and assembly in the hall.",
+    "limit": "The roll appears to read 167. The new school served older children.",
+    "sources": [
+      "S01",
+      "A04",
+      "L01"
+    ],
+    "pairs": [
+      "first-day"
+    ]
+  },
+  {
+    "id": "trust",
+    "start_year": 1939,
+    "end_year": 1939,
+    "date": "1939",
+    "basis": "account",
+    "places": [
+      "oakwood"
+    ],
+    "finding": "The council reports holding the memorial land in trust from this year.",
+    "limit": "This is a change in stewardship.",
+    "sources": [
+      "C18"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "shelter",
+    "start_year": 1940,
+    "end_year": 1940,
+    "date": "10 May 1940",
+    "basis": "catalogue",
+    "places": [
+      "school"
+    ],
+    "finding": "A contract provides for five surface shelters. The archive uses a successor school name.",
+    "limit": "School attribution unresolved. Keep these structures out until the plan is matched.",
+    "sources": [
+      "A06",
+      "A03",
+      "A11",
+      "A15"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "diary",
+    "start_year": 1940,
+    "end_year": 1940,
+    "date": "Jun–Sep 1940",
+    "basis": "account",
+    "places": [
+      "school"
+    ],
+    "finding": "A local diary account describes demand for shelter and disruption to lessons.",
+    "limit": "Adult context. The excerpts cannot locate shelters on the site.",
+    "sources": [
+      "L03",
+      "A03"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "built-differently",
+    "start_year": 1940,
+    "end_year": 1947,
+    "date": "1940–47 files",
+    "basis": "catalogue",
+    "places": [
+      "road",
+      "companions",
+      "crockhamwell",
+      "oakwood"
+    ],
+    "finding": "An inspection placed shelter 41J across the boundary between two cottages. Other files name shops, streets and the memorial ground.",
+    "limit": "The description records a departure from plan. No precise footprint established.",
+    "sources": [
+      "R30",
+      "R31",
+      "R32",
+      "R33",
+      "C37",
+      "C38"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "farm-name",
+    "start_year": 1941,
+    "end_year": 1943,
+    "date": "1941–43",
+    "basis": "catalogue",
+    "places": [
+      "road"
+    ],
+    "finding": "A National Farm Survey return uses the address Rivermead, Woodley.",
+    "limit": "The address establishes a name. The catalogue leaves the holding boundaries unspecified.",
+    "sources": [
+      "R01",
+      "R05"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "bathing",
+    "start_year": 1942,
+    "end_year": 1942,
+    "date": "12 Feb 1942",
+    "basis": "catalogue",
+    "places": [
+      "bridge"
+    ],
+    "finding": "Tea garden sale particulars include thirty changing cubicles, two courts and an orchard.",
+    "limit": "The list cannot establish daily wartime use.",
+    "sources": [
+      "B14"
+    ],
+    "pairs": [
+      "tea"
+    ]
+  },
+  {
+    "id": "vertical",
+    "start_year": 1944,
+    "end_year": 1944,
+    "date": "8 Mar 1944",
+    "basis": "image",
+    "places": [
+      "road",
+      "school",
+      "bridge",
+      "fields",
+      "companions",
+      "precinct"
+    ],
+    "finding": "US aerial frames cover the corridor.",
+    "limit": "Coverage checked in the archive index. Individual buildings need full-resolution examination.",
+    "sources": [
+      "H01",
+      "H02",
+      "H03",
+      "H06"
+    ],
+    "pairs": [
+      "pit"
+    ]
+  },
+  {
+    "id": "modern-name",
+    "start_year": 1944,
+    "end_year": 1944,
+    "date": "From 1944",
+    "basis": "account",
+    "places": [
+      "school"
+    ],
+    "finding": "Local history connects the change to secondary modern use with education reform.",
+    "limit": "The exact naming date is open. The name is on the 1959 plan.",
+    "sources": [
+      "L01",
+      "M10"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "flags",
+    "start_year": 1945,
+    "end_year": 1945,
+    "date": "8 May 1945",
+    "basis": "account",
+    "places": [
+      "road"
+    ],
+    "finding": "A local history recalls a party in Norton Road. A diary describes children with flags in Woodley.",
+    "limit": "The diary gives a wider view. It does not place the party.",
+    "sources": [
+      "L02",
+      "L12"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "teal",
+    "start_year": 1947,
+    "end_year": 1947,
+    "date": "1947",
+    "basis": "account",
+    "places": [
+      "fields"
+    ],
+    "finding": "Teal are recorded at The Moor.",
+    "limit": "A later compilation of observations, not a wildlife census.",
+    "sources": [
+      "T21"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "church",
+    "start_year": 1948,
+    "end_year": 1948,
+    "date": "1948",
+    "basis": "image",
+    "places": [
+      "precinct",
+      "crockhamwell"
+    ],
+    "finding": "An opening-day group stands at the former St John Bosco church.",
+    "limit": "Use the later plan to position the building relative to the road.",
+    "sources": [
+      "C33",
+      "C02",
+      "M19"
+    ],
+    "pairs": [
+      "shops"
+    ]
+  },
+  {
+    "id": "oblique",
+    "start_year": 1950,
+    "end_year": 1950,
+    "date": "4 Aug 1950",
+    "basis": "image",
+    "places": [
+      "fields",
+      "triangle"
+    ],
+    "finding": "Aerial photographs show the stud, railway, hedges and river in relation to Woodley.",
+    "limit": "Oblique archival previews. The angles do not preserve scale.",
+    "sources": [
+      "H04",
+      "H05"
+    ],
+    "pairs": [
+      "meadow",
+      "ramps"
+    ]
+  },
+  {
+    "id": "school-growth",
+    "start_year": 1950,
+    "end_year": 1967,
+    "date": "1950, 1960, 1967",
+    "basis": "catalogue",
+    "places": [
+      "school"
+    ],
+    "finding": "Additional accommodation is discussed in separate episodes.",
+    "limit": "Compare the plans and permissions before assigning temporary classrooms to footprints.",
+    "sources": [
+      "A03",
+      "A07",
+      "S37"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "neighbour",
+    "start_year": 1952,
+    "end_year": 1955,
+    "date": "1952–55",
+    "basis": "record",
+    "places": [
+      "companions"
+    ],
+    "finding": "An early off-licence and alterations appear on a planning card for the corner.",
+    "limit": "Do not date the public house from the earlier use.",
+    "sources": [
+      "B23"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "coleman-photo",
+    "start_year": 1953,
+    "end_year": 1953,
+    "date": "26 Nov 1953",
+    "basis": "catalogue",
+    "places": [
+      "fields",
+      "road"
+    ],
+    "finding": "A separate farm sale includes a photograph of Colemans Moor Farm and describes 40 acres.",
+    "limit": "Keep the image off Rivermead Farm pending land evidence.",
+    "sources": [
+      "R19",
+      "R04"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "corner",
+    "start_year": 1956,
+    "end_year": 1956,
+    "date": "Jul 1956",
+    "basis": "record",
+    "places": [
+      "companions"
+    ],
+    "finding": "The planning clerk records the completion month of the Good Companions public house.",
+    "limit": "The date of first service remains unknown.",
+    "sources": [
+      "B23",
+      "L04",
+      "M09"
+    ],
+    "pairs": [
+      "telephone"
+    ]
+  },
+  {
+    "id": "hall",
+    "start_year": 1956,
+    "end_year": 1956,
+    "date": "1956",
+    "basis": "catalogue",
+    "places": [
+      "oakwood"
+    ],
+    "finding": "An opening programme and invitation name Coronation Hall and Douglas Bader.",
+    "limit": "Prefer this to 1953 in one local account. It is a different building from Oakwood.",
+    "sources": [
+      "C19",
+      "L02",
+      "L06",
+      "M19"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "hall-church",
+    "start_year": 1956,
+    "end_year": 1956,
+    "date": "1956",
+    "basis": "account",
+    "places": [
+      "precinct"
+    ],
+    "finding": "A hall was added to the church site and later used for classes.",
+    "limit": "Use the later survey for the outline.",
+    "sources": [
+      "C02",
+      "M20"
+    ],
+    "pairs": [
+      "shops"
+    ]
+  },
+  {
+    "id": "roadworks",
+    "start_year": 1957,
+    "end_year": 1957,
+    "date": "16 Jul 1957",
+    "basis": "catalogue",
+    "places": [
+      "school",
+      "companions"
+    ],
+    "finding": "A surfacing contract includes the stretch of Loddon Bridge Road passing the school.",
+    "limit": "This dates works on an existing road.",
+    "sources": [
+      "R10"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "meeting",
+    "start_year": 1958,
+    "end_year": 1963,
+    "date": "1958–63",
+    "basis": "account",
+    "places": [
+      "school",
+      "oakwood",
+      "crockhamwell"
+    ],
+    "finding": "Methodists first met in the hall and later at the school before a church was built in 1963.",
+    "limit": "The date of the change of venue within this period needs checking.",
+    "sources": [
+      "C02"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "reconstruct",
+    "start_year": 1958,
+    "end_year": 1958,
+    "date": "25 Aug 1958",
+    "basis": "catalogue",
+    "places": [
+      "precinct",
+      "crockhamwell"
+    ],
+    "finding": "Reconstruction from Headley Road to Silver Fox Crescent was contracted.",
+    "limit": "Seek the coloured plan to fix the carriageway and kerbs.",
+    "sources": [
+      "C03"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "birds",
+    "start_year": 1959,
+    "end_year": 1959,
+    "date": "Jun to Nov 1959",
+    "basis": "account",
+    "places": [
+      "fields"
+    ],
+    "finding": "Great crested grebes bred in June at The Moor. By November the pit was reported drained.",
+    "limit": "The two observations belong to this pit. They do not fix shoreline or depth.",
+    "sources": [
+      "T21",
+      "M14"
+    ],
+    "pairs": [
+      "pit-or-pond"
+    ]
+  },
+  {
+    "id": "yard",
+    "start_year": 1959,
+    "end_year": 1959,
+    "date": "Aug 1959",
+    "basis": "map",
+    "places": [
+      "road",
+      "companions"
+    ],
+    "finding": "A builder’s yard and rough ground appear by Norton Road. The pub, post office and call box are marked further north.",
+    "limit": "No continuous Rivermead Road on this or the adjoining southern survey.",
+    "sources": [
+      "M09",
+      "M08"
+    ],
+    "pairs": [
+      "gap",
+      "telephone"
+    ]
+  },
+  {
+    "id": "lodge",
+    "start_year": 1959,
+    "end_year": 1959,
+    "date": "Aug 1959",
+    "basis": "map",
+    "places": [
+      "precinct",
+      "library",
+      "oakwood"
+    ],
+    "finding": "The church complex, inn, memorial ground and hall can be found beside Headley Road.",
+    "limit": "Locate the later library separately from the earlier branch.",
+    "sources": [
+      "M19",
+      "C08"
+    ],
+    "pairs": [
+      "shops",
+      "library-site"
+    ]
+  },
+  {
+    "id": "school-plan",
+    "start_year": 1959,
+    "end_year": 1959,
+    "date": "Sep 1959",
+    "basis": "map",
+    "places": [
+      "school"
+    ],
+    "finding": "The named secondary modern school encloses two open courts. A playing field and tennis courts are marked.",
+    "limit": "This measured plan is twenty years after opening.",
+    "sources": [
+      "M10",
+      "S01"
+    ],
+    "pairs": [
+      "courts"
+    ]
+  },
+  {
+    "id": "farm",
+    "start_year": 1959,
+    "end_year": 1959,
+    "date": "Oct 1959",
+    "basis": "map",
+    "places": [
+      "road"
+    ],
+    "finding": "Rivermead Farm is named at the top edge of the sheet.",
+    "limit": "No mapped street along the later alignment. Use both halves of the area.",
+    "sources": [
+      "M08",
+      "M09"
+    ],
+    "pairs": [
+      "name"
+    ]
+  },
+  {
+    "id": "new-road",
+    "start_year": 1959,
+    "end_year": 1959,
+    "date": "Oct 1959",
+    "basis": "map",
+    "places": [
+      "bridge",
+      "triangle"
+    ],
+    "finding": "New Road runs from Loddon Bridge Road along the railway past houses and a copse.",
+    "limit": "Trace across the sheet boundary at easting 476500.",
+    "sources": [
+      "M23",
+      "M08",
+      "M16"
+    ],
+    "pairs": [
+      "crossings",
+      "ramps"
+    ]
+  },
+  {
+    "id": "branch",
+    "start_year": 1959,
+    "end_year": 1959,
+    "date": "1959",
+    "basis": "proposal",
+    "places": [
+      "library"
+    ],
+    "finding": "Drawings envisage adapting stabling for the old branch library.",
+    "limit": "The current Headley Road site is separate. Completion of this scheme is unknown.",
+    "sources": [
+      "C08",
+      "L02",
+      "L11",
+      "C39"
+    ],
+    "pairs": [
+      "library-site"
+    ]
+  },
+  {
+    "id": "directory",
+    "start_year": 1960,
+    "end_year": 1960,
+    "date": "1960 directory",
+    "basis": "account",
+    "places": [
+      "road"
+    ],
+    "finding": "Kelly’s directory places J. Smith at Rivermead Farm on Coleman’s Moor Road in a local transcription.",
+    "limit": "The initial differs from the wartime return. Family succession is unverified.",
+    "sources": [
+      "L01",
+      "R01",
+      "M08"
+    ],
+    "pairs": [
+      "name"
+    ]
+  },
+  {
+    "id": "terrapin",
+    "start_year": 1960,
+    "end_year": 1960,
+    "date": "16 Sep 1960",
+    "basis": "proposal",
+    "places": [
+      "school"
+    ],
+    "finding": "S14/60 records a Terrapin classroom.",
+    "limit": "Separate from the later field extension. Completion not recorded here.",
+    "sources": [
+      "S37",
+      "S35"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "extension",
+    "start_year": 1960,
+    "end_year": 1960,
+    "date": "14 Dec 1960",
+    "basis": "proposal",
+    "places": [
+      "school"
+    ],
+    "finding": "S19/60 records an extension of the playing fields.",
+    "limit": "Look for the land transfer to draw a boundary.",
+    "sources": [
+      "S37",
+      "S10",
+      "A03"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "drains",
+    "start_year": 1961,
+    "end_year": 1962,
+    "date": "1961–62",
+    "basis": "catalogue",
+    "places": [
+      "school"
+    ],
+    "finding": "Drainage through adjoining housing and playing-field work appear in the plans series.",
+    "limit": "A service route is not a property boundary.",
+    "sources": [
+      "A10",
+      "A03"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "older-road-permission",
+    "start_year": 1961,
+    "end_year": 1961,
+    "date": "28 Dec 1961",
+    "basis": "proposal",
+    "places": [
+      "road"
+    ],
+    "finding": "A plot card records outline residential development, apparently O/338/61.",
+    "limit": "The address may be a later annotation. Street naming, occupation and completion are unsettled.",
+    "sources": [
+      "R15",
+      "R20",
+      "R21",
+      "R22"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "prefabs",
+    "start_year": 1961,
+    "end_year": 1968,
+    "date": "1961 and 1963–68",
+    "basis": "proposal",
+    "places": [
+      "school"
+    ],
+    "finding": "A run of prefabricated classroom and hut decisions includes four classrooms in April 1967.",
+    "limit": "Allow for renewals. Do not add all the proposed units together.",
+    "sources": [
+      "S37",
+      "M13"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "semi",
+    "start_year": 1962,
+    "end_year": 1962,
+    "date": "9 Aug 1962",
+    "basis": "proposal",
+    "places": [
+      "road"
+    ],
+    "finding": "Entry 120/62 relates to a semi-detached house in the southern section.",
+    "limit": "The decision recurs in several plot histories. It cannot date all the houses.",
+    "sources": [
+      "R15",
+      "R20",
+      "R21",
+      "R22"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "aerial-survey",
+    "start_year": 1963,
+    "end_year": 1963,
+    "date": "16 May 1963",
+    "basis": "catalogue",
+    "places": [
+      "triangle",
+      "bridge"
+    ],
+    "finding": "An aerial survey contract includes A329 land east of Loddon Bridge.",
+    "limit": "A lead to the pre-motorway alignment.",
+    "sources": [
+      "T01"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "norton-works",
+    "start_year": 1964,
+    "end_year": 1964,
+    "date": "8 Apr 1964",
+    "basis": "catalogue",
+    "places": [
+      "road"
+    ],
+    "finding": "A private street works contract includes part of Norton Road.",
+    "limit": "Norton Road was already on the 1959 sheet. This does not date the new street.",
+    "sources": [
+      "R03",
+      "M09"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "shops-proposal",
+    "start_year": 1964,
+    "end_year": 1964,
+    "date": "1964",
+    "basis": "proposal",
+    "places": [
+      "precinct",
+      "crockhamwell"
+    ],
+    "finding": "A six-shop proposal and a larger scheme appear in the local account. A letter and plans survive.",
+    "limit": "Check which sites match the later rows.",
+    "sources": [
+      "C01",
+      "C04",
+      "C05"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "park-opening",
+    "start_year": 1964,
+    "end_year": 1964,
+    "date": "1964",
+    "basis": "account",
+    "places": [
+      "oakwood"
+    ],
+    "finding": "Local history dates the formal opening of Woodford Park by Lord Luke to this year.",
+    "limit": "Separate from the older memorial ground.",
+    "sources": [
+      "L06",
+      "C18"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "new-road-survives",
+    "start_year": 1965,
+    "end_year": 1965,
+    "date": "Jul 1965",
+    "basis": "map",
+    "places": [
+      "bridge",
+      "triangle"
+    ],
+    "finding": "The row on New Road remains. Neighbours have appeared in Lismore Close and Clivedale Road.",
+    "limit": "Compare with the 1974 road corridor.",
+    "sources": [
+      "M24",
+      "M23",
+      "M25"
+    ],
+    "pairs": [
+      "crossings"
+    ]
+  },
+  {
+    "id": "plots",
+    "start_year": 1965,
+    "end_year": 1965,
+    "date": "25 Aug 1965",
+    "basis": "catalogue",
+    "places": [
+      "road"
+    ],
+    "finding": "The Farm View sale offered plots with outline approval near Colemans Moor Road.",
+    "limit": "Do not attach the lots to the 1961–62 permissions without a plan.",
+    "sources": [
+      "R09",
+      "R15"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "named-junction",
+    "start_year": 1965,
+    "end_year": 1965,
+    "date": "Sep 1965",
+    "basis": "map",
+    "places": [
+      "road"
+    ],
+    "finding": "The southern end of Rivermead Road is named on the revision, with houses near the junction.",
+    "limit": "Published 1966. The northern street is on a different sheet.",
+    "sources": [
+      "M11",
+      "M08"
+    ],
+    "pairs": [
+      "name"
+    ]
+  },
+  {
+    "id": "precinct-first",
+    "start_year": 1965,
+    "end_year": 1965,
+    "date": "1965",
+    "basis": "account",
+    "places": [
+      "precinct",
+      "crockhamwell"
+    ],
+    "finding": "Local history dates the first shop phase and a recommendation for traffic diversion to this year.",
+    "limit": "A recommendation cannot close a road. The later street picture has no exact date.",
+    "sources": [
+      "C01",
+      "C06",
+      "M20"
+    ],
+    "pairs": [
+      "walk"
+    ]
+  },
+  {
+    "id": "east-row",
+    "start_year": 1966,
+    "end_year": 1966,
+    "date": "Jan 1966",
+    "basis": "map",
+    "places": [
+      "precinct",
+      "crockhamwell",
+      "oakwood"
+    ],
+    "finding": "Shops line the east side. Church and hall still stand opposite. Coronation Hall is labelled north of Headley Road.",
+    "limit": "Read west and east separately.",
+    "sources": [
+      "M20",
+      "M19"
+    ],
+    "pairs": [
+      "shops"
+    ]
+  },
+  {
+    "id": "auction",
+    "start_year": 1966,
+    "end_year": 1966,
+    "date": "23 Mar 1966",
+    "basis": "catalogue",
+    "places": [
+      "road"
+    ],
+    "finding": "Norton Works lot 5 fronts Rivermead Road. Lot 5a adjoins lots 3 and 5.",
+    "limit": "Independent evidence of the street name. The auction plan is needed to position the lots.",
+    "sources": [
+      "R02",
+      "M11"
+    ],
+    "pairs": [
+      "name"
+    ]
+  },
+  {
+    "id": "terrace-outline",
+    "start_year": 1966,
+    "end_year": 1966,
+    "date": "4 Aug 1966",
+    "basis": "proposal",
+    "places": [
+      "road"
+    ],
+    "finding": "Outline residential entry O/171/66 appears in several planning histories.",
+    "limit": "No proven link to the March auction.",
+    "sources": [
+      "R11",
+      "R12",
+      "R23",
+      "R24",
+      "R25"
+    ],
+    "pairs": [
+      "gap"
+    ]
+  },
+  {
+    "id": "listed",
+    "start_year": 1967,
+    "end_year": 1967,
+    "date": "26 Jan 1967",
+    "basis": "record",
+    "places": [
+      "george"
+    ],
+    "finding": "The George entered the list at Grade II.",
+    "limit": "The building was already centuries old.",
+    "sources": [
+      "B01"
+    ],
+    "pairs": [
+      "tables"
+    ]
+  },
+  {
+    "id": "terrace",
+    "start_year": 1967,
+    "end_year": 1967,
+    "date": "16 Feb 1967",
+    "basis": "proposal",
+    "places": [
+      "road"
+    ],
+    "finding": "The detailed terrace entry 158/66 carries a 1967 decision date.",
+    "limit": "The suffix on a reference need not be its decision year. Completion fields are blank.",
+    "sources": [
+      "R11",
+      "R12",
+      "R23",
+      "R24",
+      "R25"
+    ],
+    "pairs": [
+      "gap"
+    ]
+  },
+  {
+    "id": "demolition",
+    "start_year": 1967,
+    "end_year": 1967,
+    "date": "Apr 1967",
+    "basis": "account",
+    "places": [
+      "precinct",
+      "crockhamwell"
+    ],
+    "finding": "The old St John Bosco complex was demolished according to the church history.",
+    "limit": "Its replacement in Western Avenue opened in 1970. Do not relocate the same building.",
+    "sources": [
+      "C02",
+      "M20",
+      "M21"
+    ],
+    "pairs": [
+      "shops"
+    ]
+  },
+  {
+    "id": "row",
+    "start_year": 1967,
+    "end_year": 1967,
+    "date": "May 1967",
+    "basis": "map",
+    "places": [
+      "road"
+    ],
+    "finding": "The northern road, short rows on the east, two tree signs and a considerable gap on the west are surveyed.",
+    "limit": "The tree symbols do not establish the origin of the modern open space. Western build-out requires another observation.",
+    "sources": [
+      "M12",
+      "M09",
+      "R07"
+    ],
+    "pairs": [
+      "gap",
+      "trees"
+    ]
+  },
+  {
+    "id": "new-neighbours",
+    "start_year": 1967,
+    "end_year": 1967,
+    "date": "May 1967",
+    "basis": "map",
+    "places": [
+      "school"
+    ],
+    "finding": "Additional blocks surround the older school. The two internal courts remain.",
+    "limit": "Uses of small detached structures are unresolved.",
+    "sources": [
+      "M13",
+      "M10",
+      "S37"
+    ],
+    "pairs": [
+      "courts",
+      "older"
+    ]
+  },
+  {
+    "id": "moor",
+    "start_year": 1967,
+    "end_year": 1968,
+    "date": "1967–68",
+    "basis": "map",
+    "places": [
+      "road",
+      "fields",
+      "school"
+    ],
+    "finding": "The composite sheet shows the residential growth, school, The Moor and workings in one view.",
+    "limit": "Multiple survey dates. Do not count this as an independent inspection of a particular house.",
+    "sources": [
+      "M14",
+      "M12",
+      "M13"
+    ],
+    "pairs": [
+      "gap",
+      "trees",
+      "pit-or-pond"
+    ]
+  },
+  {
+    "id": "spire",
+    "start_year": 1969,
+    "end_year": 1969,
+    "date": "1969",
+    "basis": "image",
+    "places": [
+      "school"
+    ],
+    "finding": "A chapel photograph records the pointed roof and tall windows on Loddon Bridge Road.",
+    "limit": "Caption date. The building outlasted its earlier use.",
+    "sources": [
+      "L09",
+      "P15",
+      "C02"
+    ],
+    "pairs": [
+      "appears"
+    ]
+  },
+  {
+    "id": "transfer",
+    "start_year": 1970,
+    "end_year": 1970,
+    "date": "1970",
+    "basis": "catalogue",
+    "places": [
+      "school"
+    ],
+    "finding": "Secondary education left this site for Waingels Copse.",
+    "limit": "No date for the last class on these premises. Keep the old structure through the move.",
+    "sources": [
+      "A03",
+      "A11",
+      "A17"
+    ],
+    "pairs": [
+      "older"
+    ]
+  },
+  {
+    "id": "special",
+    "start_year": 1970,
+    "end_year": 1970,
+    "date": "13 May and 20 Oct 1970",
+    "basis": "proposal",
+    "places": [
+      "school"
+    ],
+    "finding": "Two planning entries relate to infant and special provision and changes of use.",
+    "limit": "The later summary omits a date. Check the original scheme against the cards.",
+    "sources": [
+      "S37",
+      "S10",
+      "A14",
+      "A16"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "places",
+    "start_year": 1970,
+    "end_year": 1970,
+    "date": "6 Nov 1970",
+    "basis": "proposal",
+    "places": [
+      "school"
+    ],
+    "finding": "The statutory notice proposes 240 infant and 320 junior places in the existing premises.",
+    "limit": "No proof of a first day or a merger.",
+    "sources": [
+      "A12",
+      "A13"
+    ],
+    "pairs": [
+      "older"
+    ]
+  },
+  {
+    "id": "coleman-ends",
+    "start_year": 1970,
+    "end_year": 1970,
+    "date": "1970",
+    "basis": "account",
+    "places": [
+      "fields",
+      "road"
+    ],
+    "finding": "The local history dates demolition of Coleman’s Moor Farm to this year.",
+    "limit": "No demolition date for the buildings labelled Rivermead Farm follows.",
+    "sources": [
+      "L01",
+      "L02",
+      "R19"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "clock",
+    "start_year": 1971,
+    "end_year": 1971,
+    "date": "1971",
+    "basis": "account",
+    "places": [
+      "precinct"
+    ],
+    "finding": "The developer reportedly gave the shopping centre a clock.",
+    "limit": "Check the date of installation and whether the same clock survives.",
+    "sources": [
+      "C01",
+      "P11",
+      "P12"
+    ],
+    "pairs": [
+      "clock"
+    ]
+  },
+  {
+    "id": "wing",
+    "start_year": 1971,
+    "end_year": 1971,
+    "date": "29 Sep 1971",
+    "basis": "proposal",
+    "places": [
+      "school"
+    ],
+    "finding": "Entry 917/71 appears to describe converting a wing for junior and infant use.",
+    "limit": "Handwriting partly unclear. Identify the wing before remodelling it.",
+    "sources": [
+      "S37"
+    ],
+    "pairs": [
+      "older"
+    ]
+  },
+  {
+    "id": "adaptation",
+    "start_year": 1972,
+    "end_year": 1972,
+    "date": "1972",
+    "basis": "catalogue",
+    "places": [
+      "school"
+    ],
+    "finding": "Arrangements for adaptation for primary use appear in the county file.",
+    "limit": "The first term is unverified.",
+    "sources": [
+      "A03",
+      "A15"
+    ],
+    "pairs": [
+      "older"
+    ]
+  },
+  {
+    "id": "loss",
+    "start_year": 1972,
+    "end_year": 1972,
+    "date": "1972",
+    "basis": "account",
+    "places": [
+      "bridge",
+      "triangle"
+    ],
+    "finding": "Local history places the disappearance of New Road during motorway works in this year.",
+    "limit": "It is visible in 1965 and absent by the July 1974 revision.",
+    "sources": [
+      "L02",
+      "M24",
+      "M25"
+    ],
+    "pairs": [
+      "crossings"
+    ]
+  },
+  {
+    "id": "accident",
+    "start_year": 1972,
+    "end_year": 1972,
+    "date": "24 Oct 1972",
+    "basis": "account",
+    "places": [
+      "bridge",
+      "triangle"
+    ],
+    "finding": "A span collapsed during construction of the access viaduct. Three workers died.",
+    "limit": "Adult context only. Keep the location separate from the road bridge at the inn.",
+    "sources": [
+      "L05",
+      "L06",
+      "T03",
+      "T04",
+      "T05"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "east-link",
+    "start_year": 1973,
+    "end_year": 1973,
+    "date": "30 Jan 1973",
+    "basis": "account",
+    "places": [
+      "triangle",
+      "bridge"
+    ],
+    "finding": "A specialist chronology dates opening from Loddon Bridge to Twyford Road.",
+    "limit": "Check the opening notice before giving an exact public day.",
+    "sources": [
+      "T06",
+      "T02",
+      "L05"
+    ],
+    "pairs": [
+      "ramps"
+    ]
+  },
+  {
+    "id": "rivermead",
+    "start_year": 1973,
+    "end_year": 1973,
+    "date": "1973 reference",
+    "basis": "proposal",
+    "places": [
+      "school"
+    ],
+    "finding": "Card 1345/73 explicitly names Phase II conversion to Rivermead Primary School.",
+    "limit": "The recent index pairs this number with an unrelated store. Decision day unclear.",
+    "sources": [
+      "S37",
+      "S10"
+    ],
+    "pairs": [
+      "older"
+    ]
+  },
+  {
+    "id": "minutes",
+    "start_year": 1973,
+    "end_year": 1982,
+    "date": "1973–82",
+    "basis": "catalogue",
+    "places": [
+      "school"
+    ],
+    "finding": "The archive guide lists Rivermead minutes.",
+    "limit": "Inspect the first meeting and any retrospective references to opening and the reorganisation.",
+    "sources": [
+      "A15",
+      "A13"
+    ],
+    "pairs": [
+      "older"
+    ]
+  },
+  {
+    "id": "farm-oblique",
+    "start_year": 1973,
+    "end_year": 1974,
+    "date": "c. 1973–74",
+    "basis": "image",
+    "places": [
+      "fields"
+    ],
+    "finding": "A photograph of High Chimneys Farm shows fields, outbuildings and the divided road in the wider park.",
+    "limit": "The caption and surrounding text differ by a year. Outside the immediate fields.",
+    "sources": [
+      "T20",
+      "T23"
+    ],
+    "pairs": [
+      "pit-or-pond"
+    ]
+  },
+  {
+    "id": "reading-link",
+    "start_year": 1974,
+    "end_year": 1974,
+    "date": "14 Feb 1974",
+    "basis": "account",
+    "places": [
+      "triangle"
+    ],
+    "finding": "The specialist chronology puts the Reading to Loddon Bridge opening here.",
+    "limit": "Confirm with contemporary notices. The road had a different designation then.",
+    "sources": [
+      "T07",
+      "L05"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "posts",
+    "start_year": 1974,
+    "end_year": 1974,
+    "date": "Mar 1974",
+    "basis": "map",
+    "places": [
+      "precinct",
+      "crockhamwell",
+      "library",
+      "oakwood"
+    ],
+    "finding": "Banks, posts, car parks and two shop rows are clear. The former pool is labelled and the future library site can be compared. Woodford Park and the hall appear across the road.",
+    "limit": "The effective date of any traffic order remains open.",
+    "sources": [
+      "M21",
+      "M20",
+      "C01"
+    ],
+    "pairs": [
+      "shops",
+      "walk",
+      "library-site",
+      "oak"
+    ]
+  },
+  {
+    "id": "roads",
+    "start_year": 1974,
+    "end_year": 1974,
+    "date": "Jul 1974",
+    "basis": "map",
+    "places": [
+      "road",
+      "triangle",
+      "bridge"
+    ],
+    "finding": "The mapped divided road crosses the valley, New Road has gone and a southern circle appears on Reading Road. The Rivermead junction remains.",
+    "limit": "This circle is south of The Bader Way stop. The northern Rivermead frontage lies off the sheet.",
+    "sources": [
+      "M15",
+      "M17",
+      "M25",
+      "T09"
+    ],
+    "pairs": [
+      "crossings",
+      "ramps",
+      "circle"
+    ]
+  },
+  {
+    "id": "wider-link",
+    "start_year": 1974,
+    "end_year": 1974,
+    "date": "14 Nov 1974",
+    "basis": "account",
+    "places": [
+      "triangle"
+    ],
+    "finding": "Twyford Road to Coppid Beech opened in the specialist account.",
+    "limit": "Local history uses 1975 for completion throughout. Separate sections from the wider project.",
+    "sources": [
+      "T08",
+      "T06",
+      "T07",
+      "L05"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "town",
+    "start_year": 1974,
+    "end_year": 1974,
+    "date": "1974",
+    "basis": "account",
+    "places": [
+      "oakwood",
+      "precinct"
+    ],
+    "finding": "Local history dates town status to this year.",
+    "limit": "Administrative change, with no automatic change of buildings.",
+    "sources": [
+      "L06"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "park",
+    "start_year": 1979,
+    "end_year": 1979,
+    "date": "1979",
+    "basis": "account",
+    "places": [
+      "fields"
+    ],
+    "finding": "Dinton Pastures Country Park opened to the public after extraction in the wider park.",
+    "limit": "No single flooding or access date for the whole area.",
+    "sources": [
+      "T20",
+      "T19",
+      "T21"
+    ],
+    "pairs": [
+      "pit-or-pond"
+    ]
+  },
+  {
+    "id": "redwood",
+    "start_year": 1980,
+    "end_year": 1989,
+    "date": "1980s",
+    "basis": "account",
+    "places": [
+      "fields"
+    ],
+    "finding": "The local natural history gives this decade for the origin of Redwood Lake.",
+    "limit": "A later narrow lake, distinct from The Moor and the earlier pit by Rivermead.",
+    "sources": [
+      "T21",
+      "T19"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "campus",
+    "start_year": 1980,
+    "end_year": 1989,
+    "date": "1980s",
+    "basis": "proposal",
+    "places": [
+      "school"
+    ],
+    "finding": "Classroom, fuel, temporary accommodation and fencing entries occur in the two-school file. A pool project names Addington.",
+    "limit": "Establish the school and completion status for each footprint.",
+    "sources": [
+      "S37",
+      "S10",
+      "A16"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "chapel-use",
+    "start_year": 1982,
+    "end_year": 1982,
+    "date": "1982",
+    "basis": "account",
+    "places": [
+      "school",
+      "crockhamwell"
+    ],
+    "finding": "Worship moved from the chapel to the Methodist church according to the local church history.",
+    "limit": "The older building survived, as the 2004 photograph shows.",
+    "sources": [
+      "C02",
+      "L09",
+      "P15"
+    ],
+    "pairs": [
+      "appears"
+    ]
+  },
+  {
+    "id": "library-decision",
+    "start_year": 1984,
+    "end_year": 1984,
+    "date": "10 Apr 1984",
+    "basis": "proposal",
+    "places": [
+      "library"
+    ],
+    "finding": "Later council histories record conditional approval 20908 for a new library.",
+    "limit": "Approval year only. Obtain completion and opening records.",
+    "sources": [
+      "C09",
+      "C10"
+    ],
+    "pairs": [
+      "library-site",
+      "library-words"
+    ]
+  },
+  {
+    "id": "slide",
+    "start_year": 1984,
+    "end_year": 1984,
+    "date": "1984",
+    "basis": "proposal",
+    "places": [
+      "companions"
+    ],
+    "finding": "A planning entry mentions a children’s slide.",
+    "limit": "Check a photograph before placing one in the garden.",
+    "sources": [
+      "B23"
+    ],
+    "pairs": [
+      "telephone"
+    ]
+  },
+  {
+    "id": "station",
+    "start_year": 1986,
+    "end_year": 1986,
+    "date": "1986",
+    "basis": "account",
+    "places": [
+      "triangle"
+    ],
+    "finding": "A railway history places the opening of Winnersh Triangle station in this year.",
+    "limit": "Check the reported 12 May date against a timetable or notice.",
+    "sources": [
+      "T12",
+      "T13",
+      "P18"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "model",
+    "start_year": 1987,
+    "end_year": 1987,
+    "date": "1987",
+    "basis": "catalogue",
+    "places": [
+      "triangle"
+    ],
+    "finding": "The Thorp archive lists photographs of a 1:500 model for Covell Matthew.",
+    "limit": "A design model can show intentions. Compare the industrial park photograph.",
+    "sources": [
+      "T14",
+      "T15"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "cinema-outline",
+    "start_year": 1990,
+    "end_year": 1990,
+    "date": "15 Nov 1990",
+    "basis": "proposal",
+    "places": [
+      "triangle"
+    ],
+    "finding": "An outline approval combines a cinema, parking and flood storage.",
+    "limit": "Do not start showing an operating cinema on this date.",
+    "sources": [
+      "T10"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "park-ride",
+    "start_year": 1991,
+    "end_year": 1991,
+    "date": "29 May 1991",
+    "basis": "proposal",
+    "places": [
+      "triangle"
+    ],
+    "finding": "Park and ride was approved. A separate shelter and café scheme was refused.",
+    "limit": "Retain the separate outcomes.",
+    "sources": [
+      "T10"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "access",
+    "start_year": 1992,
+    "end_year": 1992,
+    "date": "Feb 1992",
+    "basis": "proposal",
+    "places": [
+      "triangle"
+    ],
+    "finding": "The cinema access proposal was revised.",
+    "limit": "Use the final drawing for a model of the junction.",
+    "sources": [
+      "T10"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "play",
+    "start_year": 1994,
+    "end_year": 1994,
+    "date": "Nov 1994",
+    "basis": "proposal",
+    "places": [
+      "school"
+    ],
+    "finding": "Both planning records support hard play and car parking under 43028.",
+    "limit": "Conflicting days. Month sufficient. Check the notice.",
+    "sources": [
+      "S37",
+      "S10"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "cinema",
+    "start_year": 1995,
+    "end_year": 1995,
+    "date": "27 Jul 1995",
+    "basis": "proposal",
+    "places": [
+      "triangle"
+    ],
+    "finding": "The multiplex and parking received full permission.",
+    "limit": "Seek an opening announcement and dated photograph.",
+    "sources": [
+      "T10"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "hardware",
+    "start_year": 1995,
+    "end_year": 1995,
+    "date": "1995",
+    "basis": "account",
+    "places": [
+      "precinct"
+    ],
+    "finding": "A local count gives six banks and one café. Maxwells reportedly closed in this year.",
+    "limit": "Check the directory against renumbering before adding signs.",
+    "sources": [
+      "C01"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "designation",
+    "start_year": 1997,
+    "end_year": 1997,
+    "date": "1997",
+    "basis": "account",
+    "places": [
+      "triangle",
+      "bridge"
+    ],
+    "finding": "The Reading section was reclassified A3290 in the road chronology.",
+    "limit": "Designation differs from the date the carriageway opened.",
+    "sources": [
+      "T07",
+      "M15"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "traffic",
+    "start_year": 1997,
+    "end_year": 1997,
+    "date": "Oct 1997",
+    "basis": "proposal",
+    "places": [
+      "triangle"
+    ],
+    "finding": "The planning history mentions changed traffic lights in lieu of a bridge.",
+    "limit": "Confirm the implemented access arrangements.",
+    "sources": [
+      "T10"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "street-register",
+    "start_year": 1997,
+    "end_year": 2024,
+    "date": "Dec 1997–May 2024",
+    "basis": "record",
+    "places": [
+      "road"
+    ],
+    "finding": "The retrieved register contains 33 distinct applications with receipt dates in this interval.",
+    "limit": "The count includes proposals that did not proceed. It does not date adoption or total the dwellings.",
+    "sources": [
+      "R06",
+      "R14"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "garden",
+    "start_year": 2000,
+    "end_year": 2000,
+    "date": "2000",
+    "basis": "account",
+    "places": [
+      "oakwood"
+    ],
+    "finding": "The council dates the opening of the Garden of Remembrance to this year.",
+    "limit": "Keep it separate from the 1919 acquisition.",
+    "sources": [
+      "C18"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "classrooms",
+    "start_year": 2000,
+    "end_year": 2000,
+    "date": "28 Jun 2000",
+    "basis": "proposal",
+    "places": [
+      "school"
+    ],
+    "finding": "Two south-side classrooms were to be enlarged.",
+    "limit": "Find a completed view of the southern projections.",
+    "sources": [
+      "S17",
+      "S34"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "cloakroom",
+    "start_year": 2001,
+    "end_year": 2001,
+    "date": "24 Oct 2001",
+    "basis": "proposal",
+    "places": [
+      "school"
+    ],
+    "finding": "A classroom and cloakroom measuring 13.4 by 8.5 metres were proposed.",
+    "limit": "Use the stated eaves and ridge only for this design. Check against the new Reception room mentioned later.",
+    "sources": [
+      "S35",
+      "S03"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "community-building",
+    "start_year": 2002,
+    "end_year": 2002,
+    "date": "30 Jan 2002",
+    "basis": "proposal",
+    "places": [
+      "oakwood"
+    ],
+    "finding": "The new building with auditorium, café and meeting spaces was approved.",
+    "limit": "Different from the earlier withdrawn and unbuilt schemes.",
+    "sources": [
+      "C20",
+      "C21",
+      "C22"
+    ],
+    "pairs": [
+      "oak"
+    ]
+  },
+  {
+    "id": "addington",
+    "start_year": 2002,
+    "end_year": 2004,
+    "date": "Aug 2002 and Jul 2004",
+    "basis": "proposal",
+    "places": [
+      "school"
+    ],
+    "finding": "Temporary accommodation applications name Addington.",
+    "limit": "The two schools shared land. They require separate timelines.",
+    "sources": [
+      "S20",
+      "S21",
+      "S32"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "pub-changes",
+    "start_year": 2003,
+    "end_year": 2003,
+    "date": "27 Nov 2003",
+    "basis": "proposal",
+    "places": [
+      "companions"
+    ],
+    "finding": "Refurbishment, extensions, pergola and lighting received approval.",
+    "limit": "The pergola position changed during review. Confirm the finished arrangement.",
+    "sources": [
+      "B23",
+      "B24"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "ofsted",
+    "start_year": 2003,
+    "end_year": 2003,
+    "date": "1–4 Dec 2003",
+    "basis": "record",
+    "places": [
+      "school"
+    ],
+    "finding": "Inspectors describe a converted secondary school, two halls, linked spaces and a new Reception room. The roll is 378.",
+    "limit": "This is evidence for use in 2003. It cannot date first primary admission.",
+    "sources": [
+      "S03"
+    ],
+    "pairs": [
+      "older"
+    ]
+  },
+  {
+    "id": "oakwood",
+    "start_year": 2004,
+    "end_year": 2004,
+    "date": "c. 2004",
+    "basis": "account",
+    "places": [
+      "oakwood"
+    ],
+    "finding": "A secondary account places completion of the Oakwood Centre here.",
+    "limit": "Provisional. Confirm by handover, first booking or opening programme.",
+    "sources": [
+      "C32",
+      "C20",
+      "C21"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "chapel-photo",
+    "start_year": 2004,
+    "end_year": 2004,
+    "date": "2004",
+    "basis": "image",
+    "places": [
+      "school"
+    ],
+    "finding": "The former chapel has a prominent spire in a street photograph.",
+    "limit": "Use the picture for this period. The lower side work may be later than the chapel.",
+    "sources": [
+      "P15",
+      "L09"
+    ],
+    "pairs": [
+      "appears"
+    ]
+  },
+  {
+    "id": "conservatory",
+    "start_year": 2005,
+    "end_year": 2005,
+    "date": "4 Apr 2005",
+    "basis": "proposal",
+    "places": [
+      "school"
+    ],
+    "finding": "The signed decision on the conservatory carries this date.",
+    "limit": "The register shows 31 March. Date the issue of the notice separately.",
+    "sources": [
+      "S36",
+      "S18",
+      "S19"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "station-photo",
+    "start_year": 2005,
+    "end_year": 2005,
+    "date": "17 Oct 2005",
+    "basis": "image",
+    "places": [
+      "triangle"
+    ],
+    "finding": "Station and Wharfedale Road views provide a check on the developing business park.",
+    "limit": "They show a particular viewpoint at one date.",
+    "sources": [
+      "P17",
+      "P18",
+      "T13"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "north-edge",
+    "start_year": 2006,
+    "end_year": 2006,
+    "date": "2006",
+    "basis": "record",
+    "places": [
+      "school"
+    ],
+    "finding": "A ground report and playing-field correspondence document the separate Addington site.",
+    "limit": "Use with the north and south distinction on the later design statement.",
+    "sources": [
+      "S30",
+      "S31",
+      "S32"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "flood",
+    "start_year": 2007,
+    "end_year": 2007,
+    "date": "21–22 Jul 2007",
+    "basis": "image",
+    "places": [
+      "george",
+      "triangle",
+      "fields",
+      "bridge"
+    ],
+    "finding": "Water reaches the picnic tables, covers the car park and spreads across fields below the road.",
+    "limit": "Use a temporary flood layer. Photos at different times cannot fix one water level everywhere.",
+    "sources": [
+      "P01",
+      "P03",
+      "P05",
+      "P06",
+      "P19"
+    ],
+    "pairs": [
+      "tables",
+      "meadow",
+      "arrows"
+    ]
+  },
+  {
+    "id": "arcade",
+    "start_year": 2007,
+    "end_year": 2007,
+    "date": "Oct–Nov 2007",
+    "basis": "image",
+    "places": [
+      "crockhamwell",
+      "precinct"
+    ],
+    "finding": "Arcade piers and the Lytham Road route are visible in photographs.",
+    "limit": "No opening date follows from them.",
+    "sources": [
+      "P09",
+      "P10"
+    ],
+    "pairs": [
+      "walk"
+    ]
+  },
+  {
+    "id": "inspection",
+    "start_year": 2007,
+    "end_year": 2007,
+    "date": "12–13 Nov 2007",
+    "basis": "record",
+    "places": [
+      "school"
+    ],
+    "finding": "Inspectors describe improved Reception and computing provision. The roll is 352.",
+    "limit": "Buildings can change use without changing their outline.",
+    "sources": [
+      "S04"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "homes",
+    "start_year": 2009,
+    "end_year": 2012,
+    "date": "May 2009–Jan 2012",
+    "basis": "proposal",
+    "places": [
+      "school"
+    ],
+    "finding": "The northern Addington site was proposed for 51 homes. Outline approval came in April 2010 and reserved matters in January 2012.",
+    "limit": "This did not replace Rivermead. Check construction and first occupation dates.",
+    "sources": [
+      "S22",
+      "S23",
+      "S32"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "library-access",
+    "start_year": 2010,
+    "end_year": 2010,
+    "date": "3 Feb 2010",
+    "basis": "proposal",
+    "places": [
+      "library"
+    ],
+    "finding": "A side extension for accessible facilities was approved.",
+    "limit": "Check the existing 2019 drawings for surviving form.",
+    "sources": [
+      "C09",
+      "C10",
+      "C12"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "rolls",
+    "start_year": 2010,
+    "end_year": 2014,
+    "date": "2010, 2012, 2014",
+    "basis": "record",
+    "places": [
+      "school"
+    ],
+    "finding": "Inspection snapshots record 284, 364 and 366 pupils respectively.",
+    "limit": "Do not treat a change in numbers as a measured extension.",
+    "sources": [
+      "S27",
+      "S28",
+      "S29"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "bader-view",
+    "start_year": 2012,
+    "end_year": 2012,
+    "date": "5 May 2012",
+    "basis": "image",
+    "places": [
+      "fields",
+      "triangle"
+    ],
+    "finding": "A photograph records The Bader Way towards Woodley.",
+    "limit": "This is a dated view. The exact opening date of the road is unresolved.",
+    "sources": [
+      "P16",
+      "T22"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "step",
+    "start_year": 2013,
+    "end_year": 2013,
+    "date": "2013",
+    "basis": "record",
+    "places": [
+      "road"
+    ],
+    "finding": "An officer describes part of a terrace set back about four metres from its neighbours.",
+    "limit": "Check the original 1960s alignment independently.",
+    "sources": [
+      "R24",
+      "R25"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "corner-photo",
+    "start_year": 2014,
+    "end_year": 2014,
+    "date": "2014",
+    "basis": "image",
+    "places": [
+      "companions",
+      "crockhamwell",
+      "oakwood"
+    ],
+    "finding": "Photographs show the street junction and Coronation Hall. A local account reports a refurbishment of the pub.",
+    "limit": "A nearby photograph cannot verify a claimed project cost.",
+    "sources": [
+      "P08",
+      "P13",
+      "L04"
+    ],
+    "pairs": [
+      "telephone"
+    ]
+  },
+  {
+    "id": "ordinary-water",
+    "start_year": 2015,
+    "end_year": 2015,
+    "date": "Feb–Mar 2015",
+    "basis": "image",
+    "places": [
+      "bridge",
+      "fields"
+    ],
+    "finding": "Photographs show bridge masonry and a path in the fields by The Bader Way.",
+    "limit": "Compare with July 2007 without assuming the same camera position.",
+    "sources": [
+      "P02",
+      "P07"
+    ],
+    "pairs": [
+      "meadow"
+    ]
+  },
+  {
+    "id": "parking-move",
+    "start_year": 2015,
+    "end_year": 2015,
+    "date": "2015",
+    "basis": "account",
+    "places": [
+      "triangle"
+    ],
+    "finding": "The park and ride service moved from the flood-prone site near the cinema to the station area.",
+    "limit": "The two parking areas have distinct histories.",
+    "sources": [
+      "T11",
+      "T09",
+      "T18"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "theatre",
+    "start_year": 2016,
+    "end_year": 2016,
+    "date": "22 Apr 2016",
+    "basis": "record",
+    "places": [
+      "oakwood"
+    ],
+    "finding": "The council dates the Alan Cornish Theatre naming ceremony to this day.",
+    "limit": "Prefer the ceremony for the name over a later report mentioning 2013.",
+    "sources": [
+      "C24",
+      "C25",
+      "C26"
+    ],
+    "pairs": [
+      "oak"
+    ]
+  },
+  {
+    "id": "george-view",
+    "start_year": 2016,
+    "end_year": 2016,
+    "date": "17 Oct 2016",
+    "basis": "image",
+    "places": [
+      "george"
+    ],
+    "finding": "The sign, red brick and roof forms at The George can be compared with the listing.",
+    "limit": "Later extensions alter the outline.",
+    "sources": [
+      "P04",
+      "B01",
+      "B05"
+    ],
+    "pairs": [
+      "tables"
+    ]
+  },
+  {
+    "id": "library-glass",
+    "start_year": 2019,
+    "end_year": 2019,
+    "date": "Jan–Mar 2019",
+    "basis": "proposal",
+    "places": [
+      "library"
+    ],
+    "finding": "A drawing records the existing frontage alongside proposed changes. Entrance works were approved on 19 March.",
+    "limit": "Use the existing view for observation. Treat proposed work separately.",
+    "sources": [
+      "C09",
+      "C11",
+      "C12"
+    ],
+    "pairs": [
+      "library-site"
+    ]
+  },
+  {
+    "id": "school-photo",
+    "start_year": 2019,
+    "end_year": 2019,
+    "date": "2019",
+    "basis": "image",
+    "places": [
+      "school"
+    ],
+    "finding": "A field-side photograph shows wings and the taller mass behind them.",
+    "limit": "This is a modern photograph. Keep it out of any 1939 photo slot.",
+    "sources": [
+      "S02",
+      "L01"
+    ],
+    "pairs": [
+      "courts",
+      "older"
+    ]
+  },
+  {
+    "id": "planting",
+    "start_year": 2020,
+    "end_year": 2020,
+    "date": "15 Jun 2020 report",
+    "basis": "account",
+    "places": [
+      "precinct"
+    ],
+    "finding": "A report describes a low wall around four trees near Waitrose.",
+    "limit": "This is a local change within the established precinct.",
+    "sources": [
+      "C07"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "junctions",
+    "start_year": 2021,
+    "end_year": 2021,
+    "date": "Feb 2021",
+    "basis": "record",
+    "places": [
+      "triangle",
+      "fields"
+    ],
+    "finding": "The transport statement distinguishes four junctions and the elevated through route.",
+    "limit": "The northern circle is the chosen map stop. The old road bridge is separate.",
+    "sources": [
+      "T09",
+      "M22"
+    ],
+    "pairs": [
+      "circle"
+    ]
+  },
+  {
+    "id": "flat",
+    "start_year": 2021,
+    "end_year": 2021,
+    "date": "16 Aug 2021",
+    "basis": "proposal",
+    "places": [
+      "school"
+    ],
+    "finding": "A change of use from the associated flat to educational use was approved.",
+    "limit": "First-floor accommodation is a clue to varied heights, not a whole second storey.",
+    "sources": [
+      "S15",
+      "S16"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "heat",
+    "start_year": 2022,
+    "end_year": 2023,
+    "date": "Mar 2022–Jul 2023",
+    "basis": "proposal",
+    "places": [
+      "library"
+    ],
+    "finding": "The record includes solar panels and heat pumps, followed by changed operating hours.",
+    "limit": "Partly retrospective. Obtain the installation date for a precise scene.",
+    "sources": [
+      "C13",
+      "C14"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "stalls",
+    "start_year": 2022,
+    "end_year": 2022,
+    "date": "7 May 2022",
+    "basis": "image",
+    "places": [
+      "precinct"
+    ],
+    "finding": "A photograph shows the market and clock together.",
+    "limit": "Use the stall arrangement only for this date.",
+    "sources": [
+      "P11",
+      "C01"
+    ],
+    "pairs": [
+      "clock"
+    ]
+  },
+  {
+    "id": "play-area",
+    "start_year": 2022,
+    "end_year": 2022,
+    "date": "Jun 2022",
+    "basis": "account",
+    "places": [
+      "oakwood"
+    ],
+    "finding": "The council dates the district play area in the park to this month.",
+    "limit": "It is outside the civic building.",
+    "sources": [
+      "C18"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "grazing",
+    "start_year": 2022,
+    "end_year": 2022,
+    "date": "2022 edition",
+    "basis": "map",
+    "places": [
+      "fields"
+    ],
+    "finding": "The visitor plan shows grazing areas, The Moors, Mortimers’ Meadow, Redwood Lake and The Bader Way.",
+    "limit": "Orientation and visitor symbols only. No legal boundary for Triangle Fields.",
+    "sources": [
+      "T19",
+      "M22"
+    ],
+    "pairs": [
+      "meadow",
+      "pit-or-pond"
+    ]
+  },
+  {
+    "id": "community",
+    "start_year": 2022,
+    "end_year": 2022,
+    "date": "26 Jul 2022 report",
+    "basis": "account",
+    "places": [
+      "companions"
+    ],
+    "finding": "A local report describes a charity car wash at the pub.",
+    "limit": "An event at a community venue, not a permanent feature.",
+    "sources": [
+      "B26"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "academy",
+    "start_year": 2022,
+    "end_year": 2023,
+    "date": "31 Dec 2022–1 Jan 2023",
+    "basis": "record",
+    "places": [
+      "school"
+    ],
+    "finding": "The community school registration closed and the successor academy registration opened at the same address.",
+    "limit": "Legal conversion. No change of building implied.",
+    "sources": [
+      "S05",
+      "S06",
+      "S07"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "connection",
+    "start_year": 2023,
+    "end_year": 2023,
+    "date": "18 Jul 2023 report",
+    "basis": "account",
+    "places": [
+      "triangle",
+      "fields"
+    ],
+    "finding": "A road closure report describes the link from the airfield estate to Winnersh.",
+    "limit": "Useful for function, not a date for construction.",
+    "sources": [
+      "T22"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "tiles",
+    "start_year": 2025,
+    "end_year": 2025,
+    "date": "9 Feb 2025 report",
+    "basis": "account",
+    "places": [
+      "library"
+    ],
+    "finding": "A group meets at the library to play Scrabble.",
+    "limit": "Evidence of a social use of the building.",
+    "sources": [
+      "C16"
+    ],
+    "pairs": [
+      "library-words"
+    ]
+  },
+  {
+    "id": "bus",
+    "start_year": 2025,
+    "end_year": 2025,
+    "date": "21 Apr 2025 report",
+    "basis": "account",
+    "places": [
+      "road"
+    ],
+    "finding": "Works on Colemans Moor Road affected the 13/14 bus loop between the two junctions.",
+    "limit": "A temporary arrangement. Keep it out of the general present-day route.",
+    "sources": [
+      "R13"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "clock-photo",
+    "start_year": 2025,
+    "end_year": 2025,
+    "date": "5 May 2025",
+    "basis": "image",
+    "places": [
+      "precinct",
+      "oakwood"
+    ],
+    "finding": "Photographs show the shopping clock and the Oakwood Centre entrance before the later seating cover.",
+    "limit": "Compare the older entrance canopy and new pergola carefully.",
+    "sources": [
+      "P12",
+      "P14"
+    ],
+    "pairs": [
+      "clock",
+      "oak"
+    ]
+  },
+  {
+    "id": "cover",
+    "start_year": 2025,
+    "end_year": 2025,
+    "date": "25 Sep 2025",
+    "basis": "proposal",
+    "places": [
+      "oakwood"
+    ],
+    "finding": "The pergola application was approved. The newsletter described screens and a retractable roof.",
+    "limit": "Approval precedes the evidence of use.",
+    "sources": [
+      "C22",
+      "C23",
+      "C27"
+    ],
+    "pairs": [
+      "oak"
+    ]
+  },
+  {
+    "id": "shelter-open",
+    "start_year": 2025,
+    "end_year": 2025,
+    "date": "By Dec 2025",
+    "basis": "record",
+    "places": [
+      "oakwood"
+    ],
+    "finding": "The council later reported a first visitor during the December grotto and completion of the new cover.",
+    "limit": "Photograph published March 2026. Confirm the installed height separately.",
+    "sources": [
+      "C28",
+      "C29"
+    ],
+    "pairs": [
+      "oak"
+    ]
+  },
+  {
+    "id": "roof",
+    "start_year": 2026,
+    "end_year": 2026,
+    "date": "Jan 2026",
+    "basis": "record",
+    "places": [
+      "school"
+    ],
+    "finding": "Existing roof and courtyard drawings preserve the two-court layout with later changes.",
+    "limit": "Use the existing drawings and their scale bars. Keep proposals separate.",
+    "sources": [
+      "S12",
+      "S13",
+      "M10"
+    ],
+    "pairs": [
+      "courts"
+    ]
+  },
+  {
+    "id": "present-roll",
+    "start_year": 2026,
+    "end_year": 2026,
+    "date": "10 Mar 2026",
+    "basis": "record",
+    "places": [
+      "school"
+    ],
+    "finding": "The inspection gives 421 pupils. The school describes two classes per year group.",
+    "limit": "A dated snapshot of a continuing school.",
+    "sources": [
+      "S08",
+      "S09"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "hub",
+    "start_year": 2026,
+    "end_year": 2026,
+    "date": "24 Mar 2026",
+    "basis": "proposal",
+    "places": [
+      "library"
+    ],
+    "finding": "Funding was announced for a community hub retaining the library. Later papers envisage implementation in 2027.",
+    "limit": "No finished hub in the 2026 scene on this evidence.",
+    "sources": [
+      "C30",
+      "C31",
+      "C17"
+    ],
+    "pairs": [
+      "library-words"
+    ]
+  },
+  {
+    "id": "canopy",
+    "start_year": 2026,
+    "end_year": 2026,
+    "date": "16 Apr 2026",
+    "basis": "proposal",
+    "places": [
+      "school"
+    ],
+    "finding": "A lawful development certificate covers a proposed courtyard extension and canopy.",
+    "limit": "The certificate alone cannot put the nursery extension into the finished model.",
+    "sources": [
+      "S14",
+      "S10",
+      "S11",
+      "S24"
+    ],
+    "pairs": []
+  },
+  {
+    "id": "locator",
+    "start_year": 2026,
+    "end_year": 2026,
+    "date": "29 Dec 2026 snapshot",
+    "basis": "map",
+    "places": [
+      "road",
+      "school",
+      "bridge",
+      "george",
+      "companions",
+      "fields",
+      "triangle",
+      "precinct",
+      "crockhamwell",
+      "library",
+      "oakwood"
+    ],
+    "finding": "A dated modern map extract supports orientation between all eleven places.",
+    "limit": "A database snapshot is not a simultaneous site inspection. Some views rely on earlier evidence.",
+    "sources": [
+      "M22",
+      "R07",
+      "T19",
+      "C15",
+      "T18"
+    ],
+    "pairs": []
+  }
+]

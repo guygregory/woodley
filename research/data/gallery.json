@@ -1,0 +1,356 @@
+[
+  {
+    "place": "road",
+    "pair": "name",
+    "title": "The farm at the edge of the map",
+    "cue": "Follow the very top edge, just right of line 767. Can you read the first word twice?",
+    "originals": [
+      {
+        "source": "M08",
+        "label": "1959 · Farm",
+        "target": "url",
+        "page": null
+      },
+      {
+        "source": "M11",
+        "label": "1965 · Road",
+        "target": "url",
+        "page": null
+      },
+      {
+        "source": "H01",
+        "label": "1944 · Aerial preview",
+        "target": "url",
+        "page": null
+      }
+    ]
+  },
+  {
+    "place": "road",
+    "pair": "pit",
+    "title": "A new pit near a spring",
+    "cue": "Find the word Spring. Keep it in sight as you change maps. Look to the right for a tank and a new pit.",
+    "originals": [
+      {
+        "source": "M26",
+        "label": "1898 · Fields",
+        "target": "url",
+        "page": null
+      },
+      {
+        "source": "M27",
+        "label": "1932 · Workings",
+        "target": "url",
+        "page": null
+      },
+      {
+        "source": "M07",
+        "label": "1938 · Additions",
+        "target": "url",
+        "page": null
+      }
+    ]
+  },
+  {
+    "place": "school",
+    "pair": "first-day",
+    "title": "Who came on the first day?",
+    "cue": "Find the two dates down the left. Read the first six words for 6 June. Then count the roof shapes in the later view.",
+    "originals": [
+      {
+        "source": "S01",
+        "label": "1939 · Handwriting",
+        "target": "url",
+        "page": null
+      },
+      {
+        "source": "S02",
+        "label": "2019 · School photo",
+        "target": "url",
+        "page": null
+      }
+    ]
+  },
+  {
+    "place": "school",
+    "pair": "older",
+    "title": "Two schools, two roofs",
+    "cue": "Compare the line of windows and the chimneys. These are different buildings in different streets.",
+    "originals": [
+      {
+        "source": "L13",
+        "label": "Church Road",
+        "target": "url",
+        "page": null
+      },
+      {
+        "source": "S02",
+        "label": "Loddon Bridge Road",
+        "target": "url",
+        "page": null
+      }
+    ]
+  },
+  {
+    "place": "school",
+    "pair": "appears",
+    "title": "Spot the spire",
+    "cue": "Find the church just above Lane’s Farm on the pair. Trace the spire in the air. What else has a point?",
+    "originals": [
+      {
+        "source": "L09",
+        "label": "1969 · Chapel",
+        "target": "url",
+        "page": null
+      },
+      {
+        "source": "P15",
+        "label": "2004 · Chapel",
+        "target": "url",
+        "page": null
+      },
+      {
+        "source": "L07",
+        "label": "1930s · Street view",
+        "target": "url",
+        "page": null
+      }
+    ]
+  },
+  {
+    "place": "bridge",
+    "pair": "crossings",
+    "title": "Boats below a steam train",
+    "cue": "How many different ways can you travel? An artist drew the train. The road photograph has no firm date.",
+    "originals": [
+      {
+        "source": "B15",
+        "label": "1840s · Illustration",
+        "target": "url",
+        "page": null
+      },
+      {
+        "source": "B17",
+        "label": "Road photograph",
+        "target": "url",
+        "page": null
+      }
+    ]
+  },
+  {
+    "place": "bridge",
+    "pair": "crossings",
+    "title": "The road that vanished",
+    "cue": "Look for a row of houses above the railway. In 1965 find Lismore Close just beyond them. What replaced the row?",
+    "originals": [
+      {
+        "source": "M23",
+        "label": "1959 · The copse",
+        "target": "url",
+        "page": null
+      },
+      {
+        "source": "M24",
+        "label": "1965 · Two roads",
+        "target": "url",
+        "page": null
+      },
+      {
+        "source": "M25",
+        "label": "1974 · A wide road",
+        "target": "url",
+        "page": null
+      }
+    ]
+  },
+  {
+    "place": "george",
+    "pair": "tables",
+    "title": "An inn beside a bridge",
+    "cue": "Find the high roof and the river. How close did the water come to the tables in July?",
+    "originals": [
+      {
+        "source": "B16",
+        "label": "Old postcard",
+        "target": "url",
+        "page": null
+      },
+      {
+        "source": "P04",
+        "label": "2016 · The George",
+        "target": "url",
+        "page": null
+      },
+      {
+        "source": "P03",
+        "label": "2007 · Tables",
+        "target": "url",
+        "page": null
+      }
+    ]
+  },
+  {
+    "place": "companions",
+    "pair": "telephone",
+    "title": "Six windows over a sign",
+    "cue": "Count the upstairs windows. Can a map tell us that number? On the map, start at the junction by the post office.",
+    "originals": [
+      {
+        "source": "B25",
+        "label": "The Good Companions",
+        "target": "url",
+        "page": null
+      },
+      {
+        "source": "M09",
+        "label": "1959 · Map",
+        "target": "url",
+        "page": null
+      }
+    ]
+  },
+  {
+    "place": "fields",
+    "pair": "meadow",
+    "title": "A walk past the water",
+    "cue": "Use the left side of the park map. Trace The Bader Way with a finger. The farm photo shows a different part of the park.",
+    "originals": [
+      {
+        "source": "T19",
+        "label": "Park map",
+        "target": "url",
+        "page": null
+      },
+      {
+        "source": "T23",
+        "label": "Early 1970s · Wider park",
+        "target": "url",
+        "page": null
+      },
+      {
+        "source": "T21",
+        "label": "Bird records",
+        "target": "url",
+        "page": null
+      }
+    ]
+  },
+  {
+    "place": "triangle",
+    "pair": "ramps",
+    "title": "Looking down on a bend",
+    "cue": "Find the river and railway. Look for a new strip of road. The cameras point in different directions.",
+    "originals": [
+      {
+        "source": "H04",
+        "label": "1950 · Aerial preview",
+        "target": "url",
+        "page": null
+      },
+      {
+        "source": "T15",
+        "label": "Business park",
+        "target": "url",
+        "page": null
+      },
+      {
+        "source": "T17",
+        "label": "Later aerial",
+        "target": "url",
+        "page": null
+      }
+    ]
+  },
+  {
+    "place": "precinct",
+    "pair": "shops",
+    "title": "Before the shops",
+    "cue": "Look at the roof over the door. The church once stood on the west side of the road. Which picture has the most cars?",
+    "originals": [
+      {
+        "source": "C33",
+        "label": "1948 · Church opening",
+        "target": "url",
+        "page": null
+      },
+      {
+        "source": "M20",
+        "label": "1966 · The street",
+        "target": "url",
+        "page": null
+      },
+      {
+        "source": "C06",
+        "label": "Old shop photograph",
+        "target": "url",
+        "page": null
+      }
+    ]
+  },
+  {
+    "place": "crockhamwell",
+    "pair": "walk",
+    "title": "A road becomes a place to walk",
+    "cue": "How could a stall fit where a car used to park? The big enclosure map is best opened before the lesson.",
+    "originals": [
+      {
+        "source": "C06",
+        "label": "Parked cars",
+        "target": "url",
+        "page": null
+      },
+      {
+        "source": "P11",
+        "label": "2022 · Market",
+        "target": "url",
+        "page": null
+      },
+      {
+        "source": "E01",
+        "label": "1820 · Full map",
+        "target": "url",
+        "page": null
+      }
+    ]
+  },
+  {
+    "place": "library",
+    "pair": "library-site",
+    "title": "The mystery colour",
+    "cue": "Look at the bottom left of the drawing. Guess the colour of the window frames. Then show the photograph.",
+    "originals": [
+      {
+        "source": "C12",
+        "label": "2019 · Drawing",
+        "target": "url",
+        "page": null
+      },
+      {
+        "source": "C17",
+        "label": "Photo published in 2026",
+        "target": "other_url",
+        "page": null
+      }
+    ]
+  },
+  {
+    "place": "oakwood",
+    "pair": "oak",
+    "title": "Who put a roof over the seats?",
+    "cue": "Find the pointed roofs and a sign. Now look in the middle of page 2 for the new seating cover.",
+    "originals": [
+      {
+        "source": "P14",
+        "label": "2025 · Oakwood",
+        "target": "url",
+        "page": null
+      },
+      {
+        "source": "C28",
+        "label": "2026 · Newsletter",
+        "target": "url",
+        "page": 2
+      }
+    ]
+  }
+]

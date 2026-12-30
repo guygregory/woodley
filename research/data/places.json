@@ -1,0 +1,323 @@
+{
+  "crs": "EPSG:27700",
+  "unit": "metre",
+  "bbox": [
+    475720,
+    171140,
+    477860,
+    173720
+  ],
+  "purpose": "Present-day orientation only. Labels and rounded marker positions are approximate. Whole-metre notation conveys no survey accuracy.",
+  "attribution": "Includes © OpenStreetMap contributors, ODbL 1.0. Wokingham planning register and Historic England references identified per row.",
+  "osm_licence": "https://www.openstreetmap.org/copyright",
+  "origin_for_future_local_grid": [
+    476800,
+    172400
+  ],
+  "places": [
+    {
+      "id": "road",
+      "number": 1,
+      "name": "Rivermead Road",
+      "chapter": "rivermead-road.md",
+      "easting": 476777,
+      "northing": 172069,
+      "grid100m": "SU 767 720",
+      "role": "On the residential street near the open space. Compare the southern junction as a separate view.",
+      "sources": [
+        "M22",
+        "M08",
+        "M11",
+        "M12",
+        "R07"
+      ],
+      "osm": [
+        "w31671357",
+        "w119666466"
+      ]
+    },
+    {
+      "id": "school",
+      "number": 2,
+      "name": "Rivermead Primary School",
+      "chapter": "rivermead-school.md",
+      "easting": 476776,
+      "northing": 172776,
+      "grid100m": "SU 767 727",
+      "role": "Wokingham planning reference point for the school. Main school and former northern site require separate extents.",
+      "sources": [
+        "S14",
+        "M10",
+        "M13",
+        "M22"
+      ],
+      "osm": [
+        "w109354920"
+      ]
+    },
+    {
+      "id": "bridge",
+      "number": 3,
+      "name": "Loddon Bridge",
+      "chapter": "places.md#loddon-bridge",
+      "easting": 476551,
+      "northing": 171526,
+      "grid100m": "SU 765 715",
+      "role": "Old road crossing, between the two footways. The railway and A3290 are separate.",
+      "sources": [
+        "M22",
+        "M08",
+        "B07"
+      ],
+      "osm": [
+        "w443663101",
+        "w443663102"
+      ]
+    },
+    {
+      "id": "george",
+      "number": 4,
+      "name": "The George",
+      "chapter": "places.md#the-george",
+      "easting": 476543,
+      "northing": 171580,
+      "grid100m": "SU 765 715",
+      "role": "List entry grid reference. The mapped building extends south of this point.",
+      "sources": [
+        "B01",
+        "M22",
+        "M05"
+      ],
+      "osm": [
+        "w80119763"
+      ]
+    },
+    {
+      "id": "companions",
+      "number": 5,
+      "name": "The Good Companions",
+      "chapter": "places.md#the-good-companions",
+      "easting": 476576,
+      "northing": 172470,
+      "grid100m": "SU 765 724",
+      "role": "Inn at the junction of Loddon Bridge Road and Crockhamwell Road.",
+      "sources": [
+        "M22",
+        "M09",
+        "B23"
+      ],
+      "osm": [
+        "n14420755"
+      ]
+    },
+    {
+      "id": "fields",
+      "number": 6,
+      "name": "Triangle Fields",
+      "chapter": "valley.md#triangle-fields",
+      "easting": 477263,
+      "northing": 172180,
+      "grid100m": "SU 772 721",
+      "role": "Illustrative centre east of The Bader Way in the western part of Dinton Pastures. Includes land on both sides. No formal boundary assumed.",
+      "sources": [
+        "T19",
+        "M22",
+        "T21"
+      ],
+      "osm": [
+        "w443667694",
+        "w82658088",
+        "w82658109"
+      ]
+    },
+    {
+      "id": "triangle",
+      "number": 7,
+      "name": "Winnersh Triangle roundabout",
+      "chapter": "valley.md#winnersh-triangle-roundabout",
+      "easting": 476950,
+      "northing": 171874,
+      "grid100m": "SU 769 718",
+      "role": "Northern Bader Way circle on the A3290 approach. Four junctions in the wider view.",
+      "sources": [
+        "M22",
+        "T09"
+      ],
+      "osm": [
+        "w153237956",
+        "w1051117635"
+      ]
+    },
+    {
+      "id": "precinct",
+      "number": 8,
+      "name": "Woodley shopping precinct",
+      "chapter": "centre.md#woodley-shopping-precinct",
+      "easting": 476135,
+      "northing": 173184,
+      "grid100m": "SU 761 731",
+      "role": "Northern pedestrian stretch of Crockhamwell Road.",
+      "sources": [
+        "M22",
+        "M20",
+        "M21"
+      ],
+      "osm": [
+        "w31680111",
+        "w79797051"
+      ]
+    },
+    {
+      "id": "crockhamwell",
+      "number": 9,
+      "name": "Crockhamwell Road",
+      "chapter": "centre.md#crockhamwell-road",
+      "easting": 476111,
+      "northing": 172853,
+      "grid100m": "SU 761 728",
+      "role": "A bend in the through road south of the shops. No claim to locate the well itself.",
+      "sources": [
+        "M22",
+        "M01",
+        "L02"
+      ],
+      "osm": [
+        "w8125848",
+        "w3032709"
+      ]
+    },
+    {
+      "id": "library",
+      "number": 10,
+      "name": "Woodley Library",
+      "chapter": "centre.md#woodley-library",
+      "easting": 476259,
+      "northing": 173217,
+      "grid100m": "SU 762 732",
+      "role": "Reference point from the 2019 library application, south of Headley Road.",
+      "sources": [
+        "C11",
+        "C12",
+        "M22"
+      ],
+      "osm": [
+        "w79872134"
+      ]
+    },
+    {
+      "id": "oakwood",
+      "number": 11,
+      "name": "The Oakwood Centre",
+      "chapter": "centre.md#the-oakwood-centre-and-woodford-park",
+      "easting": 476226,
+      "northing": 173355,
+      "grid100m": "SU 762 733",
+      "role": "Planning reference point on the park frontage. Coronation Hall is further east.",
+      "sources": [
+        "C23",
+        "C20",
+        "M22"
+      ],
+      "osm": [
+        "w48055824",
+        "w84622692"
+      ]
+    }
+  ],
+  "nearby": [
+    {
+      "place": "road",
+      "name": "Colemans Moor Road junction",
+      "easting": 476809,
+      "northing": 171960,
+      "sources": [
+        "M11",
+        "M22"
+      ]
+    },
+    {
+      "place": "triangle",
+      "name": "Wharfedale Road west",
+      "easting": 476863,
+      "northing": 171636,
+      "sources": [
+        "T09",
+        "M22"
+      ]
+    },
+    {
+      "place": "triangle",
+      "name": "Wharfedale Road east",
+      "easting": 477174,
+      "northing": 171571,
+      "sources": [
+        "T09",
+        "M22"
+      ]
+    },
+    {
+      "place": "triangle",
+      "name": "Reading Road / Loddon Bridge junction",
+      "easting": 476763,
+      "northing": 171381,
+      "sources": [
+        "T09",
+        "M22"
+      ]
+    },
+    {
+      "place": "triangle",
+      "name": "Winnersh Triangle station",
+      "easting": 477125,
+      "northing": 171445,
+      "sources": [
+        "T13",
+        "M22"
+      ]
+    },
+    {
+      "place": "fields",
+      "name": "The Moors",
+      "easting": 477052,
+      "northing": 172191,
+      "sources": [
+        "T19",
+        "T21",
+        "M22"
+      ]
+    },
+    {
+      "place": "fields",
+      "name": "Redwood Lake",
+      "easting": 477538,
+      "northing": 172549,
+      "sources": [
+        "T19",
+        "T21",
+        "M22"
+      ]
+    },
+    {
+      "place": "oakwood",
+      "name": "Coronation Hall",
+      "easting": 476346,
+      "northing": 173386,
+      "sources": [
+        "P13",
+        "C19",
+        "M22"
+      ]
+    },
+    {
+      "place": "precinct",
+      "name": "The Chequers",
+      "easting": 476150,
+      "northing": 173285,
+      "sources": [
+        "M19",
+        "M22",
+        "L04"
+      ]
+    }
+  ]
+}

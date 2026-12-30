@@ -1,0 +1,344 @@
+"""Build the projector / duplex edition. Needs ReportLab, Pillow and CairoSVG.
+
+On Debian install fonts-open-sans and fonts-dejavu-core or set the two font
+directories below. All evidence and text comes from the local research pack.
+"""
+
+from io import BytesIO
+from pathlib import Path
+import os
+
+import cairosvg
+from reportlab.pdfgen import canvas
+from reportlab.lib.colors import HexColor
+from reportlab.lib.utils import ImageReader
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+
+from pack import ROOT, data
+
+SANS = Path(os.getenv('OPEN_SANS', '/usr/share/fonts/truetype/open-sans'))
+SERIF = Path(os.getenv('DEJAVU', '/usr/share/fonts/truetype/dejavu'))
+for name, f in [('Reg', SANS/'OpenSans-Regular.ttf'), ('Bold', SANS/'OpenSans-Bold.ttf'),
+                ('Black', SANS/'OpenSans-ExtraBold.ttf'), ('Serif', SERIF/'DejaVuSerif-Bold.ttf')]:
+    pdfmetrics.registerFont(TTFont(name, str(f)))
+
+assets = {a['id']: a for kind in ['maps', 'photos'] for a in data(kind)}
+sources = {s['id']: s for s in data('sources')}
+places = {p['id']: p for p in data('places')['places']}
+cards = data('evidence')
+ids = {c['id']: c['number'] for c in cards}
+trails = data('trails')
+repo = 'https://github.com/guygregory/woodley/blob/main/research/'
+nls = 'https://maps.nls.uk/'
+ccby = 'https://creativecommons.org/licenses/by/4.0/'
+W, H = 960, 600
+ink, pine, teal = '#103a3a', '#006553', '#145978'
+red, yellow = '#ad4024', '#ffbf4d'
+paper, white, fog, muted = '#fbf8ef', '#ffffff', '#e6f0e9', '#465e5a'
+total = 4 + 2 * len(cards)
+pdf = canvas.Canvas(str(ROOT/'classroom'/'woodley.pdf'), pagesize=(W, H), pageCompression=1, invariant=1)
+pdf.setTitle('Woodley through time | Picture detectives')
+pdf.setAuthor('Woodley history map')
+pdf.setSubject('KS1 local history • 24 picture pairs, teacher notes and links to records')
+pdf.setCreator('Woodley history map | research/tools/make_pdf.py')
+width = pdfmetrics.stringWidth
+
+
+def box(x, y, w, h, fill, radius=0):
+    pdf.setFillColor(HexColor(fill))
+    pdf.roundRect(x, H-y-h, w, h, radius, stroke=0, fill=1)
+
+
+def text(x, y, s, size=14, font='Reg', color=ink, align='left', maxwidth=None):
+    ln = width(s, font, size)
+    if maxwidth is not None and ln > maxwidth + .1:
+        raise ValueError((s, ln, maxwidth))
+    if align == 'right':
+        x -= ln
+    elif align == 'center':
+        x -= ln/2
+    if x < 0 or x+ln > W+.1 or y >= H:
+        raise ValueError((x, y, s))
+    pdf.setFillColor(HexColor(color))
+    pdf.setFont(font, size)
+    pdf.drawString(x, H-y, s)
+    return ln
+
+
+def wrap(s, w, font, size):
+    lines = []
+    for paragraph in s.split('\n'):
+        run = ''
+        for word in paragraph.split():
+            nxt = (run+' '+word).strip()
+            if run and width(nxt, font, size)>w:
+                lines.append(run)
+                run = word
+            else:
+                run = nxt
+        lines.append(run)
+    return lines
+
+
+def body(x, top, w, s, size=15, leading=20, font='Reg', color=ink, limit=5):
+    lines = wrap(s, w, font, size)
+    if len(lines)>limit:
+        raise ValueError((s, len(lines), limit))
+    for i, ln in enumerate(lines):
+        text(x, top+size+i*leading, ln, size, font, color, maxwidth=w)
+    return top + leading*len(lines)
+
+
+def link(x, y, w, h, to, label=''):
+    bounds = (x, H-y-h, x+w, H-y)
+    if to.startswith('https://'):
+        pdf.linkURL(to, bounds, relative=0, thickness=0)
+    else:
+        pdf.linkRect(label or to, to, bounds, relative=0, thickness=0)
+
+
+def badge(x,y,n,fill=pine,color=white,r=15):
+    pdf.setFillColor(HexColor(fill))
+    pdf.circle(x,H-y,r,stroke=0,fill=1)
+    text(x,y+.34*r,str(n),.88*r,'Black',color,'center')
+
+
+def image(pic,x,y,w,h):
+    im=pic if isinstance(pic, ImageReader) else ImageReader(str(ROOT/pic))
+    iw,ih=im.getSize()
+    scale=min(w/iw,h/ih)
+    a,b=iw*scale,ih*scale
+    pdf.drawImage(im, x+(w-a)/2,H-y-b-(h-b)/2,a,b,mask='auto')
+
+
+def start(dest,heading,level=0,bg=paper):
+    box(0,0,W,H,bg)
+    pdf.bookmarkPage(dest)
+    pdf.addOutlineEntry(heading, dest, level=level, closed=False)
+
+
+def finish():
+    pdf.showPage()
+
+
+def tab(x,y,w,s,to,fill=ink,color=white,h=32):
+    box(x,y,w,h,fill,8)
+    text(x+w/2,y+h/2+4,s,12,'Bold',color,'center',w-8)
+    link(x,y,w,h,to,s)
+
+
+def nav(cur,stage=None):
+    bg=ink
+    box(0,550,W,50,bg)
+    text(22,581,'WOODLEY   /   PICTURE DETECTIVES',11,'Black',white)
+    if stage:
+        tab(296,559,115,'Places','map',pine)
+        tab(420,559,115,'Trails','trails',pine)
+        tab(544,559,115,'Index','index',pine)
+        tab(668,559,170,stage[0],stage[1],yellow,ink)
+    text(936,581,f'{cur}  /  {total}',12,'Bold',white,'right')
+
+
+def header(left,right,col=ink):
+    box(0,0,W,46,col)
+    text(24,30,left,15,'Bold',white,maxwidth=590)
+    text(935,30,right,13,'Bold',white,'right',300)
+
+
+def credit(panel,x,y,w):
+    src=sources[panel['source']]
+    code=panel['source']
+    if panel['kind']=='text':
+        msg=code+' · '+src['by']+' · '+panel['style']
+        rights=''
+    else:
+        item=assets[panel['asset']]
+        owner='Ordnance Survey · NLS · crop' if panel['kind']=='map' else item['credit']
+        msg=code+' · '+owner
+        rights=item['license']
+    labelw=width(rights,'Bold',9)
+    wt=text(x,y,msg,9,'Reg',muted,maxwidth=w-labelw-10)
+    link(x,y-12,wt+1,16,src['url'])
+    if rights:
+        text(x+w,y,rights,9,'Bold',pine,'right')
+        link(x+w-labelw-1,y-12,labelw+2,16,item['license_url'])
+
+
+def display(p,x,y,w,h,large):
+    if p['kind']!='text':
+        box(x,y,w,h,'#f2eddf' if p['kind']=='map' else '#1c3939',7)
+        image(assets[p['asset']]['file'],x,y,w,h)
+    else:
+        box(x,y,w,h,'#f6ead0',7)
+        for ly in range(int(y+15),int(y+h-8),31 if large else 16):
+            box(x+7,ly,w-14,.4,'#d6cbb4')
+        s=26 if large else 12
+        lines=wrap(p['text'],w-32,'Serif',s)
+        step=s*1.36
+        mid=y+h/2
+        if large:
+            text(x+w/2,mid-len(lines)*step/2-16,p['style'].upper(),11,'Bold',pine,'center',w-20)
+        for j,ln in enumerate(lines):
+            text(x+w/2,mid+(j-.5*(len(lines)-1))*step+s*.37,ln,s,'Serif',ink,'center',w-20)
+    if large:
+        link(x,y,w,h,sources[p['source']]['url'])
+
+
+def cover():
+    start('cover','Woodley through time',bg=ink)
+    box(35,34,238,34,yellow,8)
+    text(154,56,'KEY STAGE 1    /    AGES 5–7',13,'Black',ink,'center')
+    text(37,145,'Woodley',55,'Serif',white)
+    text(37,208,'through time',50,'Serif',white)
+    text(40,253,'Picture detectives',25,'Bold',yellow)
+    body(40,290,418,'What can a farm name, two courtyards and a flooded garden tell us about a town?',20,29,'Reg',white)
+    text(40,430,'24 pairs   /   11 places   /   7 short trails',16,'Bold','#c2ead8')
+    tab(40,462,157,'Start at the map','map',yellow,ink,40)
+    tab(208,462,110,'Pick a trail','trails',pine,white,40)
+    tab(329,462,110,'Index','index',pine,white,40)
+    text(40,558,'BERKSHIRE     /     TEACHER-LED LOCAL HISTORY     /     DEC 2026',10,'Bold',white)
+    for i,(item,label) in enumerate([('road-clue-1965','A new road  ·  1965'),('tables-2007','A garden in July  ·  2007')]):
+        m=assets[item]
+        y=28+i*268
+        box(494,y,430,254,white,14)
+        image(m['file'],505,y+10,408,193)
+        text(510,y+221,label,13,'Bold',ink)
+        credit({'kind':m['kind'],'source':m['source'],'asset':item},510,y+240,396)
+        link(503,y+5,411,206,m['original'])
+    text(709,582,'Map reproduced with the permission of the National Library of Scotland',9,'Reg',white,'center')
+    link(500,566,420,24,nls)
+    finish()
+
+
+def map_page():
+    start('map','Choose a place')
+    header('Choose a place','01   /   LOCATOR')
+    raw=cairosvg.svg2png(url=str(ROOT/'assets'/'locator.svg'),output_width=1498,output_height=1806)
+    image(ImageReader(BytesIO(raw)),24,62,391,472)
+    text(448,85,'Where shall we start?',26,'Serif')
+    text(448,113,'Select a place to open its first picture pair.',14)
+    for i,p in enumerate(places.values()):
+        y=129+i*36.7
+        ns=[c['number'] for c in cards if c['place']==p['id']]
+        fill=[ink,ink,teal,teal,pine,pine,teal,red,red,red,red][i]
+        box(443,y,491,32,white,9)
+        badge(463,y+16,i+1,fill,r=13)
+        text(488,y+21,p['name'],13.5,'Bold')
+        nstr=f'{ns[0]:02}' if len(ns)==1 else f'{ns[0]:02}–{ns[-1]:02}'
+        text(915,y+21,nstr,13,'Bold',pine,'right')
+        link(443,y,491,32,'q'+str(ns[0]),p['name'])
+    text(220,545,'© OpenStreetMap contributors · ODbL 1.0 · approximate positions',9,'Reg',muted,'center')
+    link(27,530,390,19,'https://www.openstreetmap.org/copyright')
+    nav(2,('How to teach','trails'))
+    finish()
+
+
+def trails_page():
+    start('trails','Short trails and teaching guide')
+    header('Seven short trails','02   /   FOR THE TEACHER')
+    text(30,84,'Look first. Then turn the page.',26,'Serif')
+    body(30,98,900,'Read the question aloud. Give everyone ten quiet seconds to look, then compare clues in pairs. Turn over for a possible answer and the original sources. Select any pair number below to go straight there.',14,20)
+    for i,t in enumerate(trails):
+        y=151+47*i
+        box(28,y,904,42,white,7)
+        text(43,y+18,t['name'],13,'Bold',ink,maxwidth=245)
+        text(43,y+34,t['time'],10,'Bold',pine)
+        body(275,y+4,469,t['finish'],11,15,'Reg',muted,2)
+        for j,k in enumerate(t['cards']):
+            x=770+j*40
+            tab(x,y+6,35,f'{ids[k]:02}','q'+str(ids[k]),pine,white,30)
+    body(30,493,900,'Picture dates can differ from print dates. Ask what the evidence leaves out. A blank space can still have a story. Print the question pages alone for pupils or show a pair and its notes on screen. Web links need a connection.',13,18,'Reg',ink,2)
+    nav(3,('Find a picture','index'))
+    finish()
+
+
+def index_page():
+    start('index','All picture pairs')
+    header('Choose a picture pair','03   /   INDEX')
+    text(28,79,'Select a title to show the pictures. Use the gold button to turn over.',16,'Bold')
+    for i,c in enumerate(cards):
+        x=26+(i//12)*461
+        y=96+(i%12)*34.6
+        n=c['number']
+        box(x,y,446,31,white,6)
+        text(x+10,y+20,f'{n:02}',12,'Black',pine)
+        text(x+40,y+20,c['name'],13,'Bold',maxwidth=285)
+        text(x+434,y+20,f'pp. {2*n+3}–{2*n+4}',11,'Bold',muted,'right')
+        link(x,y,446,31,'q'+str(n),c['name'])
+    text(27,534,'Teacher notes include live links. Select the full research register for the complete references and rights notes.',12,'Reg',ink)
+    text(928,534,'Research register',12,'Bold',pine,'right')
+    link(784,514,150,30,repo+'sources.md')
+    nav(4,('First pair','q1'))
+    finish()
+
+
+def question(c):
+    n=c['number']
+    start('q'+str(n),f'{n:02} · '+c['name'])
+    place=places[c['place']]
+    header(str(place['number'])+'   /   '+place['name'],f'PICTURE PAIR    {n:02}   /   {len(cards)}')
+    text(W/2,98,c['question'],31,'Black',ink,'center',905)
+    for i,p in enumerate(c['panels']):
+        x=22+i*465
+        box(x,120,451,336,white,12)
+        badge(x+26,144,'AB'[i],pine if not i else red,r=16)
+        text(x+54,151,p['label'],18,'Bold')
+        display(p,x+8,169,435,278,True)
+        credit(p,x+4,473,443)
+    text(W/2,510,c['help'],17,'Bold',ink,'center',918)
+    if any(p['kind']=='map' for p in c['panels']):
+        text(W/2,537,'Ordnance Survey extracts. Reproduced with the permission of the National Library of Scotland. Select a picture to open the original.',10,'Reg',muted,'center')
+        link(W/2-202,523,297,20,nls)
+    else:
+        text(W/2,537,'Select a picture or a word card to open its source. The next page has the teacher notes.',10,'Reg',muted,'center')
+    nav(2*n+3,('Reveal and sources','a'+str(n)))
+    finish()
+
+
+def answer(c):
+    n=c['number']
+    start('a'+str(n),f'Notes · {c["name"]}',1)
+    header(places[c['place']]['name'],f'TEACHER    /    PAIR {n:02}',pine)
+    box(24,63,911,155,fog,14)
+    text(44,87,'READ ALOUD',11,'Black',pine)
+    body(44,96,555,c['reveal'],18,24,'Bold',ink,3)
+    body(44,169,550,c['follow_up'],14,19,'Bold',pine,2)
+    for i,p in enumerate(c['panels']):
+        display(p,614+154*i,81,143,107,False)
+    text(764,205,'Return to A and B',11,'Bold',pine,'center')
+    link(604,69,326,146,'q'+str(n))
+    body(30,234,898,c['teacher_note'],14,20,'Reg',ink,3)
+    text(31,306,'OPEN THE RECORDS ONLINE',11,'Black',pine)
+    text(930,306,'Check each page before projecting. Some records are catalogue descriptions.',11,'Reg',muted,'right')
+    for i,l in enumerate(c['originals']):
+        s=sources[l['source']]
+        url=s[l['target']]+('#page='+str(l['page']) if l['page'] else '')
+        y=316+60*i
+        box(26,y,908,55,white,8)
+        text(40,y+19,l['source']+'   /   '+l['label'],13,'Bold',pine,maxwidth=451)
+        text(919,y+19,s['kind']+'  ·  '+s['date'],10,'Reg',muted,'right',414)
+        body(40,y+23,879,l['cue'],11.5,14,'Reg',ink,2)
+        link(26,y,908,55,url)
+    text(30,514,'Full references',11,'Bold',pine)
+    x=134
+    for code in c['sources']:
+        wt=text(x,514,code,11,'Bold',teal)
+        link(x-3,499,wt+7,20,repo+'sources.md#'+code.lower())
+        x+=wt+15
+    text(930,515,'Place history',11,'Bold',pine,'right')
+    link(825,499,110,22,repo+places[c['place']]['chapter'])
+    text(30,537,'Credits on the paired picture page. Retellings use simpler words. Linked documents and pictures retain their own rights.',10,'Reg',muted)
+    nav(2*n+4,('Next picture','q'+str(n+1)) if n<len(cards) else ('Finish at the map','map'))
+    finish()
+
+
+if __name__=='__main__':
+    cover()
+    map_page()
+    trails_page()
+    index_page()
+    for card in cards:
+        question(card)
+        answer(card)
+    pdf.save()

@@ -1,0 +1,293 @@
+{
+  "crs": "EPSG:27700",
+  "note": "Proposed comparison frames, north up and orthographic, in metres. No camera survey. Keep centre and scale when switching years. Width at 16:10, enlarge field of view where necessary. Event links are selected examples, not the whole history. See places.json for provenance of base points.",
+  "views": [
+    {
+      "id": "bend",
+      "place": "road",
+      "name": "The farm and the turn",
+      "target_en_m": [
+        476809,
+        171960
+      ],
+      "width_m": 285,
+      "pair": "name",
+      "events": [
+        "farm",
+        "older-road-permission",
+        "semi",
+        "named-junction",
+        "auction"
+      ],
+      "focus": "Follow Colemans Moor Road diagonally past the new junction. Include the farm near the upper edge."
+    },
+    {
+      "id": "yard",
+      "place": "road",
+      "name": "A street in pieces",
+      "target_en_m": [
+        476767,
+        172135
+      ],
+      "width_m": 480,
+      "pair": "gap",
+      "events": [
+        "pit",
+        "yard",
+        "terrace-outline",
+        "terrace",
+        "row",
+        "moor"
+      ],
+      "focus": "Include Norton Road at the top, the oval, the yard and houses on the east. Put the edge of the south sheet in view."
+    },
+    {
+      "id": "school-block",
+      "place": "school",
+      "name": "Inside the outline",
+      "target_en_m": [
+        476776,
+        172776
+      ],
+      "width_m": 225,
+      "pair": "courts",
+      "events": [
+        "before-school",
+        "school-map",
+        "visit",
+        "first-day",
+        "school-plan",
+        "new-neighbours",
+        "wing",
+        "rivermead",
+        "roof"
+      ],
+      "focus": "Look down at the two courts, with the tennis courts to the east. Keep the framing while the school changes use."
+    },
+    {
+      "id": "chapel",
+      "place": "school",
+      "name": "Across the road",
+      "target_en_m": [
+        476678,
+        172884
+      ],
+      "width_m": 575,
+      "pair": "appears",
+      "events": [
+        "sherman",
+        "before-school",
+        "orchard",
+        "school-map",
+        "first-day",
+        "spire",
+        "chapel-photo"
+      ],
+      "focus": "Keep the western farm, the bend and chapel, and the school site across the road in view."
+    },
+    {
+      "id": "crossing",
+      "place": "bridge",
+      "name": "A train, a road and a river",
+      "target_en_m": [
+        476555,
+        171600
+      ],
+      "width_m": 530,
+      "pair": "crossings",
+      "events": [
+        "train",
+        "river-play",
+        "garden-sale",
+        "new-road",
+        "roads",
+        "flood"
+      ],
+      "focus": "Keep the high roads and railway separate. Start near the inn and travel upstream to the former tea gardens."
+    },
+    {
+      "id": "inn",
+      "place": "george",
+      "name": "Tables by the river",
+      "target_en_m": [
+        476543,
+        171580
+      ],
+      "width_m": 210,
+      "pair": "tables",
+      "events": [
+        "inn",
+        "market",
+        "sale",
+        "listed",
+        "flood",
+        "george-view"
+      ],
+      "focus": "Look across the inn plot towards the river. Compare ordinary water and the 2007 event."
+    },
+    {
+      "id": "corner",
+      "place": "companions",
+      "name": "A familiar corner",
+      "target_en_m": [
+        476576,
+        172470
+      ],
+      "width_m": 290,
+      "pair": "telephone",
+      "events": [
+        "corner",
+        "yard",
+        "slide",
+        "corner-photo"
+      ],
+      "focus": "Include the post office and telephone box to the south in the 1959 view."
+    },
+    {
+      "id": "moor",
+      "place": "fields",
+      "name": "One valley, different waters",
+      "target_en_m": [
+        477298,
+        172335
+      ],
+      "width_m": 1090,
+      "pair": "pit-or-pond",
+      "events": [
+        "oblique",
+        "birds",
+        "moor",
+        "park",
+        "redwood",
+        "flood",
+        "grazing"
+      ],
+      "focus": "See land on both sides of The Bader Way. Find the river, The Moors and Redwood Lake without fixing a Triangle Fields boundary."
+    },
+    {
+      "id": "junctions",
+      "place": "triangle",
+      "name": "Over and under",
+      "target_en_m": [
+        476960,
+        171640
+      ],
+      "width_m": 1150,
+      "pair": "ramps",
+      "events": [
+        "new-road",
+        "new-road-survives",
+        "east-link",
+        "reading-link",
+        "roads",
+        "station",
+        "flood",
+        "junctions"
+      ],
+      "focus": "Overview of the four junctions. The selectable northern circle is the main pin. Use the wide view for comparing grades."
+    },
+    {
+      "id": "bader",
+      "place": "triangle",
+      "name": "The north roundabout",
+      "target_en_m": [
+        476950,
+        171874
+      ],
+      "width_m": 350,
+      "pair": "arrows",
+      "events": [
+        "roads",
+        "flood",
+        "junctions"
+      ],
+      "focus": "Look from above the northern approach, then choose a photograph under the road. Keep the earlier southern circle distinct."
+    },
+    {
+      "id": "parades",
+      "place": "precinct",
+      "name": "One shopping street",
+      "target_en_m": [
+        476135,
+        173184
+      ],
+      "width_m": 360,
+      "pair": "shops",
+      "events": [
+        "lodge",
+        "church",
+        "precinct-first",
+        "east-row",
+        "demolition",
+        "clock",
+        "posts",
+        "arcade",
+        "stalls",
+        "clock-photo"
+      ],
+      "focus": "Look along Crockhamwell Road, from the Chequers to the southern end of the shopping rows."
+    },
+    {
+      "id": "well",
+      "place": "crockhamwell",
+      "name": "Follow the bend",
+      "target_en_m": [
+        476111,
+        172853
+      ],
+      "width_m": 600,
+      "pair": "well",
+      "events": [
+        "enclosure",
+        "cart-route",
+        "six-inch",
+        "wells",
+        "reconstruct",
+        "posts"
+      ],
+      "focus": "Follow a historic lane through a changed neighbourhood. Use a broad area for the well."
+    },
+    {
+      "id": "books",
+      "place": "library",
+      "name": "Where the books went",
+      "target_en_m": [
+        476259,
+        173217
+      ],
+      "width_m": 285,
+      "pair": "library-site",
+      "events": [
+        "branch",
+        "posts",
+        "library-decision",
+        "library-glass",
+        "tiles",
+        "hub"
+      ],
+      "focus": "Place the frontage south of Headley Road in context. Treat earlier lending locations separately."
+    },
+    {
+      "id": "park",
+      "place": "oakwood",
+      "name": "Two halls in a park",
+      "target_en_m": [
+        476277,
+        173363
+      ],
+      "width_m": 395,
+      "pair": "oak",
+      "events": [
+        "memorial",
+        "hall",
+        "posts",
+        "community-building",
+        "oakwood",
+        "theatre",
+        "cover",
+        "shelter-open"
+      ],
+      "focus": "Frame both the western centre and the older eastern hall. Zoom in on the change above the outdoor tables."
+    }
+  ]
+}

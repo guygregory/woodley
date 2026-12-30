@@ -1,0 +1,1476 @@
+[
+  {
+    "id": "name",
+    "number": 1,
+    "place": "road",
+    "name": "A name moves",
+    "years": [
+      1959,
+      1965
+    ],
+    "panels": [
+      {
+        "kind": "map",
+        "asset": "farm-clue-1959",
+        "source": "M08",
+        "label": "1959",
+        "alt": "Close view of Rivermead Farm above open ground leading to a diagonal road."
+      },
+      {
+        "kind": "map",
+        "asset": "road-clue-1965",
+        "source": "M11",
+        "label": "1965",
+        "alt": "Close view of the name Rivermead Road curving into Colemans Moor Road. Houses face the new street."
+      }
+    ],
+    "question": "Can you find Rivermead twice?",
+    "help": "Trace the long road that slopes up to the right. Look for a new turn.",
+    "reveal": "The first map says Rivermead Farm. The next says Rivermead Road. A new street has taken the name.",
+    "follow_up": "What shape can you still see near the top left?",
+    "teacher_note": "Read the labels aloud. A similar building outline survives near the top left. We need another record to know if the same walls survived. These dates are map surveys.",
+    "originals": [
+      {
+        "source": "M08",
+        "label": "Farm on the full sheet",
+        "cue": "Top edge, immediately right of grid line 767.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "M11",
+        "label": "Street on the full sheet",
+        "cue": "Keep Colemans Moor Road in view and find the new junction.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "R02",
+        "label": "Auction catalogue entry",
+        "cue": "Read lot 5. The auctioneer used the road name in March 1966.",
+        "page": null,
+        "target": "url"
+      }
+    ],
+    "sources": [
+      "M08",
+      "M11",
+      "R02",
+      "R01"
+    ]
+  },
+  {
+    "id": "pit",
+    "number": 2,
+    "place": "road",
+    "name": "A field changes shape",
+    "years": [
+      1898,
+      1932
+    ],
+    "panels": [
+      {
+        "kind": "map",
+        "asset": "land-1898",
+        "source": "M02",
+        "label": "1898",
+        "alt": "Fields between two curving roads, with 393 in the middle and a small cluster on the west."
+      },
+      {
+        "kind": "map",
+        "asset": "gravel-1932",
+        "source": "M05",
+        "label": "1932",
+        "alt": "Gravel pit with scalloped edges, tank, windpump and long roadside house plots."
+      }
+    ],
+    "question": "Which map has a big jagged edge?",
+    "help": "Put a finger on the little group of buildings on the left. Look above it.",
+    "reveal": "The wiggly marks show a pit. People dug out gravel here. Gravel is lots of little stones.",
+    "follow_up": "What could people make with gravel?",
+    "teacher_note": "Enclosure 393 helps locate the later workings. Read Gravel Pit aloud. The maps cover different amounts of land and cannot tell us how deep the pit was.",
+    "originals": [
+      {
+        "source": "M02",
+        "label": "Field 393",
+        "cue": "Start between the two curving roads below Wheeler’s Green.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "M05",
+        "label": "Gravel, tank and windpump",
+        "cue": "Find Gravel Pit, then the tiny word Tank below it.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "H01",
+        "label": "1944 aerial photograph",
+        "cue": "Look along the strip of development by the main road. Use the map to help orient the preview.",
+        "page": null,
+        "target": "url"
+      }
+    ],
+    "sources": [
+      "M02",
+      "M05",
+      "H01"
+    ]
+  },
+  {
+    "id": "gap",
+    "number": 3,
+    "place": "road",
+    "name": "The missing row",
+    "years": [
+      1959,
+      1967
+    ],
+    "panels": [
+      {
+        "kind": "map",
+        "asset": "yard-1959",
+        "source": "M09",
+        "label": "1959",
+        "alt": "Norton Road above a builder’s yard. Uneven enclosed ground between two rows of long gardens."
+      },
+      {
+        "kind": "map",
+        "asset": "street-1967",
+        "source": "M12",
+        "label": "1967",
+        "alt": "Norton Road, the builder’s yard and a new street with houses on the right. The large plot on the left is open."
+      }
+    ],
+    "question": "Which side has more homes?",
+    "help": "Find the little oval near the top of both maps. Look below it in B.",
+    "reveal": "The map shows homes on the right of the new road. There is still a big gap on the left.",
+    "follow_up": "What might a blank space on a map hide?",
+    "teacher_note": "Keep north up. The 1967 survey shows a gap, not its surface. Plans for more homes were already on file. A planned house and a finished one leave different clues.",
+    "originals": [
+      {
+        "source": "M12",
+        "label": "1967 survey",
+        "cue": "Find the yard and follow the new road down to the sheet edge.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "M14",
+        "label": "A wider view",
+        "cue": "See the road in relation to Norton Road and the open land to the east.",
+        "page": null,
+        "target": "url"
+      }
+    ],
+    "sources": [
+      "M09",
+      "M12",
+      "M14",
+      "R23",
+      "R24"
+    ]
+  },
+  {
+    "id": "trees",
+    "number": 4,
+    "place": "road",
+    "name": "Two tiny trees",
+    "years": [
+      1967
+    ],
+    "panels": [
+      {
+        "kind": "map",
+        "asset": "trees-1967",
+        "source": "M12",
+        "label": "1967 · close view",
+        "alt": "A pair of small tree symbols by the bend in Rivermead Road. Rows of little rectangles face each other at the far end."
+      },
+      {
+        "kind": "map",
+        "asset": "road-overview-1967-68",
+        "source": "M14",
+        "label": "1967–68 · wider view",
+        "alt": "The northern reach of Rivermead Road between earlier gardens. A large gap remains west of the bend."
+      }
+    ],
+    "question": "Can you spot two tiny trees?",
+    "help": "Look inside the bend. Draw the shape of a tree in the air.",
+    "reveal": "The little frilly circles stand for trees. The map maker had to fit a whole tree into one tiny mark.",
+    "follow_up": "Can the map tell us the colour of the leaves?",
+    "teacher_note": "The second map is at a smaller scale. Look for the bend again. The marks do not prove that those trees survive in today’s Rivermead Open Space.",
+    "originals": [
+      {
+        "source": "M12",
+        "label": "Look along the bend",
+        "cue": "On the full sheet, zoom into the bend above the bottom edge.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "R07",
+        "label": "What is there today?",
+        "cue": "Find the separate Rivermead Open Space entry. Treat the trees as an open question.",
+        "page": null,
+        "target": "url"
+      }
+    ],
+    "sources": [
+      "M12",
+      "M14",
+      "R07"
+    ]
+  },
+  {
+    "id": "appears",
+    "number": 5,
+    "place": "school",
+    "name": "Across the lane",
+    "years": [
+      1932,
+      1938,
+      1939
+    ],
+    "panels": [
+      {
+        "kind": "map",
+        "asset": "school-1932",
+        "source": "M27",
+        "label": "1932",
+        "alt": "Lane’s Farm, the chapel and the field across the road, before the black School symbol was added."
+      },
+      {
+        "kind": "map",
+        "asset": "school-1938-additions",
+        "source": "M07",
+        "label": "1938 additions",
+        "alt": "Black block labelled School across from Lane’s Farm and a little to the south, above Wheeler’s Green."
+      }
+    ],
+    "question": "Where did the school appear?",
+    "help": "Find the road running up and down. Start at the farm on the left.",
+    "reveal": "Look across the road. A dark shape and the word School have appeared where the earlier map showed a field.",
+    "follow_up": "What else would tell us when lessons began?",
+    "teacher_note": "Both maps use six inches to a mile. Match the farm and chapel. The second has 1938 additions and was published around 1944. The log dates the opening.",
+    "originals": [
+      {
+        "source": "M27",
+        "label": "Before the school",
+        "cue": "Find Lane’s Farm. Look across the road and just below the chapel.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "M07",
+        "label": "The black school shape",
+        "cue": "Read the top margin for the date of the additions.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "L07",
+        "label": "A road in the 1930s",
+        "cue": "Photograph. Count the pointed roofs. Its precise spot on Loddon Bridge Road is uncertain.",
+        "page": null,
+        "target": "url"
+      }
+    ],
+    "sources": [
+      "M27",
+      "M07",
+      "L07",
+      "S01",
+      "A04",
+      "L09",
+      "P15",
+      "C02",
+      "M06"
+    ]
+  },
+  {
+    "id": "first-day",
+    "number": 6,
+    "place": "school",
+    "name": "Two days in June",
+    "years": [
+      1939
+    ],
+    "panels": [
+      {
+        "kind": "text",
+        "source": "S01",
+        "label": "5 June 1939",
+        "style": "Log book · short extract",
+        "text": "“inspected the premises”",
+        "alt": "Log book · short extract · “inspected the premises”"
+      },
+      {
+        "kind": "text",
+        "source": "S01",
+        "label": "6 June 1939",
+        "style": "Log book · short extract",
+        "text": "“Today this school was actually opened”",
+        "alt": "Log book · short extract · “Today this school was actually opened”"
+      }
+    ],
+    "question": "Which day was the first school day?",
+    "help": "Listen to both clues. The first means that families looked around.",
+    "reveal": "Families came to look on the fifth. On the sixth, the school opened. Everyone met in the hall.",
+    "follow_up": "Which room would you show a new child first?",
+    "teacher_note": "These are typed extracts from the handwritten log, page 1. Open the page and find the numbers in the left margin. This was a school for older children on today’s Rivermead site.",
+    "originals": [
+      {
+        "source": "S01",
+        "label": "See the handwriting",
+        "cue": "Show the original page. Find 5 and 6 down its left edge, then follow the lines with a finger.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "L01",
+        "label": "Read the local account",
+        "cue": "Scroll to the school photograph and log page. The photograph dates from 2019.",
+        "page": null,
+        "target": "url"
+      }
+    ],
+    "sources": [
+      "S01",
+      "L01",
+      "A04"
+    ]
+  },
+  {
+    "id": "courts",
+    "number": 7,
+    "place": "school",
+    "name": "A school with two holes?",
+    "years": [
+      1959,
+      1967,
+      2026
+    ],
+    "panels": [
+      {
+        "kind": "map",
+        "asset": "courts-1959",
+        "source": "M10",
+        "label": "1959",
+        "alt": "School building like a long bar enclosing two white spaces. A tennis court lies to the right."
+      },
+      {
+        "kind": "map",
+        "asset": "courts-1967",
+        "source": "M13",
+        "label": "1967",
+        "alt": "Two open spaces inside the outline, parts of new blocks at the left edge and a small new building near the tennis court."
+      }
+    ],
+    "question": "How many gaps are inside the school?",
+    "help": "Trace round the big grey shape. Count only the spaces it wraps around.",
+    "reveal": "There are two! They are courtyards, places open to the sky. Both maps show them.",
+    "follow_up": "What new little box can you see near the tennis courts?",
+    "teacher_note": "The later existing roof drawing helps us read the older maps. The separate rectangle at right is outside the school outline. A proposed change to a courtyard is a different record.",
+    "originals": [
+      {
+        "source": "M10",
+        "label": "Wider school grounds",
+        "cue": "Find the field below the main block.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "S02",
+        "label": "2019 school photograph",
+        "cue": "Point to the long row of windows. Ask what we could only see from above.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "S12",
+        "label": "Teacher check · roof plan",
+        "cue": "January 2026 existing outline, two courts. Use the public map for pupils, keep the technical sheet for preparation.",
+        "page": null,
+        "target": "url"
+      }
+    ],
+    "sources": [
+      "M10",
+      "M13",
+      "S02",
+      "S12",
+      "S14"
+    ]
+  },
+  {
+    "id": "older",
+    "number": 8,
+    "place": "school",
+    "name": "Who learned here?",
+    "years": [
+      1967,
+      1970,
+      1973,
+      2003
+    ],
+    "panels": [
+      {
+        "kind": "map",
+        "asset": "school-1967",
+        "source": "M13",
+        "label": "1967",
+        "alt": "Two white spaces still show in the school. Long rectangular buildings stand at the left. Houses line two edges of the playing fields."
+      },
+      {
+        "kind": "text",
+        "source": "S03",
+        "label": "2003",
+        "style": "School inspection · retold",
+        "text": "Younger children used the old school. Some classes shared big spaces.",
+        "alt": "School inspection · retold · Younger children used the old school. Some classes shared big spaces."
+      }
+    ],
+    "question": "Did the school have to move?",
+    "help": "Listen for the word “Secondary” in the old map label. It means a school for older children.",
+    "reveal": "The older children moved to another school. The building stayed. It was changed for younger children.",
+    "follow_up": "What would you change to help a smaller child?",
+    "teacher_note": "Use “early 1970s” for the change. A 1970 notice, a 1973 phase of work and a 2003 inspection answer different questions. A precise primary opening date is still unknown.",
+    "originals": [
+      {
+        "source": "S03",
+        "label": "Inspection · page 3",
+        "cue": "Read the paragraph about an open plan conversion.",
+        "page": 3,
+        "target": "url"
+      },
+      {
+        "source": "A12",
+        "label": "1970 notice · catalogue",
+        "cue": "The places proposed for infants and juniors are not a count of pupils.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "S02",
+        "label": "An outside view in 2019",
+        "cue": "Use this to bring the old building back to the present.",
+        "page": null,
+        "target": "url"
+      }
+    ],
+    "sources": [
+      "M13",
+      "S03",
+      "A12",
+      "S02",
+      "A03",
+      "A15",
+      "S37",
+      "L13"
+    ]
+  },
+  {
+    "id": "crossings",
+    "number": 9,
+    "place": "bridge",
+    "name": "Count the crossings",
+    "years": [
+      1959,
+      1974
+    ],
+    "panels": [
+      {
+        "kind": "map",
+        "asset": "crossings-1959",
+        "source": "M08",
+        "label": "1959",
+        "alt": "A road crosses the river by The George, with the railway above it on the sheet. New Road enters the sheet above the railway."
+      },
+      {
+        "kind": "map",
+        "asset": "crossings-1974",
+        "source": "M15",
+        "label": "1974",
+        "alt": "Three bands cross the river. The road by The George, the railway embankment and a wide divided road."
+      }
+    ],
+    "question": "How many ways cross the river?",
+    "help": "Start at the bottom by the inn. Follow the river towards the top.",
+    "reveal": "First there was a road and a railway here. The later map shows a new, wider road across the river.",
+    "follow_up": "Which crossing would a train use?",
+    "teacher_note": "Look for little strokes along the railway bank and the wide double road above it. The new viaduct is distinct from the old road bridge. Count routes, not individual lanes.",
+    "originals": [
+      {
+        "source": "B15",
+        "label": "A train, a horse and two boats",
+        "cue": "An artist’s view captioned 1840s. Find the steam train above the river.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "B16",
+        "label": "An older view of the bridge",
+        "cue": "Trace the hump beside the inn. The exact year is unknown.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "B17",
+        "label": "Looking along the road",
+        "cue": "Compare the railings and road width. The photograph is undated.",
+        "page": null,
+        "target": "url"
+      }
+    ],
+    "sources": [
+      "M08",
+      "M15",
+      "B15",
+      "B16",
+      "B17",
+      "L05",
+      "B07",
+      "B08",
+      "M23",
+      "M24",
+      "M25"
+    ]
+  },
+  {
+    "id": "tea",
+    "number": 10,
+    "place": "bridge",
+    "name": "A day by the river",
+    "years": [
+      1932,
+      1939,
+      1942
+    ],
+    "panels": [
+      {
+        "kind": "map",
+        "asset": "tennis-1932-river",
+        "source": "M05",
+        "label": "1932",
+        "alt": "A railway crosses above the inn and boat house. The river winds down the page beside the tennis court and tea gardens."
+      },
+      {
+        "kind": "text",
+        "source": "B13",
+        "label": "1939",
+        "style": "Sale list · retold",
+        "text": "Two tennis courts\nA dance hall\nDiving boards",
+        "alt": "Sale list · retold · Two tennis courts\nA dance hall\nDiving boards"
+      }
+    ],
+    "question": "What would you pack for a day here?",
+    "help": "Look below the bridge for a long thin box. Listen to the list.",
+    "reveal": "The tea gardens had room for games, dancing and swimming. A sale list tells us what was there.",
+    "follow_up": "What else might we find in a place for swimmers?",
+    "teacher_note": "The 1942 sale description lists thirty changing cubicles. A map symbol alone would never tell us that. Use this as a historical visit. Stay away from present-day water.",
+    "originals": [
+      {
+        "source": "B13",
+        "label": "1939 sale · catalogue",
+        "cue": "Find the words about the grounds. Read the items one at a time.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "B14",
+        "label": "The 1942 surprise",
+        "cue": "Look for the number of bathing cubicles near the end.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "M05",
+        "label": "Which bank?",
+        "cue": "Find the boat house across the river from the gardens.",
+        "page": null,
+        "target": "url"
+      }
+    ],
+    "sources": [
+      "M05",
+      "B13",
+      "B14"
+    ]
+  },
+  {
+    "id": "tables",
+    "number": 11,
+    "place": "george",
+    "name": "Where did the garden go?",
+    "years": [
+      2007,
+      2016
+    ],
+    "panels": [
+      {
+        "kind": "photo",
+        "asset": "tables-2007",
+        "source": "P03",
+        "label": "22 July 2007",
+        "alt": "Water surrounds the legs of wooden tables, a lamp and a willow tree in the garden at The George."
+      },
+      {
+        "kind": "photo",
+        "asset": "george-2016",
+        "source": "P04",
+        "label": "17 October 2016",
+        "alt": "Two-storey brick building with steep tiled roof and tall chimneys. Three upstairs windows face the road."
+      }
+    ],
+    "question": "Why are the tables standing in water?",
+    "help": "Look at the bench legs and the tree trunk. Where should the grass be?",
+    "reveal": "The River Loddon flooded the garden. The photo caught the water all round the tables.",
+    "follow_up": "How could we find out whether the water went away?",
+    "teacher_note": "These are the garden and the street side of the same inn, in different years. A dry street view cannot measure a past flood. The old map places the inn close to the water.",
+    "originals": [
+      {
+        "source": "P03",
+        "label": "The flooded garden",
+        "cue": "22 July 2007. Look for the lamppost in the water.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "M05",
+        "label": "The inn on a map",
+        "cue": "Find George, Boat House and the river bend.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "B01",
+        "label": "A listed building",
+        "cue": "Compare the tiled roof and three upper windows. The listing date is much later than the building.",
+        "page": null,
+        "target": "url"
+      }
+    ],
+    "sources": [
+      "P03",
+      "P04",
+      "M05",
+      "B01"
+    ]
+  },
+  {
+    "id": "telephone",
+    "number": 12,
+    "place": "companions",
+    "name": "A call from the corner",
+    "years": [
+      1956,
+      1959,
+      2014
+    ],
+    "panels": [
+      {
+        "kind": "map",
+        "asset": "post-1959",
+        "source": "M09",
+        "label": "1959",
+        "alt": "The Good Companions in the angle of a corner, with P O and T C B just below on the left of the main road."
+      },
+      {
+        "kind": "photo",
+        "asset": "road-corner-2014",
+        "source": "P08",
+        "label": "10 November 2014",
+        "alt": "At the junction of Loddon Bridge and Crockhamwell roads a white circle is painted on the road."
+      }
+    ],
+    "question": "Can you spot the letters T C B?",
+    "help": "Look below the big building on the map. Find a tiny square by the road.",
+    "reveal": "TCB means telephone call box. People could stop here to make a call. PO means post office.",
+    "follow_up": "How else could someone send a message?",
+    "teacher_note": "Read the corner as a group of services. The 2014 view looks across the junction. It cannot tell us when the box went or what colour it was. The building completion card gives July 1956.",
+    "originals": [
+      {
+        "source": "M09",
+        "label": "See the whole corner",
+        "cue": "The post office and telephone letters are below The Good Companions.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "B25",
+        "label": "The building at the corner",
+        "cue": "Count the upper windows. This view is much later than 1956.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "B23",
+        "label": "Teacher check · planning card",
+        "cue": "PDF page 19, below the first table. Do not project the application file.",
+        "page": 19,
+        "target": "url"
+      }
+    ],
+    "sources": [
+      "M09",
+      "P08",
+      "B25",
+      "B23"
+    ]
+  },
+  {
+    "id": "meadow",
+    "number": 13,
+    "place": "fields",
+    "name": "A lake for a day?",
+    "years": [
+      2007,
+      2015
+    ],
+    "panels": [
+      {
+        "kind": "photo",
+        "asset": "floodplain-2007",
+        "source": "P06",
+        "label": "22 July 2007",
+        "alt": "Water among tufts of grass, with birds in front of a dark line of trees. View from Bader Way."
+      },
+      {
+        "kind": "photo",
+        "asset": "path-2015",
+        "source": "P07",
+        "label": "20 March 2015",
+        "alt": "A worn path curves through grass beside a wire fence and trees. A pylon stands in the distance."
+      }
+    ],
+    "question": "What is poking out of the water?",
+    "help": "Start at the front of A. Look for something that grows in B too.",
+    "reveal": "Grass sticks up through the flood. The other picture shows a path through a nearby field.",
+    "follow_up": "Does one wet day make a lake?",
+    "teacher_note": "The pictures were taken from different places and in different seasons. The road passes the fields, a river and former pits. Triangle Fields is our local name for this area.",
+    "originals": [
+      {
+        "source": "T19",
+        "label": "Park picture map",
+        "cue": "At the left, find The Bader Way, grazing signs and Mortimers’ Meadow.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "H05",
+        "label": "A flight in 1950",
+        "cue": "Look at the hedges on the river flats. This is a wider view.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "T21",
+        "label": "What did birdwatchers see?",
+        "cue": "Under The Moor, compare breeding grebes in June 1959 with the report in November.",
+        "page": null,
+        "target": "url"
+      }
+    ],
+    "sources": [
+      "P06",
+      "P07",
+      "T19",
+      "H05",
+      "T21"
+    ]
+  },
+  {
+    "id": "pit-or-pond",
+    "number": 14,
+    "place": "fields",
+    "name": "A watery puzzle",
+    "years": [
+      1959,
+      1967,
+      1968,
+      1979
+    ],
+    "panels": [
+      {
+        "kind": "map",
+        "asset": "moor-1967-68",
+        "source": "M14",
+        "label": "1967–68",
+        "alt": "Houses end at the edge of wet land marked The Moor. The river bends on the right."
+      },
+      {
+        "kind": "text",
+        "source": "T21",
+        "label": "1959",
+        "style": "Bird records · retold",
+        "text": "June · two water birds bred here\nBy November · the pit was drained",
+        "alt": "Bird records · retold · June · two water birds bred here\nBy November · the pit was drained"
+      }
+    ],
+    "question": "Can a pond change in one year?",
+    "help": "Listen for two months. Show with your hands how the water might change.",
+    "reveal": "Grebes are water birds. A pair bred here in June. Later that year, the water was drained away.",
+    "follow_up": "What would you put in a picture of June?",
+    "teacher_note": "The note retells a later compilation. It reports breeding, without locating a nest. The wider map is later. Dinton Pastures opened to the public in 1979. Every water has its own history.",
+    "originals": [
+      {
+        "source": "T21",
+        "label": "Bird records for The Moor",
+        "cue": "Find the record for June 1959, then read down to November.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "T23",
+        "label": "Before the country park",
+        "cue": "Find the red farm roofs. This is a wider view of Dinton. The text and caption differ by a year.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "T19",
+        "label": "Follow The Bader Way",
+        "cue": "Locate The Moors and Redwood Lake separately.",
+        "page": null,
+        "target": "url"
+      }
+    ],
+    "sources": [
+      "M14",
+      "T21",
+      "T23",
+      "T19",
+      "T20"
+    ]
+  },
+  {
+    "id": "ramps",
+    "number": 15,
+    "place": "triangle",
+    "name": "A loop over the railway",
+    "years": [
+      1959,
+      1974
+    ],
+    "panels": [
+      {
+        "kind": "map",
+        "asset": "railway-1959",
+        "source": "M08",
+        "label": "1959",
+        "alt": "The railway crosses a curving river then fields, with the backs of homes at the upper left."
+      },
+      {
+        "kind": "map",
+        "asset": "ramps-1974",
+        "source": "M15",
+        "label": "1974",
+        "alt": "A wide A329(M) road and curving ramps now cross above and alongside the earlier railway."
+      }
+    ],
+    "question": "Where has a giant loop appeared?",
+    "help": "Follow the straight strip with tiny strokes on its sides. That is the railway.",
+    "reveal": "The railway is still there. A new road curves over the valley. The loop helps traffic join another road.",
+    "follow_up": "Can two roads cross without meeting?",
+    "teacher_note": "This is the area of the later linked junctions. The loop is a slip road. Avoid calling it the present Bader Way circle. Use the four-junction plan for orientation.",
+    "originals": [
+      {
+        "source": "H04",
+        "label": "1950 aerial",
+        "cue": "Look for the long railway across the fields.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "T15",
+        "label": "Business park aerial",
+        "cue": "Follow the curve past the pale roofs. The date is uncertain.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "T09",
+        "label": "Teacher check · junctions",
+        "cue": "Sections 3.2 and 3.3 identify the separate roundabouts and levels.",
+        "page": null,
+        "target": "url"
+      }
+    ],
+    "sources": [
+      "M08",
+      "M15",
+      "H04",
+      "T15",
+      "T09",
+      "T06",
+      "T07"
+    ]
+  },
+  {
+    "id": "arrows",
+    "number": 16,
+    "place": "triangle",
+    "name": "Who painted the arrows?",
+    "years": [
+      2007
+    ],
+    "panels": [
+      {
+        "kind": "photo",
+        "asset": "flyover-2007",
+        "source": "P05",
+        "label": "21 July 2007",
+        "alt": "Lines of sunlight on the flyover supports meet their reflections in floodwater, making arrows."
+      },
+      {
+        "kind": "photo",
+        "asset": "piers-2007",
+        "source": "P19",
+        "label": "21 July 2007",
+        "alt": "Curving flyover with supports reflected in deep water over the car park."
+      }
+    ],
+    "question": "Who painted those bright arrows?",
+    "help": "Follow one bright stripe down to the water. Now look below it.",
+    "reveal": "Light makes one half. Its reflection in the flood makes the other. A road runs above the pillars.",
+    "follow_up": "Can you make the shape with two fingers?",
+    "teacher_note": "Both photos are from 21 July 2007. The flooded ground was a car park beneath the flyover. Find a white sign or lamp to test the reflection idea.",
+    "originals": [
+      {
+        "source": "P05",
+        "label": "Beneath the flyover",
+        "cue": "Follow the bright curve in the roof and its reflection.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "P19",
+        "label": "Outside the flyover",
+        "cue": "Find the car park sign and its reflection.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "T11",
+        "label": "Why did the car park move?",
+        "cue": "The BBC reports the change to the station area in 2015.",
+        "page": null,
+        "target": "url"
+      }
+    ],
+    "sources": [
+      "P05",
+      "P19",
+      "T11",
+      "T09"
+    ]
+  },
+  {
+    "id": "circle",
+    "number": 17,
+    "place": "triangle",
+    "name": "Which way round?",
+    "years": [
+      1959,
+      1974,
+      2021
+    ],
+    "panels": [
+      {
+        "kind": "map",
+        "asset": "reading-road-1959",
+        "source": "M16",
+        "label": "1959",
+        "alt": "Reading Road angles across the sheet between long fenced plots, houses, little outbuildings and ponds."
+      },
+      {
+        "kind": "map",
+        "asset": "roundabout-1974",
+        "source": "M17",
+        "label": "1974",
+        "alt": "The line of Reading Road bends round a large circle. A new divided road heads off the top of the sheet."
+      }
+    ],
+    "question": "Which map has a big circle?",
+    "help": "Find the sloping road in A. Look for the same road in B.",
+    "reveal": "A roundabout appeared on Reading Road. There are several big junctions close together here.",
+    "follow_up": "How could we tell one circle from another?",
+    "teacher_note": "Show the southern Reading Road junction in the wider Winnersh Triangle view. The northern stop by The Bader Way is a different roundabout. Do not date it from this map.",
+    "originals": [
+      {
+        "source": "M17",
+        "label": "The southern circle",
+        "cue": "Zoom out to see Reading Road on both sides of the junction.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "T17",
+        "label": "View from the air",
+        "cue": "Find the station and follow the roads. The annotated aerial is tilted.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "T09",
+        "label": "Teacher check · four junctions",
+        "cue": "Read the junction descriptions in section 3.3.",
+        "page": null,
+        "target": "url"
+      }
+    ],
+    "sources": [
+      "M16",
+      "M17",
+      "T17",
+      "T09"
+    ]
+  },
+  {
+    "id": "shops",
+    "number": 18,
+    "place": "precinct",
+    "name": "A street grows shops",
+    "years": [
+      1959,
+      1966,
+      1967,
+      1974
+    ],
+    "panels": [
+      {
+        "kind": "map",
+        "asset": "chequers-1959",
+        "source": "M19",
+        "label": "1959",
+        "alt": "Scattered buildings, The Chequers on the right side of the road and St John Bosco school opposite."
+      },
+      {
+        "kind": "map",
+        "asset": "shops-1974",
+        "source": "M21",
+        "label": "1974",
+        "alt": "Shops and banks line both sides. Posts, car parks, a printing works and a post office are marked."
+      }
+    ],
+    "question": "Where did all the little boxes come from?",
+    "help": "Find the crossroads. Look down each side of the street.",
+    "reveal": "Shops grew in rows. A church and a school once stood on the left. The church moved to a new place.",
+    "follow_up": "What would a map from the middle of the story show?",
+    "teacher_note": "Open the 1966 sheet next. New units stand on the right while the church and hall are still on the left. Local church history gives April 1967 for demolition.",
+    "originals": [
+      {
+        "source": "M20",
+        "label": "The missing middle map",
+        "cue": "In the top half find The Chequers. Look opposite for St John Bosco.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "C33",
+        "label": "Opening day in 1948",
+        "cue": "Find the tiny tiled roof above the door. A different church stands in Western Avenue today.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "C06",
+        "label": "Older street photograph",
+        "cue": "Look for parked cars. It is undated.",
+        "page": null,
+        "target": "url"
+      }
+    ],
+    "sources": [
+      "M19",
+      "M21",
+      "M20",
+      "C33",
+      "C06",
+      "C01",
+      "C02",
+      "C34"
+    ]
+  },
+  {
+    "id": "clock",
+    "number": 19,
+    "place": "precinct",
+    "name": "Above the stalls",
+    "years": [
+      1971,
+      2022,
+      2025
+    ],
+    "panels": [
+      {
+        "kind": "photo",
+        "asset": "stalls-2022",
+        "source": "P11",
+        "label": "7 May 2022",
+        "alt": "Three striped market roofs, boxes of fruit and vegetables and the clock above them."
+      },
+      {
+        "kind": "photo",
+        "asset": "clock-2025",
+        "source": "P12",
+        "label": "5 May 2025",
+        "alt": "Shops facing each other, a tall clock, red postbox and a light-coloured canopy."
+      }
+    ],
+    "question": "What can you see above the stripes?",
+    "help": "Look high up. Find the same tall object in the other picture.",
+    "reveal": "It is the town clock. Market stalls hide the bottom of its pole. A clock was given to the shops in 1971.",
+    "follow_up": "Would the clock still be useful on a day with no market?",
+    "teacher_note": "The clock helps us compare two views. We cannot tell from these photos if all its parts are the ones given in 1971. A street can look different on market day.",
+    "originals": [
+      {
+        "source": "C01",
+        "label": "The story of the clock",
+        "cue": "Search for Taylor Woodrow. Also find the account of a bank in a caravan.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "P11",
+        "label": "Saturday market photograph",
+        "cue": "Look between the striped roofs for the pole.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "P12",
+        "label": "Another view",
+        "cue": "Find the red postbox and the top of the clock.",
+        "page": null,
+        "target": "url"
+      }
+    ],
+    "sources": [
+      "P11",
+      "P12",
+      "C01"
+    ]
+  },
+  {
+    "id": "well",
+    "number": 20,
+    "place": "crockhamwell",
+    "name": "At the bend",
+    "years": [
+      1820,
+      1871,
+      1872,
+      1932
+    ],
+    "panels": [
+      {
+        "kind": "map",
+        "asset": "well-1871-72",
+        "source": "M01",
+        "label": "1871–72",
+        "alt": "The Chequers at the top of a curving lane with trees on the west side. Crockham Well appears near the bottom."
+      },
+      {
+        "kind": "map",
+        "asset": "tennis-1932",
+        "source": "M06",
+        "label": "1932",
+        "alt": "Memorial Recreation Ground with tennis courts above The Chequers. Houses appear along one side of the road to Crockham Well."
+      }
+    ],
+    "question": "Can you follow the bend in both maps?",
+    "help": "Start near The Chequers. Run a finger down the lane beside the trees.",
+    "reveal": "The lane bends by a place called Crockham Well. The old name sounds like the name of the road today.",
+    "follow_up": "What would you lower into a well to reach water?",
+    "teacher_note": "Read the label near the bottom of each map. The 1820 route is described as a way for carts, cattle and walkers in a later local account. We do not know the exact position of the well.",
+    "originals": [
+      {
+        "source": "E01",
+        "label": "1820 enclosure map",
+        "cue": "Large scan. Find the compass and the scale of chains before looking for the road.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "L02",
+        "label": "How the road got its name",
+        "cue": "Look under Crockhamwell Road for the drift road and well.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "M01",
+        "label": "The lane on a wider sheet",
+        "cue": "Find The Larches and The Chequers, then trace the lane to Wheeler’s Green.",
+        "page": null,
+        "target": "url"
+      }
+    ],
+    "sources": [
+      "M01",
+      "M06",
+      "E01",
+      "L02"
+    ]
+  },
+  {
+    "id": "walk",
+    "number": 21,
+    "place": "crockhamwell",
+    "name": "A road for feet",
+    "years": [
+      1965,
+      1974,
+      2007
+    ],
+    "panels": [
+      {
+        "kind": "map",
+        "asset": "posts-1974",
+        "source": "M21",
+        "label": "1974",
+        "alt": "Posts across the road ends, numbered shop plots, the printing works and open or service spaces behind."
+      },
+      {
+        "kind": "photo",
+        "asset": "arcade-2007",
+        "source": "P09",
+        "label": "6 October 2007",
+        "alt": "The covered walk with repeated brick pillars, alternating bands of sunlight and shadow and projecting shop signs."
+      }
+    ],
+    "question": "Where could you walk and stay dry?",
+    "help": "Look for the repeating pillars in B. Imagine where rain would fall.",
+    "reveal": "A roof covers the pavement by the shops. This part of the street used to have cars right outside the shops.",
+    "follow_up": "What would you look for in an old street photo?",
+    "teacher_note": "Show the old press photograph. The 1974 map labels posts by the shops. It does not tell us the exact day when people stopped driving through. Lytham Road became a way round.",
+    "originals": [
+      {
+        "source": "C06",
+        "label": "Show the old cars",
+        "cue": "Look at the line of cars in front of the big windows. The paper’s photo is undated.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "P10",
+        "label": "A way round",
+        "cue": "Follow the bend in Lytham Road in 2007.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "C01",
+        "label": "Where did the cars go?",
+        "cue": "Find the account of a suggestion made in 1965. A recommendation is not an opening date.",
+        "page": null,
+        "target": "url"
+      }
+    ],
+    "sources": [
+      "M21",
+      "P09",
+      "C06",
+      "P10",
+      "C01",
+      "L06"
+    ]
+  },
+  {
+    "id": "library-site",
+    "number": 22,
+    "place": "library",
+    "name": "A place for books",
+    "years": [
+      1959,
+      1974,
+      1984,
+      2019
+    ],
+    "panels": [
+      {
+        "kind": "map",
+        "asset": "gardens-1959",
+        "source": "M19",
+        "label": "1959",
+        "alt": "Long garden plots between Headley Road and open land. Trees line an old boundary."
+      },
+      {
+        "kind": "map",
+        "asset": "pool-1974",
+        "source": "M21",
+        "label": "1974",
+        "alt": "A car park south of Headley Road, a swimming pool lower down, houses and a printing works."
+      }
+    ],
+    "question": "Which map has space for lots of cars?",
+    "help": "Point to the long gardens in A. Find the words Car Park in B.",
+    "reveal": "The car park was here before the new library. A plan for the library was agreed in 1984.",
+    "follow_up": "What would you look for in a picture of a library?",
+    "teacher_note": "Below the car park find Swimming Pool. The later library went between them. The planning record dates a decision. A different, earlier branch had plans for a stable conversion in 1959.",
+    "originals": [
+      {
+        "source": "C09",
+        "label": "The two words “New library”",
+        "cue": "Look at 20908 on page 1. Its date is at the top of page 2.",
+        "page": 1,
+        "target": "url"
+      },
+      {
+        "source": "C12",
+        "label": "A drawing of the library",
+        "cue": "Enlarge the outside view at bottom left. Trace the roof above the window grid.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "C17",
+        "label": "Show the red windows",
+        "cue": "Match the red window frames in the photo to the drawing. The date of the photo is unknown.",
+        "page": null,
+        "target": "other_url"
+      }
+    ],
+    "sources": [
+      "M19",
+      "M21",
+      "C09",
+      "C12",
+      "C17",
+      "C08"
+    ]
+  },
+  {
+    "id": "library-words",
+    "number": 23,
+    "place": "library",
+    "name": "What else can you do here?",
+    "years": [
+      1984,
+      2025,
+      2026
+    ],
+    "panels": [
+      {
+        "kind": "text",
+        "source": "C09",
+        "label": "1984",
+        "style": "Council record · two words",
+        "text": "“New library”",
+        "alt": "Council record · two words · “New library”"
+      },
+      {
+        "kind": "text",
+        "source": "C16",
+        "label": "2025",
+        "style": "Local news · retold",
+        "text": "A club meets here to play a game with letter tiles.",
+        "alt": "Local news · retold · A club meets here to play a game with letter tiles."
+      }
+    ],
+    "question": "Can a library be for games too?",
+    "help": "Imagine a bag of letters. What word could you make?",
+    "reveal": "The library has books. People have also met there to play a word game called Scrabble.",
+    "follow_up": "What else would you like to do in a library?",
+    "teacher_note": "Use the photograph first if online. The two words are from a later planning summary about 1984. The 2026 council announcement describes plans for more services. The library would stay.",
+    "originals": [
+      {
+        "source": "C17",
+        "label": "Library photograph",
+        "cue": "Spot shelves through the glass or a reflection of the street.",
+        "page": null,
+        "target": "other_url"
+      },
+      {
+        "source": "C16",
+        "label": "News about the club",
+        "cue": "Read the first paragraph before the lesson.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "C30",
+        "label": "What is planned?",
+        "cue": "Council announcement. Distinguish the proposal from a photograph of a completed project.",
+        "page": null,
+        "target": "url"
+      }
+    ],
+    "sources": [
+      "C09",
+      "C16",
+      "C17",
+      "C30"
+    ]
+  },
+  {
+    "id": "oak",
+    "number": 24,
+    "place": "oakwood",
+    "name": "Two signs and a new roof",
+    "years": [
+      1974,
+      2002,
+      2016,
+      2025,
+      2026
+    ],
+    "panels": [
+      {
+        "kind": "map",
+        "asset": "park-1974",
+        "source": "M21",
+        "label": "1974",
+        "alt": "Woodford Park above the Memorial Recreation Ground, a youth club and hall to the right and a line of trees by Headley Road."
+      },
+      {
+        "kind": "photo",
+        "asset": "oakwood-2025",
+        "source": "P14",
+        "label": "5 May 2025",
+        "alt": "Timber-clad ends with signs for the theatre and Oakwood Centre. Purple flowers stand near the canopy."
+      }
+    ],
+    "question": "How many pointed roofs can you find?",
+    "help": "Look for two signs in B. Find the space where the building would go in A.",
+    "reveal": "The Oakwood Centre came later. People go there for shows and meetings. A new cover was added over the seats outside.",
+    "follow_up": "Can you spot the new cover in the next photo?",
+    "teacher_note": "The older map shows Coronation Hall to the right. Oakwood went on the left. Compare the 2025 photo with page 2 of the March 2026 newsletter. Find the square frame around the seating.",
+    "originals": [
+      {
+        "source": "C28",
+        "label": "Show the new cover",
+        "cue": "Page 2, middle pair of pictures. Look for tables under a dark frame. Read who came first in December.",
+        "page": 2,
+        "target": "url"
+      },
+      {
+        "source": "C24",
+        "label": "Who was Alan Cornish?",
+        "cue": "The theatre was named for him at a ceremony in 2016.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "C20",
+        "label": "Teacher check · 2002 design",
+        "cue": "Page 1 describes an auditorium and a café. Use the photo to test what was built.",
+        "page": 1,
+        "target": "url"
+      }
+    ],
+    "sources": [
+      "M21",
+      "P14",
+      "C28",
+      "C24",
+      "C20",
+      "C22",
+      "C23",
+      "C27"
+    ]
+  }
+]

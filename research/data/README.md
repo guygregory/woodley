@@ -1,0 +1,51 @@
+# How to use the research data
+
+[Research guide](../README.md) · [Teacher’s guide](../classroom/README.md) · [Spatial conventions](../reconstruction.md) · [Attribution](../media.md)
+
+These are UTF-8 JSON files. Identifiers are stable within a file. Use the lower-case `id` values for navigation and upper-case source IDs for citations. An event and a pair can both be called `first-day`. The type of the reference matters. Numbers on the locator identify **places**, numbers in the teacher’s guide identify **pairs**.
+
+## Connect a place, a date and a picture
+
+For the southern end of Rivermead Road, open [viewpoints.json](viewpoints.json) at `bend`. Its `place` is `road`. Select the `named-junction` event in [timeline.json](timeline.json). It links to `name` in [evidence.json](evidence.json). Panel B refers to `road-clue-1965` in [maps.json](maps.json). The source is [M11](../sources.md#m11), the September 1965 revision, printed in 1966. The teacher can open the whole sheet and the related auction record.
+
+For the school, `school-block` includes two separate 1939 events, `visit` and `first-day`. Both lead to the pair `first-day`, which uses very short extracts and links to [the page](../sources.md#s01). A picture of that page is not included in the repository. See [the permissions notes](../media.md#what-can-go-on-github-pages).
+
+| File | What it holds | How to use it |
+|---|---|---|
+| [places.json](places.json) | 11 numbered places and 9 related points in British National Grid metres. | Use `chapter` relative to the research directory. `osm` values beginning w and n denote OpenStreetMap way and node identifiers. `grid100m` gives a square, not a point at its centre. `bbox` runs west, south, east, north. |
+| [viewpoints.json](viewpoints.json) | 14 proposed north-up camera frames. | Each view sets a target easting and northing, suggested width, focus, place, initial pair and selected events. They are viewing suggestions. They impose no surveyed boundary. |
+| [timeline.json](timeline.json) | 177 observations and leads, including earlier notes. | `start_year` and `end_year` are inclusive bounds for finding **evidence**. Show `date`, `basis`, `finding`, `limit` and `sources` together. Match on membership in `places`. `pairs` can be empty. |
+| [sources.json](sources.json) | 252 reference entries, also readable as [the register](../sources.md). | `by`, `title`, `date`, `kind`, `url`, `locator`, optional `other_url` and ISO `accessed`. S35 and S37 refer to different material inside the same PDF. Entries are not a count of independent witnesses. |
+| [maps.json](maps.json) | 56 crops from 26 historic OS sheets. | Match by `id`. `original` is the viewer. `download` is the NLS IIIF request, `region_px` is left, top, width, height on the full scan. `width_px` and `height_px` describe the full image. The downloaded JPEG is reduced. |
+| [photos.json](photos.json) | 19 licensed photographs, 2004–25. | The record distinguishes the original description page from the image download. Keep the photographer, title, date, source, change note and licence with the picture. |
+| [measurements.json](measurements.json) | 6 checks on scale and position from 3 pairs of OS extracts. | Pixel coordinates apply to the supplied image of `size_px`. Each grid step is 100 m. `points` and `lines` give estimates to 5 m. See [method and limitations](../reconstruction.md#check-the-street-too). |
+| [evidence.json](evidence.json) | 24 classroom pairs with a question, hint, answer, follow-up, teacher note, panel descriptions and original records. | `years` includes contextual dates used by the reader’s filter. Panels are map, photo or text. A text panel labels the kind of extract or retelling. `asset` resolves to a map or photo. |
+| [gallery.json](gallery.json) | Selections for the **Originals** menu at all 11 places. | Each group has a `place`, linked `pair`, `title`, teacher `cue` and records. In both gallery and evidence, resolve each original’s `target` field against its source entry, then add the PDF `#page=` fragment when present. |
+| [trails.json](trails.json) | 7 short lessons. | Use the ordered `cards` list of pair IDs, read the `aim` and close with `finish`. A pair can belong to several trails. |
+
+Keep the semantics of [each date](../timeline.md). For example, an object proposed in 1984 should never appear automatically in every frame from that year on. Add a separate date or interval for construction when a source establishes it. Do not interpolate between conflicting records. The classroom data includes selected material suitable for young children. The full timeline includes teacher background.
+
+## Rebuilding the classroom pack
+
+Run from the repository root. The HTML build and offline consistency checks use Python’s standard library. They read committed images and data only. The reader needs no build step for normal use.
+
+```sh
+python3 research/tools/pack.py
+python3 research/tools/check.py
+```
+
+For the PDF, the tested setup uses Python 3.12, ReportLab 4.4.9, Pillow 13.0.0, CairoSVG 2.9.1, system Cairo, Open Sans and DejaVu Serif. Install in a virtual environment if needed. On Debian the system packages include `libcairo2`, `fonts-open-sans` and `fonts-dejavu-core`. Set `OPEN_SANS` and `DEJAVU` to the respective font directories if they are elsewhere.
+
+```sh
+python3 -m pip install reportlab==4.4.9 Pillow==13.0.0 CairoSVG==2.9.1
+python3 research/tools/make_pdf.py
+python3 research/tools/check.py
+```
+
+[pack.py](../tools/pack.py) combines [the reader template](../tools/reader.html.in), selected evidence and [the locator](../assets/locator.svg). The PDF builder uses the same class materials. It lays out four introductory pages and two per pair. Give every new question a manual check on a projector and inspect the printable pages. The classroom guide, research chapters, timeline, register, permissions ledger and JSON are maintained together. Editing an output HTML file alone will lose the edit on rebuild.
+
+The [check script](../tools/check.py) checks local files, hashes, cross-references, date bounds, card and place coverage, measurement arithmetic, internal Markdown links, page count and the current HTML build. It does not verify a historical interpretation, ongoing rights or the availability of external sites. For new evidence, test the original links, read the document, note any access limit, add the source locator, update both human and machine-readable records and rebuild the editions.
+
+## Reuse
+
+The HTML and PDF include the credited pictures and map extracts they need. Other items are **links only**. Each local image has a SHA-256 checksum, relative `file` path, source ID, credit, licence link, change note and alternative description. Use `source` to reach its full reference. Retain the [individual credits](../media.md) and © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) for the locator and related data under ODbL 1.0. Project hosting does not confer a single licence on all sources.

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "walk",
+    "name": "From a farm to a school",
+    "time": "10 min",
+    "aim": "Put two events in order. Ask which happened first, the school opening or the new street getting its name on a map.",
+    "cards": ["name", "appears", "first-day", "courts"],
+    "finish": "The school was already here in 1939. We can see the road name by 1965. Make two date cards and put them in order."
+  },
+  {
+    "id": "street",
+    "name": "Build a street",
+    "time": "10 min",
+    "aim": "Keep one landmark still as the picture changes. Use paper rectangles to stand for buildings.",
+    "cards": ["pit", "name", "gap", "trees"],
+    "finish": "Put down the homes visible in 1967. Leave the gap. Try a dotted paper house for an idea we still need to check."
+  },
+  {
+    "id": "bell",
+    "name": "The first school bell",
+    "time": "10 min",
+    "aim": "Read one sentence from the head’s log. Ask the class which clues a map can give us and which need words.",
+    "cards": ["appears", "first-day", "courts", "older"],
+    "finish": "Draw a courtyard from above. Add a label saying whether the picture or the log told you its shape."
+  },
+  {
+    "id": "water",
+    "name": "Where did the water go?",
+    "time": "8 min",
+    "aim": "Find the effect of one flood in different places. Keep the discussion about what is visible in the pictures.",
+    "cards": ["tables", "meadow", "arrows"],
+    "finish": "Name one clue in each photo. Which objects would still be there when the water went down?"
+  },
+  {
+    "id": "travel",
+    "name": "Over, under, round",
+    "time": "10 min",
+    "aim": "Trace a crossing with one finger and the river with another. Use two strips of paper to make a bridge.",
+    "cards": ["crossings", "ramps", "circle", "arrows"],
+    "finish": "Hold one strip over the other. Can a train and a car pass the same point without touching?"
+  },
+  {
+    "id": "shopping",
+    "name": "A Saturday in town",
+    "time": "10 min",
+    "aim": "Compare a shop-lined road, a covered walk and a market. Prepare the linked photograph of the parked cars.",
+    "cards": ["telephone", "shops", "walk", "clock"],
+    "finish": "Talk to a partner. Name one thing you could do on both Saturdays and one thing that might have changed."
+  },
+  {
+    "id": "drawings",
+    "name": "Did they build it?",
+    "time": "8 min",
+    "aim": "Use the library drawing, window photograph and newsletter on the teacher panels. With no internet, compare the supplied maps and pictures.",
+    "cards": ["library-site", "library-words", "oak"],
+    "finish": "Choose an object in the last photo. Say what we can see now and which later picture we would look for to check a change."
+  }
+]
