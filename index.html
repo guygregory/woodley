@@ -2,13 +2,121 @@
 <html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Woodley through time · Classroom collection</title>
-  <meta name="description" content="Explore Woodley, Berkshire with maps, photographs and stories of Rivermead, Loddon Bridge and the town centre.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fcfaf2">
+  <meta name="description" content="Travel from 1820 to 2026 across Woodley in Berkshire. Find the two Rivermeads, explore a 3D map and check the clues in old maps, photographs and school records.">
+  <title>Woodley through time · A 3D history of Woodley, Berkshire</title>
+  <script>if(location.protocol==='http:'&&location.hostname==='woodley.guygregory.com')location.replace('https://woodley.guygregory.com'+location.pathname+location.search+location.hash)</script>
   <link rel="canonical" href="https://woodley.guygregory.com/">
-  <style>html,body,iframe{width:100%;height:100%;margin:0;border:none;display:block;background:#fcfaf3}</style>
+  <meta property="og:title" content="Woodley through time">
+  <meta property="og:description" content="Explore 200 years of local history and find the clues in the original maps, photographs and written records.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://woodley.guygregory.com/">
+  <meta property="og:image" content="https://woodley.guygregory.com/map/assets/opening.webp">
+  <meta property="og:image:alt" content="A 3D reconstruction of the school and playing field on Loddon Bridge Road in 1967.">
+  <link rel="icon" type="image/svg+xml" href="./map/assets/woodley.svg">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="./map/fonts/dm-sans.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="./map/fonts/fraunces.woff2">
+  <link rel="preload" as="image" href="./map/assets/opening.webp">
+  <link rel="stylesheet" href="./map/style.css">
+  <script type="module" src="./map/woodley.js"></script>
 </head>
 <body>
-  <iframe title="Woodley through time. Historical pictures, trails and original records." src="./research/classroom/woodley.html"></iframe>
+<a class="skip" href="#map">Skip to map</a>
+<a class="skip" href="#year">Skip to timeline</a>
+<header id="masthead">
+  <h1><button id="home" data-do="home" title="Return to the opening view"><img src="./map/assets/woodley.svg" alt="" width="48" height="48"><span>Woodley <em>through time</em></span></button></h1>
+  <div class="region">Berkshire<span>England</span></div>
+  <nav aria-label="Explorer">
+    <button data-do="places" title="Explore the eleven places" aria-label="Places" aria-haspopup="dialog"><i data-icon="pin"></i><span>Places</span><i class="drop" data-icon="down"></i></button>
+    <button data-do="saved" title="Save and recall a view" aria-label="Saved views" aria-haspopup="dialog"><i data-icon="save"></i><span>Saved views</span></button>
+    <button data-do="class" title="Classroom activities and records" aria-label="Classroom" aria-haspopup="dialog"><i data-icon="book"></i><span>Classroom</span></button>
+    <b class="sep"></b>
+    <button class="square" data-do="share" title="Share this view" aria-label="Share this view"><i data-icon="share"></i></button>
+    <button class="square" data-do="help" title="Help and keyboard shortcuts" aria-label="Help and keyboard shortcuts"><i data-icon="help"></i></button>
+    <button class="square" data-do="fullscreen" id="fullscreen" title="Full screen" aria-label="Full screen"><i data-icon="max"></i></button>
+  </nav>
+</header>
+<main id="explorer" aria-label="Woodley history map">
+  <div id="map" role="application" tabindex="0" aria-label="Explore Woodley" aria-describedby="instructions">
+    <p id="instructions" class="sr">Use the arrow keys to move, plus or minus to zoom, Q and E to turn, W and S to tilt. Press Home to return to your place, comma or full stop to step through time and question mark for help. All places are also in the Places list.</p>
+    <div id="field">
+      <img id="poster" alt="Reconstruction of the school on Loddon Bridge Road in 1967" src="./map/assets/opening.webp">
+      <canvas id="world" aria-hidden="true" hidden></canvas>
+      <canvas id="plan" aria-hidden="true" hidden></canvas>
+      <canvas id="earlier" aria-hidden="true" hidden></canvas>
+      <svg id="traces" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+    </div>
+  </div>
+  <div id="pins" role="group" aria-label="Labels on the map"></div>
+  <div id="split" hidden>
+    <div id="comparison" class="paper"></div>
+    <div id="rule" aria-hidden="true"><span><i data-icon="grip"></i></span></div>
+    <input id="wipe" type="range" min="0" max="100" value="50" aria-label="Slide the dividing line between the two years">
+  </div>
+  <aside id="story" class="paper" aria-label="Place story" hidden></aside>
+  <div id="mini" class="paper" hidden></div>
+  <div id="features">
+    <button id="compare" class="paper" data-do="compare" aria-pressed="false" aria-label="Compare years" title="Compare two years at this spot"><i data-icon="compare"></i><span>Compare years</span></button>
+    <button id="layers" class="paper" data-do="layers" title="Map layers and estimates" aria-label="Map layers and estimates"><i data-icon="layers"></i></button>
+  </div>
+  <div id="tools" role="group" aria-label="Map controls">
+    <button id="compass" class="paper" data-do="north" aria-label="Point north" title="Point north">
+      <svg viewBox="0 0 58 58" width="58" height="58" aria-hidden="true">
+        <circle cx="29" cy="29" r="26" fill="none" stroke="#a5b5a5" stroke-width=".8"/>
+        <path d="M3 29H7M29 51V55M51 29H55" stroke="#799183" stroke-width="1.5"/>
+        <g id="needle">
+          <text x="29" y="14" text-anchor="middle" fill="#143d36" font-family="DM Sans,sans-serif" font-size="11" font-weight="800">N</text>
+          <path fill="#c05635" d="M29 16 36 34 29 31 22 34Z"/><path fill="#25493e" d="M29 48 36 34 29 31 22 34Z"/>
+          <path fill="#060e0a" opacity=".16" d="M29 16 36 34 29 48Z"/>
+        </g>
+      </svg>
+    </button>
+    <div class="stack paper">
+      <button data-do="zoom" data-val="in" title="Zoom in" aria-label="Zoom in"><i data-icon="plus"></i></button>
+      <button data-do="zoom" data-val="out" title="Zoom out" aria-label="Zoom out"><i data-icon="minus"></i></button>
+      <button data-do="reset" title="Return to this place" aria-label="Return to this place"><i data-icon="target"></i></button>
+    </div>
+    <div class="stack paper">
+      <button data-do="angle" title="Turn or tilt the map" aria-label="Turn or tilt the map" id="angle"><i data-icon="turn"></i></button>
+      <button data-do="flat" title="Switch to a flat map" aria-label="Switch to a flat map" id="flat">2D</button>
+      <button data-do="overview" title="See all of Woodley" aria-label="See all eleven places" id="overview"><i data-icon="map"></i></button>
+    </div>
+  </div>
+  <div id="condition" hidden></div>
+  <div id="legend" hidden></div>
+  <div id="mapnote">
+    <button class="status" data-do="basis" title="Which parts are estimated?" id="status"><i data-icon="info"></i> Reconstruction</button>
+    <div id="key"><div id="ruler"></div><span id="distance"></span></div>
+    <div class="credit"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a><span> · © Environment Agency</span> · <button data-do="credits">Credits</button></div>
+  </div>
+  <p id="working" hidden role="status"></p>
+  <div id="loading" role="status"><img src="./map/assets/woodley.svg" alt="" width="36" height="36"><div>Opening Woodley…<small><a href="research/classroom/woodley.html">Open the picture collection</a></small></div></div>
+  <section id="timeline" class="paper" aria-label="Time travel">
+    <div class="now">
+      <button id="play" class="round" data-do="play" aria-label="Play timeline" title="Play timeline"><i data-icon="play"></i></button>
+      <button class="year-step" data-do="step" data-val="-1" title="Previous stop" aria-label="Previous stop"><i data-icon="left"></i></button>
+      <button id="choose-year" data-do="years" title="Choose any year from 1820 to 2026" aria-label="Choose year"><span id="yearText">1967</span><i data-icon="down"></i></button>
+      <button class="year-step" data-do="step" data-val="1" title="Next stop" aria-label="Next stop"><i data-icon="right"></i></button>
+    </div>
+    <div id="track">
+      <div class="rail"></div>
+      <div id="ticks"></div>
+      <div id="indicator"></div>
+      <input type="range" id="year" aria-label="Year on model" min="1820" max="2026" value="1967" step="1">
+    </div>
+  </section>
+</main>
+<dialog id="sheet" aria-labelledby="sheetTitle">
+  <div id="sheetTop"></div>
+  <div id="sheetBody"></div>
+</dialog>
+<div id="toast" hidden role="status"></div>
+<div id="speak" class="sr" aria-live="polite" aria-atomic="true"></div>
+<noscript><style>#loading,#timeline,#features,#tools,#mapnote,nav{display:none!important}</style>
+  <article class="no-script"><h2>Woodley in 1967</h2><p>This model shows the school on Loddon Bridge Road. Its roofs and colours are estimates. JavaScript is needed to explore the map.</p>
+    <a href="research/classroom/woodley.pdf">Read the illustrated history and picture questions (PDF)</a>
+    <p>© OpenStreetMap contributors · © Environment Agency copyright and/or database right 2025. All rights reserved.</p></article>
+</noscript>
 </body>
 </html>

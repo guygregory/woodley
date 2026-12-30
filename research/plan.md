@@ -2,6 +2,10 @@
 
 [Phase 1 findings](README.md) · [Try a lesson](classroom/README.md) · [Evidence by place](media.md) · [Scale and scene notes](reconstruction.md) · [Data](data/README.md)
 
+**[Open the interactive map](https://woodley.guygregory.com/) · [Start the Rivermead trail](https://woodley.guygregory.com/#trail=walk&step=1&pictures=on) · [Model and evidence notes](../models/evidence.md)**
+
+The map now joins all eleven places on the same terrain. The timeline, classroom viewer, saved cameras, comparison tool, labelled estimates and teacher links below are available in the web edition. The project stages describe the design and the remaining research. Individual building dates, archive drawings, historical heights and classroom testing still need the checks listed at the end.
+
 ## Start with a question a child can answer by looking
 
 The teacher starts above the bend in Rivermead Road. **“Can you find Rivermead twice?”** A button beside the model opens two maps. The road running diagonally is in both. A child traces it on the board. They find the word *Farm* on one map and *Road* on the other. Reveal the dates. The class can now explain what changed and point to the clue.
@@ -41,13 +45,13 @@ These are the first choices for the eleven saved viewpoints. The [picture index]
 | Library | 23 · Can we play here as well as read? | Try a word with letter tiles. Look for the broad windows in the drawing. Ask whether a plan gives us their colour. [C16](sources.md#c16) [C12](sources.md#c12) |
 | Oakwood Centre | 24 · Count roofs, then find the tables. | Open p. 2 of the town newsletter. What could keep the tables dry now? Compare with the earlier photograph. [P14](sources.md#p14) [C28](sources.md#c28) |
 
-## What has been made, and what comes next
+## Project stages and remaining checks
 
 1. **Phase 1 · research and classroom trial material.** Five illustrated histories, a dated register of evidence, geolocated stops, scale checks and named archive leads. An offline interactive viewer and a printable edition demonstrate the 24 pairs, including eight at Rivermead. The teacher index in the viewer also searches the full timeline and register and can project all 75 included pictures. They are ready for a teacher to try. No classroom trial or pupil feedback is claimed.
 2. **Phase 2 · one measured landscape.** Establish terrain, bridge levels, coordinate conversion, historical overlays and uncertainty at sheet joins. Give every place a camera. Test the two Rivermead crossings of grid lines first. Obtain the original drawings and permissions listed in [open checks](checks.md) in parallel. Preserve both dates and original image links when registering an overlay.
 3. **Phase 3 · first working 3D release, all places and dates.** Use metre-scale Blender blocks for established buildings, ribbons for roads and paths, terrain and period water. Load them into a static browser viewer. Give all eleven places every time stop and access to all dated entries. Earlier views of a later landmark show the earlier land or a clearly labelled gap. Add the seven trails, saved cameras, comparison, uncertainty key and **Pictures** before detailing any one neighbourhood.
 4. **Phase 4 · detail and review.** Start with Rivermead Farm, the junction, the developing road and the school. Check the long roof, courtyards and neighbouring grounds against the evidence. Then build the river and transport structures, pubs, meadow, shopping street, library and park frontage. Use realistic materials for observed details. Use a fine hatched edge plus the word **Estimated** for uncertain reconstructions. Leave important unknowns undescribed. Re-test after each area.
-5. **Phase 5 · publish on GitHub Pages when approved.** Export reusable meshes from Blender to glTF/GLB and keep editable source assets separate from the web build. Split the landscape into loadable areas with lighter distant versions. Load visible areas first. Use relative paths under the repository prefix, credit each displayed image and test the built project on a school device. The static host needs no pupil accounts or server database. Keep the downloadable pack and PDF beside the map.
+5. **Phase 5 · publish on GitHub Pages at [woodley.guygregory.com](https://woodley.guygregory.com/).** Export reusable meshes from Blender to glTF/GLB and keep editable source assets separate from the web build. Split the landscape into loadable areas with lighter distant versions. Load visible areas first. Use relative paths under the repository prefix, credit each displayed image and test the built project on a school device. The static host needs no pupil accounts or server database. Keep the downloadable pack and PDF beside the map.
 
 ### Implementation notes for the first release
 

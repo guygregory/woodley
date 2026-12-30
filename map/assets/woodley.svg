@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72">
+ <title>An oak, sun and bridge over the Loddon</title>
+ <defs><clipPath id="c"><circle cx="36" cy="36" r="33"/></clipPath></defs>
+ <circle cx="36" cy="36" r="34.5" fill="#f7e6ba" stroke="#153f38" stroke-width="2"/>
+ <g clip-path="url(#c)">
+  <circle cx="49" cy="21" r="10" fill="#e49a37"/>
+  <path d="M-4 43Q6 25 29 36T79 24V74H-4Z" fill="#92a969"/>
+  <path fill="#17493b" d="M21 39V28C14 33 7 26 12 20Q10 14 17 13C20 4 30 9 30 14Q37 13 36 21C43 27 33 34 26 29V39Z"/>
+  <path stroke="#f6df9b" stroke-width="1.6" stroke-linecap="round" d="M23.5 37V19m-6 3 6 5.5m6-5.5-6 5.5" fill="none"/>
+  <path d="M-5 40 35 37 74 39V76H-5Z" fill="#d8e5bf"/>
+  <path d="M0 38Q35 31 75 38L76 51H65Q60 41 54 49H50C48 35 24 35 22 49H18Q12 41 7 51H-4Z" fill="#153f38"/>
+  <path d="M1 40Q35 33 75 40" stroke="#fcf3d5" stroke-width="1.45" fill="none"/>
+  <path d="M0 53Q9 50 18 53T36 53T54 53T72 53M0 60Q9 57 18 60T36 60T54 60T72 60M0 67Q9 64 18 67T36 67T54 67T72 67" fill="none" stroke="#27665c" stroke-width="3.7"/>
+ </g>
+</svg>
