@@ -14,7 +14,7 @@ For the school, `school-block` includes two separate 1939 events, `visit` and `f
 |---|---|---|
 | [places.json](places.json) | 11 numbered places and 9 related points in British National Grid metres. | Use `chapter` relative to the research directory. `osm` values beginning w and n denote OpenStreetMap way and node identifiers. `grid100m` gives a square, not a point at its centre. `bbox` runs west, south, east, north. |
 | [viewpoints.json](viewpoints.json) | 14 proposed north-up camera frames. | Each view sets a target easting and northing, suggested width, focus, place, initial pair and selected events. They are viewing suggestions. They impose no surveyed boundary. |
-| [timeline.json](timeline.json) | 183 observations and leads, including earlier notes. | `start_year` and `end_year` are inclusive bounds for finding **evidence**. Show `date`, `basis`, `finding`, `limit` and `sources` together. Match on membership in `places`. `pairs` can be empty. |
+| [timeline.json](timeline.json) | 183 observations and leads, including earlier notes. | `start_year` and `end_year` are inclusive bounds for finding **evidence**. Show `date`, `basis`, `finding`, `limit` and `sources` together. Match on membership in `places`. `pairs` can be empty. Keep `teacher_only` entries collapsed and away from pupil activities. |
 | [sources.json](sources.json) | 268 reference entries, also readable as [the register](../sources.md). | `by`, `title`, `date`, `kind`, `url`, `locator`, optional `other_url` and ISO `accessed`. S35 and S37 refer to different material inside the same PDF. Entries are not a count of independent witnesses. |
 | [maps.json](maps.json) | 56 crops from 26 historic OS sheets. | Match by `id`. `original` is the viewer. `download` is the NLS IIIF request, `region_px` is left, top, width, height on the full scan. `width_px` and `height_px` describe the full image. The downloaded JPEG is reduced. |
 | [photos.json](photos.json) | 19 licensed photographs, 2004–25. | The record distinguishes the original description page from the image download. Keep the photographer, title, date, source, change note and licence with the picture. |
@@ -24,6 +24,10 @@ For the school, `school-block` includes two separate 1939 events, `visit` and `f
 | [trails.json](trails.json) | 7 short lessons. | Use the ordered `cards` list of pair IDs, read the `aim` and close with `finish`. A pair can belong to several trails. |
 
 Keep the semantics of [each date](../timeline.md). For example, an object proposed in 1984 should never appear automatically in every frame from that year on. Add a separate date or interval for construction when a source establishes it. Do not interpolate between conflicting records. The classroom data includes selected material suitable for young children. The full timeline includes teacher background.
+
+## Linking to the teacher index
+
+Append `#records&place=school&q=1939` to the saved HTML file to open the two log entries or `#records&pictures&place=road` for the street images. The index searches locally. The timeline uses the numeric year bounds. The register searches the wording of dates, titles, institutions and locator notes. A place selection in the register draws on linked events, images, place records and classroom material. Use **All places** to include background sources. On each image the `places` array selects topics for that extract. Other extracts from the same sheet may cover different stops.
 
 ## Rebuilding the classroom pack
 
@@ -42,7 +46,7 @@ python3 research/tools/make_pdf.py
 python3 research/tools/check.py
 ```
 
-[pack.py](../tools/pack.py) combines [the reader template](../tools/reader.html.in), selected evidence and [the locator](../assets/locator.svg). The PDF builder uses the same class materials. It lays out four introductory pages and two per pair. Give every new question a manual check on a projector and inspect the printable pages. The classroom guide, research chapters, timeline, register, permissions ledger and JSON are maintained together. Editing an output HTML file alone will lose the edit on rebuild.
+[pack.py](../tools/pack.py) combines [the reader template](../tools/reader.html.in), the full timeline and register, all 75 images and [the locator](../assets/locator.svg). The PDF builder uses the same class materials. It lays out four introductory pages and two per pair. Give every new question a manual check on a projector and inspect the printable pages. The classroom guide, research chapters, timeline, register, permissions ledger and JSON are maintained together. Editing an output HTML file alone will lose the edit on rebuild.
 
 The [check script](../tools/check.py) checks local files, hashes, cross-references, date bounds, card and place coverage, measurement arithmetic, internal Markdown links, page count and the current HTML build. It does not verify a historical interpretation, ongoing rights or the availability of external sites. For new evidence, test the original links, read the document, note any access limit, add the source locator, update both human and machine-readable records and rebuild the editions.
 

@@ -13,23 +13,23 @@ def data(key):
 
 def build():
     cards = data('evidence')
-    used = {p['asset'] for c in cards for p in c['panels'] if 'asset' in p}
-    codes = {s for c in cards for s in c['sources']}
     gallery = data('gallery')
-    codes.update(x['source'] for g in gallery for x in g['originals'])
-    sources = {s['id']: s for s in data('sources') if s['id'] in codes}
+    timeline = data('timeline')
+    sources = {s['id']: s for s in data('sources')}
     media = {}
     for item in data('maps') + data('photos'):
-        if item['id'] in used:
-            raw = (ROOT / item['file']).read_bytes()
-            if hashlib.sha256(raw).hexdigest() != item['sha256']:
-                raise ValueError('Changed image: ' + item['file'])
-            item['src'] = 'data:image/jpeg;base64,' + base64.b64encode(raw).decode()
-            media[item['id']] = item
-    if set(media) != used or set(sources) != codes:
+        raw = (ROOT / item['file']).read_bytes()
+        if hashlib.sha256(raw).hexdigest() != item['sha256']:
+            raise ValueError('Changed image: ' + item['file'])
+        item['src'] = 'data:image/jpeg;base64,' + base64.b64encode(raw).decode()
+        media[item['id']] = item
+    used = {p['asset'] for c in cards for p in c['panels'] if 'asset' in p}
+    codes = {s for row in cards + timeline for s in row['sources']}
+    codes.update(x['source'] for g in gallery for x in g['originals'])
+    if not used <= media.keys() or not codes <= sources.keys():
         raise ValueError('Unresolved classroom reference')
     payload = dict(cards=cards, gallery=gallery, places=data('places')['places'], trails=data('trails'),
-                   media=media, sources=sources)
+                   media=media, sources=sources, timeline=timeline)
     encoded = json.dumps(payload, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
     locator = (ROOT / 'assets' / 'locator.svg').read_text(encoding='utf-8')
     locator = locator.replace('role="img"', 'role="group"')

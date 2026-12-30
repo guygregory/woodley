@@ -14,7 +14,10 @@
     "license": "CC BY-SA 2.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
     "change": "Full frame. As downloaded.",
-    "sha256": "7f44bc92f42e4f8ae5091ed7d5eea08fd12eec4c5175b096027c519a52d68a1f"
+    "sha256": "7f44bc92f42e4f8ae5091ed7d5eea08fd12eec4c5175b096027c519a52d68a1f",
+    "places": [
+      "bridge"
+    ]
   },
   {
     "id": "bridge-arch-2015",
@@ -31,7 +34,10 @@
     "license": "CC BY-SA 2.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
     "change": "Full frame. Reduced by Wikimedia Commons.",
-    "sha256": "6a5240f3107bfd5613ca5c1b0409934be9f43b01cd372a90a3a3be8ae9530c75"
+    "sha256": "6a5240f3107bfd5613ca5c1b0409934be9f43b01cd372a90a3a3be8ae9530c75",
+    "places": [
+      "bridge"
+    ]
   },
   {
     "id": "tables-2007",
@@ -48,7 +54,10 @@
     "license": "CC BY-SA 2.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
     "change": "Full frame. As downloaded.",
-    "sha256": "7ad3f9d26f7598111ee86758973c5403ed1bc16a0a03f8e9de03b73a53a43a9d"
+    "sha256": "7ad3f9d26f7598111ee86758973c5403ed1bc16a0a03f8e9de03b73a53a43a9d",
+    "places": [
+      "george"
+    ]
   },
   {
     "id": "george-2016",
@@ -65,7 +74,10 @@
     "license": "CC BY-SA 2.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
     "change": "Full frame. Reduced by Wikimedia Commons.",
-    "sha256": "19efcb0503752e07a4945bd4d47c6a505866c1cdfc650b29cce653d32ecbaa13"
+    "sha256": "19efcb0503752e07a4945bd4d47c6a505866c1cdfc650b29cce653d32ecbaa13",
+    "places": [
+      "george"
+    ]
   },
   {
     "id": "flyover-2007",
@@ -82,7 +94,10 @@
     "license": "CC BY-SA 2.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
     "change": "Full frame. As downloaded.",
-    "sha256": "cc84568fc752d514e335e1bea1991a027b82c83aa0d4c41e372a822061dadcac"
+    "sha256": "cc84568fc752d514e335e1bea1991a027b82c83aa0d4c41e372a822061dadcac",
+    "places": [
+      "triangle"
+    ]
   },
   {
     "id": "floodplain-2007",
@@ -99,7 +114,10 @@
     "license": "CC BY-SA 2.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
     "change": "Full frame. As downloaded.",
-    "sha256": "6856dc4b123ec5c3ac494450df1c4d3a6bb5b57a78a32138dee254af3b5c5643"
+    "sha256": "6856dc4b123ec5c3ac494450df1c4d3a6bb5b57a78a32138dee254af3b5c5643",
+    "places": [
+      "fields"
+    ]
   },
   {
     "id": "path-2015",
@@ -116,7 +134,10 @@
     "license": "CC BY-SA 2.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
     "change": "Full frame. As downloaded.",
-    "sha256": "6f210808f8c4eaf35465b98ff5bf14bd02e8f0780d0ec1e9f8d7e0246c80b05c"
+    "sha256": "6f210808f8c4eaf35465b98ff5bf14bd02e8f0780d0ec1e9f8d7e0246c80b05c",
+    "places": [
+      "fields"
+    ]
   },
   {
     "id": "road-corner-2014",
@@ -133,7 +154,11 @@
     "license": "CC BY-SA 2.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
     "change": "Full frame. As downloaded.",
-    "sha256": "3225f7f3efef8f133723dfbde1905baa06a5739410b681b171829742ca7b953c"
+    "sha256": "3225f7f3efef8f133723dfbde1905baa06a5739410b681b171829742ca7b953c",
+    "places": [
+      "companions",
+      "crockhamwell"
+    ]
   },
   {
     "id": "arcade-2007",
@@ -150,7 +175,11 @@
     "license": "CC BY-SA 2.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
     "change": "Full frame. As downloaded.",
-    "sha256": "3873fe66688f9fe364a00e9868ed0b139c5f0a2f8c8ba51189cc15a36b195b64"
+    "sha256": "3873fe66688f9fe364a00e9868ed0b139c5f0a2f8c8ba51189cc15a36b195b64",
+    "places": [
+      "precinct",
+      "crockhamwell"
+    ]
   },
   {
     "id": "lytham-2007",
@@ -167,7 +196,11 @@
     "license": "CC BY-SA 2.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
     "change": "Full frame. As downloaded.",
-    "sha256": "cd537af12bf71005c523949441688d0c2dc2a248c95414c383371eb229a8a9f7"
+    "sha256": "cd537af12bf71005c523949441688d0c2dc2a248c95414c383371eb229a8a9f7",
+    "places": [
+      "precinct",
+      "crockhamwell"
+    ]
   },
   {
     "id": "stalls-2022",
@@ -184,7 +217,11 @@
     "license": "CC BY-SA 2.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
     "change": "Full frame. As downloaded.",
-    "sha256": "5199955f54b3b358e8ca91f1f33a384f5b003a70660ef5f34dad90a8d7600de7"
+    "sha256": "5199955f54b3b358e8ca91f1f33a384f5b003a70660ef5f34dad90a8d7600de7",
+    "places": [
+      "precinct",
+      "crockhamwell"
+    ]
   },
   {
     "id": "clock-2025",
@@ -201,7 +238,11 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Full frame. Reduced by Wikimedia Commons.",
-    "sha256": "a1c2bda02601c7570b1bf5bed6d2a6098f4fc62eb397cda6eacc5e8289fda70d"
+    "sha256": "a1c2bda02601c7570b1bf5bed6d2a6098f4fc62eb397cda6eacc5e8289fda70d",
+    "places": [
+      "precinct",
+      "crockhamwell"
+    ]
   },
   {
     "id": "hall-2014",
@@ -218,7 +259,10 @@
     "license": "CC BY-SA 2.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
     "change": "Full frame. As downloaded.",
-    "sha256": "f680af07a4da7fdd8d1e1a9727e0ce20cca41842d8d7eee2b74c597765cfdc09"
+    "sha256": "f680af07a4da7fdd8d1e1a9727e0ce20cca41842d8d7eee2b74c597765cfdc09",
+    "places": [
+      "oakwood"
+    ]
   },
   {
     "id": "oakwood-2025",
@@ -235,7 +279,10 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Full frame. Reduced by Wikimedia Commons.",
-    "sha256": "6c66c3b534560f9148343a871c266d64ba5240de476101b5422f1f317785f5eb"
+    "sha256": "6c66c3b534560f9148343a871c266d64ba5240de476101b5422f1f317785f5eb",
+    "places": [
+      "oakwood"
+    ]
   },
   {
     "id": "chapel-2004",
@@ -252,7 +299,10 @@
     "license": "CC BY-SA 2.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
     "change": "Full frame. As downloaded.",
-    "sha256": "649270baf710104e8aff595628200eb499fe049c0583e7294452d07800c3682c"
+    "sha256": "649270baf710104e8aff595628200eb499fe049c0583e7294452d07800c3682c",
+    "places": [
+      "school"
+    ]
   },
   {
     "id": "bader-way-2012",
@@ -269,7 +319,11 @@
     "license": "CC BY-SA 2.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
     "change": "Full frame. As downloaded.",
-    "sha256": "dc0a0148db3a9eb831117f10adfffd5c197fe52c0b0a0a44c686feb5bdc7310a"
+    "sha256": "dc0a0148db3a9eb831117f10adfffd5c197fe52c0b0a0a44c686feb5bdc7310a",
+    "places": [
+      "fields",
+      "triangle"
+    ]
   },
   {
     "id": "wharfedale-2005",
@@ -286,7 +340,10 @@
     "license": "CC BY-SA 2.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
     "change": "Full frame. As downloaded.",
-    "sha256": "73743d3aa67ab80656a5bb9f8ceaec8055919ae26c9f3ff82e4af5887b2d06c1"
+    "sha256": "73743d3aa67ab80656a5bb9f8ceaec8055919ae26c9f3ff82e4af5887b2d06c1",
+    "places": [
+      "triangle"
+    ]
   },
   {
     "id": "station-2005",
@@ -303,7 +360,10 @@
     "license": "CC BY-SA 2.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
     "change": "Full frame. As downloaded.",
-    "sha256": "e6dafd3f6ebb7693e331914408798fe5224f799290937f466219cbdf7641fb96"
+    "sha256": "e6dafd3f6ebb7693e331914408798fe5224f799290937f466219cbdf7641fb96",
+    "places": [
+      "triangle"
+    ]
   },
   {
     "id": "piers-2007",
@@ -320,6 +380,9 @@
     "license": "CC BY-SA 2.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
     "change": "Full frame. As downloaded.",
-    "sha256": "e3cd4b5c2d06d85cff692d621dddeeb07ad94558251b0c7148de277993a4b632"
+    "sha256": "e3cd4b5c2d06d85cff692d621dddeeb07ad94558251b0c7148de277993a4b632",
+    "places": [
+      "triangle"
+    ]
   }
 ]

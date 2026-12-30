@@ -121,7 +121,10 @@ def main():
             if key == 'url' or s[key]:
                 u = urlsplit(s[key])
                 require(u.scheme == 'https' and u.hostname and not u.username, code)
+    require({k for a in assets.values() for k in a['places']} == set(place), 'Picture coverage')
     for a in assets.values():
+        require(a['places'], a['id'])
+        links(a['places'], place, a['id'])
         f = ROOT / a['file']
         require(a['original'] == source[a['source']]['url'], f)
         require(all(a[k] for k in ('credit', 'license', 'license_url', 'alt', 'change')), f)
@@ -132,6 +135,7 @@ def main():
                     x+w <= a['width_px'] and y+h <= a['height_px'], f)
     for frame in grid['frames']:
         check_grid(frame, assets)
+    require(event['accident']['teacher_only'], 'Construction incident must stay in teacher context')
     prev = 0
     for code, e in event.items():
         require(prev <= e['start_year'] <= e['end_year'], code)
@@ -152,6 +156,7 @@ def main():
             else:
                 a = assets[panel['asset']]
                 require(panel['kind'] == a['kind'] and panel['source'] == a['source'], code)
+                require(c['place'] in a['places'], code)
     for item in [*gallery, *card.values()]:
         if 'pair' in item:
             require(card[item['pair']]['place'] == item['place'], item['title'])

@@ -19,7 +19,12 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "46407a76b867398b5fe0aa98793d2b8166b4c6bd6dab09f0f58b86a94372b984"
+    "sha256": "46407a76b867398b5fe0aa98793d2b8166b4c6bd6dab09f0f58b86a94372b984",
+    "places": [
+      "school",
+      "companions",
+      "crockhamwell"
+    ]
   },
   {
     "id": "land-1898",
@@ -41,7 +46,10 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "83ffaa53343d2927cd2168b0169a4a020f2dd2281f77f66027bd181b5b157d48"
+    "sha256": "83ffaa53343d2927cd2168b0169a4a020f2dd2281f77f66027bd181b5b157d48",
+    "places": [
+      "road"
+    ]
   },
   {
     "id": "land-1910",
@@ -63,7 +71,10 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "c0c6a575bb3ca743571cfcf97b4e483f064aa29db7c20a0b31b741fdf70cedf3"
+    "sha256": "c0c6a575bb3ca743571cfcf97b4e483f064aa29db7c20a0b31b741fdf70cedf3",
+    "places": [
+      "road"
+    ]
   },
   {
     "id": "school-fields-1910",
@@ -85,7 +96,10 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "92a2ddf9c8a6b9bd4e26c456e688a3651ce58a876c04296511de80a9609002df"
+    "sha256": "92a2ddf9c8a6b9bd4e26c456e688a3651ce58a876c04296511de80a9609002df",
+    "places": [
+      "school"
+    ]
   },
   {
     "id": "gravel-1932",
@@ -107,7 +121,10 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "43a11053c6fd11f14d272cfe76e7696206b69165b8b8723184b4beb2c9b186fd"
+    "sha256": "43a11053c6fd11f14d272cfe76e7696206b69165b8b8723184b4beb2c9b186fd",
+    "places": [
+      "road"
+    ]
   },
   {
     "id": "school-fields-1932",
@@ -129,7 +146,10 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "9c63764f4db020af9dea74baccdbfca20a666d4f906515b733b91ba9f3a2bc4a"
+    "sha256": "9c63764f4db020af9dea74baccdbfca20a666d4f906515b733b91ba9f3a2bc4a",
+    "places": [
+      "school"
+    ]
   },
   {
     "id": "school-1938-additions",
@@ -151,7 +171,10 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "c1629a9949c648be4a5f6a4e070d643fd3f20696530324b11a8f2f099ddadc2b"
+    "sha256": "c1629a9949c648be4a5f6a4e070d643fd3f20696530324b11a8f2f099ddadc2b",
+    "places": [
+      "school"
+    ]
   },
   {
     "id": "road-1938-additions",
@@ -173,7 +196,10 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "67f991fdace9b4cb939a37c05ac906877ed3ae6614ddbd22bc28521824f72752"
+    "sha256": "67f991fdace9b4cb939a37c05ac906877ed3ae6614ddbd22bc28521824f72752",
+    "places": [
+      "road"
+    ]
   },
   {
     "id": "farm-1959",
@@ -195,7 +221,10 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "cac54336067352cddac32d4ac927c32614a084e76ef3b12c6424a40144c5bf52"
+    "sha256": "cac54336067352cddac32d4ac927c32614a084e76ef3b12c6424a40144c5bf52",
+    "places": [
+      "road"
+    ]
   },
   {
     "id": "junction-1965",
@@ -217,7 +246,10 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "9e95eddf24b22a6d8a7648b7b2b63721a2ad408994f9c90598efc6b1d9933348"
+    "sha256": "9e95eddf24b22a6d8a7648b7b2b63721a2ad408994f9c90598efc6b1d9933348",
+    "places": [
+      "road"
+    ]
   },
   {
     "id": "yard-1959",
@@ -239,7 +271,10 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "a7cb4b7fd51c82eada3331123f6c29a546dd32e3692a7f615694dd3bc209da4e"
+    "sha256": "a7cb4b7fd51c82eada3331123f6c29a546dd32e3692a7f615694dd3bc209da4e",
+    "places": [
+      "road"
+    ]
   },
   {
     "id": "street-1967",
@@ -261,7 +296,10 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "1f638937596bb7bfd490f3896b7e92cd521be8b2a3095ae1590eeb6540ca4cf9"
+    "sha256": "1f638937596bb7bfd490f3896b7e92cd521be8b2a3095ae1590eeb6540ca4cf9",
+    "places": [
+      "road"
+    ]
   },
   {
     "id": "school-1959",
@@ -283,7 +321,10 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "cddccaa92274797eb5d8506510a3e9d66bc5bdbb6d6b97f4a437cb39addf5bb2"
+    "sha256": "cddccaa92274797eb5d8506510a3e9d66bc5bdbb6d6b97f4a437cb39addf5bb2",
+    "places": [
+      "school"
+    ]
   },
   {
     "id": "school-1967",
@@ -305,7 +346,10 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "5d11888f2cc785775aaad7de1937dc2d38811e1de85f769e34e18345eba5eb41"
+    "sha256": "5d11888f2cc785775aaad7de1937dc2d38811e1de85f769e34e18345eba5eb41",
+    "places": [
+      "school"
+    ]
   },
   {
     "id": "bridges-1871-72",
@@ -327,7 +371,11 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "c4766d7b641346cad4a74a33e7d8e9cdbed179128e3d695a972fdc8c000cf20e"
+    "sha256": "c4766d7b641346cad4a74a33e7d8e9cdbed179128e3d695a972fdc8c000cf20e",
+    "places": [
+      "bridge",
+      "george"
+    ]
   },
   {
     "id": "tea-gardens-1932",
@@ -349,7 +397,11 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "57e2be129c1bedd80b720eda13f5749ab9505f32601f3ba8973244e4103bc573"
+    "sha256": "57e2be129c1bedd80b720eda13f5749ab9505f32601f3ba8973244e4103bc573",
+    "places": [
+      "bridge",
+      "george"
+    ]
   },
   {
     "id": "crossings-1959",
@@ -371,7 +423,11 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "aa730a992a7c030bc71a34ebfe9be8d76a64b009c3775573016e6bf691e4ace2"
+    "sha256": "aa730a992a7c030bc71a34ebfe9be8d76a64b009c3775573016e6bf691e4ace2",
+    "places": [
+      "bridge",
+      "george"
+    ]
   },
   {
     "id": "crossings-1974",
@@ -393,7 +449,11 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "d93593c59c37a8bb1c0c45fa60193507c35e85f8444f0adb41e32954def3ce4c"
+    "sha256": "d93593c59c37a8bb1c0c45fa60193507c35e85f8444f0adb41e32954def3ce4c",
+    "places": [
+      "bridge",
+      "george"
+    ]
   },
   {
     "id": "corner-1959",
@@ -415,7 +475,11 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "6816646ca2f74b8c9c465495e7b02568a8e06db2766cba5deba83e0cfb22002a"
+    "sha256": "6816646ca2f74b8c9c465495e7b02568a8e06db2766cba5deba83e0cfb22002a",
+    "places": [
+      "companions",
+      "crockhamwell"
+    ]
   },
   {
     "id": "corner-1967",
@@ -437,7 +501,11 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "1c0b1ad7bed4fdd4571e00c53a9651ad4605c1661e7930029b818c4c4cd208d9"
+    "sha256": "1c0b1ad7bed4fdd4571e00c53a9651ad4605c1661e7930029b818c4c4cd208d9",
+    "places": [
+      "companions",
+      "crockhamwell"
+    ]
   },
   {
     "id": "trees-1967",
@@ -459,7 +527,10 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "5c2c135c809460af27c3062eb80ea30a34dfe7bb2305b1f150bf52aa3c1eb869"
+    "sha256": "5c2c135c809460af27c3062eb80ea30a34dfe7bb2305b1f150bf52aa3c1eb869",
+    "places": [
+      "road"
+    ]
   },
   {
     "id": "road-overview-1967-68",
@@ -481,7 +552,10 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "99cbf7ea46f5bd07de935e4458b287f04601541976d101c989e8f8707cb0d142"
+    "sha256": "99cbf7ea46f5bd07de935e4458b287f04601541976d101c989e8f8707cb0d142",
+    "places": [
+      "road"
+    ]
   },
   {
     "id": "railway-1959",
@@ -503,7 +577,11 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "1664ed3cd3abac3133ef195e7d5991d1d1958753cd72ae08532f05e5b80980cd"
+    "sha256": "1664ed3cd3abac3133ef195e7d5991d1d1958753cd72ae08532f05e5b80980cd",
+    "places": [
+      "bridge",
+      "triangle"
+    ]
   },
   {
     "id": "ramps-1974",
@@ -525,7 +603,10 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "daa4800eb3890981d3b13aa200cb9e7f0b8f6e6a1c9a3eab3ab886e2e64ffe43"
+    "sha256": "daa4800eb3890981d3b13aa200cb9e7f0b8f6e6a1c9a3eab3ab886e2e64ffe43",
+    "places": [
+      "triangle"
+    ]
   },
   {
     "id": "reading-road-1959",
@@ -547,7 +628,10 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "69e420409cfb9384b0dcaa4d69b558f34e7e0418f2f455d7760b68487b7cc9be"
+    "sha256": "69e420409cfb9384b0dcaa4d69b558f34e7e0418f2f455d7760b68487b7cc9be",
+    "places": [
+      "triangle"
+    ]
   },
   {
     "id": "roundabout-1974",
@@ -569,7 +653,10 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "465e5d668f6827bfd18e5bb6df0e9bea056bc8139b1fea12f9f04a0fb7e7c40f"
+    "sha256": "465e5d668f6827bfd18e5bb6df0e9bea056bc8139b1fea12f9f04a0fb7e7c40f",
+    "places": [
+      "triangle"
+    ]
   },
   {
     "id": "stud-1959-65",
@@ -591,7 +678,11 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "672a17afa74045a02b1cb86d8e45d8f425cf552de1af294a4d531b9b3e10786f"
+    "sha256": "672a17afa74045a02b1cb86d8e45d8f425cf552de1af294a4d531b9b3e10786f",
+    "places": [
+      "fields",
+      "triangle"
+    ]
   },
   {
     "id": "moor-1967-68",
@@ -613,7 +704,10 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "9de596ea3b2e7cd4957aff6a13da9b1d7b4926b9f3dfd6ae7573816247192458"
+    "sha256": "9de596ea3b2e7cd4957aff6a13da9b1d7b4926b9f3dfd6ae7573816247192458",
+    "places": [
+      "fields"
+    ]
   },
   {
     "id": "chequers-1959",
@@ -635,7 +729,11 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "d8f8149323f14b4e30fee4a5ea0a8b7a15ba6d39daabef4fa668ccb61ff5dde4"
+    "sha256": "d8f8149323f14b4e30fee4a5ea0a8b7a15ba6d39daabef4fa668ccb61ff5dde4",
+    "places": [
+      "precinct",
+      "crockhamwell"
+    ]
   },
   {
     "id": "shops-1966",
@@ -657,7 +755,11 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "f548eaa42f4603f5d846658faa6ff37226f5e2ec73bd385c8fcc64ce09787f71"
+    "sha256": "f548eaa42f4603f5d846658faa6ff37226f5e2ec73bd385c8fcc64ce09787f71",
+    "places": [
+      "precinct",
+      "crockhamwell"
+    ]
   },
   {
     "id": "shops-1974",
@@ -679,7 +781,11 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "4b3d0673c3b9a4d33c4406d65ebe20ee6bbba42c4f0a8d68036151ceb6b91805"
+    "sha256": "4b3d0673c3b9a4d33c4406d65ebe20ee6bbba42c4f0a8d68036151ceb6b91805",
+    "places": [
+      "precinct",
+      "crockhamwell"
+    ]
   },
   {
     "id": "posts-1974",
@@ -701,7 +807,11 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "f9878f1f807af317f08cda2af1e1f182f5b451c75534138ae2214d65e344b883"
+    "sha256": "f9878f1f807af317f08cda2af1e1f182f5b451c75534138ae2214d65e344b883",
+    "places": [
+      "precinct",
+      "crockhamwell"
+    ]
   },
   {
     "id": "well-1871-72",
@@ -723,7 +833,11 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "82e0641b9f52eefdf01c609c9225f3d411abc3d0516721a48e83f2db3c33df84"
+    "sha256": "82e0641b9f52eefdf01c609c9225f3d411abc3d0516721a48e83f2db3c33df84",
+    "places": [
+      "precinct",
+      "crockhamwell"
+    ]
   },
   {
     "id": "tennis-1932",
@@ -745,7 +859,11 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "20ebe313b19108d50ffdad20d22a6f8a0f48b362977a122ffa709c2ef3438bcd"
+    "sha256": "20ebe313b19108d50ffdad20d22a6f8a0f48b362977a122ffa709c2ef3438bcd",
+    "places": [
+      "crockhamwell",
+      "oakwood"
+    ]
   },
   {
     "id": "memorial-1938",
@@ -767,7 +885,12 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "bd292460d66c52d933ceb5c6af08145625958d9f4f79ed1f86c3966d65f1bb26"
+    "sha256": "bd292460d66c52d933ceb5c6af08145625958d9f4f79ed1f86c3966d65f1bb26",
+    "places": [
+      "precinct",
+      "crockhamwell",
+      "oakwood"
+    ]
   },
   {
     "id": "memorial-1959",
@@ -789,7 +912,10 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "c7b317f1d9692367436b7e5b89c6e74cc8025f0268d2dfd0d86824a05644520f"
+    "sha256": "c7b317f1d9692367436b7e5b89c6e74cc8025f0268d2dfd0d86824a05644520f",
+    "places": [
+      "oakwood"
+    ]
   },
   {
     "id": "hall-1966",
@@ -811,7 +937,10 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "a9782aace7f3b890039d29079726936e69080d3bb014c0bd27b84d4f1c7f34e1"
+    "sha256": "a9782aace7f3b890039d29079726936e69080d3bb014c0bd27b84d4f1c7f34e1",
+    "places": [
+      "oakwood"
+    ]
   },
   {
     "id": "park-1974",
@@ -833,7 +962,10 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "3ba4d77ccbf21d3dbbab88f94a27411cf4a482ac0c471037c06cb2c5b9f4858e"
+    "sha256": "3ba4d77ccbf21d3dbbab88f94a27411cf4a482ac0c471037c06cb2c5b9f4858e",
+    "places": [
+      "oakwood"
+    ]
   },
   {
     "id": "gardens-1959",
@@ -855,7 +987,10 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "c080bbb32eb2eb9696d27397cf7b45b97ea08e30e3a7aaa82349011aa55d2751"
+    "sha256": "c080bbb32eb2eb9696d27397cf7b45b97ea08e30e3a7aaa82349011aa55d2751",
+    "places": [
+      "library"
+    ]
   },
   {
     "id": "pool-1974",
@@ -877,7 +1012,10 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "a2ef56bb2f8b17778aaf21cacdc0c9c499f372de0ebeaf2e33729d50fc39cff5"
+    "sha256": "a2ef56bb2f8b17778aaf21cacdc0c9c499f372de0ebeaf2e33729d50fc39cff5",
+    "places": [
+      "library"
+    ]
   },
   {
     "id": "route-1974",
@@ -899,7 +1037,11 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "b6555d3793251dc4ed76bd99a771125681d81cb9cf6065772884cba0a866c98e"
+    "sha256": "b6555d3793251dc4ed76bd99a771125681d81cb9cf6065772884cba0a866c98e",
+    "places": [
+      "precinct",
+      "crockhamwell"
+    ]
   },
   {
     "id": "farm-clue-1959",
@@ -921,7 +1063,10 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "d90300ed042cf11a28321ec76bbc2f1843cabf3e68f328331da612179d1a78f3"
+    "sha256": "d90300ed042cf11a28321ec76bbc2f1843cabf3e68f328331da612179d1a78f3",
+    "places": [
+      "road"
+    ]
   },
   {
     "id": "road-clue-1965",
@@ -943,7 +1088,10 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "b66af596e084bece05501f0ab20f9d92c5c343b47bc95fe1d4e725fcb9ae0225"
+    "sha256": "b66af596e084bece05501f0ab20f9d92c5c343b47bc95fe1d4e725fcb9ae0225",
+    "places": [
+      "road"
+    ]
   },
   {
     "id": "courts-1959",
@@ -965,7 +1113,10 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "7aa4443ad2bfc086623bb5b766b2c7c3964e4b945ff25fa1fe7164d8413bfda5"
+    "sha256": "7aa4443ad2bfc086623bb5b766b2c7c3964e4b945ff25fa1fe7164d8413bfda5",
+    "places": [
+      "school"
+    ]
   },
   {
     "id": "courts-1967",
@@ -987,7 +1138,10 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "8b55f7cd2c204211f002f7c7186f9b384bb291c0863e477f2613ffa73ec85de1"
+    "sha256": "8b55f7cd2c204211f002f7c7186f9b384bb291c0863e477f2613ffa73ec85de1",
+    "places": [
+      "school"
+    ]
   },
   {
     "id": "tennis-1932-river",
@@ -1009,7 +1163,11 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "33b882aa9db19afc7fff60bac0acffb8b847639a826c4833ff21156785d33109"
+    "sha256": "33b882aa9db19afc7fff60bac0acffb8b847639a826c4833ff21156785d33109",
+    "places": [
+      "bridge",
+      "george"
+    ]
   },
   {
     "id": "post-1959",
@@ -1031,7 +1189,11 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "d13131f124ac654d70a03c169d9ff01a47d8f40f14161100ee76e6468bd3c927"
+    "sha256": "d13131f124ac654d70a03c169d9ff01a47d8f40f14161100ee76e6468bd3c927",
+    "places": [
+      "companions",
+      "crockhamwell"
+    ]
   },
   {
     "id": "new-road-1959",
@@ -1053,7 +1215,11 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "65266861502b33206bc574363c3c7514fab18334b15c7dcd745351f89a49dfa1"
+    "sha256": "65266861502b33206bc574363c3c7514fab18334b15c7dcd745351f89a49dfa1",
+    "places": [
+      "bridge",
+      "triangle"
+    ]
   },
   {
     "id": "new-road-1965",
@@ -1075,7 +1241,11 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "ada23f64437cf9cb1d6eea9a396fdd7eea9b450369659ee73426e2277eb0b73e"
+    "sha256": "ada23f64437cf9cb1d6eea9a396fdd7eea9b450369659ee73426e2277eb0b73e",
+    "places": [
+      "bridge",
+      "triangle"
+    ]
   },
   {
     "id": "new-road-1974",
@@ -1097,7 +1267,11 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "34d9b7b2998c9448014ad9a42ec9a3fedf89c20b4835a58b67f70e7df2c2d3be"
+    "sha256": "34d9b7b2998c9448014ad9a42ec9a3fedf89c20b4835a58b67f70e7df2c2d3be",
+    "places": [
+      "bridge",
+      "triangle"
+    ]
   },
   {
     "id": "school-1898",
@@ -1119,7 +1293,10 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "edbcf2616499d4c1598a8ae6ad6296b759725755b295d7447548cacf6f686649"
+    "sha256": "edbcf2616499d4c1598a8ae6ad6296b759725755b295d7447548cacf6f686649",
+    "places": [
+      "school"
+    ]
   },
   {
     "id": "road-1898",
@@ -1141,7 +1318,10 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "a37ea794fe6d8370dc202819c439b6806da996007d785cf907ed383110f66d19"
+    "sha256": "a37ea794fe6d8370dc202819c439b6806da996007d785cf907ed383110f66d19",
+    "places": [
+      "road"
+    ]
   },
   {
     "id": "town-1898",
@@ -1163,7 +1343,11 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "0f9236b92dd9ddd063ab1ae476fd84e3af914f9e0b9ecdd9db0875802954d1cd"
+    "sha256": "0f9236b92dd9ddd063ab1ae476fd84e3af914f9e0b9ecdd9db0875802954d1cd",
+    "places": [
+      "precinct",
+      "crockhamwell"
+    ]
   },
   {
     "id": "school-1932",
@@ -1185,7 +1369,10 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "b8dfdcc3f50be82ba8bfdf8ef45aeabe8178e62efda33e44e32b1c6e82014fbf"
+    "sha256": "b8dfdcc3f50be82ba8bfdf8ef45aeabe8178e62efda33e44e32b1c6e82014fbf",
+    "places": [
+      "school"
+    ]
   },
   {
     "id": "road-1932",
@@ -1207,7 +1394,11 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "33357d395ac0b35bf026733a69c59081d7f2f2134f02b9382cdd46eca3a7c75e"
+    "sha256": "33357d395ac0b35bf026733a69c59081d7f2f2134f02b9382cdd46eca3a7c75e",
+    "places": [
+      "road",
+      "fields"
+    ]
   },
   {
     "id": "town-1932",
@@ -1229,6 +1420,11 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "17c331186d491b85b47aedc9c2f53e01f0a73aa358adb4ae82cde30d247250da"
+    "sha256": "17c331186d491b85b47aedc9c2f53e01f0a73aa358adb4ae82cde30d247250da",
+    "places": [
+      "precinct",
+      "crockhamwell",
+      "oakwood"
+    ]
   }
 ]

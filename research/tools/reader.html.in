@@ -133,6 +133,30 @@ dialog.zoom{width:97vw;max-height:97svh;background:var(--night);color:white}
 #filter-place{max-width:100%;background:white}
 @media(max-width:500px){.top button{padding:.42em .56em}.top #brand{gap:6px}.top #brand svg{max-width:28px}.top #guide{max-width:76px}}
 @media(max-width:350px){.top #brand svg{display:none}.top #brand{font-size:.76rem}}
+.index-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.65em}
+#libraryFilters{display:grid;grid-template-columns:1fr 1fr;gap:.75em}
+#libraryFilters label{font-weight:700;min-width:0;font-size:.9rem}
+#libraryFilters label:last-child{grid-column:1/-1}
+#libraryFilters select,#libraryFilters input{display:block;width:100%;margin-top:5px;padding:.7em;background:white;color:var(--ink);font:inherit;font-weight:500;min-height:44px;border:1px solid #9fb3a9;border-radius:10px}
+#libraryFilters input:focus-visible,.record summary:focus-visible{outline:3px solid #d35c13;outline-offset:2px}
+#recordResults{overflow-wrap:anywhere}
+#recordResults article{margin-top:1rem}
+.record{border-top:1px solid var(--line);padding:.6em 0}
+.record:first-child{border-top:0}
+.record summary{cursor:pointer;font-weight:720;line-height:1.35;padding:.45em 0}
+.record summary::marker{color:var(--pine)}
+.record p{margin:.45em 0}
+.record .links{display:flex;flex-wrap:wrap;gap:.5em 1em;font-size:.89rem}
+.record .hint{color:#425e59;font-size:.9em}
+#recordResults .shelf{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#recordResults .shelf button{display:flex;flex-direction:column;align-items:stretch;text-align:left;font-weight:500;padding:.7em;gap:.6em;font-size:.91rem;min-width:0}
+.shelf img{object-fit:contain;background:#f3f0e7;border-radius:5px;width:100%;height:clamp(120px,22vh,200px)}
+.shelf .credit{font-size:.79rem;line-height:1.4;color:#375551}
+#projection{width:min(96vw,1450px)}
+#projection .paper{min-height:0;height:clamp(150px,calc(97svh - 180px),1120px)}
+#projection .dialoghead h2{font-size:1.1rem}
+#projection p{font-size:.86em;margin:0}
+@media(max-width:520px){#libraryFilters,#recordResults .shelf{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -168,12 +192,16 @@ Woodley through time</button>
 <div class="dialoghead"><h2 id="heading"></h2><span class="spacer"></span><button id="close" autofocus>Close ×</button></div>
 <div id="contents" class="dialogbody"></div>
 </dialog>
+<dialog class="zoom" id="projection" aria-labelledby="project-title">
+<div class="dialoghead"><h2 id="project-title"></h2><span class="spacer"></span><button id="project-close" autofocus>Close ×</button></div>
+<div id="project-body" class="dialogbody"></div>
+</dialog>
 <noscript>Open the classroom PDF if scripts are turned off.</noscript>
 <script type="application/json" id="book"><!--BOOK--></script>
 <script>
 'use strict';
 const byId = id => document.getElementById(id);
-const {cards,places,trails,media,sources,gallery} = JSON.parse(byId('book').textContent);
+const {cards,places,trails,media,sources,gallery,timeline} = JSON.parse(byId('book').textContent);
 const number = n => String(n).padStart(2,'0');
 const letter = i => 'AB'[i];
 const place = id => places.find(p=>p.id===id);
@@ -303,13 +331,15 @@ function details(){
   const rest=c.sources.filter(k=>!c.originals.some(l=>l.source===k)&&!c.panels.some(p=>p.source===k));
   showBox('Teacher · '+number(c.number)+' · '+c.name,
     '<p class="lead">'+esc(c.reveal)+'</p><p>'+esc(c.teacher_note)+'</p><h3>Look at the records</h3><p>Open these links online. Check the page before projecting. A catalogue entry describes a document held elsewhere.</p>'+links+
-    '<h3>Sources for the pair</h3>'+c.panels.map((p,i)=>'<p>'+letter(i)+' · '+credit(p,true)+'<br>'+esc(p.alt)+'</p>').join('')+
+    '<p><button class="primary" id="search-pair">Search records for this place</button></p><h3>Sources for the pair</h3>'+c.panels.map((p,i)=>'<p>'+letter(i)+' · '+credit(p,true)+'<br>'+esc(p.alt)+'</p>').join('')+
     (rest.length?'<h3>Further evidence</h3>'+rest.map(k=>'<p>'+external(sources[k].url,k+' · '+sources[k].title)+'</p>').join(''):'')+
     '<p class="help">Map regions are from Ordnance Survey sheets. Reproduced with the permission of the '+external('https://maps.nls.uk/','National Library of Scotland')+'. Linked material retains its own rights.</p>');
+  byId('search-pair').onclick=()=>researchIndex(c.place);
 }
 function galleryIndex() {
   showBox('Originals by place',
     '<p class="cap">Teacher preparation</p><p>Choose a record to open online in a new tab. Check it before projecting. Each activity also has an offline pair.</p>'+
+    '<div class="index-actions"><button class="primary" id="search-all">Search the records</button><button id="shelf-all">Offline pictures</button></div>'+
     '<p><label for="filter-place">Show </label><select id="filter-place"><option value="">All places</option>'+
     places.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('')+'</select></p>'+
     gallery.map(g=>'<article class="index-entry" data-place="'+esc(g.place)+'">'+
@@ -320,6 +350,8 @@ function galleryIndex() {
            return external(url,l.source+' · '+l.label);
          }).join('')+'</div><div class="links"><button class="primary" data-pair="'+esc(g.pair)+'">Show pair '+number(match(g.pair).number)+' ›</button></div></article>').join(''));
   const filter=byId('filter-place');
+  byId('search-all').onclick=()=>researchIndex(filter.value);
+  byId('shelf-all').onclick=()=>researchIndex(filter.value,'','pictures');
   filter.onchange=()=>document.querySelectorAll('.index-entry').forEach(e=>{e.hidden=Boolean(filter.value&&e.dataset.place!==filter.value)});
   if(!byId('stage').hidden){filter.value=set[index].place;filter.onchange()}
   document.querySelectorAll('[data-pair]').forEach(b=>b.onclick=()=>{
@@ -329,13 +361,113 @@ function galleryIndex() {
     focusBack=byId('originals');
   });
 }
+// This index is for lesson preparation. Nothing is fetched as a result of searching.
+const normal = str => str.toLowerCase().replace(/[’']/g,'').replace(/[–—]/g,'-');
+const sourceText = s => [s.id,s.title,s.date,s.by,s.kind,s.locator].join(' ');
+const placeNames = ids => ids.length===places.length?'All places':ids.map(id=>place(id).name).join(' · ');
+const records = Object.values(sources);
+const pictures = Object.values(media);
+const sourceLinks = s => '<p class="links">'+external(s.url,s.kind.includes('Catalogue')?'Open catalogue':'Open source')+
+    (s.other_url?external(s.other_url,s.url.includes('discovery.nationalarchives')?'Catalogue data':'Related record'):'')+'</p>';
+function sourceRecord(s) {
+  return '<details class="record"><summary>'+esc(s.id+' · '+s.title)+'</summary>'+
+         '<p class="cap">'+esc(s.kind)+'</p><p>'+esc(s.by+' · '+s.date)+'</p><p>'+esc(s.locator)+'</p>'+sourceLinks(s)+'</details>';
+}
+function dateRecord(e) {
+  const pairs=e.pairs.map(id=>'<button data-lesson="'+esc(id)+'">Pair '+number(match(id).number)+' · '+esc(match(id).name)+'</button>').join('');
+  const entry='<article class="record"><div class="cap">'+esc(e.date+' · '+e.basis)+'</div>'+
+    '<p class="hint">'+esc(placeNames(e.places))+'</p><p><strong>'+esc(e.finding)+'</strong></p>'+
+    '<p>'+esc(e.limit)+'</p>'+(pairs?'<p class="links">'+pairs+'</p>':'')+
+    e.sources.map(code=>sourceRecord(sources[code])).join('')+'</article>';
+  return e.teacher_only?'<details class="record"><summary>'+esc(e.date)+' · Teacher background only</summary>'+entry+'</details>':entry;
+}
+function pictureShelf(list) {
+  return '<div class="shelf">'+list.map(a=>'<button data-project="'+esc(a.id)+'"><img loading="lazy" alt="'+esc(a.alt)+
+    '" data-image="'+esc(a.id)+'"><strong>'+esc(a.source+' · '+(a.date||sources[a.source].date))+'</strong><span>'+esc(a.alt)+
+    '</span><span class="credit">'+esc(a.credit+' · '+a.license+(a.kind==='map'?' · Cropped':''))+'</span></button>').join('')+'</div>';
+}
+function project(item) {
+  const s=sources[item.source];
+  byId('project-title').textContent=item.source+' · '+s.title+' · '+(item.date||s.date);
+  byId('project-body').innerHTML=paper({kind:item.kind,asset:item.id,alt:item.alt})+
+    '<p>'+external(item.original,item.source+' · Original')+' · '+esc(item.credit)+' · '+
+    external(item.license_url,item.license)+' · '+esc(item.change)+'</p>';
+  byId('projection').showModal();
+}
+byId('project-close').onclick=()=>byId('projection').close();
+byId('projection').onclose=()=>byId('project-body').replaceChildren();
+function researchIndex(startPlace='',initialQuery='',view='dates') {
+  const options=places.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('');
+  showBox('Search the records',
+    '<p class="cap">Teacher preparation · 30 December 2026</p>'+
+    '<p>Preview before projecting. The timeline includes adult historical context. Expand a reference to see where to look. A catalogue describes a record that may be held elsewhere.</p>'+
+    '<div id="libraryFilters"><label>Find<select id="record-kind"><option value="dates">Timeline</option><option value="sources">Source register</option><option value="pictures">Offline pictures</option></select></label>'+
+    '<label>Place<select id="record-place"><option value="">All places</option>'+options+'</select></label>'+
+    '<label>Search for words, a year or a reference<input type="search" id="record-search" autocomplete="off" spellcheck="false" placeholder="Try 1939, farm, S01 or 1345/73"></label></div>'+
+    '<div class="index-actions"><button id="return-originals">‹ Originals</button><button id="clear-search">Reset</button><strong id="result-count" role="status"></strong></div>'+
+    '<p id="result-hint" class="help"></p><div id="recordResults"></div>');
+  const loc=byId('record-place'),kind=byId('record-kind'),search=byId('record-search'),results=byId('recordResults');
+  loc.value=place(startPlace)?startPlace:'';
+  kind.value=view;
+  search.value=initialQuery;
+  function update(){
+    const area=loc.value;
+    const words=normal(search.value).trim().split(/\s+/).filter(Boolean);
+    const matches=(s,e)=>{
+      const hay=normal(s);
+      return words.every(w=>e&&/^\d{4}$/.test(w) ? e.start_year<=Number(w)&&Number(w)<=e.end_year : hay.includes(w));
+    };
+    const dates=timeline.filter(e=>!area||e.places.includes(area));
+    const codes=new Set(dates.flatMap(e=>e.sources));
+    if(area){
+      place(area).sources.forEach(s=>codes.add(s));
+      pictures.filter(a=>a.places.includes(area)).forEach(a=>codes.add(a.source));
+      cards.filter(c=>c.place===area).forEach(c=>c.sources.forEach(s=>codes.add(s)));
+      gallery.filter(g=>g.place===area).forEach(g=>g.originals.forEach(o=>codes.add(o.source)));
+    }
+    const allowed=code=>!area||codes.has(code);
+    let found,html,hint;
+    if(kind.value==='dates'){
+      found=dates.filter(e=>matches([e.date,e.basis,placeNames(e.places),e.finding,e.limit,
+                    ...e.sources.map(code=>code+' '+sources[code].title)].join(' '),e));
+      html=found.map(dateRecord).join('');
+      hint='A four-digit year finds evidence covering that year. A decision dates a proposal. It cannot by itself tell us when work finished.';
+    }else if(kind.value==='sources'){
+      found=records.filter(s=>allowed(s.id)&&matches(sourceText(s)));
+      html=found.map(sourceRecord).join('');
+      hint='Search includes titles, dates, credits and page notes. A place limits results to linked references. Choose All places for the full register.';
+    }else{
+      found=pictures.filter(a=>(!area||a.places.includes(area))&&matches([a.source,a.kind,a.date,a.title,a.alt,a.credit,placeNames(a.places),sources[a.source].date,sources[a.source].title].join(' ')));
+      html=pictureShelf(found);
+      hint='Select a picture to project it. Some sheets cover several places. Read the caption first. Close the picture to return here.';
+    }
+    byId('result-count').textContent=found.length+(found.length===1?' result':' results');
+    byId('result-hint').textContent=hint;
+    // Keep large image data out of the searchable text and the initial DOM.
+    results.innerHTML=found.length?html:'<p>No matches. Try fewer words or change the place.</p>';
+    results.querySelectorAll('[data-image]').forEach(img=>img.src=media[img.dataset.image].src);
+  }
+  results.onclick=e=>{
+    const b=e.target.closest('button');
+    if(!b)return;
+    if(b.dataset.project)project(media[b.dataset.project]);
+    if(b.dataset.lesson){
+      const c=match(b.dataset.lesson);
+      modal.close();start(cards,null,c.number-1);focusBack=byId('originals');
+    }
+  };
+  kind.onchange=loc.onchange=search.oninput=update;
+  byId('clear-search').onclick=()=>{loc.value='';search.value='';update();search.focus()};
+  byId('return-originals').onclick=()=>{galleryIndex();byId('filter-place').value=loc.value;byId('filter-place').onchange()};
+  update();
+}
 byId('originals').onclick=galleryIndex;
 byId('guide').onclick=()=>showBox('Using the pictures',
   '<p class="cap">Ages 5–7 · Teacher-led</p><p class="lead">Start with one thing you can point to. Give everyone ten quiet seconds to look.</p>'+
   '<ol><li>Choose a place, period or trail. The numbers on the locator identify places. The pair numbers identify activities.</li>'+
   '<li>Read the question aloud. Select A or B for a larger view. On small screens try landscape. Ask “What makes you think that?”</li>'+
   '<li>Reveal the idea. Accept different explanations when children can show the evidence. Ask what the pictures leave out.</li>'+
-  '<li>Originals lists highlights by place. Teacher &amp; originals gives the source, dates and a precise place to look for this pair. Prepare a linked photo or document before the lesson. Use the supplied version if internet access fails.</li></ol>'+
+  '<li>Originals lists highlights by place. Search the records for a date, archive reference or phrase. Offline pictures opens every included map and photograph. Teacher &amp; originals gives the source, dates and a precise place to look for this pair. Prepare a linked photo or document before the lesson. Use the supplied version if internet access fails.</li></ol>'+
   '<h3>Dates and pictures</h3><p>Map dates are survey or revision dates where known. Crops can have different scales. Words in quotation marks are short extracts. A retelling is labelled. Our locator shows the present. A place may look quite different in an older picture.</p>'+
   '<h3>Controls</h3><p>Left and right arrows move through pairs. R reveals or hides the idea. Escape closes a panel or returns to the choices. The file saves no names or answers and has no remote dependencies.</p>'+
   '<h3>Sources and access</h3><p>December 2026. Ordnance Survey extracts reproduced with the permission of the '+external('https://maps.nls.uk/','National Library of Scotland')+' · '+external('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')+'. Locator data © '+external('https://www.openstreetmap.org/copyright','OpenStreetMap contributors')+' · ODbL 1.0. Pictures have individual credits. Read the '+external('https://github.com/guygregory/woodley/tree/main/research','research and rights notes')+'.</p>');
@@ -371,10 +503,12 @@ function openReference() {
   const params=new URLSearchParams(location.hash.slice(1));
   const pair=match(params.get('pair')),p=place(params.get('place'));
   const path=trails.find(t=>t.id===params.get('trail'));
+  if(byId('projection').open)byId('projection').close();
   if(modal.open)modal.close();
   mode('places');
   home(false);
-  if(pair)start(cards,null,pair.number-1);
+  if(params.has('records'))researchIndex(p?.id, params.get('q')||'',params.has('pictures')?'pictures':'dates');
+  else if(pair)start(cards,null,pair.number-1);
   else if(p)pick(p.id);
   else if(path){mode('trails');trail(path)}
   else if(params.has('originals'))galleryIndex();

@@ -18,6 +18,20 @@ Start with a puzzle. **Which came first, the school or the road with the same na
 
 **Printing.** Pages 2–4 are the map, trails and index. Page 5 starts the pairs. Odd pages from 5 to 51 are questions. The following even page has the teacher’s answer and clickable source links. Print the desired two-page ranges in landscape, fit to paper and flip on the short edge. For a wall display print just the question pages and keep the source pages nearby.
 
+## Find the evidence behind a picture
+
+Choose **Originals**. The first choices lead straight to a historic image or document online. For the full collection use **Search the records** or **Offline pictures**. The index is for adult preparation. It includes material unsuitable for projecting without review. A school device that blocks saved HTML files can use the printable PDF and [projector list](../media.md#originals-for-the-projector).
+
+| Choose | Try this search | What to do next |
+|---|---|---|
+| Timeline · Rivermead Primary School | **1939** | Find the 5 June visit and the 6 June opening. Expand S01 to check the evidence. Show pair 06 to the class. |
+| Timeline · Rivermead Road | **1965** | Match the named junction to the farm in pair 01. Dates here show when we have evidence. A planning decision alone cannot tell us when people moved in. |
+| Source register · All places | **1345/73** | Read the notes for the handwritten conversion record and the later planning report. Compare the page numbers before opening either file. |
+| Source register · All places | **D/ENS/B68/8** | Look up the auction plan. The catalogue explains what the archive holds. The actual plan still needs to be seen. |
+| Offline pictures · All places | **2007** | Find a table, a bridge, grass or a reflected arrow. Open one picture at a time. Close it to return to the same results. |
+
+In **Timeline**, a year includes any record whose span covers it. Switch the **Find** list to **Source register** to search every item’s title and notes, or to **Offline pictures** for the maps and photos stored in the file. Use **Reset** to remove the place and search words. The register lists 268 references and the timeline has 183 entries. The file contains the notes, 56 map extracts and 19 photographs. Links to full documents and additional photographs open online.
+
 ## A first ten minutes with Rivermead
 
 | Time | Show | Say or do |

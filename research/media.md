@@ -2,7 +2,7 @@
 
 [Research guide](README.md) · [Teacher guide](classroom/README.md) · [Source register](sources.md) · [Map extracts](#map-extracts) · [Photograph credits](#photograph-credits)
 
-**Choose a photograph, a page or a map to put beside the model.** The first table opens material in the institutions’ collections. The numbered classroom pairs have their own copies of the licensed material they need. If the school network blocks an external link, use the indicated pair or the local image instead.
+**Choose a photograph, a page or a map to put beside the model.** The first table opens material in the institutions’ collections. In the [saved HTML viewer](classroom/README.md#find-the-evidence-behind-a-picture) choose **Originals → Offline pictures** to browse and project all the licensed images below. The numbered classroom pairs use a selection. If the school network blocks an external link, use the indicated pair or the local image instead.
 
 The records in this guide span very different kinds of evidence. A map records where a surveyor put something. A photograph records one view at one moment. A log records what the writer thought worth saying. A catalogue describes something held elsewhere. Keep that distinction in the spoken introduction.
 

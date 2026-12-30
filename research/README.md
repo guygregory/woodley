@@ -23,6 +23,8 @@ The answer depends on what we mean by *school*. **The building and first school 
 
 **Try it with a class.** [Download the project ZIP](https://github.com/guygregory/woodley/archive/refs/heads/main.zip), extract it and open **research → classroom → woodley.html**. Choose **Short trails → From a farm to a school**. In the [printable edition](classroom/woodley.pdf) start with pages 5, 13, 15 and 17. [The teacher’s guide](classroom/README.md) explains the questions and reveals.
 
+**Find a record.** In the saved HTML file select **Originals → Search the records**. Choose **Rivermead Primary School** and type **1939**. The two entries appear separately. Open **S01** to see the source and where to look, or choose **Pair 06** to put just the clues on the board. [See more searches](classroom/README.md#find-the-evidence-behind-a-picture).
+
 ## Where to look
 
 The numbers on this present-day map are **places**. The numbers in the last column are **picture pairs** in the [teacher’s guide](classroom/README.md#picture-index). A single place can have several pairs.
