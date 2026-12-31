@@ -6,7 +6,7 @@ This static teaching site includes separately licensed data, pictures, software 
 
 - Ordnance Survey. Reproduced with the permission of the [National Library of Scotland](https://maps.nls.uk/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [map register](../research/data/maps.json) records each scan, crop, reduction and source.
 
-  The browser scales and aligns all 97 extracts to the model, 71 by printed grid and 26 by matching landmarks. See the [calibration and original sheets](surveys/README.md).
+  The browser scales and aligns all 98 extracts to the model, 71 by printed grid and 27 by matching landmarks. See the [calibration and original sheets](surveys/README.md).
 - Photographs retain the licences chosen by their creators. The current edition includes 55 under [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/), three under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), eight under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) and two under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [photograph register](../research/data/photos.json) preserves the original image links, credits and changes. The included frames retain their licences. Cards may show a cropped preview. Look closer displays the full local file.
 - Short extracts are labelled as extracts. Retellings and original teaching prompts are identified separately. See [evidence and permissions](../research/media.md).
 - © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), via Geofabrik. The [derived geographic database and method](data/README.md) are provided under the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).

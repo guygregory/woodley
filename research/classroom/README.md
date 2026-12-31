@@ -36,7 +36,7 @@ Choose **Originals**. The first choices lead straight to a historic image or doc
 | Source register · All places | **D/ENS/B68/8** | Look up the auction plan. The catalogue explains what the archive holds. The actual plan still needs to be seen. |
 | Offline pictures · All places | **2007** | Find a table, a bridge, grass or a reflected arrow. Open one picture at a time. Close it to return to the same results. |
 
-In **Timeline**, a year includes any record whose span covers it. Switch the **Find** list to **Source register** to search every item’s title and notes, or to **Offline pictures** for the maps and photos stored in the file. Use **Reset** to remove the place and search words. The register lists 657 references and the timeline has 355 entries. The file contains the notes, 97 map extracts and 68 photographs. Links to full documents and additional photographs open online.
+In **Timeline**, a year includes any record whose span covers it. Switch the **Find** list to **Source register** to search every item’s title and notes, or to **Offline pictures** for the maps and photos stored in the file. Use **Reset** to remove the place and search words. The register lists 657 references and the timeline has 355 entries. The file contains the notes, 98 map extracts and 68 photographs. Links to full documents and additional photographs open online.
 
 ## A first ten minutes with Rivermead
 

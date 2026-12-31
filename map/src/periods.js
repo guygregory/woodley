@@ -268,7 +268,11 @@ export function interpret({year:Y,weather,ground,sites,lines,areas},{addLine:L,a
   nursery(Y,weather,{line:L,area:A,boundary,tree:T});
   valley(Y,{line:L,area:A,boundary,row,grove,oval,tree:T});
   if(Y>=1849){P('Signal',538,-328,-.19);P('Signal',748,-393,-.26);}
-  if(Y>=1871&&Y<1959)L('track',1.78,[531,-451,536,-457,539,-461]);
+  const landing=sites.find(s=>s.model==='BoatHouse');
+  if(landing){
+    const [e,n]=landing.xy,a=landing.yaw*RAD;
+    L('track',1.78,[531,-451,536,-457,e-3.4*Math.sin(a),n+3.4*Math.cos(a)]);
+  }
   // The George. The cross-river view and the two courts of the inn use
   // the same rotation as the existing elevation and plan in B27 and B28.
   const inn=points=>{
@@ -323,7 +327,8 @@ export function interpret({year:Y,weather,ground,sites,lines,areas},{addLine:L,a
   riverside(Y,weather,{L,A,H,P,T});
   interchange(Y,{A,L,P,T});
   meadows(Y,weather,{P,A,L,H,T,areas,lines,boundary,row});
-  if(Y>=1932&&Y<1939)for(let i=0;i<13;i++){
+  // Start the riverbank flowers beyond the north side of the landing.
+  if(Y>=1932&&Y<1939)for(let i=2;i<13;i++){
     P('Kingcups',543+i*.71,-459+i*1.11,1.04,.94+hash(i+51)*.3);
   }
   // M01, M06, M28 and M29. The two 1959 cottage groups carry

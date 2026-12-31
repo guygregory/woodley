@@ -355,6 +355,17 @@ function building(c,site,dimensions,plan){
   }else if(v==='CafeParasols'||v==='CafeCover'){
     if(plan&&v==='CafeCover')rect(c,.624,-14.13,10.121,7.141,'#e5dcc5');
     if(plan&&v==='CafeParasols')for(const x0 of [-.81,3.329])disk(c,x0,-13.3,1.814,'#986741');
+  }else if(plan&&v==='BoatHouse'){
+    // Keep the two jetties separate from the roof in the survey overlay.
+    for(const [u,t,a,b] of ranges[v].slice(1))rect(c,u,t,a,b,'#937050');
+    rect(c,0,-4.69,2.21,2.28,'#856448');
+    const [,,width,length]=ranges[v][0];
+    rect(c,0,0,width,length,'#63534b');
+    rect(c,width/4,0,width/2,length,'#806e62');
+  }else if(plan&&v==='RowingBoat'){
+    patch(c,[-2.62,0,-1.71,-.81,1.56,-.81,2.41,-.42,2.41,.42,1.56,.81,-1.71,.81],'#70432d');
+    for(const seat of [-1.49,0,1.49])rect(c,seat,0,.37,1.48,'#c69a60');
+    for(const side of [-1,1])outline(c,[-1.79,side*.49,1.59,side*1.24],.1,'#e2c499');
   }else if(ranges[v]){
     for(const [u,t,a,b,h,yaw=0] of ranges[v]){
       local(c,u,t,yaw*RAD);

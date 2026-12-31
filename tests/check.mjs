@@ -138,6 +138,16 @@ for(const pair of R.evidence){
   const chosen=sceneFor(read('#pair='+pair.id));
   assert.ok(candidates.some(f=>f.id===chosen),pair.id+' → '+chosen);
 }
+// Project the exported bounds on the axis across the bridge. The landing
+// extends past the roof, so the mesh centre differs from its grid origin.
+function bankClearance(deck,site){
+  const a=deck.yaw*Math.PI/180,b=(site.yaw-deck.yaw)*Math.PI/180;
+  const [e,n]=deck.xy,[x,y]=site.xy,[dx,dy]=site.bounds;
+  const [w,d]=inventory.dimensions[site.model];
+  const centre=(y-n)*Math.cos(a)-(x-e)*Math.sin(a)+dx*Math.sin(b)+dy*Math.cos(b);
+  const half=(w*Math.abs(Math.sin(b))+d*Math.abs(Math.cos(b)))/2;
+  return centre-half-deck.bounds[1]-inventory.dimensions[deck.model][1]/2;
+}
 const previous=new Map();
 let continuity=0;
 for(let year=1820;year<=2027;year++){
@@ -221,10 +231,15 @@ for(let year=1820;year<=2027;year++){
   assert.equal(town.props.some(v=>v.model==='CarDetail'&&v.z===7.293),year>=2024);
   assert.equal(models.has('RiversideTables'),year>=2007&&year<2023);
   assert.equal(models.has('RiverFence'),year>=2000&&year<2019);
-  assert.equal(models.has('BoatHouse'),year>=1871&&year<1959);
   assert.equal(models.has('Stable'),year>=1871&&year<1999);
   const decks=['Turnpike','FirstWidening','WideCrossing','GreenRail','LoddonBridge'];
   assert.deepEqual(decks.filter(m=>models.has(m)),[decks[[1918,1938,2007,2014].filter(t=>t<=year).length]]);
+  const deck=town.sites.find(s=>decks.includes(s.model));
+  for(const name of ['BoatHouse','RowingBoat']){
+    const site=town.sites.find(s=>s.model===name);
+    assert.equal(!!site,year>=1871&&year<1938,name+' at '+year);
+    if(site)assert.ok(bankClearance(deck,site)>0,name+' overlaps '+deck.model+' in '+year);
+  }
   assert.equal(models.has('BrickRailwayArch'),year>=1849);
   assert.equal(models.has('RivermeadFarm'),year>=1959&&year<1974);
   assert.equal(models.has('TriangleStation'),year>=1986);

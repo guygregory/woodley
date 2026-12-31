@@ -16,7 +16,7 @@ Which came first, Rivermead Road or the school that now shares its name? Read th
 
 [Where did the cars go?](https://woodley.guygregory.com/#pair=five-guys&compare=2017) Sweep across the cinema car park from 2017 to 2027. [Open the picture pair](https://woodley.guygregory.com/#pair=five-guys&pictures=on) to compare a survey word with an arrow on a sign. The [research notes](research/valley.md#where-did-the-cars-go) link the plans, the steel frame and the opening-week photographs. [Above the cinema doors](https://woodley.guygregory.com/#pair=cinema), compare the letters on the November 1996 building with the view today.
 
-Each of the 97 historic map overlays has a **Find a clue** activity. Start with [a mark on the school site](https://woodley.guygregory.com/#sheet=school-1938-additions&clue=on) or [a new street name](https://woodley.guygregory.com/#sheet=road-clue-1965&clue=on). Ask the class to point before revealing the ring. Return to the reconstruction with the camera in the same place.
+Each of the 98 historic map overlays has a **Find a clue** activity. Start with [a mark on the school site](https://woodley.guygregory.com/#sheet=school-1938-additions&clue=on) or [a new street name](https://woodley.guygregory.com/#sheet=road-clue-1965&clue=on). Ask the class to point before revealing the ring. Return to the reconstruction with the camera in the same place.
 
 ## Compare two years from the same spot
 
@@ -39,7 +39,7 @@ Each of the 97 historic map overlays has a **Find a clue** activity. Start with 
 
 ## Exploring the landscape
 
-Lay the [1967 OS map over the school](https://woodley.guygregory.com/#sheet=courts-1967). Slide from **Map** to **Model**. Can the class find the two courtyards? Change the model year to 1932, leaving the old ink in place. **Classroom → Historic overlays** includes 97 extracts across all ten places. Look for the [school symbol added by 1938](https://woodley.guygregory.com/#sheet=school-1938-additions), then change the model to 1939. Read [how we matched the grid and the earlier landmarks](map/surveys/README.md).
+Lay the [1967 OS map over the school](https://woodley.guygregory.com/#sheet=courts-1967). Slide from **Map** to **Model**. Can the class find the two courtyards? Change the model year to 1932, leaving the old ink in place. **Classroom → Historic overlays** includes 98 extracts across all ten places. Look for the [school symbol added by 1938](https://woodley.guygregory.com/#sheet=school-1938-additions), then change the model to 1939. Read [how we matched the grid and the earlier landmarks](map/surveys/README.md).
 
 The 3.2 km square covers ten connected places in Woodley and the Loddon valley. Use **Places** for a suggested year or keep the current year. Drag to move, scroll or pinch to zoom, and Shift-drag to turn and tilt. Select the compass for north. **Saved views** includes seventeen overhead frames aligned north and additional close views. Named views stay on the device. **Share** creates a link containing only the public map settings and activity.
 

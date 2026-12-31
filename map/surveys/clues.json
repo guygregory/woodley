@@ -1938,5 +1938,25 @@
     ],
     "download": "https://map-view.nls.uk/iiif/2/14479%2F144796862/797,4601,1083,879/!512,512/0/default.jpg",
     "sha256": "9980328697e57943ca8bb9d3d871145a283ab211199a22b4405f0d0273866579"
+  },
+  "boat-house-1932": {
+    "source": "M05",
+    "target": [
+      136,
+      202,
+      26,
+      26
+    ],
+    "year": 1932,
+    "question": "Where is the boat house? Look just below The George.",
+    "answer": "The tiny dotted shape beside the B marks the boat house. Can you find its roof in the model?",
+    "region_px": [
+      9520,
+      6436,
+      477,
+      324
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/10419%2F104198017/9520,6436,477,324/!512,512/0/default.jpg",
+    "sha256": "82ba14cba86988b15e9222b4732b10d65d77beb5ef52bcbf4d480881b656bcbe"
   }
 }

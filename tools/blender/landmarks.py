@@ -24,20 +24,27 @@ def phone(b):
 def boathouse(b):
     # Small stippled mark beside the label in M03 / M05. No photograph
     # has established the materials. The open end looks onto the river.
+    eave,ridge=2.46,3.24
     for x in (-1.193,1.193):
-        b.box(x,0,-.119,.112,6.83,2.349,'745742',TIMBER)
+        b.box(x,0,-.119,.112,6.83,eave+.119,'745742',TIMBER)
         for j in range(-3,4):
-            b.box(x,j*1.101,-1.241,.166,.159,3.568,'594133',TIMBER)
-        b.box(x,-3.419,-.127,.219,.089,2.356,'b89a76')
-        b.beam((x,-3.419,1.341),(x*.47,-3.419,2.108),.114,'b49670')
+            b.box(x,j*1.101,-1.241,.166,.159,eave+1.241,'594133',TIMBER)
+        b.box(x,-3.419,-.127,.219,.089,eave+.127,'b89a76')
+        b.beam((x,-3.419,eave-.91),(x*.47,-3.419,eave-.18),.114,'b49670')
         b.box(x*1.289,-1.537,-.083,.646,9.847,.223,'937050',TIMBER)
         for j in range(5):
             b.post(x*1.584,2.54-j*2.18,-1.27,.077,1.75,'644633')
-        b.beam((x,-3.665,2.261),(0,-3.665,3.24),.123,'c0a37d')
-    b.box(0,3.29,-.336,2.46,.17,2.567,'513e32',TIMBER)
-    b.hip(0,0,2.219,2.541,6.77,1.02,'63534b',0,'82614a',tex=SLATE)
-    b.box(0,-3.461,2.011,2.53,.166,.231,'96724e',TIMBER)
-    b.box(0,.916,-.576,2.41,4.106,.522,'4e4537')
+        b.beam((x*1.22,-3.637,eave),(0,-3.637,ridge),.123,'c0a37d')
+    b.box(0,3.29,-.336,2.46,.17,eave+.336,'513e32',TIMBER)
+    b.hip(0,0,eave,2.541,6.77,ridge-eave,'63534b',0,'82614a',tex=SLATE,gable_tex=TIMBER)
+    b.box(0,-3.461,eave-.23,2.53,.166,.23,'96724e',TIMBER)
+    # A timber floor and short slip between the two jetties follow the
+    # estimated bank down to the water. The maps only locate the shed.
+    b.box(0,1.06,-.576,2.41,4.4,.522,'4e4537',TIMBER)
+    b.beam((0,-1.12,-.119),(0,-5.83,-.826),2.21,'856448',.13,TIMBER)
+    for i in range(13):
+        y=-1.23-i*.319
+        b.box(0,y,-.056+(y+1.12)*.15,2.16,.069,.036,'624932',TIMBER)
 def boat(b):
     p=[(-2.62,0),(-1.71,-.81),(1.56,-.81),(2.41,-.42),(2.41,.42),(1.56,.81),(-1.71,.81)]
     b.shell(p,-.211,.651,'773c27',TIMBER,top='523b2b',base=True)

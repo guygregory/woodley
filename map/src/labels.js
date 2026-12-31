@@ -50,7 +50,6 @@ const stops=[
   ['Tree symbols',780,109,5,1967,1968,'trees'],
   ['New Road',308,-257,4,1898,1972,'ramps'],
   ['Telephone box',585.4,431.9,2.7,1959,1987,'telephone'],
-  ['Boat house',563,-398,5,1871,1974,'tea'],
   ['Tea gardens',581,-610,10,1928,1959,'tea'],
   ['Diving boards',556,-639,3,1939,1959,'tea'],
   ['Changing cubicles',616,-666,3,1942,1959,'tea'],
@@ -192,13 +191,18 @@ export function labels(state,scene,f){
         break;
       }
     }
+    function cluePin(name,e,n,z,action){
+      const [x,t]=f.screen(e,n,z);
+      const l=f.px>5?17:13;
+      if(!canPlace(x,t-15-l,name.length*7.25+26,32))return;
+      html+='<button class="pin minor" style="left:'+x+'px;top:'+t+'px;--leader:'+l+'px" '+action+' title="Look for clues in the records">'+esc(name)+'</button>';
+    }
+    const shed=scene.sites.find(s=>s.model==='BoatHouse');
+    if(shed)cluePin('Boat house',...shed.xy,shed.level+shed.bounds[3],act('asset',y>=1932?'boat-house-1932':'boat-house-1910'));
     for(const [name,e,n,z,from,to,id] of stops){
       if(from>y||(to&&y>=to))continue;
       if(name==='Gravel pit'&&y<1959||name==='Reading Road'&&state.v.span>900)continue;
-      const [x,t]=f.screen(e,n,g(e,n)+z);
-      const l=f.px>5?17:13;
-      if(!canPlace(x,t-15-l,name.length*7.25+26,32))continue;
-      html+='<button class="pin minor" style="left:'+x+'px;top:'+t+'px;--leader:'+l+'px" '+act('clue',id)+' title="Look for clues in the records">'+esc(name)+'</button>';
+      cluePin(name,e,n,g(e,n)+z,act('clue',id));
     }
     if(f.px>1.6)for(const [name,from,to,at,water] of lines){
       if(from>y||(to&&y>=to))continue;

@@ -262,7 +262,7 @@ def test_clues(p,base):
     assert r.is_hidden()
     click(p,'close-ink');draw(p)
     assert 'clue' not in fragment(p) and fragment(p)['year']=='1939'
-    for w,h,id in [(320,635,'roundabout-1974'),(390,844,'road-clue-1965'),
+    for w,h,id in [(320,635,'roundabout-1974'),(390,844,'road-clue-1965'),(393,703,'boat-house-1932'),
                   (740,390,'pool-1974'),(844,390,'school-1967'),(1024,768,'courts-1967')]:
         p.set_viewport_size({'width':w,'height':h})
         p.goto(base+'#mode=2d&sheet='+id+'&clue=on')
@@ -280,6 +280,17 @@ def test_clues(p,base):
         shot(p,'find-'+id)
     click(p,'fit-scan');draw(p)
     assert r.is_hidden() and 'clue' not in fragment(p)
+    # The label must follow the landing and leave with it at the widening.
+    for year in [1910,1932,1937,1938,1959]:
+        p.goto(base+f'#mode=2d&place=bridge&year={year}&view=476543,171539,52,0,87&card=off')
+        draw(p,year)
+        shed=p.get_by_role('button',name='Boat house',exact=True)
+        assert shed.count()==int(year<1938),year
+        if year<1938:
+            shed.click()
+            scan='boat-house-1910' if year<1932 else 'boat-house-1932'
+            assert p.locator('#zoom-area img').get_attribute('src').endswith(scan+'.jpg')
+            click(p,'dismiss')
     print('Hidden answers, original ink, date switches and portrait and landscape question layouts passed',flush=True)
 
 

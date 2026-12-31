@@ -2103,6 +2103,31 @@
     ]
   },
   {
+    "id": "boat-house-1932",
+    "source": "M05",
+    "kind": "map",
+    "alt": "The words Boat House beside a small dotted shape on the same side of the bridge as George (P.H.).",
+    "file": "assets/maps/boat-house-1932.jpg",
+    "original": "https://maps.nls.uk/view/104198017",
+    "download": "https://map-view.nls.uk/iiif/2/10419%2F104198017/9370,6277,642,521/!512,512/0/default.jpg",
+    "region_px": [
+      9370,
+      6277,
+      642,
+      521
+    ],
+    "width_px": 16492,
+    "height_px": 11700,
+    "credit": "Ordnance Survey. Reproduced with the permission of the National Library of Scotland",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "Region selected and reduced by NLS IIIF. No features added.",
+    "sha256": "62926e1ef701c12b1411db0a3977d87aa5201a20ac147ca857a04b5c9bba9c4f",
+    "places": [
+      "bridge"
+    ]
+  },
+  {
     "id": "bridge-phone-1959",
     "source": "M08",
     "kind": "map",

@@ -4,7 +4,7 @@
 
 **[Open the interactive map](https://woodley.guygregory.com/) · [Start the Rivermead trail](https://woodley.guygregory.com/#trail=walk&step=1&pictures=on) · [Model and evidence notes](../models/evidence.md)**
 
-The map now joins all ten places on the same terrain. The timeline, classroom viewer, saved cameras, comparison tool, labelled estimates and teacher links below are available in the web edition. [Historic overlays](../map/surveys/README.md) cover all 97 original map extracts. [Ready-to-open 1967 and 2027 Blender scenes](../models/README.md) include a close study of the Rivermead area and a complete landscape. The project stages describe the design and the remaining research. Individual building dates, archive drawings, historical heights and classroom testing still need the checks listed at the end.
+The map now joins all ten places on the same terrain. The timeline, classroom viewer, saved cameras, comparison tool, labelled estimates and teacher links below are available in the web edition. [Historic overlays](../map/surveys/README.md) cover all 98 original map extracts. [Ready-to-open 1967 and 2027 Blender scenes](../models/README.md) include a close study of the Rivermead area and a complete landscape. The project stages describe the design and the remaining research. Individual building dates, archive drawings, historical heights and classroom testing still need the checks listed at the end.
 
 The classroom timeline spans 1820–2027. Use the last year as a classroom view based on material available by 31 December 2026. Keep the dates printed on every original. When a plan and a photograph disagree, show the photograph for visible details and explain the difference to the teacher. The optional plans layer keeps unconfirmed work separate.
 

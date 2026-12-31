@@ -142,7 +142,7 @@ class Builder:
             if top:edge.append(high[i])
             self.face(edge,col)
         if top:self.face(high,col)
-    def hip(self,x,y,z,w,d,rise,tile=CLAY,hip=1,loft=None,trim=DARK,tex=TILE,over=.21,along_x=False,fascia=True):
+    def hip(self,x,y,z,w,d,rise,tile=CLAY,hip=1,loft=None,trim=DARK,tex=TILE,over=.21,along_x=False,fascia=True,gable_tex=BRICK):
         # Hip 0 gives vertical gable ends, hip 1 gives equal pitches all round.
         # Joined rows share a street-parallel ridge even when a single
         # dwelling is deeper than the width of its frontage.
@@ -157,7 +157,7 @@ class Builder:
             self.face([v[0],v[1],q,p] if u else [v[0],v[1],q],tile,tex)
             self.face([v[2],v[3],p,q] if u else [v[2],v[3],p],tile,tex)
             for i,pt in [(1,q),(3,p)]:
-                self.face([v[i],v[(i+1)%4],pt],tile if hip else (loft or RUSSET),tex if hip else BRICK)
+                self.face([v[i],v[(i+1)%4],pt],tile if hip else (loft or RUSSET),tex if hip else gable_tex)
             if self.lod>=1 and u>.12:
                 self.box(0,0,z+rise-.06,2*u+.1,.17,.16,shade(tile,1.14))
             if self.lod>=2 and hip:

@@ -161,8 +161,9 @@ def collection(create):
     # the newer centreline. Model the changes within the intervals, not
     # precise opening dates. K59 shows the side barrel and path in snow.
     entry('bridge','Turnpike',LD.turnpike,550.15,-475.97,-32,1820,1918,'B07 B16 E05 M02 M03',(1898,1910),2.39)
-    entry('bridge','FirstWidening',lambda b:LD.highway(b,'short'),550.76,-474.99,-32,1918,1938,'B07 B08 M05',(1932,),2.52)
-    entry('bridge','WideCrossing',lambda b:LD.highway(b,'wide'),551.85,-473.24,-32,1938,2007,'B08 B17 M08 M11 M15',(1959,1965,1974),2.52)
+    wide_road=1938
+    entry('bridge','FirstWidening',lambda b:LD.highway(b,'short'),550.76,-474.99,-32,1918,wide_road,'B07 B08 M05',(1932,),2.52)
+    entry('bridge','WideCrossing',lambda b:LD.highway(b,'wide'),551.85,-473.24,-32,wide_road,2007,'B08 B17 M08 M11 M15',(1959,1965,1974),2.52)
     entry('bridge','GreenRail',lambda b:LD.highway(b,'green'),551.85,-473.24,-32,2007,2014,'B08 M15 P01',(2007,),2.52)
     entry('bridge','LoddonBridge',LD.highway,551.85,-473.24,-32,2014,None,'B08 M08 P01 P02 M22 K60 K61 K62 D61',(2014,2015,2020),2.52)
     entry('bridge','LowArch',LD.low_arch,562.464,-341.064,-14.478,1849,None,
@@ -213,8 +214,12 @@ def collection(create):
     inn('TimberScreen',I.arbour,11.13,-2.39,2022,'K69 K70 B05 K72',(2022,2023))
     inn('Courtyard',lambda b:I.tables(b,True),7.57,12.4,2023,'K72 B05 B28',(2023,),3.47)
     inn('BlueParasols',I.front_sunshades,-4.72,-7.37,2023,'K72 K69',(2023,))
-    entry('bridge','BoatHouse',L.boathouse,540.62,-462.88,57,1871,1959,'M01 M02 M03 M05 M08 B03',(1871,1898,1910,1932),2.775)
-    entry('bridge','RowingBoat',L.boat,548.89,-464.62,59,1871,1959,'B15 B03 M01 M05',(),2.412)
+    # M03 and M05 place the shed at an angle beside the narrow crossing.
+    # Keep the landing on the inn bank, with its open end over the water.
+    # The wider deck occupies this site in M08. Its display date is an
+    # estimate after the B08 contract, not a recorded demolition date.
+    entry('bridge','BoatHouse',L.boathouse,542.54,-460.48,51,1871,wide_road,'M01 M02 M03 M05 M08 B03 B08',(1871,1898,1910,1932),3.08)
+    entry('bridge','RowingBoat',L.boat,550.59,-463.66,59,1871,wide_road,'B15 B03 M01 M05 M08 B08',(),2.412)
     entry('bridge','BridgePhone',L.phone,524.53,-466.86,148,1959,1987,'M08 M11 M15',(1959,1965,1974))
     Fuel.register(entry)
     # The joined shop, pub wings and two bows share the same axes across

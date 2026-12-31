@@ -153,13 +153,13 @@ Records · [B16](sources.md#b16) · [B07](sources.md#b07) · [B08](sources.md#b0
 
 ### [The George by the bridge](https://woodley.guygregory.com/#scene=inn) · 1932 and 2027
 
-**Can you find the tall chimney in both pictures?** It is at the left end of the red roof. Try to spot the boat house in the older view.
+**Can you find the tall chimney in both pictures?** Look at the left end of the red roof. Can you spot the smaller roof behind the bridge rail in 1932?
 
-**For the teacher.** The listed building record describes the chimney and the hip at the east end of the roof. An earlier plan locates the boat house. The 1932 view estimates how long it survived. Later photographs help with the railings, windows, signs and terrace.
+**For the teacher.** The listed building record describes the inn’s tall chimney. Find Boat House below George (P.H.) on the 1932 map. By 1959 a wider road occupies this part of the bank. We use 1938 for the change in the model, after a 1936 bridge contract. We know neither the exact year the boat house went nor the shape of its roof.
 
-[Boat house · 1910](assets/maps/boat-house-1910.jpg) · [The inn · 2016](assets/photos/george-2016.jpg) · [Picture pair 11](https://woodley.guygregory.com/#pair=tables&pictures=on) · Pages 25–26
+[The boat house · 1932](assets/maps/boat-house-1932.jpg) · [A wider road · 1959](assets/maps/bridge-phone-1959.jpg) · [The inn · 2016](assets/photos/george-2016.jpg) · [Picture pair 11](https://woodley.guygregory.com/#pair=tables&pictures=on) · Pages 25–26
 
-Records · [B01](sources.md#b01) · [B16](sources.md#b16) · [M05](sources.md#m05) · [B05](sources.md#b05) · [K69](sources.md#k69)
+Records · [M05](sources.md#m05) · [M08](sources.md#m08) · [B08](sources.md#b08) · [M03](sources.md#m03) · [B01](sources.md#b01) · [B16](sources.md#b16) · [B05](sources.md#b05) · [K69](sources.md#k69)
 
 ### [Under the railway](https://woodley.guygregory.com/#scene=low) · 1959 and 2027
 
