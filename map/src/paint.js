@@ -1,19 +1,27 @@
+import {soften} from './shore.js';
+import {paintApproach} from './wharfedale.js';
+import {paintPark} from './loddonpark.js';
+import {junctionBox} from './garage.js';
 // Vector-paint each portion of ground at its current display resolution.
 // The same painter drives the overhead option for non-WebGL browsers.
 import {bays,cinemaParcel,drive} from './forecourt.js';
+import {surface as precinctGround} from './highstreet.js';
+import {ranges} from './footprints.js';
+import {frontage,pathsFor} from './plots.js';
 import {section,markings} from './junctions.js';
+import {paintParking} from './parking.js';
 import {stride,hash,rng,clamp,bbox,RAD} from './geo.js';
 const inks={
   pasture:'#a7b76f',
-  lake:'#4b9096',wet:'#6a9390',grass:'#94b571',wood:'#819d5c',park:'#90b273',turf:'#84a85a',school:'#94ad68',
+  patio:'#c8b9a4',lake:'#4b9096',wet:'#6a9390',grass:'#94b571',wood:'#819d5c',park:'#90b273',turf:'#84a85a',school:'#94ad68',
   gravel:'#c8ae80',earth:'#92795c',rough:'#b0aa76',sand:'#c3ad88',pitch:'#8ba657',sport:'#789982',
-  retail:'#bbb29e',parking:'#98968d',yard:'#b4ac9c',pave:'#d1c3a9',court:'#b7a996',play:'#aaa792',
+  homes:'#9caf75',retail:'#bbb29e',parking:'#98968d',asphalt:'#928f84',yard:'#b4ac9c',pave:'#d1c3a9',court:'#b7a996',play:'#aaa792',
   hay:'#cdb66d',reed:'#8e9f5b',garden:'#80a44b',flood:'#659e9a'
 };
 const fields=['#c3b677','#b7bf75','#b4bc6e','#c6b46c','#a4b56b','#ced08a','#c7b575','#b4ba71','#a8b770','#bab36e'];
 const paths={lane:'#85817a',street:'#918e83',path:'#c7b998',rail:'#7c7164',walk:'#c2b499',service:'#aeaa98',
   track:'#c1aa81',main:'#827f79',plaza:'#d8c6a7',river:'#438796',stream:'#518f95'};
-const priorities=['pasture','wood','park','school','pitch','turf','grass','retail','hay','reed','rough','gravel','sand','earth','parking','yard','pave','court','sport','play','garden','lake','wet','flood'];
+const priorities=['pasture','wood','park','school','pitch','turf','grass','retail','homes','hay','reed','rough','gravel','sand','earth','parking','yard','asphalt','pave','court','sport','play','garden','patio','lake','wet','flood'];
 function path(c,p,close=false){
   c.moveTo(p[0],p[1]);
   for(let i=2;i<p.length;i+=2)c.lineTo(p[i],p[i+1]);
@@ -39,13 +47,13 @@ function patch(c,p,k,holes=[]){
   for(const h of holes)path(c,h,true);
   c.fillStyle=inks[k]||k;c.fill('evenodd');
 }
-function area(c,a,detail,year){
+function area(c,a,detail,year,plan){
   const {k,p,holes}=a;
   if(k==='lake'||k==='wet'){
     outline(c,p,4.5,'#82904f');outline(c,p,2.65,'#afa97c');outline(c,p,1.55,'#6c9485');
   }
   patch(c,p,k,holes);
-  if(k==='flood'){
+  if(k==='flood'&&plan){
     c.save();c.clip('evenodd');const [l,b,r,t]=bbox(p);
     for(let j=b-10;j<t+10;j+=5.5)outline(c,[l-6,j,r+9,j+38],.65,'#afd4c8');
     c.restore();
@@ -55,21 +63,9 @@ function area(c,a,detail,year){
     c.save();c.clip('evenodd');
     const [l,b,r,t]=bbox(p),cx=(l+r)*.5,cy=(b+t)*.5,w=r-l,d=t-b;
     if(k==='parking'&&cinemaParcel(p)){
-      bays(c,year);
+      // T38 markings go on top of the separately drawn service aisles.
     }else if(k==='parking'){
-      local(c,cx,cy,.23);
-      const z=Math.max(w,d);
-      for(let y=-z;y<=z;y+=16){
-        for(let x=-z;x<=z;x+=2.55){
-          rect(c,x,y,.104,10.7,'#dad6c4');
-          if(hash((x+y)*987)<.42){
-            const tint=['#ae6356','#757e80','#454a4a','#cecabb','#606f7d'][Math.floor(hash((x-y)*59)*5)];
-            rect(c,x+1.23,y+2.53,1.65,4.21,tint);
-          }
-        }
-        rect(c,0,y,2*z,.14,'#d6d2bc');
-      }
-      c.restore();
+      paintParking(c,a,plan);
     }else if(k==='pave'||k==='play'||k==='yard'){
       const step=k==='pave'?2.1:4.3;
       for(let j=b;j<t;j+=step)rect(c,cx,j,w,.044,'#89796159');
@@ -81,7 +77,7 @@ function area(c,a,detail,year){
       for(let j=0;j<Math.min(680,w*d*.065);j++){
         const x=l+gen()*w,y=b+gen()*d;
         if(k==='lake')rect(c,x,y,.42+gen()*3,.13,'#b6d9c334');
-        else disk(c,x,y,gen()*(k==='garden'?.62:1.2),k==='garden'?'#b7a844':'#76563639');
+        else disk(c,x,y,gen()*(k==='garden'?.24:1.2),k==='garden'?'#d8ce733f':'#76563639');
       }
     }else if(k==='turf'||k==='school'){
       // A little uneven colour on open grass, no painted or mown strips.
@@ -120,19 +116,31 @@ function plots(c,{e,n},year,detail){
   }
   c.restore();
 }
-function lawn(c,v,detail){
+function lawn(c,v,detail,year){
   if(v.ty==='block'||v.ty==='shed')return;
   local(c,v.x,v.y,v.a);
   const drive=Math.min(v.drive,15),t=v.d*.5,depth=drive+t*2+7;
   const w=v.w+Math.min(2.14,v.w*.23);
   rect(c,0,(7-drive)*.5,w,depth,['#9ba85e','#99ac64','#91ab5f','#a6b46b','#9fba70'][v.seed%5<0?0:v.seed%5]);
-  rect(c,0,t+.76,w-.24,1.82,'#bfac8c');
-  rect(c,w*.27,-t-drive/2,Math.min(2.85,w*.41),drive+.41,'#c0b7a3');
+  const pre=year<1956;
+  rect(c,0,t+.76,pre?w*.74:w-.24,1.82,pre?'#b19d74':'#bfac8c');
+  const each=pathsFor(v,year);
+  for(const pos of frontage(v)){
+    const x=pos*v.w;
+    rect(c,x,-t-drive/2,each,drive+.29,pre?'#b7a482':'#c0b7a3');
+    if(!detail||drive<2)continue;
+    for(const s of [-1,1])rect(c,x+s*each*.51,-t-drive/2,.115,drive+.21,pre?'#a4926d':'#938e7f');
+    if(pre)continue;
+    if(year<1980&&each>2.2){
+      rect(c,x,-t-drive/2-.746,.661,drive-1.36,'#96a775');
+    }else{
+      for(let j=.9;j<drive;j+=1.13)rect(c,x,-t-j,each,.042,'#938e7f');
+    }
+    rect(c,x,-t-.645,Math.max(1.56,each),1.29,'#bbb09b');
+  }
   if(detail){
-    rect(c,-w*.46,4,.21,v.d+9,'#78734c');
-    rect(c,0,t+7,w-.26,.31,'#687848');
-    rect(c,-w*.24,-t-drive+.24,w*.51,.49,'#68803b');
-    rect(c,-w*.12,-t-1,w*.6,.91,'#bba88c');
+    rect(c,v.w*.49,t+3.42,.136,6.51,'#78734c');
+    rect(c,0,t+6.78,w-.26,.31,'#687848');
   }
   c.restore();
 }
@@ -146,15 +154,16 @@ function road(c,line,year,pass,detail){
   }
   const isRoad=['street','lane','main'].includes(k);
   let fill=paths[k];
+  if(year>=1974&&isRoad&&section(line.i,year)?.carriageway)fill='#75726d';
+  if(line.i===104111567&&year>=2021)fill='#998f80';
   if(isRoad){
     if(year<1900)fill='#baa585';
     else if(year<1936)fill='#9d9280';
   }
   if(!pass){
     if(k==='river'||k==='stream'){
-      outline(c,p,w+5,'#8b9559');outline(c,p,w+2.5,'#889471');outline(c,p,w+.8,'#83aaa1');
-      outline(c,p,w,fill);
-      if(detail&&k==='river')outline(c,p,.17,'#b1dad454',[5.6,1,2,15]);
+      outline(c,p,w+4.54,'#859052');outline(c,p,w+2.69,'#71823f');outline(c,p,w+1.27,'#776f52');
+      outline(c,p,w+.23,'#557866');outline(c,p,w-.28,fill);
     }else if(k==='path'||k==='walk'||k==='track'||k==='service'){
       outline(c,p,w+.48,'#958c7080');outline(c,p,w,fill);
       if(k==='track')outline(c,p,.71,'#a7a369');
@@ -182,7 +191,7 @@ function road(c,line,year,pass,detail){
     const spec=section(line.i,year);
     if(spec)markings(c,spec,line,detail,{outline,rect,local});
     else if(k!=='street'&&flag!==2)outline(c,p,w>9?.21:.136,'#efecd7',k==='main'?[3,6]:[2,5.4]);
-    if(detail&&w>=9)outline(c,p,w-.6,'#e6dfc72a');
+    if(detail&&w>=9&&!spec?.carriageway)outline(c,p,w-.6,'#e6dfc72a');
     c.lineCap='round';
   }else if(k==='rail'&&detail){
     c.lineCap='butt';outline(c,p,2.34,'#57493f',[.24,.64]);
@@ -210,6 +219,40 @@ function footprint(c,v,plan){
   }
   c.restore();
 }
+// The two access roads meet the car park without cutting through the garden.
+// D01 and D04 are different drawings. Striping and planting are approximate.
+function pubCorner(c,year){
+  local(c,575,458,80*RAD);
+  patch(c,[-15,11,12,11,12,26.7,-15,26.7],'garden');
+  patch(c,[-18,-18.5,28.7,-18.5,37.4,-10.3,37.4,26.7,13.1,26.7,13.1,11.44,-15.2,11.44,-15.2,-8.5,-18,-8.5],
+    year>=2003?'#87847d':'#aaa18e');
+  rect(c,.94,-5.73,31.43,4.23,'#b4aa99');
+  rect(c,11.49,1.84,23.95,16.64,'#b4aa99');
+  if(year>=2019)rect(c,-9.47,23.52,6.11,3.91,'#656157');
+  if(year>=2003){
+    for(let i=-14.52;i<16.1;i+=.82)rect(c,i,-6.13,.025,3.33,'#928d81');
+    for(let j=-7.82;j< -4.39;j+=.58)rect(c,.8,j,31.4,.026,'#918679');
+    const paint='#d4d2bf';
+    for(const [x0,steps] of [[-13.21,4],[.29,6]]){
+      for(let j=0;j<=steps;j++)rect(c,x0+2.59*j,-10.32,.095,4.87,paint);
+    }
+    for(let j=0;j<=6;j++){
+      rect(c,25.3,1.16+j*2.55,4.75,.097,paint);
+      rect(c,32.8-j*2.54,-11.12,.105,5.04,paint);
+    }
+    if(year>=2023){
+      for(let j=0;j<6;j++){
+        local(c,1.17,-12.46+j*.78,Math.PI*.235);
+        rect(c,0,0,1.21,.121,'#d8c780');
+        c.restore();
+      }
+      rect(c,1.95,-10.32,.103,4.83,paint);
+    }
+    for(let i=0;i<=5;i++)rect(c,32.79,-.55+i*2.55,4.85,.098,paint);
+  }
+  if(year>=2023)rect(c,19.81,-3,5.33,8.21,'#af9777');
+  c.restore();
+}
 function school(c,year){
   if(year<1939)return;
   if(year>=2019){
@@ -223,13 +266,36 @@ function school(c,year){
     plot(795.9,742.4,17.45,13.25);
     if(year>=2025){
       plot(769,735.1,20.5,14.05);
+      // The coloured rings and snake are on the hard play surface in
+      // S44. Do not put lines or goals on the grass.
+      local(c,738.52,767.83,1.1*RAD);
+      const colours=['#ce8875','#82a0a2','#eada93','#d2d3ae'];
+      c.lineWidth=.133;
+      for(let j=0;j<5;j++){
+        c.strokeStyle=colours[j%4];
+        c.beginPath();c.arc(0,0,.851+j*.759,0,Math.PI*2);c.stroke();
+      }
+      for(let j=0;j<29;j++){
+        c.strokeStyle=colours[j%4];
+        c.beginPath();c.arc(3.13,-9.78,3.89,j*.217,j*.217+.144);c.stroke();
+      }
+      for(let j=0;j<18;j++)disk(c,6.08+j*.71,-19.54+.41*Math.cos(j*.807),.311,colours[j%4]);
+      c.restore();
+      local(c,827.18,776.84,1.1*RAD);
+      c.strokeStyle='#f1dc99';c.lineWidth=.142;
+      c.strokeRect(-9.11,-14.48,18.22,28.96);
+      for(const j of [-1,1]){
+        c.beginPath();c.arc(0,j*14.5,5.09,j>0?Math.PI:0,j>0?Math.PI*2:Math.PI);c.stroke();
+      }
+      c.beginPath();c.arc(0,0,1.41,0,Math.PI*2);c.stroke();
+      c.restore();
       local(c,752.5,735.94,1.1*RAD);
       rect(c,0,0,12.22,12.37,'#91ac48');
       c.restore();
     }
   }
   // Only the courts to the east have dated map evidence of this use.
-  if(year>=1959&&year<2012){
+  if(year>=1959&&year<1974){
     local(c,885.3,798.5,1.1*RAD);
     rect(c,0,0,33.9,33.9,'#748b71');
     c.lineWidth=.14;c.strokeStyle='#eee5c9';
@@ -245,36 +311,113 @@ function building(c,site,dimensions,plan){
   const [x,y]=site.xy,[w,d]=dimensions[site.model];
   local(c,x,y,site.yaw*RAD);
   const v=site.model;
-  if(v==='SeniorSchool'){
-    for(const [x0,y0,w0,d0] of [[0,17.3,84.5,7.71],[-24,-.7,6.7,33],[0,2,10.5,23],[25.5,0,8.85,34.7],[0,-13.12,53,8.72]]){
-      rect(c,x0,y0,w0+3.06,d0+3.37,'#39301d42');rect(c,x0,y0,w0+.47,d0+.62,'#604836');
-      if(plan){
-        rect(c,x0,y0,w0,d0,'#a26147');rect(c,x0,y0+d0*.23,w0,d0*.45,'#6744386b');
-      }
+  if(v==='MemorialCourts'){
+    for(const [u,t,width,depth,a] of [[0,0,18.54,35.04,0],[26.33,6.61,16.69,34.38,Math.PI/2]]){
+      local(c,u,t,a);
+      rect(c,0,0,width,depth,'#82a05d');
+      c.strokeStyle='#efefdf';c.lineWidth=.132;
+      c.strokeRect(-5.485,-11.885,10.97,23.77);c.strokeRect(-4.115,-11.885,8.23,23.77);
+      c.strokeRect(-4.115,-6.4,8.23,12.8);rect(c,0,0,.093,12.81,'#f0edd9');
+      rect(c,0,0,12.47,.145,'#f6f1dc');
+      c.restore();
     }
+  }else if(v==='ParkPlay'){
+    rect(c,-6.21,-.29,14.18,3.89,'#677f4a');
+    for(const [x0,y0,r,col] of [[-12.17,-5.76,2.72,'#cead58'],[-9.411,0,5.81,'#677f4a'],[-9.4,0,2.07,'#d38c47'],
+      [-1.31,5.15,4.38,'#5e7542'],[-.68,5.03,2.37,'#b67947'],[.48,1.38,4.08,'#626e49'],[-7.33,-5.36,1.31,'#417d9b']])disk(c,x0,y0,r,col);
+    outline(c,[-13.11,-2.46,-9.36,-4.57,-7.33,-5.36],1.533,'#477f9c');
+    if(plan){disk(c,-12.17,-5.76,1,'#a3b757');rect(c,-1.31,5.15,6.58,.41,'#353f44');rect(c,-9.41,0,3.44,1.99,'#b0be68');}
+  }else if(v==='SpiralSlide'){
+    if(plan){disk(c,.95,-1.99,1.43,'#99c053');rect(c,0,0,1.67,1.67,'#646b4a');}
+  }else if(v==='WarMemorial'){
+    disk(c,0,0,2.589,'#79796e');
+    if(plan){disk(c,0,0,2.396,'#beb7a7');rect(c,0,0,1.905,1.905,'#f3eada');}
+  }else if(v==='SkatePark'){
+    rect(c,0,0,33.4,6.03,'#c7bcad');
+    if(plan)for(const [u,t,a,b] of [[-15.44,0,2.21,5.75],[15.56,0,2.31,5.75],[3.83,.37,6.92,2.62],[-4.63,1.66,7.65,.49]])rect(c,u,t,a,b,'#a69380');
+  }else if(v==='ParkPoles'||v==='AlanCornish'||v==='HallShutters'||v==='GateHelmet'){
+    // Small additions share the underlying plan.
+  }else if(v==='BaderBridge'||v==='WoodenSteps'){
+    if(plan){
+      if(v==='BaderBridge'){
+        rect(c,0,.73,79.61,12.48,'#9d9689');
+        rect(c,0,0,79.61,7.34,'#777570');
+        for(let i=-37;i<35;i+=9)rect(c,i,0,4.91,.162,'#e8e4d9');
+      }else rect(c,-2.61,0,29.16,2.17,'#a08b67');
+    }
+  }else if(v==='OakwoodCentre'){
+    for(const [u,t,a,b] of ranges[v].slice(0,4)){
+      if(plan){rect(c,u,t,a,b,'#66737b');rect(c,u,t,.83,b,'#a8b7b8');}
+      else stamp(c,u,t,a+1,b+1,.51);
+    }
+    if(plan){rect(c,-.1,3,13.96,12.18,'#aeab92');disk(c,15.37,25.36,4.741,'#818982');disk(c,15.37,25.36,.964,'#adbeb7');}
+    else disk(c,15.37,25.36,4.76,'#37351b61');
+  }else if(v==='CafeParasols'||v==='CafeCover'){
+    if(plan&&v==='CafeCover')rect(c,.624,-14.13,10.121,7.141,'#e5dcc5');
+    if(plan&&v==='CafeParasols')for(const x0 of [-.81,3.329])disk(c,x0,-13.3,1.814,'#986741');
+  }else if(ranges[v]){
+    for(const [u,t,a,b,h,yaw=0] of ranges[v]){
+      local(c,u,t,yaw*RAD);
+      if(plan){
+        rect(c,0,0,a,b,'#705542');
+        rect(c,0,0,Math.max(.1,a-.39),Math.max(.1,b-.39),
+          v==='SchoolPanels'?'#455672':v==='Market'?'#427569':v==='Sail'||v==='Stage'?'#f7ecce':h>=9?'#886754':'#a18267');
+      }else if(!['FirstWaitrose','FrozenFood','WestRidge','SchoolPanels'].includes(v)){
+        stamp(c,.19,.32,a+1,b+1,.51);
+      }
+      c.restore();
+    }
+  }else if(v==='GoodCompanions'){
+    for(const [x0,y0,w0,d0,col] of [[-11.1,2.82,7.1,14.39,'#794c40'],[-1.32,-.15,12.65,8.12,'#705445'],[10.83,-.52,11.66,8.24,'#774634'],[4.2,7.12,23.2,5.92,'#877e70']]){
+      stamp(c,x0,y0,w0+.6,d0+.6,.77);
+      if(plan)rect(c,x0,y0,w0,d0,col);
+    }
+  }else if(['CornerFrames','CornerRefit','PubGarden'].includes(v)){
+    if(plan&&v==='CornerRefit')rect(c,19.84,-3,4.68,7.08,'#855e38');
   }else if(v==='GardenCourt'||v==='SouthCourt'){
     rect(c,0,0,16.4,34.66,'#82a05c');
     c.strokeStyle='#ecf0dd';c.lineWidth=.16;c.strokeRect(-5.485,-11.885,10.97,23.77);
     c.strokeRect(-4.115,-6.4,8.23,12.8);rect(c,0,0,12,.22,'#e9e7dc');
   }else if(v==='Cubicles'){
     if(plan)for(const x of [-14.86,0,14.86])for(let j=0;j<10;j++)rect(c,x+(j-4.5)*1.37,0,1.24,1.81,j%2?'#54746c':'#965d4e');
-  }else if(v==='SwimmingPool'){
-    rect(c,0,0,28.25,10.96,'#b8ad95');
-    rect(c,-3.57,0,16.71,5.17,'#568594');
-    if(plan)rect(c,10.66,0,6.44,10.72,'#947059');
-  }else if(v==='BuildersYard'){
-    for(const x of [-14.2,14.2]){
-      if(plan)rect(c,x,0,6.33,26.35,'#71695e');
-      else stamp(c,x,0,7.12,27.1,.74);
+  }else if(['ParadeHip','ParadeSigns','ParadeWorks'].includes(v)){
+    if(plan&&v==='ParadeWorks')rect(c,0,4.28,27,21.9,'#9e8673');
+  }else if(v==='MarketStore'){
+    stamp(c,0,0,23.3,56.9,.68);
+    if(plan){
+      rect(c,-.83,.086,20.98,56.19,'#858277');
+      rect(c,11.3,-19,5.97,17.951,'#b4b4a9');
     }
-    local(c,-30.1,20.04,.26);
-    if(plan)rect(c,0,0,17.35,13.87,'#94634e');
-    else stamp(c,0,0,18.15,14.23,.65);
-    c.restore();
+  }else if(v==='GarageRow'){
+    if(plan)for(let i=-6;i<=6;i++)rect(c,i*2.504,0,2.415,4.71,'#736c5d');
+  }else if(v==='SwimmingPool'){
+    rect(c,2.029,0,27.45,12.92,'#b6aa94');
+    rect(c,-1.28,-.36,15.39,5.71,'#dfd4bd');
+    rect(c,-1.28,-.36,14.84,5.03,'#717e78');
+    if(plan)rect(c,12.59,-.12,6.27,12.81,'#766a62');
+  }else if(v==='PoolWater'||v==='FormerBasin'){
+    rect(c,-1.28,-.36,14.84,5.03,v==='PoolWater'?'#568594':'#928e7f');
+  }else if(v==='Library'){
+    rect(c,0,1.57,28.08,30.85,'#b2a392');
+    for(let j=0;j<19;j++)rect(c,-12.7+1.41*j,15.31,.021,3.42,'#9e9585');
+    for(let j=0;j<5;j++)rect(c,0,13.88+.731*j,27.4,.026,'#999481');
+    stamp(c,0,0,27.44,27.44,.48);
+    if(plan){
+      rect(c,0,0,27.4,27.4,'#554e4b');
+      c.rotate(Math.PI/4);
+      rect(c,0,0,19.25,19.25,'#686054');
+      rect(c,0,0,8.82,8.82,'#b8bb84');
+    }
+  }else if(v==='LibrarySide'||v==='EntranceBoard'){
+    if(plan&&v==='LibrarySide')rect(c,14.7,-5.52,2.56,4.55,'#787268');
   }else if(v==='EastAnnexe'){
     if(plan){
       rect(c,0,0,20.64,7.66,'#956046');rect(c,6.48,-.31,7.32,16.26,'#906145');
     }else stamp(c,0,0,21.57,8.2,.73);
+  }else if(['TimberScreen','HangingBoard','InnPorch','BlueParasols','EarlyLights','RiverBays','GreenBoard'].includes(v)){
+    if(plan&&v==='InnPorch')rect(c,0,0,2.42,9.2,'#453f3a');
+    if(plan&&v==='BlueParasols')for(const x of [-.24,4.94])disk(c,x,0,1.35,'#39568a');
+    if(plan&&v==='TimberScreen')for(let i=-10;i<=10;i++)rect(c,0,i*.543,3.99,.161,'#79543c');
   }else if(v==='InnReturn'){
     if(plan){
       rect(c,-.247,-2.497,13.16,5.51,'#814636');rect(c,-3.43,1.61,6.61,7.51,'#764434');
@@ -288,10 +431,13 @@ function building(c,site,dimensions,plan){
     }
   }else if(v==='InnDeck'||v==='InnSign'){
     if(plan&&v==='InnDeck')rect(c,8.94,1.32,3.86,10.97,'#916d52');
-  }else if(v==='RiversideTables'){
+  }else if(v==='RiverFence'){
+    if(plan)rect(c,0,0,5.98,10.67,'#8e7b62');
+  }else if(v==='RiversideTables'||v==='Courtyard'){
     if(plan){
       for(let j=0;j<6;j++)rect(c,1.24+.071*j,-6.46+j*2.144,1.51,1.9,'#5c3e29');
-      for(let j=0;j<3;j++)rect(c,-1.72,-3.96+j*3.62,1.94,1.46,'#674b38');
+      if(v==='Courtyard')for(let j=0;j<4;j++)disk(c,-1.72,-4.61+j*3.73,1.43,j%2?'#6c695f':'#d8cdbc');
+      else for(let j=0;j<3;j++)rect(c,-1.72,-3.96+j*3.62,1.94,1.46,'#674b38');
     }
   }else if(v==='GardenWillow'){
     disk(c,0,0,5.42,'#23331a71');
@@ -303,6 +449,10 @@ function building(c,site,dimensions,plan){
       rect(c,0,0,23.37,10.34,'#93989b');rect(c,5.55,5.28,4.66,1.29,'#b63842');
       for(const x of [-2.85,9.94])rect(c,x,-5.88,4.12,1.89,'#b83943');
     }
+  }else if(v==='DinerFence'){
+    if(plan)outline(c,[-20,6.24,-19.93,-6.75,-13.32,-13.4,-3.21,-15.64,9.98,-15.64,19.64,-14.51,28.33,-11.48],.36,'#844e43');
+  }else if(v==='DinerBins'){
+    if(plan)for(let i=0;i<6;i++)rect(c,-16.28,.61+i*.73,.689,.661,'#952329');
   }else if(v==='OrderLanes'){
     if(plan)for(const x of [-2.25,2.25]){
       rect(c,x,0,4.49,12,'#ae3541');rect(c,x,0,4.25,11.56,'#596065');
@@ -328,37 +478,116 @@ function building(c,site,dimensions,plan){
     if(plan)rect(c,0,0,w,d,'#efeee2');
   }else if(v.endsWith('Gazebo')){
     disk(c,0,0,2.43,plan?'#635543':'#52452f67');
-  }else if(['TwoCourts','SchoolPanels','SouthExtensions','Parasols','RoofPanels','CafeCover'].includes(v)){
-    if(plan&&v==='SouthExtensions'){
-      rect(c,-10.89,-20.52,11.32,12.36,'#854830');rect(c,14.57,-17.37,16.48,7.76,'#854830');
-      rect(c,-.48,-16.91,12.11,5.7,'#884e38');rect(c,-13.26,6.89,14.41,9.86,'#765947');
-    }
-  }else if(['LoddonBridge','FirstWidening','Turnpike','BrickRailwayArch'].includes(v)){
+  }else if(['TwoCourts','Parasols','RoofPanels'].includes(v)){
+    // Ground or building drawn separately.
+  }else if(v==='CourtPlanting'){
+    if(plan)rect(c,-13.94,.72,4.61,5.22,'#849954');
+  }else if(v==='PlayHouse'){
+    if(plan)rect(c,0,0,w,d,'#e7818f');
+  }else if(['LoddonBridge','WideCrossing','GreenRail','FirstWidening','Turnpike','BrickRailwayArch'].includes(v)){
     if(plan){rect(c,0,0,w,d,'#8d7862');rect(c,0,0,w,d*.74,'#beae90');}
   }else{
+    const [u=0,t=0]=site.bounds||[];
+    c.translate(u,t);
     if(w*d>62)stamp(c,.7,.7,w*.81,d*.84,.47);
     if(plan){
       rect(c,0,0,w,d,'#77563f');rect(c,0,0,w-.51,d-.51,'#ab704f');
-      if(v==='Library')rect(c,0,0,8.44,8.44,'#b8bb84');
     }
   }
   c.restore();
 }
+// Match the gap between the bollards to the centre of the café path.
+// J45 shows a continuous grey footway, paired kerb ticks and double
+// yellow lines. Stop at the extent of the view. The widths are estimates.
+function headleyEntrance(c,year,detail){
+  if(year>=2004){
+    const apron=[230.05,1320.42,234.59,1320.99,231.56,1326.68,230.25,1331.79,
+      224.39,1329.7,227.52,1324.9];
+    patch(c,apron,'#bfaf99');
+    if(detail){
+      c.save();
+      c.beginPath();path(c,apron,true);c.clip();
+      local(c,229.86,1325.4,19.2*RAD);
+      for(let j=-7;j<=8;j++){
+        rect(c,j*1.12,0,.037,19,'#ad9f8a');
+        rect(c,0,j*.884,13,.03,'#ad9f8a');
+      }
+      c.restore();c.restore();
+    }
+  }
+  if(year<2025)return;
+  c.save();c.lineCap='butt';c.lineJoin='round';
+  const north=(d)=>[216.7-.102*d,1314.302+.995*d,
+                      231.2-.129*d,1315.801+.9917*d,244.74-.155*d,1317.919+.988*d];
+  outline(c,north(4.673),2.37,'#9e9890');
+  outline(c,north(3.393),.288,'#b1a89d');
+  outline(c,north(3.235),.128,'#6d655b');
+  for(const d of [3.009,2.806])outline(c,north(d),.103,'#e3b830');
+  if(detail){
+    local(c,231.2,1315.8,Math.atan2(6.1,39));
+    for(const x of [1.323,1.649])rect(c,x,3.651,.115,.811,'#dfb140');
+    for(let i=0;i<=14;i++)rect(c,.99*i,3.401,.037,.242,'#7a736a');
+    c.restore();
+  }
+  c.restore();
+}
+
 export function paint(c,tile,scene,detail,plan=false){
   c.lineCap='round';c.lineJoin='round';
   plots(c,tile,scene.year,detail);
   const areas=tile.areas.slice().sort((a,b)=>priorities.indexOf(a.k)-priorities.indexOf(b.k));
-  for(const a of areas)if(a.k!=='flood')area(c,a,detail,scene.year);
-  for(const a of tile.homes)lawn(c,a,detail);
+  for(const a of areas)if(a.k!=='flood')area(c,a,detail,scene.year,plan);
+  for(const a of tile.homes)lawn(c,a,detail,scene.year);
+  if(scene.year>=1956&&tile.e<606&&tile.e+stride>545&&tile.n>434&&tile.n-stride<503)pubCorner(c,scene.year);
   if(tile.e<951&&tile.e+stride>659&&tile.n>598&&tile.n-stride<900)school(c,scene.year);
   for(const {x,y,x2,y2,h,type} of tile.hedges){
-    outline(c,[x,y,x2,y2],type==='Fence'?.31:h*.93,type==='Fence'?'#85674b':'#5c743b');
+    outline(c,[x,y,x2,y2],type==='Hedge'?h*.93:type==='FieldRail'?.133:.31,type==='Hedge'?'#5c743b':'#85674b');
   }
   const lines=tile.lines.filter(v=>v.flag!==1&&(plan||v.k!=='rail'));
-  for(const k of ['stream','river'])for(const line of lines)if(line.k===k)road(c,line,scene.year,0,detail);
+  for(const k of ['stream','river'])for(const line of lines)if(line.k===k){
+    road(c,line,scene.year,0,detail);
+    if(detail&&!plan)soften(c,line,tile);
+  }
   for(let pass=0;pass<3;pass++)for(const line of lines)if(line.k!=='river'&&line.k!=='stream')road(c,line,scene.year,pass,detail);
+  if(scene.year>=2004&&tile.e<247&&tile.e+stride>214&&tile.n>1315&&tile.n-stride<1333){
+    headleyEntrance(c,scene.year,detail);
+  }
+  if(scene.year>=1849&&tile.e<583&&tile.e+stride>542&&tile.n> -367&&tile.n-stride< -319){
+    // J30. One side has a small pavement, the opposite wall stands
+    // almost on the road edge. The kerbs and gullies come much later.
+    local(c,562.464,-341.064,-14.478*RAD);
+    if(scene.year>=1932){
+      rect(c,3.077,0,1.32,21.37,'#bfb6aa');
+      rect(c,2.426,0,.097,21.4,'#dbd5c5');
+      if(detail)for(const y of [-11.71,8.51]){
+        rect(c,2.138,y,.43,.541,'#5a534a');
+        for(let j=-2;j<3;j++)rect(c,2.134+j*.076,y,.036,.5,'#888276');
+      }
+    }
+    c.restore();
+  }
+  if(scene.year>=1996&&tile.e<795&&tile.e+stride>572&&tile.n> -577&&tile.n-stride< -368)bays(c,scene.year,detail);
+  if(scene.year>=2026&&tile.e<511&&tile.e+stride>486&&tile.n> -448&&tile.n-stride< -428)junctionBox(c,outline,local);
+  if(scene.year>=1963&&tile.e<188&&tile.e+stride>118&&tile.n>812&&tile.n-stride<873){
+    local(c,149.7,841.7,-46.4*RAD);
+    // Leave the path to the red doors and the drive from Arundel free.
+    if(scene.year>=1982){
+      for(let j=0;j<=8;j++)rect(c,24.26,-6.585+j*2.51,4.73,.092,'#e2ded0');
+      rect(c,26.674,3.46,.113,20.163,'#deddd3');
+    }
+    c.restore();
+  }
+  if(scene.year>=1965&&tile.e<184&&tile.e+stride>93&&tile.n>1057&&tile.n-stride<1295){
+    precinctGround(c,scene.year,detail,plan,{local,rect,patch,disk,outline});
+  }
+  if(scene.year>=2023&&tile.e<1200&&tile.e+stride>1117&&tile.n> -560&&tile.n-stride< -466){
+    paintApproach(c,detail,{local,outline,rect,patch,disk,path});
+  }
+  if(scene.year>=1996&&tile.e<880&&tile.e+stride>655&&tile.n> -386&&tile.n-stride< -146){
+    paintPark(c,scene.year,detail,plan,{local,outline,rect,disk,path});
+  }
   if(scene.year>=2025&&tile.e<754&&tile.e+stride>658&&tile.n> -592&&tile.n-stride< -516)drive(c,detail);
-  for(const a of areas)if(a.k==='flood')area(c,a,detail,scene.year);
+  for(const a of areas)if(a.k==='flood'&&(plan||a.level==null))area(c,a,detail,scene.year,plan);
   if(plan)for(const line of tile.lines)if(line.flag===1){
     outline(c,line.p,line.width+.79,'#625849');outline(c,line.p,line.width,line.k==='rail'?'#6e5043':'#99928a');
     road(c,line,scene.year,2,true);

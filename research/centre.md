@@ -23,6 +23,32 @@ Ordnance Survey Berkshire XXXVIII and XXXVIII.1, different scales and framing, c
 
 **A separate junction.** At the far end of Loddon Bridge Road a [1930s photograph of Martin’s Corner](https://www.woodley.gov.uk/wp-content/uploads/sites/114/2025/09/1900-1939-10.png) shows a white fingerpost, chimneys and a comparatively small crossroads. Local historians link the later roundabout here to wartime traffic. Keep it separate from the Good Companions corner and the much later Winnersh roads. The [street photograph](https://www.woodley.gov.uk/wp-content/uploads/sites/114/2025/09/1900-1939-5.png) captioned Loddon Bridge Road shows repeated gables and small front walls. Establish its viewpoint before assigning the houses to a specific block. [L08](sources.md#l08) [L07](sources.md#l07) [L01](sources.md#l01)
 
+### Three cottage names, two different bends
+
+On the [large-scale plan of the bend](https://woodley.guygregory.com/#sheet=rose-1959&clue=on), read **Rose View** on the north side of the turn. Continue just south to the two attached dwellings **Ye Olde Cot** and **Kafir**. The 1937 sale uses **Redman** as the second name alongside Ye Olde Cot. A change of name is possible. The sale text alone cannot prove it. Compare [the next survey](https://woodley.guygregory.com/#sheet=rose-1967) for the rear outline. The council walk calls this stop *Rose Cottage*. The low hipped roof, small dormer, chimney and cream finish in the [walk photograph](sources.md#k12) are details of the modern view. The elevations show why the rear of the model changes. Exact years for the return and later rear addition remain uncertain. [C36](sources.md#c36) · [K14](sources.md#k14) · [K15](sources.md#k15) · [K16](sources.md#k16)
+
+Walk south to [Fosters Lane in 1959](https://woodley.guygregory.com/#sheet=fosters-1959&clue=on). **Crockham Well Cottage** appears beside this second pair, also shown [in 1967](https://woodley.guygregory.com/#sheet=fosters-1967). Compare the long roof and two stacks in [the photograph](sources.md#k13) and [existing elevation](sources.md#k17). The building name is an unsafe guide to the exact location of a well. Keep the two pairs on different plots.
+
+### A lake under the streets
+
+| Look west from the bend | Look back from the west |
+|---|---|
+| [![Small island in North Lake beside the road](assets/maps/north-lake-1959.jpg)](https://woodley.guygregory.com/#sheet=north-lake-1959) | [![Two long islands at the other end](assets/maps/islands-1959.jpg)](https://woodley.guygregory.com/#sheet=islands-1959) |
+| [Antrim Road, revision of 1967](https://woodley.guygregory.com/#sheet=antrim-1967) | [Cartmel Drive, revision of 1968](https://woodley.guygregory.com/#sheet=cartmel-1968) |
+
+Ordnance Survey, SU7672NW and SU7572NE, 1:1,250, cropped. Reproduced with the permission of the [National Library of Scotland](https://maps.nls.uk/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [M28](sources.md#m28) · [M29](sources.md#m29) · [M30](sources.md#m30) · [M31](sources.md#m31)
+
+**How many ducks?** The [Berkshire bird account](sources.md#t21) gives two counts of teal in the same winter, **640 in December 1936** and **1,030 on 21 February 1937**. These were separate visits. The account describes an artificial lake with a marshy end, records birds as late as 1959 and puts its loss in 1960. The map fixes the positions of three islands. The model shows a sample flock. The timing of filling at each end and the water level before drainage are estimates. Compare the island nearest the road with the bend in the later street map.
+
+### Which part of Christ Church is older?
+
+1. **21 September 1963.** Methodists had met in Coronation Hall and at the secondary school. The first church at this site became the Main Hall. Find its stepped windows and the smaller Scout Hut, later the Upper Hall, [in 1967](https://woodley.guygregory.com/#sheet=methodist-1967). The account adds the store and Stenner Room around 1976. [K18](sources.md#k18) · [K19](sources.md#k19) · [K29](sources.md#k29) · [K30](sources.md#k30) · [K33](sources.md#k33)
+2. **1982.** A building album shows the frame being lifted over the new worship space in March. The union with the congregation from [the old chapel](rivermead-school.md#two-landmarks-on-the-lane) followed on 7 November. The older hall stayed in place. The original glass was clear. Openings in the stepped sides of the first building were enlarged in 1985. [K27](sources.md#k27) · [K28](sources.md#k28) · [K30](sources.md#k30)
+3. **1985 or 1986?** The [window guide](sources.md#k20) says August 1985. The [longer history](sources.md#k30) gives 1986 and the dedication on **25 May 1986**. Use that service for the change in the model and keep the discrepancy with it. Show the original photographs. Point to a [kingfisher over water](sources.md#k21), then an [aeroplane over the town](sources.md#k22). The pictures tell stories about Woodley. They cannot date the lake or locate a specific building.
+4. **2015 and spring 2016.** Compare the [2005 view](assets/photos/church-2005.jpg) and [2014 view](assets/photos/church-side-2014.jpg) with the upper hall works. Higher sills gave way to deeper windows. The five small pictures in the replacement south glazing are a separate change in 2016. [K23](sources.md#k23) · [K24](sources.md#k24) · [K25](sources.md#k25) · [K26](sources.md#k26) · [K20](sources.md#k20)
+
+The church history is on a legacy web site. The source register records the original files checked and links to archived material. Some archive copies of albums lack images. Use the two sanctuary photographs and the locally credited exterior views first.
+
 ## Woodley shopping precinct
 
 ### A street changes sides
@@ -45,7 +71,45 @@ Ordnance Survey SU7673SW A, B, C, 1:1,250, cropped. Reproduced with the permissi
 |---|---|
 | 7 May 2022 · Rod Allday, *Greengrocery stall at Woodley Green Saturday market*, Geograph via Wikimedia Commons · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/). [P11](sources.md#p11) | 5 May 2025 · Richard Kelly, *Woodley shops and town clock*, Wikimedia Commons · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [P12](sources.md#p12) |
 
+**Where would you fill your bottle?** [Compare these views of the precinct](https://woodley.guygregory.com/#scene=refill). Start at the curved brick edge. In [June 2020](sources.md#c07) four trees were already growing here as the new raised bed took shape. An [article published on 30 October 2024](sources.md#j44) shows the planting, bicycles and a folded parasol. Its photograph might be older than the article. In the [picture dated 19 July 2025](sources.md#j43), a blue post carries a little silver bottle shape. Find Mystic Lounge, Card Factory and Woodley News in the background. Their order helps locate the post beside the bed. The photograph establishes that the dispenser was there by July. We do not know exactly when it was installed. The colour and height of each shrub in the model are estimates.
+
 **A shopkeeper’s puzzle.** A former bank worker remembers serving customers from a caravan in front of Maxwells. A supermarket worker remembered a Saturday wage of £1. The same compilation places Keymarket at both 170 and 176. These are valuable memories of work. For individual façades, check the directory, leases, renumbering and dated photographs before putting a shop name above a door. [C01](sources.md#c01)
+
+### A roof, a doorway and a pub sign
+
+The [lodge image](sources.md#c34) shows the gate and a many-sided roof. The [opening-day photograph](sources.md#c33) of **3 October 1948** shows three high windows over an entrance canopy. The parish history calls this an extension to the lodge and says very little of the original building was retained. It places the hall in 1956 and mentions the presbytery afterwards. The 1959 school outline includes the classroom accommodation, whose exact construction date remains open. [C02](sources.md#c02)
+
+| [August 1959](sources.md#d59) | [January 1966](sources.md#d60) |
+|---|---|
+| ![The irregular old Chequers across from church, presbytery and school](assets/maps/bosco-1959.jpg) | ![A new row under the Chequers name while the church and hall remain](assets/maps/bosco-1966.jpg) |
+| Find the ramp beside the old inn. | Find the same name at the end of a straight row. |
+
+Ordnance Survey SU7673SW A and B at 1:1,250, detail. Reproduced with the permission of the [National Library of Scotland](https://maps.nls.uk/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+The old inn had a pale front, shutters and a separate hanging sign. Compare the [two old photographs](sources.md#d57) with the [replacement](sources.md#d58). The outline and the eaves change while the name survives. The history names a keeper in 1847. The suggested ages of the original inn in the cutting and the pub history differ. Neither gives a secure construction date. [L04](sources.md#l04)
+
+### A supermarket moves in three days
+
+**15 September 1970.** The first Woodley Waitrose, branch 143, opened under the western arcade. The [John Lewis Partnership archive](sources.md#d39) shows one door beside the pedestrian walk and another by parked cars. Count the brick piers. Can you find them again in a [2015 picture](assets/photos/ice-2015.jpg) with a different name above the doors? The branch history gives the opening date. Two accounts identify the location. [C01](sources.md#c01) [D40](sources.md#d40) [D47](sources.md#d47)
+
+**21–24 May 1983.** The first shop closed on Saturday. Its much larger replacement opened on Tuesday at 108 Crockhamwell Road. Lights came on automatically two minutes before opening. Compare the hipped corner and trolleys with the [2003 photograph key, p. 45](sources.md#d41) and the [2009 roof elevation](sources.md#d42). The current branch site still had houses on the 1974 survey. The story about taking over an adjoining shop has no firm date. [D39–43](sources.md#d39)
+
+**Two sides of the street.** The building at 116–128 is dated to the 1990s in a design statement. Across the street a second statement dates the middle units at 59 to the mid-1990s. The 1997 shopfront application independently records a third unit. Above numbers 65–73 the survey shows dormer windows. The first shop block further up the west side has a pitched ridge visible on an image labelled 2009 and in later elevations. [D44–46](sources.md#d44) [D48](sources.md#d48) [D51–56](sources.md#d51)
+
+**Two sails.** Start by the red postbox in [the photograph](assets/photos/clock-2025.jpg). On the [2016 site survey](sources.md#d32), find PB near the southern play space. The other sail lies further north near the first shops. The as-built plan depicts a 70 m² deck under a 75 m² canopy. The ramp in the [section drawing](sources.md#d34) is a useful classroom detail. Compare a place to play with a stage for a performance. [D31–36](sources.md#d31)
+
+### Number 6, Headley Road
+
+| August 1959 | January 1966 | March 1974 |
+|---|---|---|
+| [![A narrow building beside a pair of houses](assets/maps/headley-m19.jpg)](sources.md#d27) | [![A long row of garages behind the little shop](assets/maps/headley-m20.jpg)](sources.md#d28) | [![The same garages behind a wider shop](assets/maps/headley-m21.jpg)](sources.md#d29) |
+| Find **6**. Is it as wide as the two houses together? | Point to one little garage. What could fit inside? | Where have the two houses gone? Which row has stayed put? |
+
+Ordnance Survey SU7673SW A, B and C at 1:1,250, detail. Reproduced with the permission of the [National Library of Scotland](https://maps.nls.uk/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Follow the three links for the original sheets, dates and credits. [M19](sources.md#m19) [M20](sources.md#m20) [M21](sources.md#m21)
+
+The **number** can be read directly. The name Co-op comes from the local history, which puts it at this address by 1970. The 2007 survey still shows a large shop and the garages. The 2009 report records their demolition. In [June 2010](assets/photos/supermarket-2010.jpg) the replacement was under scaffold. By early 2011 the new store, surgery and flats stood opposite Library Parade. [D50](sources.md#d50) Look for the covered entrance, long ramp and pale strip above the ground floor. [C01](sources.md#c01) [D21–24](sources.md#d21)
+
+The passage is a useful way to tell two developments apart. The red shop bays across it belong to Library Parade, described by the planning officer as a 1980s building. Follow its eaves in the existing elevations and the 2023 photographs. Work on additional floors is visible in April 2026 and reported in May while the café is trading. The approved elevations and the report distinguish the lower wings from the four-storey part. Use these in preference to the storey count in the press. [D13–17](sources.md#d13) [D18–20](sources.md#d18)
 
 ## Woodley Library
 
@@ -61,8 +125,17 @@ The street history describes a lending library in the former verger’s cottage 
 Ordnance Survey SU7673SW A, C, 1:1,250, cropped. Reproduced with the permission of the [National Library of Scotland](https://maps.nls.uk/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Compare the 2019 site plan. These pictures have slightly different framing. [M19](sources.md#m19) [M21](sources.md#m21) [C12](sources.md#c12)
 
 - **10 April 1984.** Two later council files record conditional approval of **20908** for a new library here. They repeat the same planning history. Seek the original application, handover and opening programme for the construction interval. Temporary accommodation for a Citizens Advice bureau followed in the planning record in 1998 and 2002. [C09](sources.md#c09) [C10](sources.md#c10)
+- **May 1986.** The fortieth birthday report explicitly places the move from Church Road in this month. The 2021 site description independently dates the building to the mid-1980s. The celebration week does not tell us the original day. Keep 1984 for the decision and 1986 for the move. [D07](sources.md#d07) [D08](sources.md#d08)
 - **2010–19.** A side extension for accessible facilities was approved on 3 February 2010. The library already had a low pitched roof and large areas of glazing when the entrance changes were approved on 19 March 2019. In the [January drawing](https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=F0A7CB14248611E9A55AF83441C31F49), enlarge the **bottom left**. Follow the slope, count panes, then compare the [photograph published in 2026](https://wokingham.today/wp-content/uploads/2026/03/Img1761366-750x515.jpg). It shows red frames and reflections. The drawing cannot give the colour. [C09](sources.md#c09) [C11](sources.md#c11) [C12](sources.md#c12) [C17](sources.md#c17)
 - **2022–26.** Part-retrospective approval covers roof panels and two heat pumps, followed by a change to operating hours. A Scrabble group brings a human scale to the use of this space. The borough announced funding for a **community hub** in March 2026, retaining the library, with consultation and 2027 implementation envisaged in later papers. Keep that proposal separate from the nearby family hub, the former pool and the shops called Library Parade. [C13](sources.md#c13) [C14](sources.md#c14) [C15](sources.md#c15) [C16](sources.md#c16) [C17](sources.md#c17) [C30](sources.md#c30) [C31](sources.md#c31)
+
+### What happened to the pool?
+
+Find the little rectangle on the 1974 map, then [look behind the library in the 2021 plan](https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=A77E7E1230B611ECAE832016D890F137). A pool outline and side building occupy the same ground. Page 3 of the planning statement identifies a former **Beechwood Primary School** pool behind a 1.8 m timber fence. It was out of use by then. This is separate from the pool mentioned in the Rivermead site records. The map leaves the last swim undated. [M21](sources.md#m21) [D08](sources.md#d08) [D11](sources.md#d11)
+
+The blank diamond inside the square is a courtyard. The building has four pitched roofs. The 2022 officer report records rooftop panels and two heat pumps already installed by the west wall. In a previous scheme some panels would have been at ground level. Use the revised roof drawing for the pattern. [D09](sources.md#d09) [D10](sources.md#d10) [D11](sources.md#d11)
+
+**Picture prompt.** Find something big enough to swim in, something that lets in light, then something that catches light. Which of these can we spot on the 1974 map? Open [the pool view](https://woodley.guygregory.com/#place=library&year=1974&view=476261,173199,59,19,42&compare=2027) and compare the same spot in 2027.
 
 ## The Oakwood Centre and Woodford Park
 
@@ -81,8 +154,34 @@ The walking guide reports an **1887** village recreation ground. The council dat
 
 **Park and centre.** The local account dates the official opening of Woodford Park by Lord Luke to **1964** and town status to **1974**. The Garden of Remembrance opened in 2000. A council report distinguishes an earlier withdrawn project and an unimplemented 1994 outline scheme from the new community building approved on **30 January 2002** for the south-west corner of the Memorial Ground. The plans envisaged a circular function-room projection, café, offices, auditorium, mixed flat and pitched roofs, timber and metal. The later site history ties the file explicitly to Oakwood. A secondary account gives **2004** for completion and points to an award story in May that year. Retain that as a provisional year. The opening date and first performance need primary evidence. [L06](sources.md#l06) [C18](sources.md#c18) [C20](sources.md#c20) [C21](sources.md#c21) [C22](sources.md#c22) [C32](sources.md#c32)
 
+### Finding the same shapes on three plans
+
+**Courts and hall.** Zoom to the [1932 north-west corner](https://woodley.guygregory.com/#sheet=courts-1932&clue=on). The courts meet at right angles. There is also a long narrow building by the road towards the eastern edge. This is a possible candidate for the village hall, drawn without a name. M06 and M27 share the revision year, so do not count these as two independent identifications. The courts are absent on M19. Find the little projection on the [1959 hall](https://woodley.guygregory.com/#sheet=hall-1959&clue=on), then point to the porch in the [front photograph](sources.md#k41). The approach changes between the 1959, 1966 and 1974 surveys. The porch stays put. At the [far end](sources.md#k42), find the round vent and row of long windows.
+
+**A centre on paper.** Turn the [architect’s drawing](sources.md#k34) until Headley Road is at the bottom. On page 11 the circular room is joined by a narrow link. In the [current room plan](sources.md#k36) this is the Miles Suite. Pages 7 and 8 in K34 are design views. Use the positions of the raised roof, narrow ridge lights and western service route in [K35](sources.md#k35) and [K40](sources.md#k40) alongside the height data [D61](sources.md#d61). A second plan and the [finished cover photograph](sources.md#k39) show how the three bays across the café terrace leave the main door accessible. The dimensions in [K37](sources.md#k37) are 10 × 7 m. The [renderings](sources.md#k38) explain the screens. The photos establish that the work happened.
+
 **A name on a building.** A 2002 proposal mentions 124 seats. The venue now advertises tiered seating for 100. The council dates the ceremony naming the theatre for Alan Cornish, a founding member of Starmaker, to **22 April 2016**. A 2025 report about new equipment mentions 2013. Use the ceremony for the name. Competing seat counts can reflect an unbuilt design or a later fit-out. The larger play area in the park dates from June 2022. [C20](sources.md#c20) [C24](sources.md#c24) [C25](sources.md#c25) [C26](sources.md#c26) [C18](sources.md#c18)
 
-**A tiny change we can date unusually well.** Compare the photograph above with [page 2 of the March 2026 *Herald*](https://www.woodley.gov.uk/wp-content/uploads/sites/114/2026/04/Herald-March-2026-with-FSC-WLT-logos.pdf#page=2). The council decided the pergola application in September 2025. The October newsletter describes a retractable roof and screens. By the next March the council reported completion, with a first visitor in December for the café grotto. Meeting minutes in May mention the heaters. Use the photos to distinguish the older entrance cover from the new seating shelter. The 2.5 m height in the proposal needs checking against the finished structure. [P14](sources.md#p14) [C22](sources.md#c22) [C23](sources.md#c23) [C27](sources.md#c27) [C28](sources.md#c28) [C29](sources.md#c29)
+**One building, two signs.** In [this April 2025 view](sources.md#j45) find the double yellow lines, then trace the path between the two planted beds. The left end says Alan Cornish Theatre. The right end says Oakwood Centre. Can you match both ends, the green board and the canopy in [the May photograph](sources.md#p14)? Use the [site plan](sources.md#k40) for the positions of the established trees. Compare the entrance and the [side by the café](https://woodley.guygregory.com/#scene=cafe).
+
+**A tiny change we can date unusually well.** Compare the photograph above with [page 2 of the March 2026 *Herald*](https://www.woodley.gov.uk/wp-content/uploads/sites/114/2026/04/Herald-March-2026-with-FSC-WLT-logos.pdf#page=2). The council decided the pergola application in September 2025. The October newsletter describes a retractable roof and screens. By the next March the council reported completion, with a first visitor in December for the café grotto. Meeting minutes in May mention the heaters. Use the photos to distinguish the older entrance cover from the new seating shelter. The drawings give a height of 2.5 m. A photograph alone cannot verify that dimension. [P14](sources.md#p14) [C22](sources.md#c22) [C23](sources.md#c23) [C27](sources.md#c27) [C28](sources.md#c28) [C29](sources.md#c29)
 
 [Back to the research guide](README.md) · [Take the classroom trail](classroom/README.md)
+
+### A field, a stone and six boards
+
+The **1919 purchase** and **2014 unveiling** are different events. The tree report of 8 April 2014 records a horse chestnut by the entrance, two limes, an oak and a sycamore. Compare the trees on the revised plan with the proposed circular path, benches and three gate piers. A [15 July report](sources.md#k45) describes the unveiling that afternoon. The [first November service report](sources.md#k46) gives a height of twelve feet, about 3.66 m, below the drawn height. Use the photographs to count the changing widths of stone. [K43](sources.md#k43) · [K44](sources.md#k44)
+
+| [What shape is the wreath?](assets/photos/memorial-2022.jpg) | [How many boards can you count?](assets/photos/panels-2022.jpg) |
+|---|---|
+| ![Wreath near the top of the stone](assets/photos/memorial-2022.jpg) | ![Six illustrated boards beside the road](assets/photos/panels-2022.jpg) |
+
+Rod Allday, 7 May 2022, [memorial](sources.md#k47) and [panels](sources.md#k49), Geograph via Wikimedia Commons, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/).
+
+Look for red flowers among the bars of the [gates](sources.md#k48). The council says the gates were updated and panels added in **2018**. The walk mentions a helmet. A [separate submission](sources.md#k50) puts two 8 m poles south of the memorial. In a [2021 photograph](sources.md#k51) a pole is visible beyond the line of boards. The spacing in the model is an estimate. The model shows a quiet day without a service.
+
+### From a bank to a spiral
+
+The 2011 [skate park file](sources.md#k52) includes a plan of the concrete strip and a cross-section of the equipment. The [officer report](sources.md#k53) gives 1.25 m as the maximum height. The [Skateparks Project](sources.md#k54) dates the opening to **2011**. It has a 2026 gallery. The stepped ledges are midway between a flat bank on the east and the curved end nearest the playground. The sign, path, arch and slide help orient the photographs.
+
+The planning statement for **2022** places the **new tower** next to existing play space and the skate park. The red dot on [the location plan](sources.md#k55) is much more specific than the wider boundary. The [product sheet](sources.md#k56) gives the overall height as 6.86 m. The statement uses 6.8 m. [The arch and tower](sources.md#k57) and [the lower frame](sources.md#k58) show the bright green tube and coloured surface. The date of installation in June comes from [the council](sources.md#c18). The arrangement of smaller elements around the tower remains approximate.

@@ -32,10 +32,11 @@ export function gradeTerrain(x,y,z){
   return z>limit?z-(z-limit)*Math.min(1,(11-d)/4):z;
 }
 
-export function track(f,line,g,view){
+export function track(f,line,g,view,year){
   const p=line.p;
   const bridge=line.flag===1;
-  const brick=line.i===234920769||line.i===234920775;
+  const roadSpan=bridge&&(line.i===234920758||line.i===234920768);
+  const brick=line.i===72625082||line.i===234920759||line.i===56693999||line.i===234920760||line.i===234920769||line.i===234920775;
   for(let j=2;j<p.length;j+=2){
     const x=p[j-2],y=p[j-1],dx=p[j]-x,dy=p[j+1]-y,len=Math.hypot(dx,dy);
     if(len<.02||!view.visible(x+dx/2,y+dy/2,14,len*.51+16))continue;
@@ -45,14 +46,17 @@ export function track(f,line,g,view){
     const pieces=Math.ceil(len/8);
     for(let k=0;k<pieces;k++){
       const a=k*len/pieces-.13,b=(k+1)*len/pieces+.13;
-      const base=bridge?-.91:-.43;
+      // The outer arches and splayed wing walls extend past the OSM
+      // bridge tag on the western approach. Leave the barrels open.
+      const aboveArch=brick||(!bridge&&x+u*(a+b)/2>594&&x+u*(a+b)/2<656);
+      const base=bridge&&!brick&&!roadSpan?-.91:-.43;
       slab(a,b,2.04,-2.04,0,0,0x6b5b50);
       for(const s of [-1,1]){
         slab(a,b,s*2.04,s*2.04,0,base,0x655347);
-        if(bridge&&!brick){
+        if(bridge&&!brick&&!roadSpan){
           slab(a,b,2.08*s,2.08*s,base,.37,0x8d6654);
           slab(a,b,2.08*s,2.08*s,.59,.67,0x6b5f50);
-        }else if(!bridge){
+        }else if(!bridge&&!aboveArch){
           // Where a laser return falls away before a bridge end, carry
           // the bank all the way to the abutment. Trim to the low ground.
           const toe=d=>{
@@ -65,8 +69,8 @@ export function track(f,line,g,view){
           f.quad(pt(a,s*2.04,base),pt(b,s*2.04,base),toe(b),toe(a),0x899151);
         }
       }
-      if(bridge&&!brick)slab(a,b,-2.08,2.08,base,base,0x5e5349);
-      if(!bridge&&(k===0||k===pieces-1)){
+      if(bridge&&!brick&&!roadSpan)slab(a,b,-2.08,2.08,base,base,0x5e5349);
+      if(!bridge&&!aboveArch&&(k===0||k===pieces-1)){
         for(const end of [a,b]){
           const floor=Math.min(g(x+u*end,y+v*end)-.67,railBed(x+u*end)-.81);
           const bl=pt(end,-2.2,base),br=pt(end,2.2,base);
@@ -77,6 +81,18 @@ export function track(f,line,g,view){
       for(const s of [-1,1]){
         slab(a,b,.80*s,.71*s,.154,.154,0xc0b9a9);
         slab(a,b,.77*s,.77*s,.039,.153,0x844c35);
+      }
+      if(year>=1939){
+        // A conductor rail beside each running pair after electrification.
+        // Generalise the side, ramps and interruptions at broad scale.
+        slab(a,b,1.164,1.034,.232,.232,0x8d8a80);
+        slab(a,b,1.099,1.099,.074,.231,0x49382e);
+        if(view.px>2.5&&!view.fast){
+          for(let t=a+.21;t<b-.09;t+=2.84){
+            slab(t,t+.14,1.211,.987,.125,.125,0xb4ac96);
+            slab(t,t+.14,1.165,1.165,.058,.127,0x8a7d67);
+          }
+        }
       }
       if(view.px>1.12&&!view.fast&&view.visible(x+u*a,y+v*a,14,18)){
         for(let t=a+.16;t<b-.18;t+=.71)slab(t,t+.24,1.29,-1.29,.065,.065,0x46382e);

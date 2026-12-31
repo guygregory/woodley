@@ -1,9 +1,10 @@
+import {pickSite} from './footprints.js';
 import {fresh} from './files.js';
 import {layOver,extent} from './surveys.js';
 import {Town} from './town.js';
 import {Plan} from './flat.js';
 import {dataFiles,levels,clamp,terrain,inPeriod} from './geo.js';
-import {project,limits} from './projection.js';
+import {project,limits,minSpan,maxSpan} from './projection.js';
 import {autoWeather,place,cameras} from './collection.js';
 import {labels,traces,positionInfo} from './labels.js';
 import {$,toast,put,title} from './html.js';
@@ -33,7 +34,7 @@ export class Atlas{
   async init(){
     try{
       const data=this.data=await dataFiles();
-      this.levels=levels(data.values,2027);
+      this.levels=levels(data.values,2027,'normal',data.lines);
       this.planMode=new Plan(this.plan,data);
       this.workerViews=new Map();
       this.started=true;
@@ -131,7 +132,7 @@ export class Atlas{
     const y=s.v.year;
     if(!this.light||this.light.basis.year!==y||this.light.basis.weather!==s.weather||(s.traces&&!this.light.full)){
       this.light={full:s.traces,basis:s.traces?terrain(this.data,y,s.weather):{
-        year:y,weather:s.weather,ground:levels(this.data.values,y,s.weather),
+        year:y,weather:s.weather,ground:levels(this.data.values,y,s.weather,this.data.lines),
         sites:this.data.inventory.sites.filter(a=>inPeriod(a,y)),homes:[],inventory:this.data.inventory
       }};
     }
@@ -304,7 +305,7 @@ export class Atlas{
   zoom(factor,point){
     const prev=this.project();
     const v=this.s.v;
-    v.span=clamp(v.span*factor,28,4600);
+    v.span=clamp(v.span*factor,minSpan,maxSpan);
     if(point){
       const before=prev.map(...point),after=this.project().map(...point);
       v.x+=before[0]-after[0];v.y+=before[1]-after[1];
@@ -385,19 +386,9 @@ export function pointers(atlas,stop,onCamera,measure){
     finish();
   }
   function selectNear(x,y){
-    const f=atlas.frame,g=atlas.ground;
+    const f=atlas.frame;
     if(!f||s.compare||s.scan||!atlas.current?.basis)return;
-    const [e,n]=f.ground(x,y,g);
-    let closest=null,distance=Infinity;
-    for(const a of atlas.current.basis.sites){
-      const [w,d,h]=atlas.data.inventory.dimensions[a.model];
-      const [u,t]=f.screen(...a.xy,g(...a.xy)+h*.4);
-      const r=Math.max(w,d)*.54;
-      const sep=Math.hypot(u-x,(t-y)/Math.max(.5,f.sin));
-      if(sep<Math.max(11,r*f.px)&&sep<distance&&Math.hypot(e-a.xy[0],n-a.xy[1])<r*2.1+30){
-        closest=a;distance=sep;
-      }
-    }
+    const closest=pickSite(atlas.current.basis,f,x,y);
     if(closest)onCamera(closest);
   }
   for(const k of ['pointerup','pointercancel','lostpointercapture'])map.addEventListener(k,end);

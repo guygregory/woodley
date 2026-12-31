@@ -11,6 +11,7 @@ from mathutils import Vector
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
+from daylight import daylight
 from native_materials import colour_studio, painted, topography
 
 WORK = Path(sys.argv[sys.argv.index('--')+1]).resolve()
@@ -80,6 +81,24 @@ if civil:
     tracks.objects.link(bpy.data.objects.new(civil.name, civil))
 
 
+if data.get('water'):
+    m = bpy.data.meshes.new('July 2007 • illustrative levels')
+    coords, polys = [], []
+    for face in data['water']:
+        i = len(coords)
+        coords.extend(face)
+        polys.append(tuple(range(i, len(coords))))
+    m.from_pydata(coords, [], polys)
+    m.update()
+    mat = bpy.data.materials.new('Still floodwater')
+    mat.diffuse_color = (.076, .159, .184, 1)
+    mat.use_nodes = True
+    m.materials.append(mat)
+    water = bpy.data.objects.new(m.name, m)
+    water['Evidence'] = 'P03, J16, J17. Approximate only. Do not infer depth or flood limits.'
+    group('09  Water').objects.link(water)
+
+
 def which(key):
     if key in data['sources']:
         return landmarks
@@ -87,7 +106,7 @@ def which(key):
         return greenery
     if key in ('Hedge', 'Fence'):
         return edges
-    if key in ('Car', 'Saloon', 'Signal', 'Pier', 'Engine', 'Wagon', 'TrafficLights', 'CrossingRail', 'BusStop'):
+    if key.startswith('Rail') or key.removesuffix('Detail') in ('Car', 'Saloon', 'Motor', 'Estate', 'Tourer', 'Signal', 'Pier', 'Engine', 'Wagon', 'TrafficLights', 'CrossingRail', 'BusStop'):
         return tracks
     if key in ('Lamp', 'Bench', 'PlayFenceEast', 'PlayFenceWest', 'PlanterBench'):
         return props
@@ -141,8 +160,9 @@ for i in range(data['tileCount']):
     tile(i)
 print(f"Packed {len(land.objects)} terrain surfaces", flush=True)
 
-# Each marker is an independent orthographic camera. The timeline selects
-# the viewpoint only, so the evidence year stays fixed throughout the file.
+# Keep the original map bookmark numbers. Append the website's perspective
+# cameras when both the eye and the subject are inside this download.
+# Blender north is +Y. The WebGL renderer uses -Z for north.
 for frame, (label,x,y,z,span,yaw,pitch) in enumerate(data['viewpoints'],1):
     a,b = math.radians(yaw), math.radians(pitch)
     cam = bpy.data.cameras.new(label)
@@ -162,27 +182,74 @@ for frame, (label,x,y,z,span,yaw,pitch) in enumerate(data['viewpoints'],1):
     if frame == 1:
         scene.camera = ob
 
-scene.frame_start, scene.frame_end = 1, len(data['viewpoints'])
+def local(view):
+    e,n,h = view
+    return Vector((e-800,n-400,h))
+
+
+def covers(point):
+    west,south,east,north = data['bounds']
+    return west <= point[0] < east and south <= point[1] < north
+
+
+views = json.loads((ROOT/'research/data/scenes.json').read_text(encoding='utf-8'))
+lights = {}
+default_light = [-817,999,533]
+notes_list = []
+for rec in views:
+    lens = rec['camera']
+    if year not in rec['years'] or not covers(lens['eye']) or not covers(lens['look']):
+        continue
+    if str(year) in rec.get('water',{}) and data['weather'] != 'flood':
+        continue
+    frame += 1
+    label = rec['title']
+    camera = bpy.data.cameras.new(label)
+    camera.type = 'PERSP'
+    camera.sensor_fit = 'HORIZONTAL'
+    camera.sensor_width = 36.
+    camera.lens = 18./math.tan(.5*math.radians(lens['fov']))
+    camera.clip_start = .174
+    camera.clip_end = max(427,lens.get('far',260))
+    camera.passepartout_alpha = .96
+    ob = bpy.data.objects.new(f'{frame:02d}  {label}',camera)
+    cameras.objects.link(ob)
+    ob.location = local(lens['eye'])
+    target = local(lens['look'])
+    ob.rotation_euler = (target-ob.location).to_track_quat('-Z','Y').to_euler()
+    ob['Map centre (BNG)'] = [target.x+476800, target.y+172400]
+    ob['Comparison'] = rec['id']
+    ob['View on the map'] = 'https://woodley.guygregory.com/#scene='+rec['id']
+    ob['Records'] = ', '.join(rec['refs'])
+    ob['About this view'] = rec['detail']
+    lights[frame] = lens.get('light',default_light)
+    marker = scene.timeline_markers.new(label, frame=frame)
+    marker.camera = ob
+    notes_list.append((frame,rec,ob['View on the map']))
+scene.frame_start, scene.frame_end = 1, frame
 scene.frame_set(1)
 scene.world = bpy.data.worlds.new('Afternoon sky')
 scene.world.use_nodes = True
-bg = scene.world.node_tree.nodes['Background']
-bg.inputs['Color'].default_value = (.82,.89,1.,1)
-bg.inputs['Strength'].default_value = .64
-sun = bpy.data.lights.new('Late afternoon','SUN')
+sun = bpy.data.lights.new('Illustrative daylight','SUN')
 sun.energy = 3.2
-sun.angle = math.radians(6.2)
 sun.color = (1.0, .896, .752)
-light = bpy.data.objects.new('Light from the south-west',sun)
+light = bpy.data.objects.new('Daylight for each view',sun)
 cameras.objects.link(light)
 light.location = (-118,-15,130)
-light.rotation_euler = Vector((938,121,-984)).to_track_quat('-Z','Y').to_euler()
+# Match the sun direction of each comparison. The two dates use the
+# same lighting, independent of the historical season and time of day.
+for i in range(1,scene.frame_end+1):
+    lx,up,back = lights.get(i,default_light)
+    light.rotation_euler = Vector((-lx,back,-up)).to_track_quat('-Z','Y').to_euler()
+    if lights:
+        light.keyframe_insert(data_path='rotation_euler', frame=i)
+scene.frame_set(1)
 scene.render.engine = 'CYCLES'
-scene.cycles.samples = 64
+daylight(scene)
 scene.cycles.use_denoising = False  # portable across distributions without OIDN
 scene.cycles.max_bounces = 3
 scene.cycles.diffuse_bounces = 1
-scene.render.resolution_x = 1600
+scene.render.resolution_x = 1650
 scene.render.resolution_y = 1000
 scene.render.resolution_percentage = 100
 scene.render.image_settings.file_format = 'PNG'
@@ -202,11 +269,18 @@ notes.write(f"""WOODLEY THROUGH TIME     /     {data['area'].upper()}     /     
 
 The left and right arrow keys move between fixed cameras. Numpad 0
 leaves or returns to the camera. F12 renders the current view in Cycles.
-The timeline changes the camera only. To change year, rebuild the scene.
+The timeline selects the view and daylight. The year stays fixed.
+Comparison cameras use the website's lens, position and aspect ratio.
+Cycles renders its own materials, shadows and reflections.
 
 """)
 for n,v in enumerate(data['viewpoints'],1):
     notes.write(f"  {n:02d}    {v[0]}\n")
+if notes_list:
+    notes.write("\nPicture comparisons and sources\n")
+    for frame,rec,url in notes_list:
+        notes.write(f"  {frame:02d}    {rec['title']}  /  {', '.join(rec['refs'])}\n")
+        notes.write(f"        {url}\n")
 notes.write("""
 Scale and records
 1 unit = 1 metre. Origin E 476800, N 172400, 35 m ODN.

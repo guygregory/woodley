@@ -34,14 +34,20 @@ def group(name):
     scene.collection.children.link(c)
     return c
 metrics={}
+bounds={}
 layout=[]
 live=[]
 library=[]
 def model(where,key,fn,loc,lod):
+    if key in metrics:raise ValueError('Duplicate mesh identifier '+key)
     b=Builder(key,seed=337+sum(ord(c) for c in key),lod=lod)
     fn(b)
     o=b.save(group(where),loc)
-    metrics[key]=[round(max(p[i] for p in b.verts)-min(p[i] for p in b.verts),3) for i in range(3)]
+    lo,hi=([func(p[i] for p in b.verts) for i in range(3)] for func in (min,max))
+    metrics[key]=[round(hi[i]-lo[i],3) for i in range(3)]
+    # Shared origin does not imply a centred asset. Save the actual plan
+    # centre and vertical limits for the map and orthographic picker.
+    bounds[key]=[round(v,3) for v in ((lo[0]+hi[0])/2,(lo[1]+hi[1])/2,lo[2],hi[2])]
     return o
 def site(place,key,fn,x,y,a,start,end,refs,seen,fixed):
     z=fixed if fixed is not None else level(x,y)
@@ -51,7 +57,7 @@ def site(place,key,fn,x,y,a,start,end,refs,seen,fixed):
     o['Last year (display)']=(end or 2028)-1
     o['Record IDs']=' '.join(refs)
     o['BNG']=[float(x+476000),float(y+172000)]
-    layout.append(dict(model=key,place=place,xy=[x,y],yaw=a,start=start,end=end,refs=refs,seen=seen,level=fixed))
+    layout.append(dict(model=key,place=place,xy=[x,y],yaw=a,start=start,end=end,refs=refs,seen=seen,level=fixed,bounds=bounds[key]))
     live.append(o)
 def asset(where,key,fn,lod):
     m=len(library)

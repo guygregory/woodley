@@ -4,7 +4,7 @@
 export function farmCountry(Y,{line:L,area:A,tree:T,boundary,row,grove}){
   if(Y>=1959)return;
   const hedge=(p,h=1.2)=>boundary(p,h,'Hedge',.041);
-  const building=(x,y,w,d,a=0,ty='home',h=6.1)=>row(x,y,0,0,1,a,w,d,ty,h);
+  const building=(x,y,w,d,a=0,ty='home',h=6.1,style=1871)=>row(x,y,0,0,1,a,w,d,ty,h,style);
   const hut=(x,y,w,d,a=0)=>building(x,y,w,d,a,'shed',2.52);
   // West of the future school. The parallel ranges stand around an open
   // yard. The earlier "New Farm" label and the later name refer to this site.
@@ -22,16 +22,21 @@ export function farmCountry(Y,{line:L,area:A,tree:T,boundary,row,grove}){
     if(Y>=1871){
       A('yard',[612,896,635,892,641,885,650,885,649,851,615,852]);
       L('track',3.42,[660,883,651,883,634,880,631,891]);
-      L('track',2.56,[655,892,638,896,630,896]);
+      L('track',2.56,[658,895,640,897,630,898.4]);
       hedge([581,943,594,856,615,855]);
-      hedge([613,899,608,905,648,905,650,885]);
+      hedge([613,899,608,905,648,905,648.6,899]);
+      hedge([649,894,650,885]);
       hedge([623,852,619,829,653,832,650,854]);
       for(let i=0;i<4;i++)for(let j=0;j<5;j++)
         T(584+j*9+i*1.57,876+i*9,5.37+((3*i+2*j)%4)*.37,2.68,5426+i*59+j*12);
       hut(614,891,4.3,5.2,1);
       hut(623,918,5.38,3.26,-4);
       hut(618,882,4.2,3.7);
-      for(const [x,y] of [[632,880],[640,872],[628,868]])T(x,y,4.78,1.89,9147+x);
+      L('track',2.14,[648,882,643,879,635,872,634.5,856.6]);
+      L('track',1.72,[620,864,627,866,638,866,644,864]);
+      hedge([619,886.1,623,886.4,623.2,892.1],.91);
+      hedge([626,886.7,630.8,887.3,631,894],.91);
+      for(const [x,y] of [[610,878],[643,905],[649,891],[612,864]])T(x,y,5.91,2.47,9147+x);
     }
     if(Y>=1932){
       // The long plots just below the farm predate the 1938 additions.
@@ -78,12 +83,12 @@ export function farmCountry(Y,{line:L,area:A,tree:T,boundary,row,grove}){
     hedge([541,505,530,528,582,548,631,558]);
     L('track',2.33,[632,560,598,551,570,534,539,506]);
     if(Y>=1932){
-      building(608,546,11.9,6.05,29);
+      building(608,546,11.9,6.05,29,'home',6.1,1932);
       hut(590,538,6.3,4.4);
-      row(540,538,-13,8,4,-39,8.23,7.18);
-      row(655,516,2,-12,4,-81,8.65,7.32);
+      row(540,538,-13,8,4,-39,8.23,7.18,'home',6.7,1932);
+      row(655,516,2,-12,4,-81,8.65,7.32,'home',6.7,1932);
       for(const [x,y] of [[713,523],[724,498],[735,480],[745,457],[762,437],[852,409],[872,403],[920,379]])
-        building(x,y,8,7,-43);
+        building(x,y,8,7,-43,'home',6.1,1932);
     }
   }
   // Field 393 between the lanes. 416 is a *different* group from the
@@ -105,20 +110,20 @@ export function farmCountry(Y,{line:L,area:A,tree:T,boundary,row,grove}){
   // Thin frontages and deep gardens. Positions refer to the 1932
   // outlines, not to the houses occupying these plots in modern mapping.
   for(const [x,y] of [[648,183],[651,171],[655,160],[658,150],[662,138],[665,122],[676,97],[679,84]]){
-    building(x,y,7.93,11.58,-76);
+    building(x,y,7.93,11.58,-76,'home',6.1,1932);
     hedge([x-20,y+2,x+31,y+14],1.08);
   }
   for(const [x,y] of [[640,73],[648,57],[654,38],[659,27],[662,14],[664,1]]){
-    building(x,y,8.43,11.14,112);
+    building(x,y,8.43,11.14,112,'home',6.1,1932);
     hedge([x-46,y-8,x+21,y+1],1.07);
   }
   for(const [x,y] of [[674,-33],[674,-47],[673,-59],[670,-70],[669,-84],[664,-97],[661,-108],[660,-118],[651,-130]]){
-    building(x,y,8.21,11.08,86,y<-54?'low':'home',y<-54?4.12:6.31);
+    building(x,y,8.21,11.08,86,y<-54?'low':'home',y<-54?4.12:6.31,1932);
     hedge([x-44,y+6,x+22,y+5],1.02);
   }
   hedge([629,-30,614,-122]);
   for(const [x,y] of [[898,185],[893,177],[889,167],[885,158],[876,139],[872,130]]){
-    building(x,y,7.08,8.16,66,'low',4.14);
+    building(x,y,7.08,8.16,66,'low',4.14,1932);
     hedge([x-32,y-5,x+23,y+12],1.04);
   }
   // Northern lip and the other pit marked upstream on the six-inch map.
@@ -140,7 +145,7 @@ export function farmCountry(Y,{line:L,area:A,tree:T,boundary,row,grove}){
   L('track',3.4,[679,54,701,49,724,45,745,38,754,31,795,14,836,5]);
   L('track',2.93,[744,39,750,52,753,68,756,79]);
   hedge([664,74,714,83,741,79,753,75]);
-  hedge([702,-36,732,-16,759,5,771,18],1.04);
+  hedge([705,-36,722,-29,733,-24,755,-5,771,18],1.04);
   hut(709,57,11.1,9.73,-4);
   hut(691,41.6,9.2,5.23,-14);
   hut(734,35.4,6.24,3.7,-14);

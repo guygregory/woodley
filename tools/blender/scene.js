@@ -1,5 +1,6 @@
 // Build a finite work area from the *same* dated geometry as the public
 // viewer. Called by make_scene.py on localhost. No WebGL or GPU is needed.
+import {inundation} from '../../map/src/water.js';
 import {layout} from '../../map/src/town.js';
 import {dataFiles,terrain,stride} from '../../map/src/geo.js';
 import {paintTile} from '../../map/src/paint.js';
@@ -33,6 +34,23 @@ window.buildScene=async function({year,weather,bounds,pixels}){
       mesh.push(pos[i],-pos[i+2],pos[i+1]);tints.push(col[i],col[i+1],col[i+2],1);
     }
   }
+  // Clip the same level water to the edge of a partial Blender scene.
+  const water=[],surface=inundation(scene.areas);
+  for(let i=0;i<surface.length;i+=9){
+    let points=[];
+    for(let j=i;j<i+9;j+=3)points.push([surface[j]+800,400-surface[j+2]]);
+    for(const [axis,boundary,sign] of [[0,west,1],[0,east,-1],[1,south,1],[1,north,-1]]){
+      const fresh=[];
+      for(let k=0;k<points.length;k++){
+        const a=points[k],b=points[(k+1)%points.length];
+        const s=(a[axis]-boundary)*sign,t=(b[axis]-boundary)*sign;
+        if(s>=0)fresh.push(a);
+        if(s*t<0)fresh.push(a.map((x,j)=>x+(b[j]-x)*s/(s-t)));
+      }
+      points=fresh;
+    }
+    if(points.length>=3)water.push(points.map(([x,y])=>[x-800,y-400,surface[i+1]]));
+  }
   const viewpoints=[];
   function camera(name,[x,y,span,heading,pitch]){
     if(contains(x,y)&&!viewpoints.some(v=>v[0]===name))viewpoints.push([name,x-800,y-400,scene.ground(x,y),span,heading,pitch]);
@@ -53,7 +71,7 @@ window.buildScene=async function({year,weather,bounds,pixels}){
   camera('Rivermead Farm corner',[752,-4,143,15,44]);
   camera('The bend',[778,105,128,18,46]);
   camera('The whole area',[(west+east)/2,(north+south)/2,Math.max((north-south)*1.73,(east-west)*1.08),0,90]);
-  return {year,weather,bounds,instances,sources,viewpoints,tileCount:tiles.length,
+  return {year,weather,bounds,instances,sources,viewpoints,water,tileCount:tiles.length,
     coordinates:dataURL(new Float32Array(mesh)),colours:dataURL(new Float32Array(tints))};
 };
 

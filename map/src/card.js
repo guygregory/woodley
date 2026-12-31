@@ -43,7 +43,8 @@ export function card(s,display=true){
       '<button class="clue-thumb" '+act('zoom-panel',index)+' aria-label="Look closer at '+esc(thumbAlt)+'">'+specimen(panel,false)+'<span class="enlarge">'+icon('zoom',18)+'</span></button>'+
       '<div class="figure-ref"><span>'+esc(thumbAlt)+'</span>'+overlayLink(panel,true)+'<button '+act('teacher')+' title="Teacher notes and credit for this clue">Source</button></div>'+
       '<p class="question">'+icon('chat',21)+'<span>'+esc(prompt)+'</span></p>'+
-      '<button class="primary" '+act('pictures')+'>'+icon('picture',21)+'Explore evidence'+icon('go')+'</button></div>';
+      '<div class="story-tools"><button class="primary" '+act('pictures')+'>'+icon('picture',19)+'Explore evidence</button>'+
+      '<button class="quiet" '+act('scenes')+' title="Compare two 3D scenes from the same spot">'+icon('camera',19)+'Up close</button></div></div>';
     put('story','<div class="topline">'+head+'<div class="grow"></div>'+arrows+'<span class="sep"></span>'+
       control('minimise','Hide story',phoneScreen?'down':'close')+'</div>'+body);
     const badge=lesson?icon('trail'):'<span class="number">'+pad(p.number)+'</span>';

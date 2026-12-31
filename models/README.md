@@ -10,13 +10,25 @@ We chose 1967 because the mapped school has two open courtyards and the new stre
 
 | Blender file | Coverage | Cameras | Download |
 |---|---|---:|---:|
-| [School, 2027](https://woodley.guygregory.com/models/School-2027.blend) | Rivermead Primary, the grounds and nearby streets, high detail | 7 | 12 MiB |
-| [Loddon, 2027](https://woodley.guygregory.com/models/Loddon-2027.blend) | Loddon Bridge, The George, Showcase Roundabout, cinema and Five Guys, high detail | 17 | 38 MiB |
-| [Rivermead, 1967](https://woodley.guygregory.com/models/Rivermead-1967.blend) | School, street and pub at high detail | 8 | 16 MiB |
-| [Woodley, 1967](https://woodley.guygregory.com/models/Woodley-1967.blend) | The full 3.2 km square, medium detail | 16 | 48 MiB |
-| [Model library](https://woodley.guygregory.com/models/Woodley.blend) | Individual models across all dates | — | 2.6 MiB |
+| [School, 2027](https://woodley.guygregory.com/models/School-2027.blend) | Rivermead Primary, play areas and neighbours | 15 | 12.6 MiB |
+| [Loddon, 2027](https://woodley.guygregory.com/models/Loddon-2027.blend) | The George, Loddon Bridge, Showcase Roundabout, Five Guys, cinema and station | 32 | 40.9 MiB |
+| [Centre, 2027](https://woodley.guygregory.com/models/Centre-2027.blend) | Precinct, Crockhamwell Road, library, Oakwood Centre and Woodford Park | 19 | 19.5 MiB |
+| [Rivermead, 1939](https://woodley.guygregory.com/models/Rivermead-1939.blend) | Opening year, with fields by the school | 9 | 10.9 MiB |
+| [Rivermead, 1967](https://woodley.guygregory.com/models/Rivermead-1967.blend) | School, street and The Good Companions | 14 | 15.0 MiB |
+| [Woodley, 1967](https://woodley.guygregory.com/models/Woodley-1967.blend) | Full 3.2 km square, medium detail | 26 | 45.6 MiB |
+| [Fields, 1974](https://woodley.guygregory.com/models/Fields-1974.blend) | Triangle Fields, gravel workings, new roads and the railway | 16 | 30.5 MiB |
+| [Loddon, 2007](https://woodley.guygregory.com/models/Loddon-2007.blend) | July flood at the crossing, garden centre, flyover and cinema | 18 | 37.1 MiB |
+| [Model library](https://woodley.guygregory.com/models/Woodley.blend) | Individual models across all dates | — | 20.8 MiB |
 
-In **Loddon 2027**, choose camera 6 to see how the cinema, restaurant and junction fit together. Cameras 7–10 show [Five Guys](https://woodley.guygregory.com/#pair=five-guys), the entrance steps, two order lanes and serving windows. Use 13 and 14 for the cinema. The two 2027 files use evidence gathered up to December 2026. Choose 2026 on the web timeline or pass `--year 2026` to the exporter to revisit that year.
+### A few cameras to try
+
+- **The school.** In Rivermead 1939 choose 9 for [the first day](https://woodley.guygregory.com/#scene=first). In Rivermead 1967 choose 11. In School 2027 choose 14. The last two cameras look from [the same spot on the field](https://woodley.guygregory.com/#scene=field-gate).
+- **Rivermead Road.** In Rivermead 1967 choose 14 for [the old yard](https://woodley.guygregory.com/#scene=yard). In Loddon 2027 choose 26 to see the houses from that position and 27 to turn towards the bend.
+- **The George and Showcase.** In Loddon 2027 choose 3 or 4 to look at the pub from either side. Use 13–16 for [Five Guys](https://woodley.guygregory.com/#pair=five-guys), the entrance steps, two order lanes and serving windows. Try 28 to face The George, 31 above the roundabout and 32 by the drive-through.
+- **The flood.** In Loddon 2007 use 16 for the [arrows of light](https://woodley.guygregory.com/#scene=light) and 18 for the [reflected cinema](https://woodley.guygregory.com/#scene=flood). Press **F12** to see light reflected in the water. Compare with the original photographs before asking what the models get right.
+- **The centre.** In Centre 2027 choose 15 for the precinct, 16 and 17 for Crockhamwell Road, 18 for the library and 19 for the café.
+
+The 2027 files use evidence gathered up to 31 December 2026. Choose 2026 on the web timeline or pass `--year 2026` to the exporter to revisit that year.
 
 ## Working with a dated scene
 
@@ -27,7 +39,9 @@ The assembled landscapes are ordinary Blender files. Open one in Blender 4.3.2 o
 - **F12** renders the current camera with Cycles. The solid viewport uses a packed palette and studio lighting. Cycles uses the original vertex colours and procedural materials. The web renderer has its own lighting, shadowing and surface detail.
 - **Object Properties → Custom Properties** gives the record IDs, coordinates and display range for a landmark. Use the [source index](../research/sources.md) to look it up. A date in the model can be a survey or a decision date. It is never sufficient by itself to establish an opening.
 - A house, tree or fence is a separate object. Meshes are shared to keep the file manageable. Choose **Object → Relations → Make Single User → Object & Data** before altering the shape of a single instance. Shadows and paths in the baked ground texture stay in place when objects move.
-- For just the editable building types, [Woodley.blend](Woodley.blend) contains all 92 landmark models including historical alternatives, plus 139 reusable models. This is the source library. Its Outliner contains older hidden versions. Unhide only the layers you want to inspect together.
+- For just the editable building types, [Woodley.blend](Woodley.blend) contains 318 landmark models and dated parts, plus 235 reusable models. This is the source library. Its Outliner contains older hidden versions. Unhide only the layers you want to inspect together.
+
+The numbered views start with orthographic map cameras. Perspective views follow where the year matches a [comparison](../research/up-close.md) and both the camera and subject are inside the file. Select a perspective camera to find its web link, records and assumptions in **Custom Properties**. Its sight line and 1.65 aspect ratio are shared across dates. Its sun direction is keyed to that frame. The [sky and water](../tools/blender/daylight.py) are calculated in Cycles. Lighting, cloud shapes, water height, moving objects and colours are illustrative. The terrain is [compressed losslessly](../tools/blender/packing.py).
 
 One unit is one metre. The Blender origin is at British National Grid **E 476800, N 172400**, 35 m above Ordnance Datum Newlyn. Add Blender X to the easting, Y to the northing and Z to 35 m. Camera widths are in metres.
 
@@ -39,13 +53,17 @@ Use the supplied landscape database and the checked-in library. Install Node.js 
 npm ci
 python3 -m pip install playwright
 python3 -m playwright install chromium
+python3 tools/blender/make_scene.py --area school --year 2027
+python3 tools/blender/make_scene.py --area rivermead --year 1939
 python3 tools/blender/make_scene.py --area rivermead --year 1967
-python3 tools/blender/make_scene.py --area centre --year 1974
+python3 tools/blender/make_scene.py --area fields --year 1974
+python3 tools/blender/make_scene.py --area centre --year 2027
+python3 tools/blender/make_scene.py --area valley --year 2027
 python3 tools/blender/make_scene.py --area valley --year 2007 --weather flood
-python3 tools/blender/make_scene.py --area woodley --year 2027
+python3 tools/blender/make_scene.py --area woodley --year 1967
 ```
 
-Files go to `.test-output` unless you supply `--output path/to/file.blend`. Use `--replace` only for a generated file you intend to overwrite. The builder never writes over the source library. Set `BLENDER` or `CHROMIUM_PATH` if a binary is outside the path. The build runs on the local computer, including a temporary local server. It does not call any map service.
+The published `Loddon` files use the `valley` area. Files go to `.test-output` unless you supply `--output path/to/file.blend`. Use `--replace` only for a generated file you intend to overwrite. The builder never writes over the source library. Set `BLENDER` or `CHROMIUM_PATH` if a binary is outside the path. The build runs on the local computer, including a temporary local server. It does not call any map service.
 
 | Area | Coverage | Typical purpose |
 |---|---:|---|
@@ -54,7 +72,7 @@ Files go to `.test-output` unless you supply `--output path/to/file.blend`. Use 
 | `road` | 600 × 800 m | Former workings, farm corner and the new street |
 | `valley` | 1,600 × 1,200 m | River, railway, George, tea gardens, New Road, interchange |
 | `centre` | 800 × 1,200 m | Old lane, shops, library and park |
-| `fields` | 1,400 × 1,600 m | Eastern fields and the Bader Way |
+| `fields` | 1,600 × 1,800 m | Eastern fields and the Bader Way |
 | `woodley` | 3,200 × 3,200 m | Entire study area and all ten places |
 
 **Detail and memory.** Choose `--detail high`, `medium` or `light`. Choose `--resolution 1024` for 1,024 pixels along each 200 m square. The default for the whole study area is medium and 448 pixels. Other areas default to high and 1,024 pixels. High includes denser street furniture, fences and the closer house and tree models. The camera presets are from the map. The complete-area view looks straight down. Border objects are included by centre and may extend past the crop.

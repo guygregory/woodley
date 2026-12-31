@@ -2,7 +2,8 @@
 
 The local Y axis follows the long glazed roof from the car park towards the
 railway. The 40 m floor level is marked on the as-built elevation. Heights
-and plan offsets are approximations fitted to the 2025 EA surface returns.
+use the EA surface returns. The 2017 level sheet T38 fixes the edges
+and slope of the forecourt. Small offsets are inferred between surveys.
 The 1999 proposal and subsequent photographs inform separate dated objects.
 """
 from masonry import *
@@ -32,6 +33,19 @@ def panels(b,x,y,w,d,z,top):
     for i in range(1,round((top-z)/1.12)):
         b.box(x,y,z+1.12*i,w+.036,d+.036,.041,'b6b5ad')
     b.box(x,y,top,w+.1,d+.11,.103,EAVES,top='b0b1aa')
+    # Rolled perimeter cap and square-panel joints. Long seams are
+    # visible on the roof even where the glazing masks the wall.
+    for s in (-1,1):
+        b.box(x+s*(w*.5-.016),y,top+.08,.143,d+.012,.083,'838682')
+        b.box(x,y+s*(d*.5-.016),top+.08,w+.01,.14,.083,'818581')
+        for i in range(1,math.ceil(d/4)):
+            b.box(x+s*(w*.5+.01),y-d*.5+i*d/math.ceil(d/4),z,.056,.021,top-z,'b7b6ae')
+    n=round(w/2.127)
+    for j in range(1,n):
+        u=x+(j/n-.5)*w
+        b.box(u,y,top+.101,.034,d,.021,'91938c')
+        b.box(u,y-d*.5-.011,z,.023,.036,top-z,'b5b5aa')
+        b.box(u,y+d*.5+.011,z,.023,.036,top-z,'b5b5aa')
 
 
 def upper(b):
@@ -42,7 +56,9 @@ def upper(b):
         panels(b,s*48.22,11.96,3.77,20.2,11.57,14.99)
         for y in [2.11,18.99]:
             b.box(s*50.13,y,11.54,.13,.19,3.44,'cbc9c1')
-        b.box(s*37.92,9.92,15.1,16.57,24.01,.026,'a8aaa4')
+        b.box(s*44.029,11.92,15.084,.481,19.72,.036,'86877f')
+        for j in (-.43,20.31):
+            b.box(s*44.029,j,15.115,.553,.629,.118,'7d7e7a')
 
 
 def way_out(b,x,y,a):
@@ -63,51 +79,81 @@ def screens(b):
         parapet(b,s*30.79,-18.58,9.27,20.51,15.03)
         b.box(s*16.92,-16.37,-.04,7.26,11.16,9.33,WALL,BRICK)
         parapet(b,s*16.92,-16.37,9.29,7.26,11.16)
-        b.box(s*25.48,-6.48,-.04,41.72,9.58,9.73,'ab6546',BRICK)
-        panels(b,s*25.48,-6.48,41.72,9.58,9.69,11.46)
+        b.box(s*25.48,-6.48,-.04,41.72,9.58,9.364,'ab6546',BRICK)
+        panels(b,s*43.66,-5.824,5.357,8.167,9.324,10.41)
+        b.box(s*43.653,-5.81,10.511,5.38,.086,.255,'887b73')
+        for t in [-1,1]:b.box(s*(43.677+t*2.477),-5.828,10.506,.071,7.636,.219,'8a8175')
         b.box(s*27.34,10.01,-.08,38,24.23,10.35,WALL,BRICK)
         b.box(s*48.23,11.97,-.08,3.78,20.21,10.35,WALL,BRICK)
-        panels(b,s*18.97,10,21.18,24.3,10.27,15.02)
+        panels(b,s*18.97,10.762,21.18,22.697,10.27,14.962)
         panels(b,s*37.96,10,16.75,24.31,10.27,11.46)
         panels(b,s*48.23,11.97,3.78,20.21,10.27,11.46)
-        # Plant on the intermediate deck is visible from above.
-        for i in range(4):
-            xx=s*(15+i*7.14)
-            b.box(xx,-4,11.57,3.05,2.73,.89,'9e9f95',top='bcc2bc')
-            for dx in [-.73,.73]:
-                b.post(xx+dx,-4,12.45,.61,.05,'5a6162',12)
-                b.post(xx+dx,-4,12.51,.17,.07,'9da19c',9)
-            b.box(xx,-2.51,11.59,.69,.68,.53,'879093')
-        # Main blank brick wall, horizontal brick bands and side exits.
-        for z in (.48,2.96,8.23):
-            b.front(s*30.82,-26.109,z,20.35,.11,'a65c42',BRICK)
-        way_out(b,s*41.05,-18.11,s*pi/2)
+        # Low returns in D61 separate a bank of plant from the high
+        # roof behind it, particularly on either side of the atrium.
+        for i in range(9):
+            b.flat(s*(7.23+i*3.854),-6.398,9.336,.043,9.19,'746f69')
+        for z in (.47,2.966,8.23):
+            b.front(s*30.82,-26.109,z,20.395,.148,'a05d42',BRICK)
+            b.front(s*16.92,-21.966,z,7.19,.148,'a05d42',BRICK)
+            b.box(s*41.046,-18.597,z,.027,14.981,.148,'9d583d',BRICK)
+        for x in [21.08,28.274,33.53,40.394]:
+            b.box(x*s,-26.103,-.008,.036,.037,9.244,'713e2d')
+        way_out(b,s*30.763,-26.142,0)
+        # T31 and T33. Side doors and shallow steps at the service end.
+        with b.at(41.069*s,-17.843,s*pi/2):
+            b.front(0,-.011,.032,1.172,2.292,'4c3631')
+            b.front(0,-.027,.036,1.063,2.23,'822f2b')
+            b.box(.342,-.092,1.071,.158,.088,.047,'b2b3a7')
+            b.post(0,-.071,2.479,.124,.073,IRON)
+            b.post(0,-.074,2.424,.105,.059,'efe5c9')
+            for u in (-6.891,-3.461,.023,3.51):
+                b.post(u,-.359,.004,.105,.037,'7d7772',8)
+                b.post(u,-.359,.041,.085,.006,'f1e4d1',8)
         way_out(b,s*17.22,22.125,pi)
         way_out(b,s*40.17,22.125,pi)
         with b.at(s*46.34,-4.64,s*pi/2):
-            b.box(0,-.022,3.25,10.14,.21,4.78,WINE)
-            b.front(0,-.15,3.51,9.62,4.27,'493f42')
-            # A plain backing at the billboard. No film posters are copied.
-            b.box(0,-.48,3.04,10.29,1.16,.24,'863933')
-            b.box(0,-.07,8.1,10.12,.4,.17,'9c4736')
+            # One high rectangular poster board on the stair enclosure,
+            # bracket lights above it, a lower porch above the exits.
+            b.box(0,-.022,3.25,9.595,.21,4.868,WINE)
+            b.front(0,-.15,3.51,9.15,4.353,'393d40')
+            b.box(0,-.572,2.983,9.756,1.26,.24,'703938',base=True)
+            b.box(0,-.07,8.1,9.568,.4,.17,'913c33')
             for i in (-4,-2,0,2,4):
                 b.box(i,-.56,8.16,.13,1.07,.065,IRON)
                 b.box(i,-1,8.03,.47,.33,.22,'343536')
-            way_out(b,0,0,0)
-        for i in range(5):
-            with b.at(s*(26+i*3.12),-26.113):
-                b.front(0,-.034,1.17,1.98,1.33,'493f42')
-                b.front(0,-.05,1.24,1.84,1.18,('4b6678','7c4040','557165')[i%3])
+                b.box(i,-.919,7.951,.4,.137,.084,'e4d9be')
+            for x in (-1.337,1.337):
+                way_out(b,x,0,0)
+                b.post(x,-1.037,0,.077,2.985,'983a2e')
+            b.box(-s*5.713,.942,.014,1.721,2.274,9.6,'8a4c39',BRICK)
+            screen_wall(b,-s*5.713-.72,-s*5.713+.72,-.217,.257,8.645,1,4)
+        for i,x in enumerate((25.318,26.437,27.556,33.61,34.729,35.848)):
+            with b.at(s*x,-26.115):
+                poster(b,i+(3 if s<0 else 0))
+        for x in [34.91,20.61,15.12]:
+            with b.at(s*x,22.183,pi):
+                poster(b,2+round(x))
         with b.at(s*45.85,-10.99):
-            b.box(0,1.05,11.55,.3,1.14,.97,EAVES)
-            b.box(0,1.05,12.52,.34,1.18,.12,SILL)
-            b.box(0,1.05,-.04,.46,2.83,9.84,'914d3e',BRICK)
+            b.box(0,1.05,10.52,.3,1.14,1.781,EAVES)
+            b.box(0,1.05,12.297,.34,1.18,.12,SILL)
+            b.box(0,1.05,-.04,.46,2.83,9.421,'914d3e',BRICK)
             b.front(0,-.387,.34,.4,7.33,'493e39')
     b.box(0,-.21,.01,16.79,45.42,11.71,'c3c1b7',top=EAVES)
     # A lower service room at the north-east corner.
     b.box(45.58,23.26,-.04,8.28,2.43,2.99,'a25f42',BRICK)
     parapet(b,45.58,23.26,2.95,8.28,2.43)
     way_out(b,45.25,24.48,pi)
+    plant(b)
+    for s in (-1,1):
+        for x in (18.11,24.7,32.45,40.301):
+            b.box(s*x,22.138,.026,.071,.138,10.197,'93533d')
+        for y in [-10.65,-2.091]:
+            b.post(s*40.792,y,9.361,.203,.664,'9e9e91',10)
+            b.post(s*40.792,y,10.021,.241,.068,'74736c',10)
+        for x in range(9,41,2):
+            b.flat(x*s,-16.956,9.406,.023,10.916,'81796f')
+        for y in (-23.2,-19.5,-15.771):
+            b.flat(30.786*s,y,9.405,20.381,.022,'7a746b')
 
 
 def screen_wall(b,left,right,y,low,top,count,levels):
@@ -120,16 +166,16 @@ def screen_wall(b,left,right,y,low,top,count,levels):
         b.box((left+right)/2,y-.05,low+(top-low)*i/levels,right-left,.119,.088,WINE)
 
 
-def entrance(b):
+def entrance(b,rear=False):
     # Both entrances sit below a projecting metal canopy. The front one
     # faces the large parking area. Its lettering changes independently.
-    b.box(0,-22.44,.01,21.07,7.67,9.15,GLAZING,GLASS,top=EAVES)
+    b.box(0,-22.44,3.04 if not rear else .01,21.07,7.67,6.12 if not rear else 9.15,GLAZING,GLASS,top=EAVES)
     b.box(0,-15.24,.01,26.94,8.68,9.18,WALL,BRICK,top='8a8881')
     b.box(0,-20.17,.01,27.23,3.96,9.17,GLAZING,GLASS,top=EAVES)
     for s in (-1,1):
         with b.at(s*12.32,-24.19,s*math.pi/5.28):
             b.box(0,.51,.008,5.04,1.01,9.06,GLAZING,GLASS)
-            screen_wall(b,-2.49,2.49,-.034,0,8.32,2,3)
+            screen_wall(b,-2.49,2.49,-.034,.005,8.32,2,3)
             b.box(0,-.012,8.21,5.17,.54,.97,PALE)
             b.box(0,-.016,9.16,5.23,.58,.136,REDLINE)
         with b.at(7.56*s,-26.33):
@@ -140,7 +186,15 @@ def entrance(b):
             b.post(x*s,y,0,.223,3.45,REDLINE,12)
             b.post(x*s,y,.016,.268,.23,'764034',12)
         b.box(s*10.21,-26.47,4.08,.36,.37,4.19,REDLINE)
-        b.box(s*6.36,-27.5,0,3.1,3.16,3.1,'243d41',GLASS)
+        if s>0 or rear:
+            b.box(s*6.36,-27.5,0,3.1,3.16,3.1,'243d41',GLASS)
+            screen_wall(b,s*6.31-1.486,s*6.31+1.486,-29.13,0,3.07,2,2)
+        if rear:
+            b.box(13.16*s,-26.342,0,.391,.386,3.04,REDLINE)
+        if not rear:
+            with b.at(s*17.575,-21.985):
+                for j in (-.55,.55):
+                    with b.at(j,0):poster(b,3+int(s+j))
         b.box(s*12.88,-22.21,.01,2.28,2.93,8.98,'2c444b',GLASS,top=EAVES)
     b.box(0,-26,.02,9.49,6.75,12.18,GLAZING,GLASS)
     screen_wall(b,-4.54,4.54,-29.42,.005,3.11,4,1)
@@ -150,10 +204,25 @@ def entrance(b):
         b.front(x,-29.55,.188,.91,2.051,'4f6b71',GLASS)
         b.box(x+(.36 if i%2==0 else -.36),-29.65,.9,.067,.12,.41,SILL)
         b.box(x,-29.56,1.41,.92,.06,.085,REDLINE)
-    b.box(0,-26.42,3.1,33.98,8.12,.91,PALE,top='a9a99f',base=True)
-    b.box(0,-30.52,3.04,34.07,.17,.092,'b5a798')
-    b.box(0,-30.53,3.99,34.08,.202,.094,REDLINE)
-    b.box(0,-26.32,3.04,33.83,8.1,.063,'856e59',base=True)
+    cut=14.923 if rear else 16.995
+    od=cut+3.514
+    b.shell([(-od,-22.107),(-od,-26.924),(-cut,-30.481),(cut,-30.481),(od,-26.924),(od,-22.107)],
+            3.108,.896,PALE,top='a4a398',base=True)
+    for s in [-1,1]:
+        p=(s*cut,-30.521)
+        q=(s*od,-26.957)
+        for z,col in [(3.118,'a19981'),(3.988,REDLINE)]:
+            b.beam((*p,z),(*q,z),.119,col)
+            b.beam((*q,z),(s*od,-22.156,z),.117,col)
+        b.box(4.319*s,-29.668,.011,.069,.07,3.111,'70362c')
+        for j in range(3):
+            b.box(s*(6.761+j*3.532),-28.541,3.056,.603,.211,.062,'e3dbc5')
+        for j in [-1,1]:
+            x=s*(11.763+j*2.545)
+            b.box(x,-30.379,4.003,.043,3.985,.016,'77756f')
+    b.box(0,-30.52,3.04,cut*2+.04,.17,.092,'b5a798')
+    b.box(0,-30.53,3.99,cut*2+.029,.202,.094,REDLINE)
+    b.box(0,-26.32,3.04,cut*2-.21,8.1,.063,'856e59',base=True)
 
 
 def roof(b):
@@ -186,37 +255,86 @@ def roof(b):
 
 
 def platform(b):
-    # The valley floor falls away under the raised pavement. The front
-    # steps and edge rails are indicative, not an accessibility plan.
-    outline=[(-52.7,-13),(-45,-13),(-45,-29.3),(-22,-29.3),(-15,-33.2),
-             (15,-33.2),(22,-29.3),(45,-29.3),(45,-13),(52.7,-13),
-             (52.7,25.53),(17,25.53),(13,32.2),(-13,32.2),(-17,25.53),(-52.7,25.53)]
-    b.shell(outline,-2.72,2.72,'8b654e',BRICK,top=PAVING)
+    # T38. The high return behind the kerb is only 3.25 m deep at
+    # the flanks. It projects out 5.25 m either side of the tactile
+    # strip. The old square ends look very different from steps (J17).
+    outline=[(-52.86,-12.1),(-47.65,-12.1),(-47.65,-28.53),(-20.51,-28.53),
+             (-20.51,-26.3),(20.51,-26.3),(20.51,-28.53),(47.65,-28.53),
+             (47.65,-12.1),(52.86,-12.1),(52.86,25.53),(17,25.53),
+             (13,32.2),(-13,32.2),(-17,25.53),(-52.86,25.53)]
+    b.shell(outline,-2.72,2.72,'805c47',BRICK,top=PAVING)
     for i,p in enumerate(outline):
         q=outline[(i+1)%len(outline)]
-        b.beam((*p,-.045),(*q,-.045),.14,'c9bcab')
-        if i in (3,11):continue
-        n=math.ceil(hypot(p[0]-q[0],p[1]-q[1])/2.12)
+        if i in (3,4,5,12):continue
+        b.beam((*p,-.048),(*q,-.048),.14,'ccbca4')
+        n=math.ceil(hypot(p[0]-q[0],p[1]-q[1])/1.782)
+        # Thin secondary rails above a low brick upstand.
+        b.beam((*p,.069),(*q,.069),.133,'945844',.143)
+        b.beam((*p,.139),(*q,.139),.169,'935746',.064)
         for j in range(n+1):
-            b.post(p[0]+(q[0]-p[0])*j/n,p[1]+(q[1]-p[1])*j/n,0,.043,1.04,WINE,6)
-        for z in [.48,1.03]:b.beam((*p,z),(*q,z),.06,WINE)
+            b.post(p[0]+(q[0]-p[0])*j/n,p[1]+(q[1]-p[1])*j/n,.14,.036,.937,WINE,6)
+        for z in (.413,.744,1.041):b.beam((*p,z),(*q,z),.048,WINE)
+    # A sloping apron drains both towards the car park and away
+    # from the centre. Slab dots and drainage grates are illustrative.
+    fall=lambda u,v:min(0,(v+29.55)*.05)*(1+.9*(abs(u)/20.51)**2)
+    def at(u,v,dz=0):return (u,v,fall(u,v)+dz)
+    def lay(l,r,f,t,col,z=.0):
+        a,c,d,e=at(l,f,z),at(r,f,z),at(r,t,z),at(l,t,z)
+        b.face([a,c,d],col)
+        b.face([a,d,e],col)
+    for j in range(-20,20):
+        a,r=j*1.0255,(j+1)*1.0255
+        b.face([(a,-33.737,-2.58),(r,-33.737,-2.58),at(r,-33.737),at(a,-33.737)],'897058',BRICK)
+        for k in range(7):
+            v=-33.737+k*.598
+            lay(a,r,v,v+.598,['c4b79f','c8bda9','cabfab'][(j*15+j*j+k*31)%3])
+            lay(a,a+.012,v,v+.598,'9f9484',.009)
+            lay(a,r,v,v+.014,'a39786',.009)
+        lay(a,r,-29.551,-26.297,PAVING)
+        lay(a,a+.012,-29.551,-26.297,'9d9183',.011)
+        if abs(j+.5)<4.55:
+            lay(a+.016,r-.016,-33.699,-33.181,'c8a375',.011)
+            for k in range(10):
+                x=a+.095+k*.094
+                lay(x,x+.029,-33.65,-33.241,'ba9267',.017)
+        else:lay(a,r,-33.661,-33.527,'ad9b80',.014)
     for s in (-1,1):
-        with b.at(0,-33.23 if s<0 else 32.23,pi if s>0 else 0):
-            steps=8 if s<0 else 14
+        x=s*20.51
+        b.face([(x,-28.47,-2.59),(x,-33.737,-2.59),at(x,-33.737),at(x,-28.47)][::-s],'8b654e',BRICK)
+        for p,q in [(-28.464,-29.55),(-29.55,-33.732)]:
+            b.beam(at(x,p,.071),at(x,q,.071),.148,'935848')
+            for z in (.413,.744,1.041):b.beam(at(x,p,z),at(x,q,z),.048,WINE)
+        for y in (-29.55,-30.944,-32.341,-33.717):b.post(*at(x,y,.102),.036,.98,WINE,7)
+        for u in [22.59,27.41,35.77,39.86]:
+            b.post(s*u,-26.692,0,.107,.641,'8e7771',9)
+            b.post(s*u,-26.692,.641,.117,.044,'bbad9c',9)
+        b.post(s*18.542,-31.139,-.079,.137,.04,'52493d',10)
+        # T31 and J21 at the rear.
+        if s<0:continue
+        with b.at(0,32.23,pi):
+            steps=14
             for i in range(steps):
                 b.box(0,-i*.316,-2.85,18.4,.338,2.82-.155*i,MORTAR,top='ccbda8')
             for x in [-9.19,-3.12,3.12,9.19]:
                 b.beam((x,0,1.02),(x,-steps*.316,1.02-.155*steps),.051,WINE)
                 for i in range(0,steps+1,2):
                     b.post(x,-i*.316,-i*.155,.037,1.025,WINE,6)
-    for i in range(-15,16):
-        b.flat(i*2,-27.6,.012,.026,3.17,'9b8f78')
+    for s in (-1,1):
+        for j in range(28):
+            b.flat((j+20.4)*s,-27.297,.012,.024,2.415,'a89c88')
+        for j in range(18):
+            b.flat(44.34*s,-28.37+j*.917,.014,6.512,.02,'a79782')
+        for j in range(101):
+            b.flat(j-50,23.936,.014,.024,2.98,'948371')
+        b.box(s*10.47,32.204,-1.867,2.576,.119,1.858,WALL,BRICK)
+        b.beam((s*9.201,32.214,1.02),(s*13.021,32.214,1.02),.059,WINE)
+        b.post(s*11.17,32.214,0,.047,1.035,WINE,7)
 
 
 def cinema(b):
     platform(b)
     screens(b)
-    with b.at(0,0,pi):entrance(b)
+    with b.at(0,0,pi):entrance(b,True)
     entrance(b)
     roof(b)
 
@@ -237,10 +355,154 @@ def new_name(b):
     lettering(b,'CINEMA DE LUX',0,-.088,3.56,10.68,.46,'fffdf6')
 
 
+def poster(b,i):
+    """Glazed cases, with small geometric studies in place of film art."""
+    col=('263e59','96554e','487479','605680','372f47','4c6074')[i%6]
+    bright=('d4a364','ba8b6c','cd9966','a3a5ac','bf784f','dfcea2')[i%6]
+    b.box(0,-.049,1.068,1.101,.126,1.453,'343739')
+    b.front(0,-.121,1.138,.987,1.302,col)
+    b.front(0,-.131,1.166,.913,.116,shade(col,.633))
+    b.front(0,-.137,1.198,.583,.028,'d9c593')
+    x=(i%3-1)*.123
+    b.face([(-.462,-.129,1.291),(-.16+x,-.129,1.876),(.408,-.129,1.291)],shade(bright,.869))
+    b.face([(-.22,-.133,1.291),(.164-x,-.133,1.707),(.476,-.133,1.291)],shade(col,1.255))
+    b.face([(x+.177*cos(j*pi/7),-.132,2.027+.177*sin(j*pi/7)) for j in range(14)],bright)
+    for j in (0,1):b.front(0,-.128,2.262+.075*j,.55+.137*j,.034,'b7beac')
+
+
+def plant(b):
+    # Roofs sit over different rooms. D61 and the aerial in J25 give
+    # groups and heights, not the capacity of any individual air handler.
+    for s in (-1,1):
+        for i,(x,y,w,d,h) in enumerate([(14.074,-5.92,5.145,3.306,1.611),(22.111,-6.13,3.037,1.936,1.12),
+                       (30.257,-4.118,6.441,2.38,1.74),(37.651,-3.056,3.631,2.68,2.037),
+                       (43.297,-5.113,3.47,5.068,2.289)]):
+            with b.at(x*s,y,0,9.316 if i<4 else 10.521):
+                for u in [-1,1]:
+                    b.box(u*.4*w,0,0,.18,d+.233,.242,'828179')
+                b.box(0,0,.21,w,d,h-.21,'a3a497',top='c1c1b8')
+                b.box(0,0,.212,w+.089,d+.089,.086,'646563')
+                for j in range(4):
+                    b.front(0,-d*.5-.016,.411+j*.104,w*.853,.051,'616562')
+                for j in range(1,4):
+                    b.front((j/4-.5)*w,-d*.5-.023,.269,.045,h-.303,'d1d1c8')
+                for a in [-1,1]:
+                    xx=a*w*.224
+                    yy=0
+                    b.post(xx,yy,h-.016,.562,.108,'7f8784',14)
+                    b.post(xx,yy,h+.092,.49,.009,'434744',14)
+                    for k in range(5):
+                        t=pi*2*k/5
+                        b.beam((xx,yy,h+.103),(xx+.47*cos(t),yy+.47*sin(t),h+.103),.081,'757874',.024)
+                    b.post(xx,yy,h+.103,.104,.036,'a6a8a4',9)
+                b.box(0,d*.5+.455,.336,.628,1.007,h*.485,'8e948d')
+                b.box(0,d*.5+.914,.111,.673,.668,.493,'7f8583')
+        # A few lower returns between the banks are small roof vents.
+        for j in range(6):
+            x=(18.34+3.88*j)*s
+            b.box(x,-8.91,9.337,.463,.489,.438,EAVES)
+            b.box(x,-8.91,9.75,.531,.545,.058,'bbbcb7')
+        b.box(s*23.12,-1.86,9.35,5.067,3.615,5.421,'ccd0c5',top='b5b6b4')
+        for j in range(4):b.box(s*23.123,-1.86,10+j*1.278,5.091,3.69,.057,'a9a9a5')
+        for i in range(6):b.front(s*23.123,-3.752,13.152+.173*i,4.517,.094,'81867e')
+    panels(b,-12.656,-2.76,4.254,6.472,10.696,14.857)
+    b.box(-12.681,-2.796,9.333,4.171,6.315,1.456,'918f86')
+
+
+
+def machine(b):
+    # The old floor plan labels an ATM on the return beside the entrance.
+    with b.at(-10.86,-25.018,-pi/4):
+        b.box(0,.444,0,1.304,.915,3.139,'9f593c',BRICK)
+        b.front(0,-.049,.597,.854,1.171,'4f4e46')
+        b.front(0,-.065,.721,.717,.963,'9d9e95')
+        b.front(-.064,-.076,1.166,.445,.351,'435156')
+        b.front(.207,-.08,1.138,.123,.06,'d2d9ce')
+        b.box(-.044,-.143,.856,.509,.235,.08,'676f71')
+        b.box(0,-.097,2.136,1.169,.103,.286,REDLINE)
+        lettering(b,'ATM',0,-.158,2.27,.631,.159,'eee5cb')
+
+
+def recess(b):
+    screen_wall(b,-10.175,-4.819,-26.39,.102,3.137,3,2)
+    b.box(-7.467,-26.369,0,5.418,.176,.234,WINE)
+
+
+def cafe(b,later):
+    # J23 and J24. The older shopfront turns inward at the angled
+    # corner. Later a wine-coloured band runs across the new frontage.
+    colour='792530'
+    grey='484642'
+    def windows(p,q,count,door=-1):
+        d=hypot(q[0]-p[0],q[1]-p[1])
+        with b.at(*p,atan2(q[1]-p[1],q[0]-p[0])):
+            b.box(d/2,0,.019,d,.109,2.976,grey)
+            for i in range(count):
+                x=(i+.5)*d/count
+                w=d/count-.084
+                b.front(x,-.061,.107,w,2.497,'374850',GLASS)
+                b.box(x,-.073,1.92,w,.043,.057,grey)
+                b.front(x,-.092,1.118,w,.024,'adaba1')
+                for t in range(6):b.front(x+(.08+t/6-.499)*w,-.091,1.513,.043,.039,'dbd6c9')
+                if i==door:
+                    b.box(x,-.108,.047,.043,.091,2.222,grey)
+                    b.front(x,-.111,2.223,w,.059,grey)
+                    for s in [-1,1]:b.box(x+s*.092,-.161,.901,.029,.078,.504,'d8d1b9')
+            b.box(d*.5,-.114,2.807,d+.011,.264,.271,grey)
+    if later:
+        windows((-17.32,-26.271),(-14.28,-29.414),2)
+        windows((-14.28,-29.414),(-4.716,-29.414),5,3)
+        windows((-17.32,-22.104),(-17.32,-26.271),2)
+        b.box(-15.407,-30.637,3.085,3.189,.167,.947,colour)
+        b.box(-10.292,-30.641,3.088,7.189,.169,.939,colour)
+        with b.at(-18.747,-28.807,-pi/4):
+            b.box(0,0,3.074,5.027,.151,.959,colour)
+        b.box(-20.575,-24.514,3.078,.148,4.918,.966,colour)
+        lettering(b,'COSTA',-10.977,-30.746,3.556,2.976,.586,PALE)
+    else:
+        windows((-13.812,-22.934),(-10.314,-26.378),2)
+        windows((-10.314,-26.378),(-5.439,-26.378),3,1)
+        b.box(-7.91,-26.524,2.376,5.017,.351,.676,colour)
+        lettering(b,'COSTA',-7.916,-26.715,2.726,2.557,.402,PALE)
+        for x,y in ((-11.815,-27.739),(-8.187,-28.06)):
+            b.post(x,y,.112,.057,.637,IRON)
+            b.post(x,y,.731,.436,.085,'8d6446',12)
+            b.post(x,y,.064,.238,.079,IRON)
+            for s in (-1,1):
+                b.box(x+s*.656,y,.43,.409,.413,.08,colour)
+                b.box(x+s*.821,y,.464,.061,.437,.421,colour)
+                for t in [-1,1]:b.box(x+s*.754,y+t*.175,0,.044,.057,.452,'392e2c')
+    x,y=(-34.66,-26.167) if later else (-16.517,-22.057)
+    b.box(x,y,5.383,5.09,.173,2.06,colour)
+    lettering(b,'COSTA',x,y-.119,6.401,3.698,.792,PALE)
+
+
 def side_names(b):
-    b.box(-17.36,-22.023,5.6,5.29,.152,1.95,'922a23')
-    lettering(b,'COSTA',-17.36,-22.129,6.55,3.67,.91,PALE)
-    for x,y,a in [(17.36,-22.03,0),(41.118,-22.83,pi/2)]:
+    for x,y,a,w in [(17.026,-22.034,0,4.619),(41.118,-22.83,pi/2,6.996)]:
         with b.at(x,y,a):
-            lettering(b,'XPLUS',0,-.012,6.64,4.29,1.36,'2c2622')
-            lettering(b,'XPLUS',0,-.076,6.64,4.2,1.24,'e2e4e2')
+            lettering(b,'XPLUS',0,-.026,6.641,w,1.364,'272324')
+            lettering(b,'XPLUS',0,-.085,6.641,w*.982,1.261,'dadeda')
+
+
+def display(b,lit):
+    # The 1999 white programme board and the later dark panel sit
+    # within the same surround. The graphics are illustrative.
+    for s in (-1,1):
+        with b.at(s*46.34,-4.631,s*pi/2):
+            if lit:
+                b.front(0,-.185,3.645,9.018,4.127,'23374b')
+                for j,col in enumerate(['1c3043','1d3743','423948','315065']):
+                    b.front(-3.342+j*2.228,-.193,3.728,2.224,3.006,col)
+                for j,x in enumerate([-3.394,-1.116,1.17,3.327]):
+                    b.face([(x+.525*cos(i*pi/8),-.206,5.18+.532*sin(i*pi/8)) for i in range(16)],
+                           ('dcb869','67868a','a66352','a89460')[j])
+                    b.face([(x-.914,-.21,4.08),(x+.957,-.21,4.08),(x+.036,-.21,5.415)],'1c2e46')
+                lettering(b,'NOW SHOWING',0,-.219,7.16,4.666,.376,'ebdfcc')
+            else:
+                b.front(0,-.175,3.614,9.106,4.204,'e8e3cb')
+                lettering(b,'SHOWCASE CINEMAS',0,-.202,7.413,5.419,.343,WINE)
+                for i in range(6):
+                    for j in range(2):
+                        centre=(j-.5)*4.314
+                        b.front(centre-.746,-.185,6.757-.518*i,1.411+.328*((j+i)%3),.109,'484642')
+                        for k in range(3):b.front(centre+.587+k*.404,-.186,6.757-.518*i,.275,.116,'6b645d')

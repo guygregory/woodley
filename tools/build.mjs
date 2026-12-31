@@ -13,7 +13,7 @@ await copyFile('node_modules/three/LICENSE','map/THREE-LICENSE.txt');
 // cached when a new release arrives. Tie each URL to its own contents.
 const digest=async path=>createHash('sha256').update(await readFile(path)).digest('hex').slice(0,12);
 const versions={};
-for(const folder of ['map/models','map/data','map/assets']){
+for(const folder of ['map/models','map/data','map/assets','map/views']){
   for(const file of (await readdir(folder)).sort()){
     if(!/\.(?:gz|webp|glb)$|^inventory\.json$/.test(file))continue;
     const path=folder+'/'+file;

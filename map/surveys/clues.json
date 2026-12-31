@@ -199,26 +199,6 @@
     "download": "https://map-view.nls.uk/iiif/2/14479%2F144796859/3502,651,1703,1158/!512,512/0/default.jpg",
     "sha256": "d97d39a655e7a5a5edd27556cbbf15e5562125323a995183806bf9553437f271"
   },
-  "yard-1959": {
-    "source": "M09",
-    "target": [
-      117,
-      96,
-      15,
-      22
-    ],
-    "year": 1967,
-    "question": "Can you see a shape like an egg?",
-    "answer": "An oval. This map does not tell us what it was for.",
-    "region_px": [
-      2941,
-      3860,
-      1531,
-      1392
-    ],
-    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796901/2941,3860,1531,1392/!512,512/0/default.jpg",
-    "sha256": "e8300cf3c4a22ecef422dc941d858fdb81ea3ccda767873f203ca91cd32a4095"
-  },
   "street-1967": {
     "source": "M12",
     "target": [
@@ -909,7 +889,7 @@
     ],
     "year": 1942,
     "question": "Where could people hit a ball after tea?",
-    "answer": "There is a tennis court right by the river at Loddon Tea Gardens.",
+    "answer": "The map shows tennis grounds right by the river at Loddon Tea Gardens.",
     "region_px": [
       9139,
       6885,
@@ -1118,5 +1098,845 @@
     ],
     "download": "https://map-view.nls.uk/iiif/2/9779%2F97792267/1226,1345,1494,1016/!512,512/0/default.jpg",
     "sha256": "17f9dc3346e6321efabb6eb3b111038c4e8159d9d334896a56c534ed03f60654"
+  },
+  "number-six-1959": {
+    "source": "M19",
+    "target": [
+      128,
+      78,
+      16,
+      12
+    ],
+    "year": 1959,
+    "question": "What little number can you see on the long building?",
+    "answer": "It is 6. Compare its width with the pair of houses next door.",
+    "region_px": [
+      2967,
+      3461,
+      484,
+      415
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796943/2967,3461,484,415/!512,512/0/default.jpg",
+    "sha256": "db6d1a0687eb16a0705587da75d8d6ac407a7524f4a171304dbb2403ff19e57c"
+  },
+  "number-six-1966": {
+    "source": "M20",
+    "target": [
+      148,
+      213,
+      83,
+      26
+    ],
+    "year": 1966,
+    "question": "Can you find a whole row of tiny boxes?",
+    "answer": "These were garages. Start at one end and count the doors in our model.",
+    "region_px": [
+      2915,
+      3914,
+      689,
+      505
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796946/2915,3914,689,505/!512,512/0/default.jpg",
+    "sha256": "34278262d7156160e16010043f06d233bea732e5527830ff745da2943eb28c5d"
+  },
+  "number-six-1974": {
+    "source": "M21",
+    "target": [
+      119,
+      99,
+      72,
+      51
+    ],
+    "year": 1974,
+    "question": "Find the big shape with a small 6. Is it wider than before?",
+    "answer": "Yes. Look behind it for the garages. The shop is now almost as wide as the whole row.",
+    "region_px": [
+      3288,
+      3156,
+      606,
+      655
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796949/3288,3156,606,655/!512,512/0/default.jpg",
+    "sha256": "08a53667ca09b787677f57b67e75efa1e62a5d21f956f59b2eb4561bb8ee4142"
+  },
+  "bosco-1959": {
+    "source": "M19",
+    "target": [
+      73,
+      224,
+      34,
+      46
+    ],
+    "year": 1959,
+    "question": "Can you see a little school beside the church?",
+    "answer": "St John Bosco Convent School. Look across the road for the old inn.",
+    "region_px": [
+      1388,
+      3861,
+      691,
+      477
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796943/1388,3861,691,477/!512,512/0/default.jpg",
+    "sha256": "65e5fa4aaa2c3426920c6b24dc3c1be550dbef5151a2bf001f0cb57fe4369bf8"
+  },
+  "bosco-1966": {
+    "source": "M20",
+    "target": [
+      220,
+      141,
+      25,
+      33
+    ],
+    "year": 1966,
+    "question": "Find a bank in the new shops. Can you find another across the road?",
+    "answer": "One is near the top of the new shops. The other is beside the hall.",
+    "region_px": [
+      1795,
+      3499,
+      1217,
+      866
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796946/1795,3499,1217,866/!512,512/0/default.jpg",
+    "sha256": "ca2639924415513652bab06871bc7a2c8e262f9865ea95b9afe1c2a7f123ed2a"
+  },
+  "bend-1959": {
+    "source": "M08",
+    "target": [
+      165,
+      130,
+      55,
+      85
+    ],
+    "year": 1959,
+    "question": "Which shape has lots of little steps in its edge?",
+    "answer": "The big shape above the farm name. Follow its edge with a finger. Look for the short row to its left.",
+    "region_px": [
+      3565,
+      1030,
+      314,
+      267
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796856/3565,1030,314,267/!512,512/0/default.jpg",
+    "sha256": "cb6832d6f0a04cfab67abd64bfad95413b6290126841052db4f2dc12f58f5f10"
+  },
+  "bend-1965": {
+    "source": "M11",
+    "target": [
+      77,
+      39,
+      35,
+      37
+    ],
+    "year": 1965,
+    "question": "Can you find the row that looks like a little ladder?",
+    "answer": "It is above the big shape on the left. The name has gone. Some new homes have appeared on the right.",
+    "region_px": [
+      3363,
+      978,
+      332,
+      197
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796859/3363,978,332,197/!512,512/0/default.jpg",
+    "sha256": "49839c1342eb9aa974a55abf935181a148add55198dee3f022c28b865b8f1578"
+  },
+  "bend-1974": {
+    "source": "M15",
+    "target": [
+      50,
+      56,
+      35,
+      51
+    ],
+    "year": 1974,
+    "question": "What is here instead of a row of sheds?",
+    "answer": "There is a big rectangle. It is beside a shape that still has its little steps.",
+    "region_px": [
+      3325,
+      796,
+      332,
+      197
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796862/3325,796,332,197/!512,512/0/default.jpg",
+    "sha256": "a27ac689013cb9529ad012bea0683c2d96686ca4b477d0dd1147bb4fe874e1b0"
+  },
+  "garage-court-1967": {
+    "source": "M12",
+    "target": [
+      157,
+      94,
+      87,
+      64
+    ],
+    "year": 1967,
+    "question": "Which row has more little boxes?",
+    "answer": "Count nine in the top row and seven in the bottom row. The lane goes between them.",
+    "region_px": [
+      4928,
+      5423,
+      337,
+      223
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796904/4928,5423,337,223/!512,512/0/default.jpg",
+    "sha256": "fcf8d9eb7b93a4c6a995b9ce89f2172d062f4652b94bd6cadd8d85deb63aa62b"
+  },
+  "yard-detail-1967": {
+    "source": "M12",
+    "target": [
+      173,
+      179,
+      25,
+      40
+    ],
+    "year": 1967,
+    "question": "Can you find the long building down the right side of the yard?",
+    "answer": "Follow the long wall. A later plan shows part of it between the new homes and their neighbours.",
+    "region_px": [
+      4223,
+      4841,
+      668,
+      637
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796904/4223,4841,668,637/!512,512/0/default.jpg",
+    "sha256": "d0a5b24a4cd8f44204e1f594c3f236e4ed7d347a08486801893820da00d28d57"
+  },
+  "norton-loop-1959": {
+    "source": "M09",
+    "target": [
+      134,
+      102,
+      31,
+      30
+    ],
+    "year": 1959,
+    "question": "Which line makes a loop below the road?",
+    "answer": "Trace the loop down and back up. Find the little oval too. We do not know what it was for.",
+    "region_px": [
+      3514,
+      4021,
+      1024,
+      924
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796901/3514,4021,1024,924/!512,512/0/default.jpg",
+    "sha256": "7b6242d9b3aa188a1e9f6bba6860c3ca9dbaf76a381909fca85b1ceda9d64229"
+  },
+  "lanes-1910": {
+    "source": "M04",
+    "target": [
+      102,
+      187,
+      41,
+      45
+    ],
+    "year": 1910,
+    "question": "Which roofs make a letter U?",
+    "answer": "Find the open yard. Count the long buildings around its edge. Can you see more at the bottom left?",
+    "region_px": [
+      9863,
+      8032,
+      989,
+      771
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/10419%2F104197993/9863,8032,989,771/!512,512/0/default.jpg",
+    "sha256": "9594a1096fa39aabb8571ffb7bc348be9f375f75704b58978cd3236fe956333e"
+  },
+  "lanes-1932": {
+    "source": "M06",
+    "target": [
+      88,
+      218,
+      32,
+      25
+    ],
+    "year": 1932,
+    "question": "Which little group of buildings has gone?",
+    "answer": "Look below the left side of the U. Compare the empty corner with the 1910 map.",
+    "region_px": [
+      9940,
+      7982,
+      924,
+      819
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/10419%2F104197990/9940,7982,924,819/!512,512/0/default.jpg",
+    "sha256": "7daf6de9d226a767de6c81cf0c4f315bd3d932fe2812c714219696bddfdd8bdf"
+  },
+  "lanes-1959": {
+    "source": "M10",
+    "target": [
+      100,
+      143,
+      20,
+      16
+    ],
+    "year": 1959,
+    "question": "Can you find the same wide house?",
+    "answer": "Look for the wide shape with a tiny bump at the side. Little houses have appeared where the yard was.",
+    "region_px": [
+      1612,
+      1434,
+      1644,
+      1701
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796886/1612,1434,1644,1701/!512,512/0/default.jpg",
+    "sha256": "9e0e938751c4fe54273b41d0029d2ede92c9bf3eaf6d9df9ca8019efcb1e97d5"
+  },
+  "lanes-1967": {
+    "source": "M13",
+    "target": [
+      136,
+      143,
+      26,
+      24
+    ],
+    "year": 1967,
+    "question": "Can you point across the road from the wide house?",
+    "answer": "A new road goes off to the right. Compare the same house on the 1959 map.",
+    "region_px": [
+      1914,
+      1781,
+      1168,
+      980
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796889/1914,1781,1168,980/!512,512/0/default.jpg",
+    "sha256": "e8621a6312302eb01e8ebb35feadfe59375945f83bd273386b55ad4760608ef2"
+  },
+  "yard-1959": {
+    "source": "M09",
+    "target": [
+      117,
+      96,
+      15,
+      22
+    ],
+    "year": 1967,
+    "question": "Can you see a shape like an egg?",
+    "answer": "An oval. This map does not tell us what it was for.",
+    "region_px": [
+      2941,
+      3860,
+      1531,
+      1392
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796901/2941,3860,1531,1392/!512,512/0/default.jpg",
+    "sha256": "e8300cf3c4a22ecef422dc941d858fdb81ea3ccda767873f203ca91cd32a4095"
+  },
+  "rose-1959": {
+    "source": "M28",
+    "target": [
+      122,
+      142,
+      18,
+      17
+    ],
+    "year": 1959,
+    "question": "Find a house above the junction and two homes below.",
+    "answer": "Read the label Rose View. It belongs to a different plot from the cottages round the bend.",
+    "region_px": [
+      1979,
+      2147,
+      735,
+      635
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796895/1979,2147,735,635/!512,512/0/default.jpg",
+    "sha256": "05cd6b2b5d4a0d272c1f1a198ac27a4c349e2e9cc8843686e4e978a9b92754ff"
+  },
+  "rose-1967": {
+    "source": "M29",
+    "target": [
+      126,
+      141,
+      20,
+      17
+    ],
+    "year": 1967,
+    "question": "Can you match the tilted block?",
+    "answer": "The two homes still touch. The little block at the back now joins the house. What else changed?",
+    "region_px": [
+      1776,
+      2101,
+      734,
+      734
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796898/1776,2101,734,734/!512,512/0/default.jpg",
+    "sha256": "09b752e3a20bdaa936afd8e8fe8115c9bdcdf605741aa6dcfa4fa7b6035c4f58"
+  },
+  "fosters-1959": {
+    "source": "M28",
+    "target": [
+      94,
+      122,
+      28,
+      27
+    ],
+    "year": 1959,
+    "question": "Where is Crockham Well Cottage?",
+    "answer": "Here the map puts the name beside Fosters Lane. Look for a different pair up at the bend.",
+    "region_px": [
+      4668,
+      4764,
+      744,
+      639
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796895/4668,4764,744,639/!512,512/0/default.jpg",
+    "sha256": "9ed5de853350835c90f50781f150d3e0f00b5aa97a82fff798fe016249b809a2"
+  },
+  "fosters-1967": {
+    "source": "M29",
+    "target": [
+      103,
+      104,
+      13,
+      15
+    ],
+    "year": 1967,
+    "question": "Look for the two little squares behind the pair.",
+    "answer": "The pair is numbered now. Follow the road below them. The corner across the road has changed.",
+    "region_px": [
+      4540,
+      4649,
+      580,
+      593
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796898/4540,4649,580,593/!512,512/0/default.jpg",
+    "sha256": "9735fc9e8d006d4f2c3fe76b1db3e3311755ed7a467ae1e4494e3078552f34da"
+  },
+  "north-lake-1959": {
+    "source": "M28",
+    "target": [
+      60,
+      32,
+      17,
+      14
+    ],
+    "year": 1959,
+    "question": "Can you spot an island? What do the tiny trees tell us?",
+    "answer": "The tree marks show land. Water goes all the way round it. That makes an island.",
+    "region_px": [
+      1085,
+      3090,
+      855,
+      816
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796895/1085,3090,855,816/!512,512/0/default.jpg",
+    "sha256": "924b7bdc50e801e8aacce9bbe04e45869fdb6cfcca1ac25c8af9dd2cf3350dad"
+  },
+  "antrim-1967": {
+    "source": "M29",
+    "target": [
+      141,
+      142,
+      30,
+      37
+    ],
+    "year": 1967,
+    "question": "Follow the big bend. Where did the water go?",
+    "answer": "The lake was drained and filled. The little dark shapes stand for houses. Find a garden behind one.",
+    "region_px": [
+      1215,
+      3690,
+      1551,
+      1597
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796898/1215,3690,1551,1597/!512,512/0/default.jpg",
+    "sha256": "88bf0c2cc3c755c96e14ea7555be394b5be7fca766dcaa3e4b8137909f4bac4d"
+  },
+  "islands-1959": {
+    "source": "M30",
+    "target": [
+      108,
+      51,
+      34,
+      21
+    ],
+    "year": 1959,
+    "question": "Can you count the islands at this end?",
+    "answer": "Find two shapes with little trees on them. Now follow the bank up to the row of houses.",
+    "region_px": [
+      3362,
+      2839,
+      2032,
+      1260
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796778/3362,2839,2032,1260/!512,512/0/default.jpg",
+    "sha256": "a151b7801582db9d320167e6f16fc8f27c3ae796728931cfc49db8e047646430"
+  },
+  "cartmel-1968": {
+    "source": "M31",
+    "target": [
+      130,
+      151,
+      44,
+      23
+    ],
+    "year": 1968,
+    "question": "Which row can you see in both maps?",
+    "answer": "The top road and its houses were here first. New streets have taken the place of water and islands.",
+    "region_px": [
+      3285,
+      3436,
+      2829,
+      2001
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796781/3285,3436,2829,2001/!512,512/0/default.jpg",
+    "sha256": "db9247848b04f2adb7ee6b209ca1c43515afa7b5606a5f1fa67584cfbef1482e"
+  },
+  "methodist-1967": {
+    "source": "M29",
+    "target": [
+      150,
+      91,
+      32,
+      33
+    ],
+    "year": 1967,
+    "question": "Can you make the shape with three blocks?",
+    "answer": "Find the long hall at the back. The big square roof that we see today had not yet been built.",
+    "region_px": [
+      2338,
+      2545,
+      515,
+      522
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796898/2338,2545,515,522/!512,512/0/default.jpg",
+    "sha256": "7c2c0c5df9a0e5a3f996ba334cf70c327bc2b546a0aefde6d7207b57bdb6893d"
+  },
+  "courts-1932": {
+    "source": "M06",
+    "target": [
+      89,
+      92,
+      27,
+      29
+    ],
+    "year": 1932,
+    "question": "What are the two rectangles next to each other?",
+    "answer": "The words Tennis Courts are just below them. One lies across the page and one points up.",
+    "region_px": [
+      7338,
+      4532,
+      886,
+      534
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/10419%2F104197990/7338,4532,886,534/!512,512/0/default.jpg",
+    "sha256": "85b13c70b8a92fd7ebbb5824f967d390de87958260d3c91a365ce6e370894e3e"
+  },
+  "hall-1959": {
+    "source": "M19",
+    "target": [
+      157,
+      186,
+      11,
+      10
+    ],
+    "year": 1959,
+    "question": "Can you spot a tiny rectangle sticking out at the bottom of the hall?",
+    "answer": "It is where the porch is today. Find a second little projection beside the long wall.",
+    "region_px": [
+      4865,
+      2267,
+      508,
+      486
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796943/4865,2267,508,486/!512,512/0/default.jpg",
+    "sha256": "0b8a49f86f070cece1e139398c44dda41cd03228b3a646155752f93f7e3c272c"
+  },
+  "boat-house-1910": {
+    "source": "M03",
+    "target": [
+      156,
+      168,
+      40,
+      19
+    ],
+    "year": 1910,
+    "question": "Can you spot the two words next to the water?",
+    "answer": "Find Boat House above the crossing. The map does not tell us how many boats were there.",
+    "region_px": [
+      9510,
+      6433,
+      468,
+      342
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/10419%2F104198020/9510,6433,468,342/!512,512/0/default.jpg",
+    "sha256": "7639b029ef84d9cbdfa95cabe9fcf07fd3d31d5a39b1c59cd49ed9b83ef19d4a"
+  },
+  "bridge-phone-1959": {
+    "source": "M08",
+    "target": [
+      87,
+      177,
+      15,
+      15
+    ],
+    "year": 1959,
+    "question": "Which three small letters can you see across the road?",
+    "answer": "T C B means telephone call box. Someone could step inside to make a call.",
+    "region_px": [
+      760,
+      6508,
+      710,
+      583
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796856/760,6508,710,583/!512,512/0/default.jpg",
+    "sha256": "53a21baef8343bbab4f1771aed076b502bb76fa177bd045a182f0401cd8ef44e"
+  },
+  "tennis-grounds-1932": {
+    "source": "M05",
+    "target": [
+      148,
+      163,
+      43,
+      54
+    ],
+    "year": 1932,
+    "question": "Which word comes after Tennis?",
+    "answer": "The map says Tennis Grounds. A later sale list tells us there were two courts by 1939.",
+    "region_px": [
+      9876,
+      7723,
+      275,
+      446
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/10419%2F104198017/9876,7723,275,446/!512,512/0/default.jpg",
+    "sha256": "25d113455dd17f390f7cc9d5a561481a2817fd87e7da5d8d3dbb8d11119ee0ae"
+  },
+  "river-ponds-1959": {
+    "source": "M16",
+    "target": [
+      113,
+      245,
+      17,
+      37
+    ],
+    "year": 1959,
+    "question": "Look below the houses. Can you find two shapes beside the river?",
+    "answer": "Both shapes are ponds. The words Tennis Grounds have gone.",
+    "region_px": [
+      1296,
+      2634,
+      830,
+      1222
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796874/1296,2634,830,1222/!512,512/0/default.jpg",
+    "sha256": "ef75c9eaff6fe0a33d1a795126ec83f91ce5caa46bb2ed6f80ca238e3402cb7b"
+  },
+  "farmyard-1932": {
+    "source": "M05",
+    "target": [
+      138,
+      177,
+      23,
+      23
+    ],
+    "year": 1932,
+    "question": "Can you find the building shaped like a cross?",
+    "answer": "Look below the name. The long part points up the page. Compare the shorter building in 1967–68.",
+    "region_px": [
+      14254,
+      777,
+      467,
+      480
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/10419%2F104198017/14254,777,467,480/!512,512/0/default.jpg",
+    "sha256": "4186832bd1a6b5ba3dfb040c9212abd52e056504cca98480331abf1f662845aa"
+  },
+  "conveyors-1968": {
+    "source": "M14",
+    "target": [
+      170,
+      239,
+      10,
+      17
+    ],
+    "year": 1968,
+    "question": "Which two things have the same name here?",
+    "answer": "There are two tanks. A thin belt passes between them. It helped to move heavy loads.",
+    "region_px": [
+      8815,
+      4732,
+      465,
+      257
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/18872%2F188724384/8815,4732,465,257/!512,512/0/default.jpg",
+    "sha256": "e80111f0dbc294ffed4b7418d9f168ddd722d9ab4220bb192b634749849e9e3b"
+  },
+  "workings-1968": {
+    "source": "M14",
+    "target": [
+      173,
+      85,
+      9,
+      11
+    ],
+    "year": 1968,
+    "question": "Which water keeps going off the edge of the map?",
+    "answer": "Follow the river on the right. Can you match the little islands near the works to the model?",
+    "region_px": [
+      9068,
+      3739,
+      2125,
+      2281
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/18872%2F188724384/9068,3739,2125,2281/!512,512/0/default.jpg",
+    "sha256": "e9167709ea05915f9f1a6f865b329296a9134e125db868ed9f2d8bb5d71e15fe"
+  },
+  "pheasantry-1965": {
+    "source": "M18",
+    "target": [
+      106,
+      33,
+      19,
+      9
+    ],
+    "year": 1965,
+    "question": "Can you find two rows of little boxes?",
+    "answer": "Look near the top for Pheasantry. People kept birds here. Do the boxes look like roofs?",
+    "region_px": [
+      7830,
+      2622,
+      618,
+      443
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/18872%2F188724381/7830,2622,618,443/!512,512/0/default.jpg",
+    "sha256": "615ffe27700b4bc0230ce2460f180b5956f18c4fd7f28c43d747add5dd05d3eb"
+  },
+  "farm-drive-1965": {
+    "source": "M18",
+    "target": [
+      147,
+      153,
+      18,
+      10
+    ],
+    "year": 1965,
+    "question": "Can you follow the farm track all the way to the big road?",
+    "answer": "Find the narrow track in the middle. It crosses the railway. A wider road uses the same gap now.",
+    "region_px": [
+      7824,
+      4356,
+      771,
+      941
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/18872%2F188724381/7824,4356,771,941/!512,512/0/default.jpg",
+    "sha256": "8449b23441decf7326559d8f4df0633a067fa479ff3fa9a7e4ef85a2b2038900"
+  },
+  "garage-1959": {
+    "source": "M23",
+    "target": [
+      175,
+      158,
+      10,
+      12
+    ],
+    "year": 1959,
+    "question": "Can you find the little checked patch at the front of the garage?",
+    "answer": "Look by the pumps. Find Garage and the number 658. Which roof sticks out in the old photo?",
+    "region_px": [
+      6346,
+      6266,
+      819,
+      836
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796865/6346,6266,819,836/!512,512/0/default.jpg",
+    "sha256": "1e3a138600776baef1a1cac2c828a9cace4c87a7ad555e042a08b81d79425346"
+  },
+  "garage-1974": {
+    "source": "M25",
+    "target": [
+      132,
+      220,
+      22,
+      21
+    ],
+    "year": 1974,
+    "question": "What has grown at the back of the garage?",
+    "answer": "Trace the edge of the grey shape. It has spread out behind the house. Compare it with the map from 1959.",
+    "region_px": [
+      6127,
+      6122,
+      984,
+      908
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796871/6127,6122,984,908/!512,512/0/default.jpg",
+    "sha256": "53dde3009b72ef28455edd5d4a0ee460a0b77c6d79d3b54a5d948d530ba3a91c"
+  },
+  "power-1959": {
+    "source": "M16",
+    "target": [
+      171,
+      159,
+      11,
+      17
+    ],
+    "year": 1959,
+    "question": "What is the little square near the middle of the broken line?",
+    "answer": "A tall tower called a pylon held up wires. Trace the line across the field. Is it on the next map?",
+    "region_px": [
+      3735,
+      4114,
+      2588,
+      1942
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796874/3735,4114,2588,1942/!512,512/0/default.jpg",
+    "sha256": "a9007c5dfa945e07179a8e2aa5b4e2df3ec540923f0cfcc70427fa0952460e38"
+  },
+  "power-1974": {
+    "source": "M17",
+    "target": [
+      171,
+      158,
+      14,
+      18
+    ],
+    "year": 1974,
+    "question": "Which lines still cross the field?",
+    "answer": "A drain runs up to the right. The line between the pylons was on the 1959 map. Can you see it now?",
+    "region_px": [
+      3700,
+      3863,
+      2580,
+      1939
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796877/3700,3863,2580,1939/!512,512/0/default.jpg",
+    "sha256": "092ffc96a15d7730f546ebba24caa9a83776907187579b25010e5963f7b185ef"
+  },
+  "arch-1959": {
+    "source": "M08",
+    "target": [
+      76,
+      62,
+      32,
+      19
+    ],
+    "year": 1959,
+    "question": "Where does New Road end?",
+    "answer": "It meets a road by the railway. Find the square building across the road. Look for MP by the tracks.",
+    "region_px": [
+      858,
+      4804,
+      1084,
+      879
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796856/858,4804,1084,879/!512,512/0/default.jpg",
+    "sha256": "89a199fb7d1a17575c28a297a4e9351cd074f70ac474d8f5504f7f7aae740a6c"
+  },
+  "arch-1974": {
+    "source": "M15",
+    "target": [
+      171,
+      186,
+      16,
+      23
+    ],
+    "year": 1974,
+    "question": "What stayed beside the railway?",
+    "answer": "MP marks a milepost. Find the little building below the railway. Can you still see New Road above it?",
+    "region_px": [
+      797,
+      4601,
+      1083,
+      879
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796862/797,4601,1083,879/!512,512/0/default.jpg",
+    "sha256": "9980328697e57943ca8bb9d3d871145a283ab211199a22b4405f0d0273866579"
   }
 }

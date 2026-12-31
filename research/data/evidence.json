@@ -56,7 +56,14 @@
       "M08",
       "M11",
       "R02",
-      "R01"
+      "R01",
+      "M15",
+      "D61",
+      "D62",
+      "D63",
+      "D69",
+      "D64",
+      "D65"
     ]
   },
   {
@@ -169,7 +176,20 @@
       "M12",
       "M14",
       "R23",
-      "R24"
+      "R24",
+      "D64",
+      "D65",
+      "D68",
+      "D69",
+      "D70",
+      "D71",
+      "D72",
+      "D73",
+      "D74",
+      "D75",
+      "D76",
+      "D78",
+      "D79"
     ]
   },
   {
@@ -220,7 +240,13 @@
     "sources": [
       "M12",
       "M14",
-      "R07"
+      "R07",
+      "D66",
+      "D67",
+      "D68",
+      "D77",
+      "D74",
+      "R25"
     ]
   },
   {
@@ -286,7 +312,20 @@
       "L09",
       "P15",
       "C02",
-      "M06"
+      "M06",
+      "D97",
+      "D98",
+      "D99",
+      "K01",
+      "K02",
+      "M10",
+      "M13",
+      "L10",
+      "M01",
+      "M04",
+      "A19",
+      "K03",
+      "M14"
     ]
   },
   {
@@ -402,7 +441,14 @@
       "M13",
       "S02",
       "S12",
-      "S14"
+      "S14",
+      "D80",
+      "D81",
+      "D82",
+      "D83",
+      "D61",
+      "S13",
+      "S11"
     ]
   },
   {
@@ -469,7 +515,17 @@
       "A03",
       "A15",
       "S37",
-      "L13"
+      "L13",
+      "D85",
+      "D86",
+      "D87",
+      "D88",
+      "D89",
+      "D90",
+      "D91",
+      "D92",
+      "D93",
+      "D78"
     ]
   },
   {
@@ -536,7 +592,20 @@
       "B08",
       "M23",
       "M24",
-      "M25"
+      "M25",
+      "K59",
+      "K60",
+      "K61",
+      "M02",
+      "M03",
+      "M11",
+      "M22",
+      "D61",
+      "V52",
+      "V53",
+      "V54",
+      "V56",
+      "V57"
     ]
   },
   {
@@ -555,7 +624,7 @@
         "asset": "tennis-1932-river",
         "source": "M05",
         "label": "1932",
-        "alt": "A railway crosses above the inn and boat house. The river winds down the page beside the tennis court and tea gardens."
+        "alt": "A railway crosses above the inn and boat house. The river winds down the page beside the tennis grounds and tea gardens."
       },
       {
         "kind": "text",
@@ -570,7 +639,7 @@
     "help": "Look below the bridge for a long thin box. Listen to the list.",
     "reveal": "The tea gardens had room for games, dancing and swimming. A sale list tells us what was there.",
     "follow_up": "What else might we find in a place for swimmers?",
-    "teacher_note": "The 1942 sale description lists thirty changing cubicles. A map symbol alone would never tell us that. Use this as a historical visit. Stay away from present-day water.",
+    "teacher_note": "The 1928 list gives a room for tea or dancing. The map labels Tennis Grounds. The 1939 list gives two courts and the 1942 list gives thirty changing cubicles. Can the map alone tell us how many? Stay away from present-day water.",
     "originals": [
       {
         "source": "B13",
@@ -597,7 +666,19 @@
     "sources": [
       "M05",
       "B13",
-      "B14"
+      "B14",
+      "K73",
+      "K74",
+      "K75",
+      "K76",
+      "K77",
+      "K78",
+      "M02",
+      "M03",
+      "M16",
+      "M17",
+      "V20",
+      "V24"
     ]
   },
   {
@@ -660,7 +741,24 @@
       "B01",
       "B05",
       "B27",
-      "B28"
+      "B28",
+      "K62",
+      "K63",
+      "K64",
+      "K65",
+      "K66",
+      "K67",
+      "K68",
+      "K69",
+      "K70",
+      "K71",
+      "K72",
+      "V23",
+      "V26",
+      "V29",
+      "V31",
+      "V35",
+      "V36"
     ]
   },
   {
@@ -721,7 +819,14 @@
       "M09",
       "P08",
       "B25",
-      "B23"
+      "B23",
+      "D01",
+      "D02",
+      "D03",
+      "D04",
+      "D05",
+      "D06",
+      "J33"
     ]
   },
   {
@@ -782,7 +887,18 @@
       "P07",
       "T19",
       "H05",
-      "T21"
+      "T21",
+      "V03",
+      "V04",
+      "V05",
+      "V06",
+      "V11",
+      "V09",
+      "V37",
+      "J39",
+      "J40",
+      "J41",
+      "J42"
     ]
   },
   {
@@ -846,7 +962,24 @@
       "T21",
       "T23",
       "T19",
-      "T20"
+      "T20",
+      "K99",
+      "M02",
+      "M05",
+      "R04",
+      "R19",
+      "L01",
+      "V03",
+      "V12",
+      "V13",
+      "V14",
+      "V15",
+      "V16",
+      "V17",
+      "V18",
+      "V19",
+      "B19",
+      "V37"
     ]
   },
   {
@@ -909,7 +1042,20 @@
       "T15",
       "T09",
       "T06",
-      "T07"
+      "T07",
+      "V16",
+      "V37",
+      "M18",
+      "M16",
+      "M17",
+      "V38",
+      "V48",
+      "J28",
+      "J32",
+      "J35",
+      "J36",
+      "J37",
+      "J38"
     ]
   },
   {
@@ -1030,7 +1176,13 @@
       "M17",
       "T17",
       "T09",
-      "M22"
+      "M22",
+      "J16",
+      "J19",
+      "J20",
+      "J26",
+      "J27",
+      "J29"
     ]
   },
   {
@@ -1096,7 +1248,18 @@
       "C06",
       "C01",
       "C02",
-      "C34"
+      "C34",
+      "D13",
+      "D14",
+      "D19",
+      "D24",
+      "D27",
+      "D28",
+      "D29",
+      "D30",
+      "D39",
+      "D40",
+      "D45"
     ]
   },
   {
@@ -1156,7 +1319,12 @@
     "sources": [
       "P11",
       "P12",
-      "C01"
+      "C01",
+      "D31",
+      "D32",
+      "D34",
+      "J43",
+      "J44"
     ]
   },
   {
@@ -1218,7 +1386,19 @@
       "M01",
       "M06",
       "E01",
-      "L02"
+      "L02",
+      "K12",
+      "K13",
+      "M28",
+      "M29",
+      "M30",
+      "M31",
+      "T21",
+      "K25",
+      "K26",
+      "K28",
+      "K21",
+      "K22"
     ]
   },
   {
@@ -1293,6 +1473,7 @@
       1959,
       1974,
       1984,
+      1986,
       2019
     ],
     "panels": [
@@ -1315,7 +1496,7 @@
     "help": "Point to the long gardens in A. Find the words Car Park in B.",
     "reveal": "The car park was here before the new library. A plan for the library was agreed in 1984.",
     "follow_up": "What would you look for in a picture of a library?",
-    "teacher_note": "Below the car park find Swimming Pool. The later library went between them. The planning record dates a decision. A different, earlier branch had plans for a stable conversion in 1959.",
+    "teacher_note": "The pool used by Beechwood Primary was still on a plan in 2021, then disused. The 1984 decision preceded the move from Church Road in May 1986. Find the diamond-shaped courtyard on the plan.",
     "originals": [
       {
         "source": "C09",
@@ -1345,7 +1526,13 @@
       "C09",
       "C12",
       "C17",
-      "C08"
+      "C08",
+      "D07",
+      "D08",
+      "D09",
+      "D10",
+      "D11",
+      "D12"
     ]
   },
   {
@@ -1355,6 +1542,7 @@
     "name": "What else can you do here?",
     "years": [
       1984,
+      1986,
       2025,
       2026,
       2027
@@ -1409,7 +1597,15 @@
       "C09",
       "C16",
       "C17",
-      "C30"
+      "C30",
+      "D07",
+      "D08",
+      "D09",
+      "D13",
+      "D14",
+      "D15",
+      "D25",
+      "D26"
     ]
   },
   {
@@ -1477,7 +1673,33 @@
       "C20",
       "C22",
       "C23",
-      "C27"
+      "C27",
+      "K34",
+      "K35",
+      "K36",
+      "K37",
+      "K38",
+      "K39",
+      "K40",
+      "K41",
+      "K42",
+      "K43",
+      "K44",
+      "K45",
+      "K46",
+      "K47",
+      "K48",
+      "K49",
+      "K50",
+      "K51",
+      "K52",
+      "K53",
+      "K54",
+      "K55",
+      "K56",
+      "K57",
+      "K58",
+      "J45"
     ]
   },
   {
@@ -1548,7 +1770,8 @@
       "S02",
       "S47",
       "S48",
-      "S49"
+      "S49",
+      "D84"
     ]
   },
   {
@@ -1629,7 +1852,13 @@
       "T34",
       "T10",
       "T53",
-      "T54"
+      "T54",
+      "J17",
+      "J18",
+      "J21",
+      "J22",
+      "J23",
+      "J24"
     ]
   },
   {
@@ -1719,7 +1948,459 @@
       "T46",
       "T47",
       "T55",
-      "T56"
+      "T56",
+      "J25"
+    ]
+  },
+  {
+    "id": "nursery",
+    "number": 28,
+    "place": "showcase",
+    "name": "Where could a car go?",
+    "years": [
+      2007,
+      2009
+    ],
+    "panels": [
+      {
+        "kind": "photo",
+        "asset": "garden-flood-2007",
+        "source": "K80",
+        "label": "22 July 2007",
+        "alt": "Rippling water fills the ground behind a wire fence. A long green panel reads Winnersh Garden Centre."
+      },
+      {
+        "kind": "photo",
+        "asset": "garden-cars-2009",
+        "source": "K83",
+        "label": "25 July 2009",
+        "alt": "A line of parked cars leads towards the long shallow slope of a roof. Look for the small green panel by the entrance."
+      }
+    ],
+    "question": "What can you see in front of the long roof?",
+    "help": "Point to the green sign in each picture. Look below it.",
+    "reveal": "In the first picture we can see water. Two summers later we can see cars.",
+    "follow_up": "The pictures were taken from different places. What helps us know this is the same garden centre?",
+    "teacher_note": "Both pictures are from July at Winnersh Garden Centre. Find the long pale roof and the name. The views differ. Avoid tracing a flood boundary from this pair. Open the house photograph for a reflection game.",
+    "originals": [
+      {
+        "source": "K79",
+        "label": "Find four roof windows",
+        "cue": "Point to the sign and then to its reflection in the water.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "K80",
+        "label": "Long roof in the flood",
+        "cue": "Find the words on a green panel.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "K81",
+        "label": "A play tower a year later",
+        "cue": "Find the little pointed roof in the play area.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "K83",
+        "label": "Cars in July 2009",
+        "cue": "Where is the green sign this time?",
+        "page": null,
+        "target": "url"
+      }
+    ],
+    "sources": [
+      "K74",
+      "K75",
+      "K79",
+      "K80",
+      "K81",
+      "K82",
+      "K83",
+      "K84",
+      "K85",
+      "K86",
+      "K87",
+      "K88",
+      "K96"
+    ]
+  },
+  {
+    "id": "timber",
+    "number": 29,
+    "place": "fields",
+    "name": "Over the river",
+    "years": [
+      2009,
+      2020
+    ],
+    "panels": [
+      {
+        "kind": "photo",
+        "asset": "timber-2009",
+        "source": "V01",
+        "label": "22 July 2009",
+        "alt": "A pale path leads between trees to a wooden bridge. The two handrails rise together."
+      },
+      {
+        "kind": "photo",
+        "asset": "slats-2020",
+        "source": "V02",
+        "label": "16 May 2020",
+        "alt": "A wooden bridge arches over the Loddon. Daylight shines between rows of thin uprights."
+      }
+    ],
+    "question": "Can you draw the shape of the bridge in the air?",
+    "help": "Start with a finger at the bottom of a handrail. Go up and over.",
+    "reveal": "The bridge curves up in the middle. Look between the little posts. You can see through them!",
+    "follow_up": "Where would you stand to see the water under the bridge?",
+    "teacher_note": "Two views of the timber crossing on the Loddon at Dinton. Face along the deck first and then look from the bank. Both photographers give locations close to the same mapped crossing. The photographs do not date its construction or establish that each timber survived.",
+    "originals": [
+      {
+        "source": "V01",
+        "label": "Look along the path",
+        "cue": "Find the two rising rails.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "V02",
+        "label": "From beside the water",
+        "cue": "Point to a reflection in the river.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "T19",
+        "label": "Follow the river",
+        "cue": "Find the way across just north of White Swan Lake.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "V08",
+        "label": "Another patch of water",
+        "cue": "Look through the reeds. What can you find on the other bank?",
+        "page": null,
+        "target": "url"
+      }
+    ],
+    "sources": [
+      "V01",
+      "V02",
+      "V07",
+      "V08",
+      "V09",
+      "T19",
+      "M22",
+      "D61",
+      "V37"
+    ]
+  },
+  {
+    "id": "platform",
+    "number": 30,
+    "place": "showcase",
+    "name": "Watch the edge",
+    "years": [
+      1987,
+      2014
+    ],
+    "panels": [
+      {
+        "kind": "photo",
+        "asset": "train-1987",
+        "source": "V38",
+        "label": "3 January 1987",
+        "alt": "A train with three front windows and a yellow nose beside a wooden platform. White paint marks the edge. The number L576 is on the front."
+      },
+      {
+        "kind": "photo",
+        "asset": "platform-2014",
+        "source": "V40",
+        "label": "23 May 2014",
+        "alt": "A sign with the number 2, a wooden fence and two railway tracks. A yellow line and a bumpy strip run beside the white edge of the platform."
+      }
+    ],
+    "question": "Can you spot a new line beside the tracks?",
+    "help": "Start at your feet. Trace the white edge with a finger.",
+    "reveal": "There is a yellow line too. Look between the lines for a strip with little bumps.",
+    "follow_up": "What might you feel through your shoes? How could that help?",
+    "teacher_note": "Project the January train first. Cover the front of the train and look at the platform. Reveal the other photograph. The sides and camera positions differ. In the second picture the tactile paving can warn someone approaching the edge. The pictures show what was there on two days. They do not give an installation date.",
+    "originals": [
+      {
+        "source": "V38",
+        "label": "Find the three windows",
+        "cue": "Look for a little number near the nose.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "V40",
+        "label": "Compare the platform",
+        "cue": "Find the sign with a number on it.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "V43",
+        "label": "One tunnel, two paths",
+        "cue": "Trace the fence below the railway.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "V41",
+        "label": "Waiting for a train",
+        "cue": "What colour are the seats?",
+        "page": null,
+        "target": "url"
+      }
+    ],
+    "sources": [
+      "V38",
+      "V39",
+      "V40",
+      "V41",
+      "V42",
+      "V43",
+      "V44",
+      "V45",
+      "V46",
+      "V47",
+      "V48",
+      "V49",
+      "V50",
+      "V51",
+      "P18",
+      "T12",
+      "T13",
+      "M22",
+      "D61",
+      "V55",
+      "V59",
+      "J46",
+      "V81",
+      "V68",
+      "V70"
+    ]
+  },
+  {
+    "id": "mirror",
+    "number": 31,
+    "place": "showcase",
+    "name": "Two cinemas or one?",
+    "years": [
+      2007,
+      2022
+    ],
+    "panels": [
+      {
+        "kind": "photo",
+        "asset": "cinema-flood",
+        "source": "J17",
+        "label": "22 July 2007",
+        "alt": "A red brick cinema stands beside floodwater. There is one triangle of glass above the doors and another in the water. A dark car stands between them."
+      },
+      {
+        "kind": "photo",
+        "asset": "cinema-dry",
+        "source": "J18",
+        "label": "26 July 2022",
+        "alt": "The same glass triangle and brick cinema with a new sign above the doors. A hedge runs across the picture. The road in front is dry."
+      }
+    ],
+    "question": "Where did the upside-down cinema go?",
+    "help": "Point to the triangle over the doors. Find another one below the car.",
+    "reveal": "Water made a reflection. On the dry day there is just one triangle.",
+    "follow_up": "What stayed the same? What changed above the doors?",
+    "teacher_note": "These are two July days, fifteen years apart. Start at the peak of the glass, then find the long sign and count the red posts. Compare the steps in the roof. Different viewpoints and the wet ground change what we can see. Use the two photographs for evidence of the flood and of the changing signs. They cannot measure the depth of the water.",
+    "originals": [
+      {
+        "source": "J17",
+        "label": "What is real?",
+        "cue": "Point to the top of the dark car.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "J18",
+        "label": "A dry summer day",
+        "cue": "Find the triangle and the letters.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "T28",
+        "label": "Before the flood",
+        "cue": "What colour was the name over the doors?",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "J16",
+        "label": "The next road",
+        "cue": "What else made a reflection?",
+        "page": null,
+        "target": "url"
+      }
+    ],
+    "sources": [
+      "J17",
+      "J18",
+      "T24",
+      "T26",
+      "T27",
+      "T28",
+      "T29",
+      "T30",
+      "T31",
+      "T32",
+      "T33",
+      "T34",
+      "J16",
+      "M22",
+      "J21",
+      "J24",
+      "T50"
+    ]
+  },
+  {
+    "id": "arch",
+    "number": 32,
+    "place": "bridge",
+    "name": "Where did New Road go?",
+    "years": [
+      1959,
+      1974
+    ],
+    "panels": [
+      {
+        "kind": "map",
+        "asset": "arch-1959",
+        "source": "M08",
+        "label": "1959",
+        "alt": "New Road meets Loddon Bridge Road just above a railway. A dot to the right of the crossing is marked MP."
+      },
+      {
+        "kind": "map",
+        "asset": "arch-1974",
+        "source": "M15",
+        "label": "1974",
+        "alt": "A wide road occupies the ground at the top. Loddon Bridge Road still goes under the railway. The tiny letters MP are in the same place."
+      }
+    ],
+    "question": "Can you spot a road that has gone?",
+    "help": "Start at the bottom of each map. Walk a finger up to the railway. Look left.",
+    "reveal": "New Road is on the first map. A much wider road came later. The railway stayed. People could still pass under it.",
+    "follow_up": "Look for MP on both maps. A little post helped people on the railway know how far they had come.",
+    "teacher_note": "Keep the scans the same way up. Start with the surviving building south of the railway. Find MP 65¼ just east of the crossing. The motorway changes the top part. Its opening in stages and the date of the survey are different things. The map does not tell us the colour or shape of the post.",
+    "originals": [
+      {
+        "source": "M08",
+        "label": "The little road",
+        "cue": "What is written above the railway?",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "M15",
+        "label": "Follow the line again",
+        "cue": "Find MP. Which road is wider?",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "J28",
+        "label": "Teacher note on mileposts",
+        "cue": "Look for River Loddon. The number gives a distance in miles and chains.",
+        "page": null,
+        "target": "url"
+      }
+    ],
+    "sources": [
+      "M08",
+      "M15",
+      "M01",
+      "M05",
+      "J28",
+      "T06",
+      "T07"
+    ]
+  },
+  {
+    "id": "steps",
+    "number": 33,
+    "place": "fields",
+    "name": "Where did the path go?",
+    "years": [
+      2014
+    ],
+    "panels": [
+      {
+        "kind": "photo",
+        "asset": "water-steps",
+        "source": "J39",
+        "label": "7 February 2014",
+        "alt": "Floodwater covers the lowest wooden steps. The sides rise in two stages. There is a pale post in front."
+      },
+      {
+        "kind": "photo",
+        "asset": "hidden-walk",
+        "source": "J41",
+        "label": "7 February 2014",
+        "alt": "Looking down between wooden rails. Water hides a path through the trees. The signpost still sticks up."
+      }
+    ],
+    "question": "What is hiding the bottom step?",
+    "help": "Trace the wooden rails with your finger. Where do they stop?",
+    "reveal": "High water hid the steps and the path. We can still see the sign above the water.",
+    "follow_up": "Look along the river in the next picture. Can you spot a lorry?",
+    "teacher_note": "Des Blenkinsopp photographed this crossing west of The Bader Way on 7 February 2014. Compare the views from below and above the stairs. The 3D scene shows the usual water level to help find the path. The model does not recreate the reach or depth of this winter flood. Use the original pictures from a dry classroom. Never enter floodwater.",
+    "originals": [
+      {
+        "source": "J39",
+        "label": "From the bank",
+        "cue": "Find the little square post.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "J41",
+        "label": "Looking down",
+        "cue": "Can you still see the path?",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "J40",
+        "label": "Look for the lorry",
+        "cue": "The trees frame a road bridge in the distance.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "J42",
+        "label": "Along the path",
+        "cue": "Look at the dark lines on the water.",
+        "page": null,
+        "target": "url"
+      }
+    ],
+    "sources": [
+      "J39",
+      "J40",
+      "J41",
+      "J42",
+      "M22",
+      "D61",
+      "V11",
+      "V05",
+      "V06",
+      "T19"
     ]
   }
 ]

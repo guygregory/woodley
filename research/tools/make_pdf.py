@@ -15,7 +15,7 @@ from reportlab.lib.utils import ImageReader
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 
-from pack import ROOT, data
+from pack import ROOT, data, related_views
 
 SANS = Path(os.getenv('OPEN_SANS', '/usr/share/fonts/truetype/open-sans'))
 SERIF = Path(os.getenv('DEJAVU', '/usr/share/fonts/truetype/dejavu'))
@@ -27,6 +27,7 @@ assets = {a['id']: a for kind in ['maps', 'photos'] for a in data(kind)}
 sources = {s['id']: s for s in data('sources')}
 places = {p['id']: p for p in data('places')['places']}
 cards = data('evidence')
+views = related_views(cards)
 ids = {c['id']: c['number'] for c in cards}
 trails = data('trails')
 repo = 'https://github.com/guygregory/woodley/blob/main/research/'
@@ -276,13 +277,16 @@ def index_page():
     for i,c in enumerate(cards):
         rows=(len(cards)+1)//2
         x=26+(i//rows)*461
-        y=94+(i%rows)*422/rows
+        step=420/rows
+        height=min(31,step-2)
+        y=94+(i%rows)*step
+        ty=y+height/2+4.2
         n=c['number']
-        box(x,y,446,31,white,6)
-        text(x+10,y+20,f'{n:02}',12,'Black',pine)
-        text(x+40,y+20,c['name'],13,'Bold',maxwidth=285)
-        text(x+434,y+20,f'pp. {2*n+3}–{2*n+4}',11,'Bold',muted,'right')
-        link(x,y,446,31,'q'+str(n),c['name'])
+        box(x,y,446,height,white,5)
+        text(x+10,ty,f'{n:02}',12,'Black',pine)
+        text(x+40,ty,c['name'],13,'Bold',maxwidth=306)
+        text(x+434,ty,f'pp. {2*n+3}-{2*n+4}',11,'Bold',muted,'right')
+        link(x,y,446,height,'q'+str(n),c['name'])
     text(27,534,'Teacher notes include live links. Select the full research register for the complete references and rights notes.',12,'Reg',ink)
     text(928,534,'Research register',12,'Bold',pine,'right')
     link(784,514,150,30,repo+'sources.md')
@@ -335,24 +339,36 @@ def answer(c):
     body(30,234,898,c['teacher_note'],14,20,'Reg',ink,3)
     text(31,306,'OPEN THE RECORDS ONLINE',11,'Black',pine)
     text(930,306,'Check each page before projecting. Some records are catalogue descriptions.',11,'Reg',muted,'right')
+    pitch=min(60,174/len(c['originals']))
     for i,l in enumerate(c['originals']):
         s=sources[l['source']]
         url=s[l['target']]+('#page='+str(l['page']) if l['page'] else '')
-        y=316+60*i
-        box(26,y,908,55,white,8)
-        text(40,y+19,l['source']+'   /   '+l['label'],13,'Bold',pine,maxwidth=451)
-        text(919,y+19,s['kind']+'  ·  '+s['date'],10,'Reg',muted,'right',414)
-        body(40,y+23,879,l['cue'],11.5,14,'Reg',ink,2)
-        link(26,y,908,55,url)
-    text(30,514,'Full references',11,'Bold',pine)
-    x=134
-    for code in c['sources']:
-        wt=text(x,514,code,11,'Bold',teal)
-        link(x-3,499,wt+7,20,repo+'sources.md#'+code.lower())
-        x+=wt+15
-    text(930,515,'Place history',11,'Bold',pine,'right')
-    link(825,499,110,22,repo+places[c['place']]['chapter'])
-    text(30,537,'Credits on the paired picture page. Retellings use simpler words. Linked documents and pictures retain their own rights.',10,'Reg',muted)
+        y=313+pitch*i
+        box(26,y,908,pitch-3,white,7)
+        text(40,y+16,l['source']+'   /   '+l['label'],13,'Bold',pine,maxwidth=451)
+        text(919,y+16,s['kind']+'  ·  '+s['date'],10,'Reg',muted,'right',414)
+        body(40,y+20,879,l['cue'],11.5,14,'Reg',ink,1 if pitch<50 else 2)
+        link(26,y,908,pitch-3,url)
+    # Keep every reference visible and clickable even for the site
+    # studies with several dozen sources. Avoid overlapping link boxes.
+    text(30,511,'Full references',11,'Bold',pine)
+    rows=1 if len(c['sources'])<=17 else 2
+    per_row=(len(c['sources'])+rows-1)//rows
+    step=min(42,674/per_row)
+    for idx,code in enumerate(c['sources']):
+        y=511+(idx//per_row-.5*(rows-1))*17
+        x=138+step*(idx%per_row)
+        wt=text(x,y,code,11,'Bold',teal,maxwidth=step-3)
+        link(x-2,y-12,wt+4,16,repo+'sources.md#'+code.lower())
+    text(930,511,'Place history',11,'Bold',pine,'right')
+    link(825,497,110,20,repo+places[c['place']]['chapter'])
+    text(30,538,'Credits on the picture page. Linked records keep their own rights.',10,'Reg',muted,maxwidth=336)
+    matches=views[c['id']]
+    x=935-147*len(matches)
+    text(x-17,538,'Online models include estimates',10.5,'Bold',pine,'right',211)
+    for idx,view in enumerate(matches):
+        title='3D   ·   '+' / '.join(map(str,view['years']))
+        tab(x+idx*147,525,142,title,'https://woodley.guygregory.com/#scene='+view['id'],pine,white,21)
     nav(2*n+4,('Next picture','q'+str(n+1)) if n<len(cards) else ('Finish at the map','map'))
     finish()
 

@@ -141,16 +141,18 @@
     "id": "sherman",
     "start_year": 1834,
     "end_year": 1834,
-    "date": "1834",
+    "date": "31 December 1834",
     "basis": "account",
     "places": [
       "school",
       "companions"
     ],
-    "finding": "Sherman’s chapel on Loddon Bridge Road followed meetings in a cottage at Wheeler’s Green.",
-    "limit": "Use the 1870s survey for the site and later pictures for comparison.",
+    "finding": "James Sherman’s chapel on Loddon Bridge Road followed cottage meetings at Wheeler’s Green. A later account puts the first service on the last day of 1834.",
+    "limit": "The 2009 statement reports a reading of the archive. We have not seen the original service register. Check the site on the 1870s survey.",
     "sources": [
       "C02",
+      "D97",
+      "D98",
       "M01",
       "L09",
       "P15"
@@ -194,6 +196,26 @@
       "L05"
     ],
     "pairs": []
+  },
+  {
+    "id": "chequers-farmers",
+    "start_year": 1847,
+    "end_year": 1847,
+    "date": "1847",
+    "basis": "account",
+    "places": [
+      "precinct"
+    ],
+    "finding": "The local pub history names a keeper of The Chequers in 1847. Farmers met at the old inn.",
+    "limit": "Its exact age is unclear. Earlier histories and a newspaper cutting disagree. The model borrows the white walls from much later photographs.",
+    "sources": [
+      "D57",
+      "L04",
+      "M01"
+    ],
+    "pairs": [
+      "shops"
+    ]
   },
   {
     "id": "train",
@@ -296,6 +318,50 @@
     ]
   },
   {
+    "id": "farm-arch",
+    "start_year": 1871,
+    "end_year": 1871,
+    "date": "1871",
+    "basis": "map",
+    "places": [
+      "showcase"
+    ],
+    "finding": "A lane went under the railway to Loddonbridge Farm. Look for the crossing where the station stands today.",
+    "limit": "The 1871 sheet fixes a crossing. The displayed 1849 start follows the line opening. The shape and the modern brickwork come from a later photograph.",
+    "sources": [
+      "V48",
+      "M18",
+      "E05",
+      "B15",
+      "V43",
+      "V44"
+    ],
+    "pairs": [
+      "platform"
+    ]
+  },
+  {
+    "id": "under-woodley",
+    "start_year": 1871,
+    "end_year": 1871,
+    "date": "1871–72",
+    "basis": "map",
+    "places": [
+      "bridge"
+    ],
+    "finding": "A narrow road went below the railway near the river. Can you find it again in 1959?",
+    "limit": "The old map gives the alignment. The shape of the brickwork is based on a much later photograph.",
+    "sources": [
+      "M01",
+      "M05",
+      "M08",
+      "J30"
+    ],
+    "pairs": [
+      "arch"
+    ]
+  },
+  {
     "id": "recreation",
     "start_year": 1887,
     "end_year": 1887,
@@ -349,6 +415,70 @@
     ]
   },
   {
+    "id": "lodge-trees",
+    "start_year": 1898,
+    "end_year": 1898,
+    "date": "1898",
+    "basis": "map",
+    "places": [
+      "precinct"
+    ],
+    "finding": "A lodge stands at an entrance through the trees opposite The Chequers. A photograph shows a roof with many sloping faces, a low wall and a gate.",
+    "limit": "The photograph is undated. Its connection to the map comes from local history. The footprint, number of facets and scale are estimates.",
+    "sources": [
+      "M26",
+      "M27",
+      "C34",
+      "C02"
+    ],
+    "pairs": [
+      "shops"
+    ]
+  },
+  {
+    "id": "lanes-name",
+    "start_year": 1898,
+    "end_year": 1898,
+    "date": "By the 1898 revision",
+    "basis": "map",
+    "places": [
+      "school"
+    ],
+    "finding": "Compare New Farm with Lane’s Farm. The farmhouse, the long ranges around an open yard and a smaller group to their south-west are common to the two maps.",
+    "limit": "The local history confirms the name change. The larger-scale sheet gives more detail than the older map.",
+    "sources": [
+      "M01",
+      "M26",
+      "M04",
+      "L01"
+    ],
+    "pairs": [
+      "appears"
+    ]
+  },
+  {
+    "id": "yard-cross",
+    "start_year": 1898,
+    "end_year": 1932,
+    "date": "1898–1932",
+    "basis": "map",
+    "places": [
+      "fields"
+    ],
+    "finding": "The farm buildings make a cross beside a sloping lane. The same outline appears on three maps.",
+    "limit": "The 1871–72 map supports a group of farm buildings. The wings, roof finishes and barn doors in the earlier model are estimates.",
+    "sources": [
+      "M01",
+      "M02",
+      "M03",
+      "M05",
+      "R04"
+    ],
+    "pairs": [
+      "pit-or-pond"
+    ]
+  },
+  {
     "id": "lands",
     "start_year": 1910,
     "end_year": 1910,
@@ -365,6 +495,27 @@
       "M04"
     ],
     "pairs": []
+  },
+  {
+    "id": "boat-on-bank",
+    "start_year": 1910,
+    "end_year": 1910,
+    "date": "1910",
+    "basis": "map",
+    "places": [
+      "bridge"
+    ],
+    "finding": "The label Boat House lies close to the road crossing, on the inn side. Follow the narrow road between the river banks.",
+    "limit": "The small mark and lettering are clearer than the exact footprint. The shape of the landing is estimated.",
+    "sources": [
+      "M02",
+      "M03",
+      "M05",
+      "B03"
+    ],
+    "pairs": [
+      "crossings"
+    ]
   },
   {
     "id": "rebuild",
@@ -418,6 +569,28 @@
     "pairs": []
   },
   {
+    "id": "bridge-farm-sale",
+    "start_year": 1925,
+    "end_year": 1925,
+    "date": "8 Aug 1925",
+    "basis": "record",
+    "places": [
+      "fields",
+      "showcase"
+    ],
+    "finding": "A sale of Loddon Bridge Farm describes a grass farm with a dairy and a brewhouse.",
+    "limit": "The 118 acres in these particulars differ from the 252 acres in the earlier sale. Neither figure is a measure of the farmyard.",
+    "sources": [
+      "V13",
+      "V12",
+      "M03",
+      "B19"
+    ],
+    "pairs": [
+      "pit-or-pond"
+    ]
+  },
+  {
     "id": "bulmershe",
     "start_year": 1927,
     "end_year": 1927,
@@ -453,6 +626,25 @@
       "R19"
     ],
     "pairs": []
+  },
+  {
+    "id": "tea-lot",
+    "start_year": 1928,
+    "end_year": 1928,
+    "date": "1928",
+    "basis": "record",
+    "places": [
+      "bridge"
+    ],
+    "finding": "A sale catalogue lists Loddon Bridge Tea Gardens beside the road and river. It mentions a tea or dance room, a separate home and a bungalow.",
+    "limit": "This is an earlier list than the two detailed sale records. The map helps with positions, but it cannot tell us who used which room.",
+    "sources": [
+      "K73",
+      "M05"
+    ],
+    "pairs": [
+      "tea"
+    ]
   },
   {
     "id": "aviation",
@@ -491,6 +683,26 @@
       "R29"
     ],
     "pairs": []
+  },
+  {
+    "id": "gardens-list",
+    "start_year": 1931,
+    "end_year": 1931,
+    "date": "1931",
+    "basis": "record",
+    "places": [
+      "bridge"
+    ],
+    "finding": "A directory lists tea gardens at Loddon Bridge. The next map shows tennis grounds along the river.",
+    "limit": "The directory cannot fix the size of the tea room, the price of a cup or the shape of the courts.",
+    "sources": [
+      "V20",
+      "K73",
+      "M05"
+    ],
+    "pairs": [
+      "tea"
+    ]
   },
   {
     "id": "pit",
@@ -543,8 +755,8 @@
     "places": [
       "bridge"
     ],
-    "finding": "Boat House by The George and tea gardens with a tennis court across the road.",
-    "limit": "The later inventories describe additional facilities.",
+    "finding": "The map labels the Boat House near The George, and the Loddon Tea Gardens and Tennis Grounds across the road.",
+    "limit": "The enclosure has dividing lines. The number of courts comes from later sale records.",
     "sources": [
       "M05",
       "B13",
@@ -574,6 +786,46 @@
     ],
     "pairs": [
       "well"
+    ]
+  },
+  {
+    "id": "lanes-shed",
+    "start_year": 1932,
+    "end_year": 1932,
+    "date": "1910 to 1932",
+    "basis": "map",
+    "places": [
+      "school"
+    ],
+    "finding": "The range at the south-west of the farmyard has gone from the later survey. The other three sides remain.",
+    "limit": "The comparison dates a change between surveys. It does not identify what the individual buildings held.",
+    "sources": [
+      "M04",
+      "M06"
+    ],
+    "pairs": [
+      "appears"
+    ]
+  },
+  {
+    "id": "play-rectangles",
+    "start_year": 1932,
+    "end_year": 1932,
+    "date": "1932 revision",
+    "basis": "map",
+    "places": [
+      "oakwood"
+    ],
+    "finding": "Two tennis enclosures meet at right angles in the north-west corner. A long building stands near the eastern edge and the road.",
+    "limit": "The building is a possible home for the village hall. Neither plan calls it an army hut. Both maps are from the same revision. The 1959 survey omits the courts.",
+    "sources": [
+      "M06",
+      "M27",
+      "L06",
+      "M19"
+    ],
+    "pairs": [
+      "oak"
     ]
   },
   {
@@ -648,6 +900,25 @@
     "pairs": []
   },
   {
+    "id": "teal",
+    "start_year": 1936,
+    "end_year": 1937,
+    "date": "Winter 1936–37",
+    "basis": "account",
+    "places": [
+      "crockhamwell"
+    ],
+    "finding": "Bird reports summarised by Peter Gipson give two counts of teal at North Lake, 640 and 1,030.",
+    "limit": "These are counts on separate occasions. Birds were also kept on the estate. The small groups in the reconstruction are illustrative.",
+    "sources": [
+      "T21",
+      "M06"
+    ],
+    "pairs": [
+      "well"
+    ]
+  },
+  {
     "id": "wells",
     "start_year": 1937,
     "end_year": 1937,
@@ -691,18 +962,21 @@
     "id": "orchard",
     "start_year": 1938,
     "end_year": 1938,
-    "date": "27 Sep 1938",
+    "date": "27 September 1938",
     "basis": "catalogue",
     "places": [
       "school"
     ],
-    "finding": "Lane’s Farm House was offered with outbuildings, orchard and enclosure.",
-    "limit": "An orchard is plausible across the road. Exact planting is unknown.",
+    "finding": "Two archive descriptions list Lane’s Farm House for sale. One records two acres. The other describes outbuildings, an orchard and a separate enclosure with a shed.",
+    "limit": "Read both catalogues together. The tree positions, cart, trough and use of each shed are illustrative.",
     "sources": [
       "A19",
+      "K03",
       "M06"
     ],
-    "pairs": []
+    "pairs": [
+      "appears"
+    ]
   },
   {
     "id": "school-map",
@@ -813,6 +1087,91 @@
       "C18"
     ],
     "pairs": []
+  },
+  {
+    "id": "workers-house",
+    "start_year": 1939,
+    "end_year": 1939,
+    "date": "1939",
+    "basis": "account",
+    "places": [
+      "school"
+    ],
+    "finding": "The local history says eleven aircraft workers lived at Lane’s farmhouse in 1939, the year the school opened.",
+    "limit": "This reports a local reading of the Register. It tells us little about how the rooms were used.",
+    "sources": [
+      "L01",
+      "A19",
+      "S01"
+    ],
+    "pairs": [
+      "appears"
+    ]
+  },
+  {
+    "id": "stud-directory",
+    "start_year": 1939,
+    "end_year": 1939,
+    "date": "1939",
+    "basis": "record",
+    "places": [
+      "fields",
+      "showcase"
+    ],
+    "finding": "A horse breeder is listed at Loddon Stud. A 1930 directory and 1932 map called this Loddon Bridge Farm.",
+    "limit": "These sources give two names. The exact year that the change took place is unknown. The nearby farms had similar names.",
+    "sources": [
+      "V14",
+      "M05",
+      "V15"
+    ],
+    "pairs": [
+      "pit-or-pond"
+    ]
+  },
+  {
+    "id": "garage-name",
+    "start_year": 1939,
+    "end_year": 1939,
+    "date": "1939",
+    "basis": "record",
+    "places": [
+      "bridge"
+    ],
+    "finding": "A directory lists both a café and a garage called Glowworm at Loddon Bridge. Round lights sit above the petrol pumps in a photograph.",
+    "limit": "The photograph is undated. The local notes put these businesses west of the river. The later map gives us a guide to the size and position of the buildings.",
+    "sources": [
+      "V21",
+      "V22",
+      "V24",
+      "V25",
+      "M23"
+    ],
+    "pairs": [
+      "tables"
+    ]
+  },
+  {
+    "id": "rail-current",
+    "start_year": 1939,
+    "end_year": 1939,
+    "date": "1 Jan 1939",
+    "basis": "account",
+    "places": [
+      "bridge",
+      "showcase"
+    ],
+    "finding": "Electric trains from Waterloo now shared the line with steam trains. The electric trains collected power from an extra rail.",
+    "limit": "The date follows the railway history. The model uses a two-car example and simplifies conductor rails, direction and stopping places. The station at Winnersh Triangle came much later.",
+    "sources": [
+      "V52",
+      "V56",
+      "T12"
+    ],
+    "pairs": [
+      "crossings",
+      "platform"
+    ]
   },
   {
     "id": "shelter",
@@ -970,22 +1329,6 @@
     "pairs": []
   },
   {
-    "id": "teal",
-    "start_year": 1947,
-    "end_year": 1947,
-    "date": "1947",
-    "basis": "account",
-    "places": [
-      "fields"
-    ],
-    "finding": "Teal are recorded at The Moor.",
-    "limit": "A later compilation of observations, not a wildlife census.",
-    "sources": [
-      "T21"
-    ],
-    "pairs": []
-  },
-  {
     "id": "church",
     "start_year": 1948,
     "end_year": 1948,
@@ -1000,6 +1343,27 @@
     "sources": [
       "C33",
       "C02",
+      "M19"
+    ],
+    "pairs": [
+      "shops"
+    ]
+  },
+  {
+    "id": "place-of-worship",
+    "start_year": 1948,
+    "end_year": 1948,
+    "date": "3 Oct 1948",
+    "basis": "account",
+    "places": [
+      "precinct"
+    ],
+    "finding": "St John Bosco opened on the lodge site. The history describes an extension that used very little of the earlier building. A group photograph shows three panels over the entrance.",
+    "limit": "Only the front can be compared with the opening-day picture. The later plan helps with length and orientation.",
+    "sources": [
+      "C02",
+      "C33",
+      "D59",
       "M19"
     ],
     "pairs": [
@@ -1046,6 +1410,29 @@
     "pairs": []
   },
   {
+    "id": "old-pylons",
+    "start_year": 1950,
+    "end_year": 1965,
+    "date": "1950–65",
+    "basis": "map",
+    "places": [
+      "showcase",
+      "fields"
+    ],
+    "finding": "The old farm photograph shows a pylon by the railway. On the maps, a line of tiny squares runs across the fields and changes direction at that pylon.",
+    "limit": "Use the survey and aerial to locate the old line. A modern laser scan is a clue to surviving heights. We cannot measure a lost tower from it.",
+    "sources": [
+      "V16",
+      "M18",
+      "M16",
+      "D61",
+      "V37"
+    ],
+    "pairs": [
+      "ramps"
+    ]
+  },
+  {
     "id": "neighbour",
     "start_year": 1952,
     "end_year": 1955,
@@ -1060,6 +1447,29 @@
       "B23"
     ],
     "pairs": []
+  },
+  {
+    "id": "stud-plan",
+    "start_year": 1952,
+    "end_year": 1952,
+    "date": "15 May 1952",
+    "basis": "map",
+    "places": [
+      "fields",
+      "showcase"
+    ],
+    "finding": "The farm was for sale. Its drive ran from Reading Road to the railway and on to a yard beside the river.",
+    "limit": "The plan gives a boundary. A 1950 photograph already shows differences from the buildings drawn on it. Use the plan for the route and the photograph for the farm.",
+    "sources": [
+      "V17",
+      "V18",
+      "V16",
+      "V19",
+      "T16"
+    ],
+    "pairs": [
+      "pit-or-pond"
+    ]
   },
   {
     "id": "coleman-photo",
@@ -1333,6 +1743,205 @@
     ]
   },
   {
+    "id": "headley-six",
+    "start_year": 1959,
+    "end_year": 1959,
+    "date": "Aug 1959",
+    "basis": "map",
+    "places": [
+      "precinct",
+      "library"
+    ],
+    "finding": "A long narrow building occupies number 6 on Headley Road. Local history associates the Co-op with this street in the 1950s.",
+    "limit": "The map gives a number, not the name of the shop. The directory account places the Co-op at 6 by 1970.",
+    "sources": [
+      "C01",
+      "M19",
+      "D27"
+    ],
+    "pairs": [
+      "shops"
+    ]
+  },
+  {
+    "id": "chapel-hall",
+    "start_year": 1959,
+    "end_year": 1959,
+    "date": "September 1959",
+    "basis": "map",
+    "places": [
+      "school"
+    ],
+    "finding": "The map shows a new return on the church and a separate hall across the open yard. Both are there again in 1967.",
+    "limit": "The file lists approval for an addition in 1948. Its exact form and completion date are uncertain.",
+    "sources": [
+      "M06",
+      "M10",
+      "M13",
+      "D98",
+      "K02"
+    ],
+    "pairs": [
+      "appears"
+    ]
+  },
+  {
+    "id": "lanes-house",
+    "start_year": 1959,
+    "end_year": 1968,
+    "date": "September 1959 to 1967–68",
+    "basis": "map",
+    "places": [
+      "school"
+    ],
+    "finding": "The farmyard has gone. A broad house with small projections still matches the site and plan of the farmhouse. New neighbours line the road. The same outline appears in 1967.",
+    "limit": "Very similar outlines support continuity. They cannot prove that all the same walls stood. The 1967–68 composite repeats this detail.",
+    "sources": [
+      "M06",
+      "M10",
+      "M13",
+      "M14"
+    ],
+    "pairs": [
+      "appears"
+    ]
+  },
+  {
+    "id": "two-bends",
+    "start_year": 1959,
+    "end_year": 1959,
+    "date": "1959 survey",
+    "basis": "map",
+    "places": [
+      "crockhamwell"
+    ],
+    "finding": "Rose View lies north of a turn. Ye Olde Cot and Kafir stand together south of it. At Fosters Lane another pair includes Crockham Well Cottage.",
+    "limit": "The sale in 1937 used another name for one cottage. The name on a later walk is not enough to place a particular well.",
+    "sources": [
+      "M28",
+      "M29",
+      "C35",
+      "C36",
+      "L11",
+      "L02",
+      "K12",
+      "K13",
+      "K14",
+      "K15",
+      "K16",
+      "K17"
+    ],
+    "pairs": [
+      "well"
+    ]
+  },
+  {
+    "id": "two-islands",
+    "start_year": 1959,
+    "end_year": 1959,
+    "date": "1959 survey",
+    "basis": "map",
+    "places": [
+      "crockhamwell"
+    ],
+    "finding": "The large-scale maps put two long islands near the west end of North Lake and a smaller one opposite the bend in Crockhamwell Road. A sluice lies to the south-east.",
+    "limit": "The wooded banks are generalised. The map records neither the exact water level nor the number of trees.",
+    "sources": [
+      "M28",
+      "M30",
+      "M06",
+      "M01",
+      "T21"
+    ],
+    "pairs": [
+      "well"
+    ]
+  },
+  {
+    "id": "bridge-kiosk",
+    "start_year": 1959,
+    "end_year": 1974,
+    "date": "1959–74",
+    "basis": "map",
+    "places": [
+      "bridge"
+    ],
+    "finding": "The letters T C B appear across the road from The George. A telephone call box stood near the path south from the crossing.",
+    "limit": "The three surveys do not fix the colour, design or date of removal.",
+    "sources": [
+      "M08",
+      "M11",
+      "M15"
+    ],
+    "pairs": [
+      "crossings"
+    ]
+  },
+  {
+    "id": "pheasantry",
+    "start_year": 1959,
+    "end_year": 1965,
+    "date": "1959–65",
+    "basis": "map",
+    "places": [
+      "fields",
+      "showcase"
+    ],
+    "finding": "A word beside two rows of pens tells us where pheasants were kept. The map also shows a house by the bend in the farm drive.",
+    "limit": "A group appears near the river in the 1950 aerial. The later map gives the name. The fence heights and the number of birds are unknown.",
+    "sources": [
+      "M18",
+      "V16",
+      "H04"
+    ],
+    "pairs": [
+      "pit-or-pond"
+    ]
+  },
+  {
+    "id": "petrol-yard",
+    "start_year": 1959,
+    "end_year": 1974,
+    "date": "1959–74",
+    "basis": "map",
+    "places": [
+      "bridge"
+    ],
+    "finding": "A narrow garage building beside number 658 grew a much wider back. A small electricity building appeared beside it.",
+    "limit": "The surveys show shapes on the ground. They cannot tell us the colour of the walls or name the people working inside.",
+    "sources": [
+      "M23",
+      "M24",
+      "M25",
+      "V25"
+    ],
+    "pairs": [
+      "tables"
+    ]
+  },
+  {
+    "id": "tiny-post",
+    "start_year": 1959,
+    "end_year": 1959,
+    "date": "1959 revision",
+    "basis": "map",
+    "places": [
+      "bridge",
+      "showcase"
+    ],
+    "finding": "The tiny letters MP mark a post beside the tracks. It helped people measure how far they had travelled.",
+    "limit": "The post appears on both maps. Its shape, colour and continuity outside these editions are estimates.",
+    "sources": [
+      "M08",
+      "M15",
+      "J28"
+    ],
+    "pairs": [
+      "arch",
+      "ramps"
+    ]
+  },
+  {
     "id": "directory",
     "start_year": 1960,
     "end_year": 1960,
@@ -1386,6 +1995,29 @@
       "A03"
     ],
     "pairs": []
+  },
+  {
+    "id": "filled",
+    "start_year": 1960,
+    "end_year": 1960,
+    "date": "1960",
+    "basis": "account",
+    "places": [
+      "crockhamwell"
+    ],
+    "finding": "North Lake was drained and filled for housing. Antrim Road and Cartmel Drive appear across the former lake site on the 1967 and 1968 revisions.",
+    "limit": "Those plans show the result. We cannot date the arrival of each house or the exact order of earthworks. South Lake survived.",
+    "sources": [
+      "L02",
+      "T21",
+      "M28",
+      "M29",
+      "M30",
+      "M31"
+    ],
+    "pairs": [
+      "well"
+    ]
   },
   {
     "id": "drains",
@@ -1460,6 +2092,29 @@
     "pairs": []
   },
   {
+    "id": "redhill-engine",
+    "start_year": 1962,
+    "end_year": 1962,
+    "date": "8 Jun 1962",
+    "basis": "image",
+    "places": [
+      "bridge",
+      "showcase"
+    ],
+    "finding": "A steam train from Redhill reached Reading Southern. Look at the big round wheels behind the small ones.",
+    "limit": "The photograph was taken at the end of the journey in Reading. A train of this kind is placed over the river as a route example. The bridge is outside the photograph.",
+    "sources": [
+      "V53",
+      "V60",
+      "V52",
+      "B15"
+    ],
+    "pairs": [
+      "crossings",
+      "platform"
+    ]
+  },
+  {
     "id": "aerial-survey",
     "start_year": 1963,
     "end_year": 1963,
@@ -1475,6 +2130,32 @@
       "T01"
     ],
     "pairs": []
+  },
+  {
+    "id": "new-methodist",
+    "start_year": 1963,
+    "end_year": 1963,
+    "date": "21 September 1963",
+    "basis": "account",
+    "places": [
+      "crockhamwell",
+      "school",
+      "oakwood"
+    ],
+    "finding": "Woodley Methodist Church opened on Crockhamwell Road. The congregation had met at Coronation Hall and the secondary school. The original church is now the main hall.",
+    "limit": "The opening is documented. The Scout Hut, later the Upper Hall, was added separately and is visible in plan by 1967.",
+    "sources": [
+      "K18",
+      "K19",
+      "K29",
+      "K30",
+      "K33",
+      "M29",
+      "L02"
+    ],
+    "pairs": [
+      "well"
+    ]
   },
   {
     "id": "norton-works",
@@ -1608,6 +2289,28 @@
     ]
   },
   {
+    "id": "tadpole-trains",
+    "start_year": 1965,
+    "end_year": 1965,
+    "date": "3–4 Jan 1965",
+    "basis": "record",
+    "places": [
+      "bridge",
+      "showcase"
+    ],
+    "finding": "Three coaches made a train nicknamed a Tadpole. Two were narrow and one was wider. The new diesel timetable started in January.",
+    "limit": "See the 1965 timetable and the story of joining coaches built for different lines. The later photo shows the narrow end in Reading. Other trains continued to use the same tracks.",
+    "sources": [
+      "V57",
+      "V54",
+      "V52"
+    ],
+    "pairs": [
+      "crossings",
+      "platform"
+    ]
+  },
+  {
     "id": "east-row",
     "start_year": 1966,
     "end_year": 1966,
@@ -1667,6 +2370,51 @@
     ],
     "pairs": [
       "gap"
+    ]
+  },
+  {
+    "id": "headley-garages",
+    "start_year": 1966,
+    "end_year": 1966,
+    "date": "Jan 1966",
+    "basis": "map",
+    "places": [
+      "precinct",
+      "library"
+    ],
+    "finding": "A line of garages and a separate works building stand behind the narrow number 6.",
+    "limit": "The survey dates the evidence. Garage finishes and the printing works roof are estimated.",
+    "sources": [
+      "D28",
+      "M20"
+    ],
+    "pairs": [
+      "shops",
+      "library-site"
+    ]
+  },
+  {
+    "id": "pub-replaced",
+    "start_year": 1966,
+    "end_year": 1966,
+    "date": "Jan 1966",
+    "basis": "map",
+    "places": [
+      "precinct"
+    ],
+    "finding": "The name The Chequers has moved to the straight end of a shopping row. Across the road the church and hall still stand.",
+    "limit": "The map records the name in the new outline. It does not establish an exact closing or opening day. The modern pub photograph guides the later frontage.",
+    "sources": [
+      "D57",
+      "D58",
+      "D59",
+      "D60",
+      "M19",
+      "M20",
+      "L04"
+    ],
+    "pairs": [
+      "shops"
     ]
   },
   {
@@ -1797,6 +2545,48 @@
     ]
   },
   {
+    "id": "row-garages",
+    "start_year": 1967,
+    "end_year": 1967,
+    "date": "May 1967",
+    "basis": "map",
+    "places": [
+      "road"
+    ],
+    "finding": "On the short eastern branch, a drive separates a bank of nine small bays from a bank of seven. There are two tree symbols at the bend.",
+    "limit": "The openings, materials, vehicles and future of individual trees are estimates.",
+    "sources": [
+      "M12",
+      "M14",
+      "D74"
+    ],
+    "pairs": [
+      "trees"
+    ]
+  },
+  {
+    "id": "works-east",
+    "start_year": 1967,
+    "end_year": 1968,
+    "date": "1967–68",
+    "basis": "map",
+    "places": [
+      "fields"
+    ],
+    "finding": "Two tanks and conveyor belts stand by the farm. The map shows marsh to the west and islands in open water farther east.",
+    "limit": "The cross has lost its long arms. Neither the exact outline of open water at The Moor in 1959 nor the dates of all the digging and filling can be read from this sheet.",
+    "sources": [
+      "M14",
+      "M05",
+      "K99",
+      "T21",
+      "L01"
+    ],
+    "pairs": [
+      "pit-or-pond"
+    ]
+  },
+  {
     "id": "spire",
     "start_year": 1969,
     "end_year": 1969,
@@ -1892,6 +2682,50 @@
       "R19"
     ],
     "pairs": []
+  },
+  {
+    "id": "branch-143",
+    "start_year": 1970,
+    "end_year": 1970,
+    "date": "15 Sep 1970",
+    "basis": "record",
+    "places": [
+      "precinct"
+    ],
+    "finding": "Waitrose opened its first Woodley shop. The archive has two photographs, one along the covered walk and one looking across the car park.",
+    "limit": "The photographs show both sides of the same building. They are catalogued as about 1970. The location is supported by two local accounts.",
+    "sources": [
+      "D39",
+      "D40",
+      "C01",
+      "M21"
+    ],
+    "pairs": [
+      "shops"
+    ]
+  },
+  {
+    "id": "rear-rooms",
+    "start_year": 1970,
+    "end_year": 1970,
+    "date": "11 July 1970",
+    "basis": "account",
+    "places": [
+      "school"
+    ],
+    "finding": "The rooms behind the hall next to the Old Chapel opened. They were later called the George Arnold Rooms.",
+    "limit": "The 1959 and 1967 surveys show a shorter hall. The account dates the addition. Its exact size is inferred from the later building.",
+    "sources": [
+      "K31",
+      "K32",
+      "M10",
+      "M13",
+      "K02",
+      "D61"
+    ],
+    "pairs": [
+      "appears"
+    ]
   },
   {
     "id": "clock",
@@ -1992,6 +2826,26 @@
     ],
     "pairs": [],
     "teacher_only": true
+  },
+  {
+    "id": "next-plot",
+    "start_year": 1972,
+    "end_year": 1972,
+    "date": "13 April 1972",
+    "basis": "record",
+    "places": [
+      "road"
+    ],
+    "finding": "A later officer report records both an approval and a refusal for detached housing beside the old farm plot on the same day.",
+    "limit": "The consent is a clue to the new shape in 1974. It cannot date completion.",
+    "sources": [
+      "D62",
+      "M11",
+      "M15"
+    ],
+    "pairs": [
+      "name"
+    ]
   },
   {
     "id": "east-link",
@@ -2177,6 +3031,135 @@
     "pairs": []
   },
   {
+    "id": "headley-wider",
+    "start_year": 1974,
+    "end_year": 1974,
+    "date": "Mar 1974",
+    "basis": "map",
+    "places": [
+      "precinct",
+      "library"
+    ],
+    "finding": "The footprint of number 6 is much wider. The garage row and printing works remain in almost the same place.",
+    "limit": "Two maps bracket the change. The date and process of enlargement are not established.",
+    "sources": [
+      "C01",
+      "D28",
+      "D29",
+      "M21"
+    ],
+    "pairs": [
+      "shops",
+      "library-site"
+    ]
+  },
+  {
+    "id": "bend-shapes",
+    "start_year": 1974,
+    "end_year": 1974,
+    "date": "July 1974",
+    "basis": "map",
+    "places": [
+      "road"
+    ],
+    "finding": "The large stepped building matches the earlier farm-side outline. A separate rectangle now occupies the area of a narrow divided row.",
+    "limit": "The shape and a later set-back house are consistent with continuity. None of these sources proves the age of individual walls.",
+    "sources": [
+      "M08",
+      "M11",
+      "M15",
+      "D61",
+      "D62",
+      "D63"
+    ],
+    "pairs": [
+      "name"
+    ]
+  },
+  {
+    "id": "ash-build",
+    "start_year": 1974,
+    "end_year": 1974,
+    "date": "14 February 1974",
+    "basis": "record",
+    "places": [
+      "school"
+    ],
+    "finding": "A planning history card records a school building entry dated February 1974. It follows a different pair of school entries in autumn 1970.",
+    "limit": "The 1974 view uses this as a broad change of phase. Only a much later plan confirms which ground the buildings covered.",
+    "sources": [
+      "D89",
+      "S37",
+      "A12",
+      "D80"
+    ],
+    "pairs": [
+      "older"
+    ]
+  },
+  {
+    "id": "changed-line",
+    "start_year": 1974,
+    "end_year": 1974,
+    "date": "July 1974",
+    "basis": "map",
+    "places": [
+      "showcase"
+    ],
+    "finding": "A line of electricity towers once crossed a field south of the roundabout. The new map still has the field edges but the line has gone.",
+    "limit": "A missing symbol cannot date an engineering job. The modern route shown from this stage is a comparison with today.",
+    "sources": [
+      "M16",
+      "M17",
+      "M18",
+      "M22",
+      "V37"
+    ],
+    "pairs": [
+      "ramps"
+    ]
+  },
+  {
+    "id": "lost-road",
+    "start_year": 1974,
+    "end_year": 1974,
+    "date": "July 1974 revision",
+    "basis": "map",
+    "places": [
+      "bridge"
+    ],
+    "finding": "A very wide road took the place of New Road. The old road below the railway was still there.",
+    "limit": "The two survey dates bracket change. A motorway opening date cannot date the last occupied house.",
+    "sources": [
+      "M08",
+      "M15",
+      "T07"
+    ],
+    "pairs": [
+      "arch"
+    ]
+  },
+  {
+    "id": "stenner",
+    "start_year": 1976,
+    "end_year": 1976,
+    "date": "Around 1976",
+    "basis": "account",
+    "places": [
+      "crockhamwell"
+    ],
+    "finding": "The Methodist premises gained a store and a meeting room to the north, later called the Stenner Room.",
+    "limit": "Approximate year in the church account. The roof sizes combine a modern room plan and surface heights.",
+    "sources": [
+      "K19",
+      "K30",
+      "D61"
+    ],
+    "pairs": [
+      "well"
+    ]
+  },
+  {
     "id": "park",
     "start_year": 1979,
     "end_year": 1979,
@@ -2194,6 +3177,51 @@
     ],
     "pairs": [
       "pit-or-pond"
+    ]
+  },
+  {
+    "id": "cedar-first",
+    "start_year": 1979,
+    "end_year": 1979,
+    "date": "1979",
+    "basis": "record",
+    "places": [
+      "school"
+    ],
+    "finding": "The charity records ten flats at Cedar Place in the first phase. The house shape on the earlier maps fits the central block with a red roof.",
+    "limit": "The charity dates the homes. No conversion plan has been found. Showing the same house within this group is a hypothesis.",
+    "sources": [
+      "K05",
+      "K04",
+      "K07",
+      "K09",
+      "M10",
+      "M13",
+      "L02"
+    ],
+    "pairs": [
+      "appears"
+    ]
+  },
+  {
+    "id": "narrow-end",
+    "start_year": 1979,
+    "end_year": 1979,
+    "date": "29 May 1979",
+    "basis": "image",
+    "places": [
+      "bridge",
+      "showcase"
+    ],
+    "finding": "A traveller took a photo before a ride to Redhill. Can you see the upside-down triangle on the train?",
+    "limit": "The caption puts the photographer at Reading. The triangle and paint changed. Its presence in this image does not prove the marking on every train.",
+    "sources": [
+      "V54",
+      "V57"
+    ],
+    "pairs": [
+      "crossings",
+      "platform"
     ]
   },
   {
@@ -2253,6 +3281,74 @@
     ]
   },
   {
+    "id": "chapel-list",
+    "start_year": 1982,
+    "end_year": 1982,
+    "date": "19 August 1982",
+    "basis": "record",
+    "places": [
+      "school"
+    ],
+    "finding": "The chapel was listed Grade II. Its description counts five pointed windows on the south side and mentions spear heads on the iron railings.",
+    "limit": "The 1969 picture shows railings. The 2004 picture shows a low brick wall. The list does not date its replacement.",
+    "sources": [
+      "D97",
+      "L09",
+      "P15",
+      "K02"
+    ],
+    "pairs": [
+      "appears"
+    ]
+  },
+  {
+    "id": "lift-roof",
+    "start_year": 1982,
+    "end_year": 1982,
+    "date": "March–November 1982",
+    "basis": "image",
+    "places": [
+      "crockhamwell",
+      "school"
+    ],
+    "finding": "Builders put the new steel roof together on the ground before a crane lifted it. The new worship centre was open before the two churches united on 7 November.",
+    "limit": "The year view shows the finished building. Its sanctuary windows were clear at first.",
+    "sources": [
+      "K18",
+      "K19",
+      "K28",
+      "K30",
+      "K33",
+      "K25"
+    ],
+    "pairs": [
+      "well"
+    ]
+  },
+  {
+    "id": "branch-180",
+    "start_year": 1983,
+    "end_year": 1983,
+    "date": "21–24 May 1983",
+    "basis": "record",
+    "places": [
+      "precinct"
+    ],
+    "finding": "The first Waitrose closed on Saturday 21 May. The new one opened on Tuesday 24 May across the street, almost twice the size. Its lights came on two minutes before opening.",
+    "limit": "D39 dates the move. The 1974 survey shows houses on the later site. The detailed roof and windows come from later images. The date of expansion into the neighbouring unit is unclear.",
+    "sources": [
+      "D39",
+      "D40",
+      "C01",
+      "M21",
+      "D41",
+      "D42"
+    ],
+    "pairs": [
+      "shops"
+    ]
+  },
+  {
     "id": "library-decision",
     "start_year": 1984,
     "end_year": 1984,
@@ -2262,10 +3358,11 @@
       "library"
     ],
     "finding": "Later council histories record conditional approval 20908 for a new library.",
-    "limit": "Approval year only. Obtain completion and opening records.",
+    "limit": "This dates consent. A later anniversary account puts the move in May 1986.",
     "sources": [
       "C09",
-      "C10"
+      "C10",
+      "D07"
     ],
     "pairs": [
       "library-site",
@@ -2291,6 +3388,47 @@
     ]
   },
   {
+    "id": "chapel-office",
+    "start_year": 1985,
+    "end_year": 1985,
+    "date": "24 April 1985",
+    "basis": "record",
+    "places": [
+      "school"
+    ],
+    "finding": "The planning history lists permission for offices including rebuilding the north and east extensions. Later drawings show rooms wrapped around the old stone building.",
+    "limit": "Consent does not date the work. The 2004 picture confirms a lower side roof. The 2009 report describes the old north windows inside.",
+    "sources": [
+      "D98",
+      "D99",
+      "K01",
+      "P15"
+    ],
+    "pairs": [
+      "appears"
+    ]
+  },
+  {
+    "id": "extra-light",
+    "start_year": 1985,
+    "end_year": 1985,
+    "date": "1985",
+    "basis": "account",
+    "places": [
+      "crockhamwell"
+    ],
+    "finding": "The earlier church gained extra windows in the stepped side wall. An internal corridor gave access between the rooms.",
+    "limit": "The number and proportions of external windows also draw on a later photograph.",
+    "sources": [
+      "K30",
+      "K26",
+      "K33"
+    ],
+    "pairs": [
+      "well"
+    ]
+  },
+  {
     "id": "station",
     "start_year": 1986,
     "end_year": 1986,
@@ -2300,13 +3438,63 @@
       "showcase"
     ],
     "finding": "A railway history places the opening of Winnersh Triangle station in this year.",
-    "limit": "Check the reported 12 May date against a timetable or notice.",
+    "limit": "12 May 1986 is the working date from Butt via T12. V38 confirms the platforms by 3 January 1987, before two local entries. The date of the first public call still needs a contemporary timetable or notice.",
     "sources": [
       "T12",
       "T13",
-      "P18"
+      "P18",
+      "V38",
+      "V48",
+      "V50"
     ],
-    "pairs": []
+    "pairs": [
+      "platform"
+    ]
+  },
+  {
+    "id": "library-move",
+    "start_year": 1986,
+    "end_year": 1986,
+    "date": "May 1986",
+    "basis": "account",
+    "places": [
+      "library"
+    ],
+    "finding": "Woodley Library moved from Church Road into the building off Headley Road. A fortieth birthday account gives the month.",
+    "limit": "The decision came in 1984. An original opening notice is still needed for the exact day.",
+    "sources": [
+      "D07",
+      "D08",
+      "C09"
+    ],
+    "pairs": [
+      "library-site",
+      "library-words"
+    ]
+  },
+  {
+    "id": "glass-story",
+    "start_year": 1986,
+    "end_year": 1986,
+    "date": "1985–86",
+    "basis": "account",
+    "places": [
+      "crockhamwell",
+      "school"
+    ],
+    "finding": "Two sanctuary windows tell local stories in glass. A lake, trees and birds face a town with a plane and two church roofs. The history records a dedication on 25 May 1986.",
+    "limit": "The window page says August 1985. The longer history says 1986. We show the colours by the dedication. Neither scene is a measured historical view.",
+    "sources": [
+      "K20",
+      "K21",
+      "K22",
+      "K30",
+      "K27",
+      "K25"
+    ],
+    "pairs": [
+      "well"
+    ]
   },
   {
     "id": "model",
@@ -2324,6 +3512,48 @@
       "T15"
     ],
     "pairs": []
+  },
+  {
+    "id": "platform-picture",
+    "start_year": 1987,
+    "end_year": 1987,
+    "date": "3 Jan 1987",
+    "basis": "image",
+    "places": [
+      "showcase"
+    ],
+    "finding": "A yellow train is beside a wooden platform. Lamps and a little roof stand above the fence.",
+    "limit": "The picture is earlier than both opening dates in the local notes. It shows a train beside the platform. We cannot tell if it stopped for passengers.",
+    "sources": [
+      "V38",
+      "V48",
+      "V50",
+      "T12",
+      "V55",
+      "V64"
+    ],
+    "pairs": [
+      "platform"
+    ]
+  },
+  {
+    "id": "warehouse",
+    "start_year": 1987,
+    "end_year": 2007,
+    "date": "1987 and 2007",
+    "basis": "map",
+    "places": [
+      "showcase"
+    ],
+    "finding": "A railway map shows a stepped building across the road from the station. A survey and an aerial view record a similar large shed before the offices and hotel went up.",
+    "limit": "The shape can be registered. The roof heights, doors, colours and use of individual bays remain uncertain.",
+    "sources": [
+      "V48",
+      "V84"
+    ],
+    "pairs": [
+      "platform"
+    ]
   },
   {
     "id": "cinema-outline",
@@ -2358,6 +3588,24 @@
     "pairs": []
   },
   {
+    "id": "existing-nursery",
+    "start_year": 1991,
+    "end_year": 1991,
+    "date": "1991",
+    "basis": "record",
+    "places": [
+      "showcase"
+    ],
+    "finding": "The council records an existing nursery and, by September, permission for overflow parking. A nursery here is a place to grow plants.",
+    "limit": "This is a latest known date for the nursery, not an opening date. Later permissions include greenhouses and temporary Christmas displays.",
+    "sources": [
+      "K74"
+    ],
+    "pairs": [
+      "nursery"
+    ]
+  },
+  {
     "id": "access",
     "start_year": 1992,
     "end_year": 1992,
@@ -2372,6 +3620,27 @@
       "T10"
     ],
     "pairs": []
+  },
+  {
+    "id": "cedar-court",
+    "start_year": 1993,
+    "end_year": 1993,
+    "date": "1993",
+    "basis": "record",
+    "places": [
+      "school"
+    ],
+    "finding": "The trust dates four more flats and four bungalows to 1993. A later photo frames the bungalows through a brick arch.",
+    "limit": "The grouping of homes follows the later plan. Exactly when the arch took its present form remains uncertain.",
+    "sources": [
+      "K05",
+      "K11",
+      "K04",
+      "K09"
+    ],
+    "pairs": [
+      "appears"
+    ]
   },
   {
     "id": "play",
@@ -2423,6 +3692,30 @@
       "C01"
     ],
     "pairs": []
+  },
+  {
+    "id": "southern-parade",
+    "start_year": 1995,
+    "end_year": 1995,
+    "date": "1990s",
+    "basis": "record",
+    "places": [
+      "precinct",
+      "crockhamwell"
+    ],
+    "finding": "A design statement dates the row of shops at 116–128 to the 1990s. Another dates the shops at 59 to the middle of the decade. A shopfront application there was received in 1997.",
+    "limit": "The model uses 1995 and 1997 to show the change in stages. Neither is a confirmed opening year.",
+    "sources": [
+      "D55",
+      "D56",
+      "D51",
+      "D52",
+      "D48"
+    ],
+    "pairs": [
+      "shops",
+      "walk"
+    ]
   },
   {
     "id": "gala",
@@ -2497,6 +3790,68 @@
     "pairs": []
   },
   {
+    "id": "studio-approval",
+    "start_year": 1997,
+    "end_year": 1997,
+    "date": "11 August 1997",
+    "basis": "record",
+    "places": [
+      "road"
+    ],
+    "finding": "The register lists 14 dwellings on the Phillips Dance Studio site. A separate 17-dwelling proposal was withdrawn.",
+    "limit": "Triumph Close is the former studio site. Norton Works is a different development beside it.",
+    "sources": [
+      "D75",
+      "D70",
+      "D76"
+    ],
+    "pairs": [
+      "gap"
+    ]
+  },
+  {
+    "id": "studio-homes",
+    "start_year": 1997,
+    "end_year": 1998,
+    "date": "December 1997 to 1998",
+    "basis": "record",
+    "places": [
+      "road"
+    ],
+    "finding": "New-build transactions appear in Triumph Close by December 1997, with eight more in 1998. The council received a householder application in March 1998.",
+    "limit": "These records do not date every house. The view uses the later layout from the first year of sales.",
+    "sources": [
+      "D78",
+      "D76",
+      "D70",
+      "D74"
+    ],
+    "pairs": [
+      "gap"
+    ]
+  },
+  {
+    "id": "bader-address",
+    "start_year": 1997,
+    "end_year": 1997,
+    "date": "1 Jun 1997",
+    "basis": "record",
+    "places": [
+      "fields",
+      "showcase"
+    ],
+    "finding": "A park and ride application names Bader Way in its address.",
+    "limit": "The two flags were already there. This entry does not give the year when the road joined the two sides of the valley.",
+    "sources": [
+      "V11",
+      "P16",
+      "T22"
+    ],
+    "pairs": [
+      "meadow"
+    ]
+  },
+  {
     "id": "first-letters",
     "start_year": 1999,
     "end_year": 1999,
@@ -2511,6 +3866,67 @@
       "T28",
       "T26",
       "T27"
+    ],
+    "pairs": [
+      "cinema"
+    ]
+  },
+  {
+    "id": "yard-flats",
+    "start_year": 1999,
+    "end_year": 1999,
+    "date": "12 October 1999",
+    "basis": "proposal",
+    "places": [
+      "road"
+    ],
+    "finding": "The council permitted a single L-shaped building with six flats at the former timber yard. The plans also show Triumph Close beside it.",
+    "limit": "There were several different plans for this land. The later three groups of houses fit the roof survey.",
+    "sources": [
+      "D79",
+      "D73",
+      "D61"
+    ],
+    "pairs": [
+      "gap"
+    ]
+  },
+  {
+    "id": "inn-existing",
+    "start_year": 1999,
+    "end_year": 2000,
+    "date": "1999–2000",
+    "basis": "record",
+    "places": [
+      "bridge"
+    ],
+    "finding": "The low roofs and gable behind the old inn appear in the 1999 file and in the existing layout of 2000. The inspector dismissed both appeals for a higher outbuilding on 25 August 2000.",
+    "limit": "A large dormer appears on a proposal. It has been left out. The photographs cannot date the original roofs.",
+    "sources": [
+      "K63",
+      "K64",
+      "B06",
+      "B27"
+    ],
+    "pairs": [
+      "tables"
+    ]
+  },
+  {
+    "id": "machine-foyer",
+    "start_year": 1999,
+    "end_year": 1999,
+    "date": "1998–99",
+    "basis": "record",
+    "places": [
+      "showcase"
+    ],
+    "finding": "A cinema plan shows where to get money by the doors. Later a plan of the existing foyer marks an ATM.",
+    "limit": "The first drawing was a proposal. The other plan is a better clue to presence by 1999. We cannot see the date of fitting.",
+    "sources": [
+      "J22",
+      "J21",
+      "T26"
     ],
     "pairs": [
       "cinema"
@@ -2545,7 +3961,8 @@
     "limit": "Find a completed view of the southern projections.",
     "sources": [
       "S17",
-      "S34"
+      "S34",
+      "D80"
     ],
     "pairs": []
   },
@@ -2571,6 +3988,86 @@
     ]
   },
   {
+    "id": "window-row",
+    "start_year": 2000,
+    "end_year": 2000,
+    "date": "April 2000",
+    "basis": "record",
+    "places": [
+      "school"
+    ],
+    "finding": "A drawing of the school as it stood shows a stepped centre facing the field. The west court is already smaller than the east one.",
+    "limit": "The proposed enlargement is drawn on the same page. Read the lower elevation for the earlier wall.",
+    "sources": [
+      "D80",
+      "S34",
+      "M13"
+    ],
+    "pairs": [
+      "courts"
+    ]
+  },
+  {
+    "id": "western-blocks",
+    "start_year": 2000,
+    "end_year": 2000,
+    "date": "April 2000",
+    "basis": "map",
+    "places": [
+      "school"
+    ],
+    "finding": "The plan in the school extension file shows a turning circle between two groups of school buildings. A building with a court occupies the former tennis site. The long western huts from 1967 are no longer shown.",
+    "limit": "A map reproduced in a planning file may predate the application. The changes could have occurred much earlier.",
+    "sources": [
+      "D80",
+      "M10",
+      "M13"
+    ],
+    "pairs": [
+      "older",
+      "courts"
+    ]
+  },
+  {
+    "id": "winter-george",
+    "start_year": 2000,
+    "end_year": 2000,
+    "date": "28 Dec 2000",
+    "basis": "image",
+    "places": [
+      "bridge"
+    ],
+    "finding": "Snow picks out the railings along the river bank and the paired roofs of The George. A willow overhangs the garden.",
+    "limit": "The older enclosure does not settle the date of the deck, or prove this was the very same tree seen in 2007.",
+    "sources": [
+      "K66",
+      "P03",
+      "B05"
+    ],
+    "pairs": [
+      "tables"
+    ]
+  },
+  {
+    "id": "plant-house",
+    "start_year": 2000,
+    "end_year": 2000,
+    "date": "Sep 2000",
+    "basis": "record",
+    "places": [
+      "showcase"
+    ],
+    "finding": "An inspector described a shop, large greenhouse and plants, plus storage buildings, houses, parking and an office at D & S Nurseries.",
+    "limit": "The two parts of the site were described separately. There is no proof that any specific tea garden building was still standing.",
+    "sources": [
+      "K74",
+      "K75"
+    ],
+    "pairs": [
+      "nursery"
+    ]
+  },
+  {
     "id": "cloakroom",
     "start_year": 2001,
     "end_year": 2001,
@@ -2583,7 +4080,8 @@
     "limit": "Use the stated eaves and ridge only for this design. Check against the new Reception room mentioned later.",
     "sources": [
       "S35",
-      "S03"
+      "S03",
+      "D81"
     ],
     "pairs": []
   },
@@ -2606,6 +4104,51 @@
     ],
     "pairs": [
       "cinema"
+    ]
+  },
+  {
+    "id": "yard-appeal",
+    "start_year": 2001,
+    "end_year": 2001,
+    "date": "June 2001",
+    "basis": "record",
+    "places": [
+      "road"
+    ],
+    "finding": "After a site visit on 8 May, an inspector allowed seven dwellings at the former timber yard. The decision describes keeping high parts of existing walls.",
+    "limit": "A separate six-house scheme appears in another file. The seven-house decision and the later ridges are a closer fit. We cannot tell how much masonry survives.",
+    "sources": [
+      "D71",
+      "D72",
+      "D73",
+      "D61"
+    ],
+    "pairs": [
+      "gap"
+    ]
+  },
+  {
+    "id": "car-park-counts",
+    "start_year": 2001,
+    "end_year": 2001,
+    "date": "6 June 2001",
+    "basis": "record",
+    "places": [
+      "showcase"
+    ],
+    "finding": "A plan marked extra parking at the far end of the site. The council says it allowed 42 extra spaces with two new screens.",
+    "limit": "See T10 paragraphs 3–6 and J21. The numbers on the plan disagree with one another. Individual spaces, vehicles and the 2002 start in the model are approximate.",
+    "sources": [
+      "J21",
+      "T27",
+      "T10",
+      "V99",
+      "V95",
+      "T54"
+    ],
+    "pairs": [
+      "cinema",
+      "ramps"
     ]
   },
   {
@@ -2645,6 +4188,51 @@
       "S32"
     ],
     "pairs": []
+  },
+  {
+    "id": "timber-homes",
+    "start_year": 2002,
+    "end_year": 2002,
+    "date": "February and March 2002",
+    "basis": "record",
+    "places": [
+      "road"
+    ],
+    "finding": "HM Land Registry records new-build transactions in Carpenters Close in both months. Later mapping and roof heights show three groups around a court.",
+    "limit": "Six transactions are flagged as new builds. That is not evidence of a six-unit layout or a particular moving day.",
+    "sources": [
+      "D78",
+      "D61",
+      "D72",
+      "D74"
+    ],
+    "pairs": [
+      "gap"
+    ]
+  },
+  {
+    "id": "roof-grid",
+    "start_year": 2002,
+    "end_year": 2002,
+    "date": "2001–02 plans",
+    "basis": "proposal",
+    "places": [
+      "oakwood"
+    ],
+    "finding": "The centre design includes a flat-topped auditorium crossing parallel roofs and a round room beside a garden. The present plan calls it the Miles Suite.",
+    "limit": "A plan shows intentions. The raised roof and two lower ranges agree with the later height grid. Earlier café furniture is inferred from a later photograph.",
+    "sources": [
+      "K34",
+      "K35",
+      "K36",
+      "K40",
+      "C21",
+      "D61",
+      "P14"
+    ],
+    "pairs": [
+      "oak"
+    ]
   },
   {
     "id": "pub-changes",
@@ -2701,6 +4289,45 @@
     ]
   },
   {
+    "id": "pub-front",
+    "start_year": 2003,
+    "end_year": 2003,
+    "date": "2003",
+    "basis": "record",
+    "places": [
+      "companions"
+    ],
+    "finding": "Two elevations of the Good Companions show six upper windows on the east, a low connecting roof and a curved window on each frontage.",
+    "limit": "This drawing cannot establish the precise finishes in the 1950s.",
+    "sources": [
+      "D01",
+      "B23"
+    ],
+    "pairs": [
+      "telephone"
+    ]
+  },
+  {
+    "id": "green-on-plan",
+    "start_year": 2003,
+    "end_year": 2003,
+    "date": "2003 case file",
+    "basis": "map",
+    "places": [
+      "road"
+    ],
+    "finding": "A map in the file labels a patch east of the street Playground. The council now describes Rivermead Open Space as fenced grass.",
+    "limit": "The old base map may pre-date the file. It gives no equipment list. This is a separate green from the school playing field.",
+    "sources": [
+      "D74",
+      "R07",
+      "M12"
+    ],
+    "pairs": [
+      "trees"
+    ]
+  },
+  {
     "id": "oakwood",
     "start_year": 2004,
     "end_year": 2004,
@@ -2727,11 +4354,12 @@
     "places": [
       "school"
     ],
-    "finding": "The former chapel has a prominent spire in a street photograph.",
-    "limit": "Use the picture for this period. The lower side work may be later than the chapel.",
+    "finding": "Find the spire, little battlements and the pointed windows in both pictures. A lower roof runs down to the left of the tower in the later view.",
+    "limit": "The camera position changed. Check the plan for the actual relationship between the rooms.",
     "sources": [
       "P15",
-      "L09"
+      "L09",
+      "D99"
     ],
     "pairs": [
       "appears"
@@ -2770,7 +4398,8 @@
     "sources": [
       "S36",
       "S18",
-      "S19"
+      "S19",
+      "D82"
     ],
     "pairs": []
   },
@@ -2793,6 +4422,27 @@
     "pairs": []
   },
   {
+    "id": "two-projections",
+    "start_year": 2005,
+    "end_year": 2005,
+    "date": "February 2005",
+    "basis": "record",
+    "places": [
+      "school"
+    ],
+    "finding": "The conservatory file shows two classroom wings projecting towards the field. Both earlier applications can be compared with this outline.",
+    "limit": "The hatched conservatory is still a proposal. There is no exact completion date here for either classroom job.",
+    "sources": [
+      "D80",
+      "D81",
+      "D82",
+      "S03"
+    ],
+    "pairs": [
+      "courts"
+    ]
+  },
+  {
     "id": "north-edge",
     "start_year": 2006,
     "end_year": 2006,
@@ -2809,6 +4459,71 @@
       "S32"
     ],
     "pairs": []
+  },
+  {
+    "id": "campus-contours",
+    "start_year": 2006,
+    "end_year": 2006,
+    "date": "June 2006",
+    "basis": "map",
+    "places": [
+      "school"
+    ],
+    "finding": "A detailed survey follows the bank between two areas of school grounds. Trees fill the centre of an oval turning space.",
+    "limit": "The spot heights give ground levels. They do not give the ridge heights.",
+    "sources": [
+      "D85",
+      "D86",
+      "S31",
+      "S32",
+      "D90",
+      "D91"
+    ],
+    "pairs": [
+      "older"
+    ]
+  },
+  {
+    "id": "ash-bats",
+    "start_year": 2006,
+    "end_year": 2006,
+    "date": "14 and 26 September 2006",
+    "basis": "record",
+    "places": [
+      "school"
+    ],
+    "finding": "Two evening watches for bats identify the tiled roof of the main Addington building, called Ash.",
+    "limit": "No bats were seen coming out on these visits. That does not rule out a roost at other times.",
+    "sources": [
+      "D87",
+      "D88"
+    ],
+    "pairs": [
+      "older"
+    ]
+  },
+  {
+    "id": "bungalow-change",
+    "start_year": 2006,
+    "end_year": 2006,
+    "date": "11 Aug 2006",
+    "basis": "proposal",
+    "places": [
+      "bridge",
+      "showcase"
+    ],
+    "finding": "Plans to replace a bungalow near the bridge were approved. They show steps up to a raised house. Why might that matter beside a river?",
+    "limit": "The report records floods here in both 1990 and 1991. We use the later survey and roof heights to check position. The precise year of building is uncertain.",
+    "sources": [
+      "K76",
+      "K77",
+      "K78",
+      "K75",
+      "D61"
+    ],
+    "pairs": [
+      "tea"
+    ]
   },
   {
     "id": "flood",
@@ -2873,6 +4588,56 @@
     "pairs": []
   },
   {
+    "id": "high-water",
+    "start_year": 2007,
+    "end_year": 2007,
+    "date": "22 Jul 2007",
+    "basis": "image",
+    "places": [
+      "showcase",
+      "bridge"
+    ],
+    "finding": "Water surrounded the garden centre and the white house with four front dormers. A sign and a wall reflected in the water.",
+    "limit": "The photographs establish water at these points. They do not record a surveyed edge or maximum depth. Compare the same date at The George.",
+    "sources": [
+      "K79",
+      "K80",
+      "K84",
+      "P03"
+    ],
+    "pairs": [
+      "nursery",
+      "tables"
+    ]
+  },
+  {
+    "id": "a-second-triangle",
+    "start_year": 2007,
+    "end_year": 2007,
+    "date": "22 July 2007",
+    "basis": "image",
+    "places": [
+      "showcase"
+    ],
+    "finding": "A car and the red cinema reflected in the flooded car park. Beyond the cinema another photograph shows lights over water where the road crossed the circle.",
+    "limit": "The two photographs support water outside the doors and across the junction. Outlines and water levels are illustrative. The photographer says the road ran across the roundabout.",
+    "sources": [
+      "J17",
+      "J16",
+      "T26",
+      "T27",
+      "T28",
+      "P05",
+      "P19"
+    ],
+    "pairs": [
+      "mirror",
+      "cinema",
+      "circle",
+      "arrows"
+    ]
+  },
+  {
     "id": "relocation",
     "start_year": 2008,
     "end_year": 2008,
@@ -2888,6 +4653,47 @@
       "S40"
     ],
     "pairs": []
+  },
+  {
+    "id": "play-tower",
+    "start_year": 2008,
+    "end_year": 2008,
+    "date": "19 Jun 2008",
+    "basis": "image",
+    "places": [
+      "showcase"
+    ],
+    "finding": "A low fence surrounded play equipment on the grass in front of a long building at the garden centre.",
+    "limit": "The image gives no construction or removal date. Use the aerial sequence as a guide to the general layout.",
+    "sources": [
+      "K81",
+      "K82"
+    ],
+    "pairs": [
+      "nursery"
+    ]
+  },
+  {
+    "id": "upstairs-on-the-500",
+    "start_year": 2008,
+    "end_year": 2013,
+    "date": "29 May 2008 and 23 December 2013",
+    "basis": "image",
+    "places": [
+      "showcase"
+    ],
+    "finding": "Two yellow buses have a blue loop on the side. You could go upstairs on the 500 to Reading. At the car park it stopped at two shelters.",
+    "limit": "The buses were photographed away from the shelters. The report places one shelter at each end but gives no dimensions. The model positions and appearance are estimates.",
+    "sources": [
+      "J04",
+      "J05",
+      "V98",
+      "J06",
+      "V82"
+    ],
+    "pairs": [
+      "ramps"
+    ]
   },
   {
     "id": "homes",
@@ -2942,6 +4748,88 @@
     "pairs": []
   },
   {
+    "id": "headley-cleared",
+    "start_year": 2009,
+    "end_year": 2009,
+    "date": "2009",
+    "basis": "record",
+    "places": [
+      "precinct",
+      "library"
+    ],
+    "finding": "A report for 6 Headley Road records the demolition of the earlier shop and garages. A survey made for a 2007 application shows the previous buildings.",
+    "limit": "Keep the earlier survey separate from the proposals in the withdrawn application. The exact demolition day is unknown.",
+    "sources": [
+      "D21",
+      "D22",
+      "C01"
+    ],
+    "pairs": [
+      "shops"
+    ]
+  },
+  {
+    "id": "shopping-arcade",
+    "start_year": 2009,
+    "end_year": 2009,
+    "date": "2009 image",
+    "basis": "image",
+    "places": [
+      "precinct"
+    ],
+    "finding": "A long roof ridge stands behind the row of brick piers at 81–109. The deep end of the block reaches back towards the car park.",
+    "limit": "The building existed much earlier. The photo sheet establishes what was present by 2009. The exact date of the roof work is open.",
+    "sources": [
+      "D44",
+      "D45",
+      "D46",
+      "D39"
+    ],
+    "pairs": [
+      "shops"
+    ]
+  },
+  {
+    "id": "summer-parking",
+    "start_year": 2009,
+    "end_year": 2009,
+    "date": "25 Jul 2009",
+    "basis": "image",
+    "places": [
+      "showcase"
+    ],
+    "finding": "Cars filled a row in front of the long, light roof at Winnersh Garden Centre.",
+    "limit": "The flood and dry photographs in this pair were taken from different positions, two summers apart.",
+    "sources": [
+      "K83",
+      "K80"
+    ],
+    "pairs": [
+      "nursery"
+    ]
+  },
+  {
+    "id": "bridge-deck",
+    "start_year": 2009,
+    "end_year": 2009,
+    "date": "22 Jul 2009",
+    "basis": "image",
+    "places": [
+      "fields"
+    ],
+    "finding": "A path rises to a wooden bridge. Both rails curve over the water.",
+    "limit": "A photograph from a bridge in 2006 shows the river. The later pictures are clearer about the shape and material of this crossing. The model introduces it provisionally with the local path network.",
+    "sources": [
+      "V01",
+      "V02",
+      "V07",
+      "M22"
+    ],
+    "pairs": [
+      "timber"
+    ]
+  },
+  {
     "id": "library-access",
     "start_year": 2010,
     "end_year": 2010,
@@ -2976,6 +4864,186 @@
       "S29"
     ],
     "pairs": []
+  },
+  {
+    "id": "headley-scaffold",
+    "start_year": 2010,
+    "end_year": 2010,
+    "date": "24 Jun 2010",
+    "basis": "image",
+    "places": [
+      "library",
+      "precinct"
+    ],
+    "finding": "The supermarket block at 6 Headley Road was under construction. Blue netting hung from the upper floor.",
+    "limit": "The image provides a stage between the demolition report and the completed building. Keep this separate from Library Parade across the passage.",
+    "sources": [
+      "D50",
+      "D22",
+      "D23"
+    ],
+    "pairs": [
+      "library-site",
+      "shops"
+    ]
+  },
+  {
+    "id": "hotel",
+    "start_year": 2010,
+    "end_year": 2011,
+    "date": "2010 to February 2011",
+    "basis": "record",
+    "places": [
+      "showcase"
+    ],
+    "finding": "The travel plan described a hotel with 174 bedrooms, due in May 2010. A photograph in February 2011 shows the Holiday Inn sign through the bend in the footbridge.",
+    "limit": "The first view in 2010 represents a phase of development. Only the photograph gives a secure latest date for the two buildings in the view.",
+    "sources": [
+      "V74",
+      "V85",
+      "V86",
+      "V87",
+      "V88",
+      "V93",
+      "V94"
+    ],
+    "pairs": [
+      "platform"
+    ]
+  },
+  {
+    "id": "headley-supermarket",
+    "start_year": 2011,
+    "end_year": 2011,
+    "date": "Jan–Mar 2011",
+    "basis": "record",
+    "places": [
+      "precinct",
+      "library"
+    ],
+    "finding": "The new three-storey block opposite Library Parade was in place. Ground-floor windows and a ramp were the subject of a retrospective application.",
+    "limit": "This fixes a latest possible date for the building. It does not give the shop’s first trading day.",
+    "sources": [
+      "D23",
+      "D24",
+      "D13",
+      "D14"
+    ],
+    "pairs": [
+      "shops"
+    ]
+  },
+  {
+    "id": "estate-palette",
+    "start_year": 2011,
+    "end_year": 2011,
+    "date": "October and November 2011",
+    "basis": "proposal",
+    "places": [
+      "school"
+    ],
+    "finding": "Seven street scenes show houses arranged round the new streets. A separate key uses two roof colours, brick, ivory render and hanging tiles.",
+    "limit": "These are design drawings. The 2026 street photograph checks part of the frontage and the height data show which roof runs were built.",
+    "sources": [
+      "D92",
+      "D93",
+      "D94",
+      "D95",
+      "D96",
+      "D61",
+      "S11"
+    ],
+    "pairs": [
+      "older"
+    ]
+  },
+  {
+    "id": "skate",
+    "start_year": 2011,
+    "end_year": 2011,
+    "date": "2011",
+    "basis": "account",
+    "places": [
+      "oakwood"
+    ],
+    "finding": "The Skateparks Project dates the concrete skate park to 2011. It has a bank at one end, a curved wall at the other and three steps between them.",
+    "limit": "January council papers are for the design. A 2022 plan names the skatepark. Photographs show the ramp nearest the new slide.",
+    "sources": [
+      "K52",
+      "K53",
+      "K54",
+      "K55"
+    ],
+    "pairs": [
+      "oak"
+    ]
+  },
+  {
+    "id": "station-line",
+    "start_year": 2011,
+    "end_year": 2011,
+    "date": "28 Apr 2011",
+    "basis": "image",
+    "places": [
+      "showcase"
+    ],
+    "finding": "A yellow line runs along the platform. Beneath the edge, wooden legs and sloping braces support the boards.",
+    "limit": "White paint was visible in January 1987. This picture cannot date the addition of the yellow line.",
+    "sources": [
+      "V39",
+      "V38"
+    ],
+    "pairs": [
+      "platform"
+    ]
+  },
+  {
+    "id": "white-ribbon",
+    "start_year": 2011,
+    "end_year": 2011,
+    "date": "24 February 2011",
+    "basis": "image",
+    "places": [
+      "showcase"
+    ],
+    "finding": "A white bridge curves across Wharfedale Road to the hotel and offices. A photographer can see the ribs under it.",
+    "limit": "The design includes trees on top. Later views show a clear walkway. This crosses a road. The station paths still use the old arch under the railway.",
+    "sources": [
+      "V73",
+      "V74",
+      "V75",
+      "V76",
+      "V79",
+      "V43",
+      "M22"
+    ],
+    "pairs": [
+      "platform"
+    ]
+  },
+  {
+    "id": "three-walls",
+    "start_year": 2011,
+    "end_year": 2011,
+    "date": "26 March 2011",
+    "basis": "image",
+    "places": [
+      "showcase",
+      "bridge"
+    ],
+    "finding": "A very wide picture fits three tall walls in one line. Two narrow gaps let light through from above. The paint sits low on the walls.",
+    "limit": "The gaps and wall shapes are useful for the model. The paint has changed more often than we can show. Check 2014 and 2022.",
+    "sources": [
+      "J11",
+      "J12",
+      "J13",
+      "J07",
+      "V96",
+      "V95"
+    ],
+    "pairs": [
+      "arrows"
+    ]
   },
   {
     "id": "bader-view",
@@ -3014,6 +5082,75 @@
     "pairs": []
   },
   {
+    "id": "office-dormers",
+    "start_year": 2012,
+    "end_year": 2012,
+    "date": "2012",
+    "basis": "record",
+    "places": [
+      "showcase"
+    ],
+    "finding": "The house beside the car park had become an office and was reported vacant. Four dormers are drawn on each long side.",
+    "limit": "The former house, the 660 replacement proposal and the earlier house numbered 656 on a survey are distinct. The drawings distinguish existing and proposed work.",
+    "sources": [
+      "K74",
+      "K75",
+      "K84",
+      "M16",
+      "K76"
+    ],
+    "pairs": [
+      "nursery"
+    ]
+  },
+  {
+    "id": "low-deck",
+    "start_year": 2012,
+    "end_year": 2012,
+    "date": "6 April 2012",
+    "basis": "image",
+    "places": [
+      "showcase"
+    ],
+    "finding": "The river ran under three roads. The closest one in the picture is lower. The photographer says the buses used it to go to Reading.",
+    "limit": "The viewpoint puts the low road in front. Use the surveyed heights and the bus route diagram to work out what each part is.",
+    "sources": [
+      "V96",
+      "V97",
+      "V98",
+      "V95",
+      "P05",
+      "P19"
+    ],
+    "pairs": [
+      "ramps",
+      "arrows"
+    ]
+  },
+  {
+    "id": "count-the-bus-stops",
+    "start_year": 2012,
+    "end_year": 2014,
+    "date": "30 April and 11 June 2012, 3 January 2013 and 23 February 2014",
+    "basis": "image",
+    "places": [
+      "showcase"
+    ],
+    "finding": "One shelter was long enough for a queue. One had a short curved roof. In a picture we can read a number 1 on the first shelter. The paper said the second stop closed when the river rose.",
+    "limit": "Only the days the pictures were published are known. Compare the paving and lamp columns on the 2020 survey after the shelters had gone. The stop locations and colours are reconstructed.",
+    "sources": [
+      "J35",
+      "J36",
+      "J37",
+      "J38",
+      "V95",
+      "V98"
+    ],
+    "pairs": [
+      "ramps"
+    ]
+  },
+  {
     "id": "step",
     "start_year": 2013,
     "end_year": 2013,
@@ -3029,6 +5166,94 @@
       "R25"
     ],
     "pairs": []
+  },
+  {
+    "id": "terrace-front",
+    "start_year": 2013,
+    "end_year": 2013,
+    "date": "October 2013",
+    "basis": "record",
+    "places": [
+      "road"
+    ],
+    "finding": "A drawing of an existing terrace shows a patterned upper front and two front doors close together.",
+    "limit": "The drawing is a sample of the street. Colours and the appearance of the earlier houses are estimates.",
+    "sources": [
+      "D66",
+      "D67",
+      "D68",
+      "R24"
+    ],
+    "pairs": [
+      "trees"
+    ]
+  },
+  {
+    "id": "addington-sales",
+    "start_year": 2013,
+    "end_year": 2014,
+    "date": "April 2013 to February 2014",
+    "basis": "record",
+    "places": [
+      "school"
+    ],
+    "finding": "Thirty new-build sales in Addington Gardens appear in the 2013 file from April onwards. Four more appear in early 2014.",
+    "limit": "A transfer is evidence for a home. These counts cannot date every plot or establish how many homes were completed.",
+    "sources": [
+      "D78",
+      "D92",
+      "D93",
+      "S23"
+    ],
+    "pairs": [
+      "older"
+    ]
+  },
+  {
+    "id": "showroom-closed",
+    "start_year": 2013,
+    "end_year": 2013,
+    "date": "March 2013",
+    "basis": "image",
+    "places": [
+      "bridge"
+    ],
+    "finding": "A search for bats recorded a very useful set of pictures. The old car showroom stood empty, with boards over the windows. Behind it stood a much taller workshop.",
+    "limit": "Use the photographs to read the roofs. The drawn replacement and the boarded building are different stages.",
+    "sources": [
+      "V27",
+      "V28",
+      "V29",
+      "V31"
+    ],
+    "pairs": [
+      "tables"
+    ]
+  },
+  {
+    "id": "three-routes",
+    "start_year": 2013,
+    "end_year": 2013,
+    "date": "May 2013",
+    "basis": "record",
+    "places": [
+      "showcase"
+    ],
+    "finding": "The transport assessment still describes an active park and ride by the river. Buses used a special way out. A smaller station car park had 123 spaces.",
+    "limit": "A later applicant says the river site closed in 2012. The 2013 report, 2014 bus and accounts of the 2015 move give stronger evidence for keeping the service in the model.",
+    "sources": [
+      "V98",
+      "V99",
+      "V82",
+      "J03",
+      "T11",
+      "J01",
+      "V49"
+    ],
+    "pairs": [
+      "ramps",
+      "platform"
+    ]
   },
   {
     "id": "corner-photo",
@@ -3050,6 +5275,111 @@
     ],
     "pairs": [
       "telephone"
+    ]
+  },
+  {
+    "id": "memorial-stone",
+    "start_year": 2014,
+    "end_year": 2014,
+    "date": "15 July 2014",
+    "basis": "record",
+    "places": [
+      "oakwood"
+    ],
+    "finding": "Woodley unveiled a stone war memorial by Headley Road. People had bought the ground as a memorial in 1919, many years before they raised the stone.",
+    "limit": "The report in November calls it twelve feet high. The layout was reviewed near trees. Use the later photo for the finished shape.",
+    "sources": [
+      "C18",
+      "K43",
+      "K44",
+      "K45",
+      "K46",
+      "K47"
+    ],
+    "pairs": [
+      "oak"
+    ]
+  },
+  {
+    "id": "pool-winter",
+    "start_year": 2014,
+    "end_year": 2014,
+    "date": "7 Feb 2014",
+    "basis": "image",
+    "places": [
+      "fields"
+    ],
+    "finding": "Sunlit trees stand beside shallow pools of water. A strip of grass still shows.",
+    "limit": "The picture records one winter day. The July photograph shows a different flood seven years earlier.",
+    "sources": [
+      "V04",
+      "P06"
+    ],
+    "pairs": [
+      "meadow"
+    ]
+  },
+  {
+    "id": "platform-bumps",
+    "start_year": 2014,
+    "end_year": 2014,
+    "date": "23 May 2014",
+    "basis": "image",
+    "places": [
+      "showcase"
+    ],
+    "finding": "Little raised bumps form a strip between two lines on the platform. You could feel them under your feet.",
+    "limit": "A clear dated view of the surface. It does not tell us when this paving first appeared.",
+    "sources": [
+      "V40",
+      "V47",
+      "T13"
+    ],
+    "pairs": [
+      "platform"
+    ]
+  },
+  {
+    "id": "loddon-500",
+    "start_year": 2014,
+    "end_year": 2014,
+    "date": "18 October 2014",
+    "basis": "image",
+    "places": [
+      "showcase"
+    ],
+    "finding": "A white bus in Reading says Loddon Bridge on the front and has the number 500 in lights.",
+    "limit": "This photograph was taken at the other end of the route. A later report pictures a blue bus with the same registration. The date of that picture is unknown.",
+    "sources": [
+      "V82",
+      "V83",
+      "T11"
+    ],
+    "pairs": [
+      "platform"
+    ]
+  },
+  {
+    "id": "winter-steps",
+    "start_year": 2014,
+    "end_year": 2014,
+    "date": "7 February 2014",
+    "basis": "image",
+    "places": [
+      "fields"
+    ],
+    "finding": "A footbridge, its steps and a partly submerged sign were photographed in the flooded valley west of The Bader Way. There is a vehicle on another bridge in the distance.",
+    "limit": "Positions come from the map and the photographer’s approximate locations. The winter pictures do not give the water level for July 2007 or a construction date.",
+    "sources": [
+      "J39",
+      "J40",
+      "J41",
+      "J42",
+      "M22",
+      "D61"
+    ],
+    "pairs": [
+      "steps"
     ]
   },
   {
@@ -3112,6 +5442,90 @@
     ]
   },
   {
+    "id": "frozen-food",
+    "start_year": 2015,
+    "end_year": 2015,
+    "date": "30 May 2015",
+    "basis": "image",
+    "places": [
+      "precinct"
+    ],
+    "finding": "A photograph shows an Iceland sign under the brick pillars where people remember the earlier supermarket.",
+    "limit": "This picture dates the view, not the arrival of Iceland. Compare the windows and pillars before trying to match the signs.",
+    "sources": [
+      "D47",
+      "D39",
+      "D40",
+      "C01"
+    ],
+    "pairs": [
+      "shops"
+    ]
+  },
+  {
+    "id": "upper-light",
+    "start_year": 2015,
+    "end_year": 2015,
+    "date": "2015",
+    "basis": "image",
+    "places": [
+      "crockhamwell"
+    ],
+    "finding": "Rebuilding at Christ Church brought more light into the Upper Hall. The plans compare the two heights of window.",
+    "limit": "The 2014 drawings record proposals. The church’s 2015 photographs show work through to completion.",
+    "sources": [
+      "K23",
+      "K24",
+      "K19"
+    ],
+    "pairs": [
+      "well"
+    ]
+  },
+  {
+    "id": "sign-work",
+    "start_year": 2015,
+    "end_year": 2015,
+    "date": "20 Mar 2015",
+    "basis": "image",
+    "places": [
+      "bridge"
+    ],
+    "finding": "A raised work platform stands beside the new pub sign. In later views a knight appears on the sign.",
+    "limit": "A photograph during the work and later views help to separate the dates of lettering and signs.",
+    "sources": [
+      "K71",
+      "P04",
+      "K70",
+      "K68"
+    ],
+    "pairs": [
+      "tables"
+    ]
+  },
+  {
+    "id": "cafe-at-the-cinema",
+    "start_year": 2015,
+    "end_year": 2015,
+    "date": "7 April 2015",
+    "basis": "record",
+    "places": [
+      "showcase"
+    ],
+    "finding": "The café could have its own doors under the canopy. The first sign was beside the glass triangle.",
+    "limit": "The approval is dated. The exact opening day is uncertain. The existing elevation on the later application confirms the position by 2018.",
+    "sources": [
+      "T33",
+      "J23",
+      "J24",
+      "T10"
+    ],
+    "pairs": [
+      "cinema",
+      "mirror"
+    ]
+  },
+  {
     "id": "theatre",
     "start_year": 2016,
     "end_year": 2016,
@@ -3152,6 +5566,69 @@
     ]
   },
   {
+    "id": "play-sail",
+    "start_year": 2016,
+    "end_year": 2016,
+    "date": "Feb 2016",
+    "basis": "map",
+    "places": [
+      "precinct"
+    ],
+    "finding": "A town-centre survey labels a play area and marks stays, curved benches and a postbox. Photos show a pale sail, a red postbox and the tall clock.",
+    "limit": "The survey helps with position. The pictures give colours and shape. The precise clock position and the first year of the small play canopy are estimates.",
+    "sources": [
+      "D32",
+      "P11",
+      "P12",
+      "D31"
+    ],
+    "pairs": [
+      "clock"
+    ]
+  },
+  {
+    "id": "south-light",
+    "start_year": 2016,
+    "end_year": 2016,
+    "date": "Spring 2016",
+    "basis": "account",
+    "places": [
+      "crockhamwell"
+    ],
+    "finding": "Five south-facing windows at Christ Church gained double glazing with small pictures at the top.",
+    "limit": "These are different from the two sanctuary windows. Colours in the model indicate the change.",
+    "sources": [
+      "K20",
+      "K25"
+    ],
+    "pairs": [
+      "well"
+    ]
+  },
+  {
+    "id": "two-roundabouts",
+    "start_year": 2016,
+    "end_year": 2016,
+    "date": "13 February 2016",
+    "basis": "image",
+    "places": [
+      "showcase"
+    ],
+    "finding": "A second roundabout north of the railway has lights and a road that slopes away under a bridge.",
+    "limit": "Use the railway to keep the two circles apart. This view cannot establish which day the lights first came on.",
+    "sources": [
+      "J15",
+      "J16",
+      "V98",
+      "T09",
+      "M22"
+    ],
+    "pairs": [
+      "circle",
+      "ramps"
+    ]
+  },
+  {
     "id": "parking-survey",
     "start_year": 2017,
     "end_year": 2017,
@@ -3168,6 +5645,74 @@
     ],
     "pairs": [
       "five-guys"
+    ]
+  },
+  {
+    "id": "precinct-stage",
+    "start_year": 2017,
+    "end_year": 2017,
+    "date": "2017 amendment",
+    "basis": "record",
+    "places": [
+      "precinct"
+    ],
+    "finding": "A drawing filed as built shows a 70 square metre stage near the northern end of the shops, with a fabric roof. A ramp rises to the stage.",
+    "limit": "The stage is separate from the smaller sail above the play area. This file dates the drawing record, not a first performance.",
+    "sources": [
+      "D32",
+      "D33",
+      "D34",
+      "D35",
+      "D36"
+    ],
+    "pairs": [
+      "clock"
+    ]
+  },
+  {
+    "id": "gate-panels",
+    "start_year": 2018,
+    "end_year": 2018,
+    "date": "2018",
+    "basis": "record",
+    "places": [
+      "oakwood"
+    ],
+    "finding": "The council updated the Memorial Gates and added panels about local people in the First World War. Later photos show six panels facing the stone.",
+    "limit": "The precise date of the individual gate decorations is uncertain. The 2018 flagpole drawing gives intended positions. A later photograph shows a pole beyond the panels.",
+    "sources": [
+      "C18",
+      "L11",
+      "K48",
+      "K49",
+      "K50",
+      "K51"
+    ],
+    "pairs": [
+      "oak"
+    ]
+  },
+  {
+    "id": "moved-letters",
+    "start_year": 2018,
+    "end_year": 2018,
+    "date": "14 August 2018",
+    "basis": "record",
+    "places": [
+      "showcase"
+    ],
+    "finding": "A bigger café was approved. The drawing moves the front forward by about two big steps and puts the high sign further to the left.",
+    "limit": "The report gives 2.3 m. J18 shows the moved sign in 2022. The later photograph in T50 shows a continuous red canopy. Our 2019 change is an estimate.",
+    "sources": [
+      "J24",
+      "J18",
+      "T10",
+      "T50",
+      "J25"
+    ],
+    "pairs": [
+      "mirror",
+      "cinema"
     ]
   },
   {
@@ -3232,6 +5777,48 @@
     ]
   },
   {
+    "id": "pub-lawn",
+    "start_year": 2019,
+    "end_year": 2019,
+    "date": "Sep 2019",
+    "basis": "image",
+    "places": [
+      "companions"
+    ],
+    "finding": "A sheet shows the shop beside the pub, its white-framed upper windows, a hanging sign and a garden with picnic benches and two swings.",
+    "limit": "The drawing for the works also has proposed changes. The photographs show the existing building.",
+    "sources": [
+      "D02",
+      "D03",
+      "D04"
+    ],
+    "pairs": [
+      "telephone"
+    ]
+  },
+  {
+    "id": "bikes-at-bridge",
+    "start_year": 2019,
+    "end_year": 2019,
+    "date": "May 2019",
+    "basis": "image",
+    "places": [
+      "bridge"
+    ],
+    "finding": "People parked rows of motorbikes outside the new showroom for a birthday. The building behind it kept its tall roof.",
+    "limit": "A photograph confirms the front after the change. The retained rear building can be checked against the old survey and new plans. The fourth birthday suggests a start around 2015.",
+    "sources": [
+      "V29",
+      "V30",
+      "V31",
+      "V32",
+      "V35"
+    ],
+    "pairs": [
+      "tables"
+    ]
+  },
+  {
     "id": "planting",
     "start_year": 2020,
     "end_year": 2020,
@@ -3246,6 +5833,111 @@
       "C07"
     ],
     "pairs": []
+  },
+  {
+    "id": "gable-pair",
+    "start_year": 2020,
+    "end_year": 2020,
+    "date": "October 2020",
+    "basis": "record",
+    "places": [
+      "road"
+    ],
+    "finding": "A front elevation shows two homes under one long roof with a much lower addition at the end.",
+    "limit": "This is a later view. Other pairs could have had different doors, windows and additions.",
+    "sources": [
+      "D65",
+      "D64",
+      "M11"
+    ],
+    "pairs": [
+      "gap"
+    ]
+  },
+  {
+    "id": "car-park-grass",
+    "start_year": 2020,
+    "end_year": 2020,
+    "date": "17 Nov 2020",
+    "basis": "image",
+    "places": [
+      "showcase"
+    ],
+    "finding": "A council photograph shows hard ground for cars where part of the grass had been.",
+    "limit": "The council checked several dates. Look at the 2020 and 2021 views on page 9. The final certificate came in January 2026.",
+    "sources": [
+      "K85",
+      "K86",
+      "K98"
+    ],
+    "pairs": [
+      "nursery"
+    ]
+  },
+  {
+    "id": "river-rails",
+    "start_year": 2020,
+    "end_year": 2020,
+    "date": "16 May 2020",
+    "basis": "image",
+    "places": [
+      "fields"
+    ],
+    "finding": "Closely spaced uprights reach down to a deep timber beam on the river crossing.",
+    "limit": "Looking along rather than across the river changes the outline. The laser surface gives an approximate rise at the middle.",
+    "sources": [
+      "V02",
+      "V01",
+      "M22",
+      "D61"
+    ],
+    "pairs": [
+      "timber"
+    ]
+  },
+  {
+    "id": "two-storeys",
+    "start_year": 2020,
+    "end_year": 2022,
+    "date": "2020 to 2022",
+    "basis": "proposal",
+    "places": [
+      "showcase"
+    ],
+    "finding": "The park and ride had space for 387 cars on the ground. Drawings show another floor above it and changes to the ramps and one staircase.",
+    "limit": "Compare successive proposals. The operating figure in T18 is different from the schedules on the drawings.",
+    "sources": [
+      "V65",
+      "V66",
+      "V67",
+      "V71",
+      "V72",
+      "V81",
+      "T18"
+    ],
+    "pairs": [
+      "platform"
+    ]
+  },
+  {
+    "id": "paint-on-ground",
+    "start_year": 2020,
+    "end_year": 2020,
+    "date": "4 November 2020",
+    "basis": "map",
+    "places": [
+      "showcase"
+    ],
+    "finding": "Five years after the buses moved, surveyors recorded diagonal parking spaces, concrete supports and the words BUSES ONLY.",
+    "limit": "Road paint can outlast the service it was put there for. The plans cannot date every individual line or lamp.",
+    "sources": [
+      "V95",
+      "J01",
+      "T09"
+    ],
+    "pairs": [
+      "arrows"
+    ]
   },
   {
     "id": "junctions",
@@ -3285,6 +5977,242 @@
     "pairs": []
   },
   {
+    "id": "library-pool",
+    "start_year": 2021,
+    "end_year": 2021,
+    "date": "Oct 2021",
+    "basis": "record",
+    "places": [
+      "library"
+    ],
+    "finding": "The library drawings show an open courtyard and, beyond the south wall, the former pool used by Beechwood Primary School. The pool was already out of use.",
+    "limit": "The plan records the basin, not the last swim. This was a different pool from the one in the Rivermead school records.",
+    "sources": [
+      "D08",
+      "D10",
+      "D11",
+      "M21"
+    ],
+    "pairs": [
+      "library-site"
+    ]
+  },
+  {
+    "id": "cedar-tree",
+    "start_year": 2021,
+    "end_year": 2021,
+    "date": "2021",
+    "basis": "record",
+    "places": [
+      "school"
+    ],
+    "finding": "A cedar spread over the entrance path in 2019. After branches broke, the council approved felling and replacement. The trust reports removing the tree.",
+    "limit": "We use 1975, the preservation order year, for the first model of this mature tree. We do not know when it was planted. The replacement shown is illustrative.",
+    "sources": [
+      "K08",
+      "K09",
+      "K10",
+      "K06"
+    ],
+    "pairs": [
+      "appears"
+    ]
+  },
+  {
+    "id": "pet-letters",
+    "start_year": 2021,
+    "end_year": 2021,
+    "date": "8 Jun 2021",
+    "basis": "image",
+    "places": [
+      "showcase"
+    ],
+    "finding": "Bright letters on a dark shopfront stand out under the pale pitched roof. Compare the 2008 view.",
+    "limit": "The measured drawing helps with the side profile. Paint and signs can change more often than the roof.",
+    "sources": [
+      "K88",
+      "K87",
+      "K81"
+    ],
+    "pairs": [
+      "nursery"
+    ]
+  },
+  {
+    "id": "cycle-path",
+    "start_year": 2021,
+    "end_year": 2021,
+    "date": "12 Apr 2021",
+    "basis": "account",
+    "places": [
+      "fields"
+    ],
+    "finding": "A route for walking and cycling already linked east Woodley, Dinton Pastures and Loddon Bridge.",
+    "limit": "Only the first phase was described as built in this account. A mapped line beside a road cannot supply a construction date.",
+    "sources": [
+      "V06",
+      "V05",
+      "M22"
+    ],
+    "pairs": [
+      "meadow"
+    ]
+  },
+  {
+    "id": "station-paths",
+    "start_year": 2021,
+    "end_year": 2021,
+    "date": "13 Nov 2021",
+    "basis": "image",
+    "places": [
+      "showcase"
+    ],
+    "finding": "A fence splits the arch under the railway into two paths. One leads to the train for Reading.",
+    "limit": "The station photographs were taken within minutes. The far side of the stair, the original fittings and the date of the fence remain uncertain.",
+    "sources": [
+      "V43",
+      "V42",
+      "V41",
+      "V44",
+      "P18",
+      "M22"
+    ],
+    "pairs": [
+      "platform"
+    ]
+  },
+  {
+    "id": "big-hole",
+    "start_year": 2021,
+    "end_year": 2021,
+    "date": "13 November 2021",
+    "basis": "image",
+    "places": [
+      "showcase"
+    ],
+    "finding": "From the footbridge a photographer could look down on bare earth and cabins and look across at a passing train.",
+    "limit": "This is the newer park and ride beside the station. The older one was under the high road nearer the river.",
+    "sources": [
+      "V68",
+      "V69",
+      "V76",
+      "V80",
+      "T11"
+    ],
+    "pairs": [
+      "platform"
+    ]
+  },
+  {
+    "id": "same-hotel",
+    "start_year": 2021,
+    "end_year": 2021,
+    "date": "12 April 2021",
+    "basis": "record",
+    "places": [
+      "showcase"
+    ],
+    "finding": "The business park announced the reopening of the hotel as the Crowne Plaza. In November a photographer saw the new sign from the footbridge.",
+    "limit": "The change of name does not date every feature of the exterior. Look at the arrangement of the windows.",
+    "sources": [
+      "V74",
+      "V75",
+      "V89",
+      "V90",
+      "V91",
+      "V92",
+      "T17"
+    ],
+    "pairs": [
+      "platform"
+    ]
+  },
+  {
+    "id": "riverside-yard",
+    "start_year": 2021,
+    "end_year": 2021,
+    "date": "19 July 2021",
+    "basis": "record",
+    "places": [
+      "showcase"
+    ],
+    "finding": "The council allowed storage for a civil engineering firm, with a small building and fencing. The transport statement reports some recent use by contractors.",
+    "limit": "The plan supports a possible layout. The date of a permanent move and the materials stored on each day are uncertain.",
+    "sources": [
+      "J01",
+      "J02",
+      "V99",
+      "V95",
+      "T09",
+      "T10"
+    ],
+    "pairs": [
+      "arrows"
+    ]
+  },
+  {
+    "id": "footpath-edge",
+    "start_year": 2021,
+    "end_year": 2021,
+    "date": "22 October 2021",
+    "basis": "record",
+    "places": [
+      "showcase"
+    ],
+    "finding": "An approved drawing shows a strip of plants between the car park and the river path. The decision asks for the ivy to be planted away from the path.",
+    "limit": "Most of the green areas are existing trees and hedges. Approval fixes the drawing date, not the date a hedge started to grow.",
+    "sources": [
+      "J10",
+      "J02",
+      "V95"
+    ],
+    "pairs": [
+      "arrows"
+    ]
+  },
+  {
+    "id": "station-bricks",
+    "start_year": 2021,
+    "end_year": 2021,
+    "date": "13 November 2021",
+    "basis": "image",
+    "places": [
+      "showcase"
+    ],
+    "finding": "Behind the works, a low brick building stands to the right of the station entrance. The right end of its flat roof steps up behind a metal fence.",
+    "limit": "The photograph looks south. A low range appears on the open map. The use and date of the building are uncertain. The surface data supports the change in roof height.",
+    "sources": [
+      "V68",
+      "V41",
+      "D61",
+      "M22"
+    ],
+    "pairs": [
+      "platform"
+    ]
+  },
+  {
+    "id": "screen",
+    "start_year": 2022,
+    "end_year": 2022,
+    "date": "26 Jul 2022",
+    "basis": "image",
+    "places": [
+      "bridge"
+    ],
+    "finding": "Timber boards and uprights show above the river wall in a photograph taken from the crossing. Compare the earlier open deck.",
+    "limit": "The 2019 consent alone cannot tell us when work finished or whether every part was installed. Planting and shades can change.",
+    "sources": [
+      "K69",
+      "K65",
+      "K72",
+      "B05"
+    ],
+    "pairs": [
+      "tables"
+    ]
+  },
+  {
     "id": "heat",
     "start_year": 2022,
     "end_year": 2023,
@@ -3294,10 +6222,11 @@
       "library"
     ],
     "finding": "The record includes solar panels and heat pumps, followed by changed operating hours.",
-    "limit": "Partly retrospective. Obtain the installation date for a precise scene.",
+    "limit": "The officer confirmed both installations. Their exact dates and the detailed finish of the enclosure remain uncertain.",
     "sources": [
       "C13",
-      "C14"
+      "C14",
+      "D09"
     ],
     "pairs": []
   },
@@ -3410,6 +6339,122 @@
     ]
   },
   {
+    "id": "tower",
+    "start_year": 2022,
+    "end_year": 2022,
+    "date": "June 2022",
+    "basis": "image",
+    "places": [
+      "oakwood"
+    ],
+    "finding": "The new play area included a tall tower with a green spiral tube, a low slide and a wooden entrance arch.",
+    "limit": "The red dot locates the tower. The shapes and colours are visible in the photographs. The positions of swings, paths and smaller pieces remain approximate.",
+    "sources": [
+      "C18",
+      "K55",
+      "K56",
+      "K57",
+      "K58",
+      "K54"
+    ],
+    "pairs": [
+      "oak"
+    ]
+  },
+  {
+    "id": "colour-on-the-piers",
+    "start_year": 2022,
+    "end_year": 2022,
+    "date": "26 December 2022",
+    "basis": "image",
+    "places": [
+      "showcase",
+      "bridge",
+      "fields"
+    ],
+    "finding": "On Boxing Day the water made a second picture of the painted walls. The railway arch and its reflection look almost like a circle.",
+    "limit": "Look for paint on this side of the water in 2012 too. The colours on the model are suggestions. The photographs cannot tell us the exact year each design was painted. The model of the summer flood is set in 2007.",
+    "sources": [
+      "J07",
+      "J08",
+      "J09",
+      "V96",
+      "P05",
+      "J11",
+      "J13"
+    ],
+    "pairs": [
+      "arrows"
+    ]
+  },
+  {
+    "id": "hedge-by-the-road",
+    "start_year": 2022,
+    "end_year": 2022,
+    "date": "26 July 2022",
+    "basis": "image",
+    "places": [
+      "showcase"
+    ],
+    "finding": "A hedge ran along the road by the cinema. The triangular glass roof was still there. Look at the new sign above the doors.",
+    "limit": "Cars, lighting and the position of the photographer changed as well. The pictures do not show the exact date of each change.",
+    "sources": [
+      "J18",
+      "J19",
+      "J20",
+      "J17",
+      "T29",
+      "T30"
+    ],
+    "pairs": [
+      "mirror",
+      "circle",
+      "cinema"
+    ]
+  },
+  {
+    "id": "warning-triangles",
+    "start_year": 2022,
+    "end_year": 2022,
+    "date": "26 July 2022",
+    "basis": "image",
+    "places": [
+      "bridge",
+      "showcase"
+    ],
+    "finding": "Look for two triangles and a small arrow. The signs tell tall vehicles about a low bridge round the corner.",
+    "limit": "The signs show the same warning in two units. Use the roadside photograph for the class. The drawing of the arch is a reconstruction.",
+    "sources": [
+      "J19",
+      "J29"
+    ],
+    "pairs": [
+      "circle",
+      "arch"
+    ]
+  },
+  {
+    "id": "piazza-kerbs",
+    "start_year": 2022,
+    "end_year": 2022,
+    "date": "June 2022",
+    "basis": "proposal",
+    "places": [
+      "showcase"
+    ],
+    "finding": "The kerb drawing shows a narrow island at the end of the road near the station. A crossing leads towards the parking deck. A later photograph shows wide white stripes.",
+    "limit": "The drawing is a plan. The exact kerb lines, the type of planting and the date when every space opened are uncertain. This is a different turning place from the Showcase Roundabout.",
+    "sources": [
+      "J46",
+      "V81",
+      "V70",
+      "V71"
+    ],
+    "pairs": [
+      "platform"
+    ]
+  },
+  {
     "id": "connection",
     "start_year": 2023,
     "end_year": 2023,
@@ -3447,6 +6492,69 @@
     ]
   },
   {
+    "id": "pub-refit",
+    "start_year": 2023,
+    "end_year": 2023,
+    "date": "Aug–Oct 2023",
+    "basis": "image",
+    "places": [
+      "companions"
+    ],
+    "finding": "A reopening report and an October photograph show the refurbished pub. Look for dark window frames, a longer sign and pale parasols.",
+    "limit": "The October view appeared in a 2024 report. It cannot date every change in the garden.",
+    "sources": [
+      "D05",
+      "D06"
+    ],
+    "pairs": [
+      "telephone"
+    ]
+  },
+  {
+    "id": "parade-record",
+    "start_year": 2023,
+    "end_year": 2023,
+    "date": "Mar 2023",
+    "basis": "image",
+    "places": [
+      "library",
+      "precinct"
+    ],
+    "finding": "The photographs look along a passage between a red brick shopping row and a tall pale supermarket. The older shops have rounded corners and a tiled roof.",
+    "limit": "The report dates the older parade to the 1980s. The choice of 1986 for that block in the model is approximate.",
+    "sources": [
+      "D13",
+      "D14",
+      "D15",
+      "D18"
+    ],
+    "pairs": [
+      "library-words",
+      "shops"
+    ]
+  },
+  {
+    "id": "empty-spaces",
+    "start_year": 2023,
+    "end_year": 2023,
+    "date": "May to November 2023",
+    "basis": "account",
+    "places": [
+      "showcase"
+    ],
+    "finding": "A photograph shows an empty park and ride even after the new deck was built. Saturday buses came back in November.",
+    "limit": "The photograph shows a moment during the suspension. It does not date every part of the building.",
+    "sources": [
+      "V70",
+      "V78",
+      "T18",
+      "V83"
+    ],
+    "pairs": [
+      "platform"
+    ]
+  },
+  {
     "id": "drive-consent",
     "start_year": 2024,
     "end_year": 2024,
@@ -3466,6 +6574,67 @@
     ],
     "pairs": [
       "five-guys"
+    ]
+  },
+  {
+    "id": "display-sheds",
+    "start_year": 2024,
+    "end_year": 2024,
+    "date": "30 Jul 2024",
+    "basis": "record",
+    "places": [
+      "showcase"
+    ],
+    "finding": "The inspector saw sheds, greenhouses and outbuildings on display by the drive.",
+    "limit": "Some older aerial pictures show storage here. The small blocks alone cannot tell us what people did there.",
+    "sources": [
+      "K95",
+      "K97"
+    ],
+    "pairs": [
+      "nursery"
+    ]
+  },
+  {
+    "id": "station-train",
+    "start_year": 2024,
+    "end_year": 2024,
+    "date": "28 Jun 2024",
+    "basis": "image",
+    "places": [
+      "showcase"
+    ],
+    "finding": "The front of the train is yellow again. It has a door in the middle. The older yellow train has three windows.",
+    "limit": "Different trains are pictured. Do not infer that every train on the line had this shape or colour.",
+    "sources": [
+      "V51",
+      "V46",
+      "V38",
+      "V59"
+    ],
+    "pairs": [
+      "platform"
+    ]
+  },
+  {
+    "id": "bus-500",
+    "start_year": 2024,
+    "end_year": 2024,
+    "date": "August 2024",
+    "basis": "account",
+    "places": [
+      "showcase"
+    ],
+    "finding": "The number 500 was due to start weekday journeys again on 19 August. Reading Buses lists the service from the station site.",
+    "limit": "The bus, passengers and cars on the map stand for a possible visit. The timetable can change.",
+    "sources": [
+      "V77",
+      "V78",
+      "T17",
+      "T18"
+    ],
+    "pairs": [
+      "platform"
     ]
   },
   {
@@ -3700,6 +6869,89 @@
     ]
   },
   {
+    "id": "little-house",
+    "start_year": 2025,
+    "end_year": 2025,
+    "date": "May 2025 gallery",
+    "basis": "image",
+    "places": [
+      "school"
+    ],
+    "finding": "From the small playhouse you can see a tunnel, a raised platform and four windows on the school behind them.",
+    "limit": "The listing dates publication. This house can move. Its later position is estimated.",
+    "sources": [
+      "D84",
+      "S44",
+      "S49"
+    ],
+    "pairs": [
+      "playground"
+    ]
+  },
+  {
+    "id": "long-shop",
+    "start_year": 2025,
+    "end_year": 2025,
+    "date": "2025",
+    "basis": "image",
+    "places": [
+      "showcase"
+    ],
+    "finding": "Two photographs show a longer shop on the approach to the garden centre. A tall gable remains beside a lower, darker wall.",
+    "limit": "The application was retrospective. The precise date of the work is unclear. Use the separate site levels plan with care because it is an earlier survey.",
+    "sources": [
+      "K92",
+      "K93",
+      "K94",
+      "K75"
+    ],
+    "pairs": [
+      "nursery"
+    ]
+  },
+  {
+    "id": "fill-a-bottle",
+    "start_year": 2025,
+    "end_year": 2025,
+    "date": "19 July 2025",
+    "basis": "image",
+    "places": [
+      "precinct"
+    ],
+    "finding": "A report shows a new blue drinking water station by the brick planter. Three shop signs identify the parade on the other side of the trees.",
+    "limit": "This is a report date. We estimate its distance from the end of the wall and the height of the shrubs.",
+    "sources": [
+      "J43",
+      "C07",
+      "J44",
+      "M22"
+    ],
+    "pairs": [
+      "clock"
+    ]
+  },
+  {
+    "id": "oakwood-way-in",
+    "start_year": 2025,
+    "end_year": 2025,
+    "date": "16 April 2025",
+    "basis": "image",
+    "places": [
+      "oakwood"
+    ],
+    "finding": "An exterior photograph published in April shows the two gables and a path between planted beds. A green board stands on the right as you walk in.",
+    "limit": "The photograph is undated. Later in the year the café gained a new cover. Bed outlines, flowers and the notice board position are approximate.",
+    "sources": [
+      "J45",
+      "P14",
+      "K39",
+      "C27"
+    ],
+    "pairs": [
+      "oak"
+    ]
+  },
+  {
     "id": "roof",
     "start_year": 2026,
     "end_year": 2026,
@@ -3713,7 +6965,8 @@
     "sources": [
       "S12",
       "S13",
-      "M10"
+      "M10",
+      "D83"
     ],
     "pairs": [
       "courts"
@@ -3847,5 +7100,69 @@
       "T18"
     ],
     "pairs": []
+  },
+  {
+    "id": "parade-work",
+    "start_year": 2026,
+    "end_year": 2026,
+    "date": "Apr–May 2026",
+    "basis": "image",
+    "places": [
+      "library",
+      "precinct"
+    ],
+    "finding": "Scaffolding surrounds the old Library Parade while upper floors are built. The café below is still trading.",
+    "limit": "The amended drawings guide the height. The last dated photos do not establish the finished appearance or the date when scaffolding came down.",
+    "sources": [
+      "D16",
+      "D17",
+      "D19",
+      "D20"
+    ],
+    "pairs": [
+      "library-words",
+      "shops"
+    ]
+  },
+  {
+    "id": "hub-pool",
+    "start_year": 2026,
+    "end_year": 2026,
+    "date": "8 Dec 2026",
+    "basis": "proposal",
+    "places": [
+      "library"
+    ],
+    "finding": "A council presentation places the proposed library extension on the former pool and changing rooms site behind the building.",
+    "limit": "An application was still expected. This is a proposal in the classroom timeline.",
+    "sources": [
+      "D25",
+      "D26",
+      "D08"
+    ],
+    "pairs": [
+      "library-site",
+      "library-words"
+    ]
+  },
+  {
+    "id": "garage-signs",
+    "start_year": 2026,
+    "end_year": 2026,
+    "date": "July 2026",
+    "basis": "proposal",
+    "places": [
+      "bridge"
+    ],
+    "finding": "Drawings show the shop front and a new idea for signs at the former motorcycle showroom. Across the road is The George.",
+    "limit": "Use the existing drawing and road photographs. The application cannot tell us if the proposed food hall opened. Shell lists a shop and car wash at the neighbouring petrol station.",
+    "sources": [
+      "V36",
+      "V34",
+      "V33"
+    ],
+    "pairs": [
+      "tables"
+    ]
   }
 ]

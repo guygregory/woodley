@@ -4,7 +4,7 @@
 
 2027 classroom edition · Research to 31 December 2026
 
-[Classroom pack](classroom/README.md) · [Evidence timeline](timeline.md) · [Maps and photographs](media.md) · [Source register](sources.md) · [3D project plan](plan.md)
+[Classroom pack](classroom/README.md) · [33 model comparisons](up-close.md) · [Evidence timeline](timeline.md) · [Maps and photographs](media.md) · [Source register](sources.md) · [3D project plan](plan.md)
 
 ## Which came first, the school or the road?
 
@@ -64,7 +64,7 @@ The river corridor was a place of trade as well as a route. The 1847 account of 
 
 - **1930s and 1940s.** The school, the gravel works and the nearby aerodrome affected the same streets. In 1939 a sale inventory for the tea gardens lists diving boards and tennis courts. Three weeks later the head opened the new school. During the war residents had to think about shelter. A record of a completed shelter in a different place from its design shows why it is worth checking a model against a second source. [M05](sources.md#m05) [H07](sources.md#h07) [B13](sources.md#b13) [S01](sources.md#s01) [L03](sources.md#l03) [R30](sources.md#r30)
 - **1950s and 1960s.** In 1959 surveyors drew a farm, two school courts, a post office and homes by the railway. That same year birdwatchers reported a pair of grebes on a pit which was drained by November. Keep the changing water at The Moor separate from the disturbed ground behind Norton Road. Local housing, the first shopping parade and the new streets followed different schedules. [M08](sources.md#m08) [M09](sources.md#m09) [M10](sources.md#m10) [M23](sources.md#m23) [T21](sources.md#t21) [M11](sources.md#m11) [M12](sources.md#m12) [M20](sources.md#m20)
-- **1970s and 1980s.** The school changed use. Shops now faced one another across the old road. The motorway took the place of New Road. Dinton Pastures opened in 1979. The library received a planning approval in 1984 and Winnersh Triangle gained a station in 1986 according to the rail account. In 1987 a modelmaker was already making a version of Winnersh Triangle at 1:500. [S37](sources.md#s37) [M21](sources.md#m21) [M24](sources.md#m24) [M25](sources.md#m25) [T20](sources.md#t20) [C09](sources.md#c09) [T12](sources.md#t12) [T14](sources.md#t14)
+- **1970s and 1980s.** The school changed use. Shops now faced one another across the old road. The motorway took the place of New Road. Dinton Pastures opened in 1979. The library moved to the present site in May 1986, two years after planning approval. Winnersh Triangle gained a station that year according to the rail account. In 1987 a modelmaker was already making a version of Winnersh Triangle at 1:500. [S37](sources.md#s37) [M21](sources.md#m21) [M24](sources.md#m24) [M25](sources.md#m25) [T20](sources.md#t20) [C09](sources.md#c09) [D07](sources.md#d07) [T12](sources.md#t12) [T14](sources.md#t14)
 
 ### A town still changing
 

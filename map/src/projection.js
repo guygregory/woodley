@@ -37,9 +37,12 @@ export function project(v,W,H,left=0,bottom=0,flat=false){
   return {v,W,H,s,c,sin,cos,cx,cy,px,screen,map,ground,visible,frame};
 }
 
+// The two 1959 water birds are less than half a metre long. Permit
+// a close look at the plumage without inflating their physical size.
+export const minSpan=5,maxSpan=4600,minPitch=14;
 export function limits(view){
   view.x=clamp(view.x,-675,2275);view.y=clamp(view.y,-1080,1880);
   view.heading=((view.heading%360)+360)%360;
-  view.pitch=clamp(view.pitch,17,90);view.span=clamp(view.span,28,4600);
+  view.pitch=clamp(view.pitch,minPitch,90);view.span=clamp(view.span,minSpan,maxSpan);
   return view;
 }

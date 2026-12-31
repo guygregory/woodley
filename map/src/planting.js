@@ -1,6 +1,10 @@
 // Remove spurious laser returns over roofs and water. Clip the illustrative
 // boundaries where historical and surveyed lines disagree.
-import {clamp,hash,rng,stride} from './geo.js';
+import {inPark} from './loddonpark.js';
+import {linesOfTowers,brushesTower} from './electricity.js';
+import {obstructsPath} from './meadow.js';
+import {ranges} from './footprints.js';
+import {clamp,hash,rng,stride,atGrid} from './geo.js';
 
 export function inside(x,y,p){
   let yes=false;
@@ -9,7 +13,7 @@ export function inside(x,y,p){
   }
   return yes;
 }
-function intersects(x,y,p,r){
+export function intersects(x,y,p,r){
   for(let i=2;i<p.length;i+=2){
     const u=p[i-2],v=p[i-1],dx=p[i]-u,dy=p[i+1]-v;
     if(x<Math.min(u,p[i])-r||x>Math.max(u,p[i])+r||y<Math.min(v,p[i+1])-r||y>Math.max(v,p[i+1])+r)continue;
@@ -30,25 +34,36 @@ function inland(tile,x,y){
   return !tile.areas.some(a=>(a.k==='lake'||a.k==='wet')&&inside(x,y,a.p)&&!a.holes.some(h=>inside(x,y,h)));
 }
 const clearance={
+  StudHouse:[11,8],FarmCourt:[9,8],Pheasantry:[17,9],
+  ColemansFarm:[9,10],WestCartShed:[16,3],CrossBarn:[20,5],FarmWings:[11,28],
+  MeadowBridge:[19,2.3],MoorWorks:[18,14],
   FiveGuys:[20,12],OrderLanes:[7,8],HeightBar:[5,2],Cinema:[54,35],GardenCourt:[9.7,18],SouthCourt:[9.7,18],TeaRooms:[8.2,10],DanceHall:[11,4.7],Cubicles:[23.8,3.2],
-  SeniorSchool:[42,21],Library:[14,14],AdviceBuilding:[6,4.6],SmallWorkshop:[6,3.5],
-  MarketStore:[25,12],LibraryParade:[14.6,6.6],PrintingWorks:[12,6],SwimmingPool:[14.5,6],
+  SeniorSchool:[42,21],Library:[16,14],AdviceBuilding:[6,4.6],SmallWorkshop:[6,3.5],
+  Cooperative:[5.1,11.3],WiderShop:[12.6,14.2],PublicConveniences:[3,6],GarageRow:[16.7,2.8],
+  MarketStore:[13.5,28.9],LibraryParade:[14.6,7.43],ParadeWorks:[14.8,20.8],PrintingWorks:[12,6],SwimmingPool:[16,7],
   WestBlock:[5.1,3.5],WestStore:[5.7,3.7],WestRange:[15.8,4.1],WestEnd:[14.5,4.1],
   TwoCourts:[17,17],EastAnnexe:[10,8.21],EastBlock:[9.5,4],CoronationHall:[7,14],
-  LanesFarm:[7,7],LanesBarn:[8,4],LanesEast:[12,4],LanesWest:[9,3.65],Chapel:[8,7],
+  LanesFarm:[7,7],LanesBarn:[10.3,4],LanesEast:[13,3.35],LanesWest:[9.69,3.15],LanesSouth:[9.6,5.29],ChapelHall:[10.1,4.7],
   PitTank:[2.6,2.5],Windpump:[3,4],LowerHouse:[7,7],LowerSheds:[6,3.6],Plot416:[10,6],PitShed:[9,4],
-  GoodCompanions:[14,9],TheGeorge:[8,5],InnReturn:[7,6],InnNorth:[12,9],RiversideTables:[5,9],GardenWillow:[5,5],RivermeadFarm:[6.3,6.3],RoadsideCottage:[5.7,4],
-  EastChequers:[24,12],PrintRow:[28.5,13],WestCorner:[33,11.5],WestArcade:[39,10.5],
-  SouthParade:[28,12],SouthArcade:[45,13.2],Market:[5,5],OakwoodCentre:[16.3,21]
+  GoodCompanions:[17.7,11.4],TheGeorge:[8,5],InnReturn:[7,6],InnNorth:[12,9],Stable:[11,5.6],RiversideTables:[5,9],Courtyard:[5,9],InnDeck:[12,7],RiverFence:[5,6],GardenWillow:[5,5],RivermeadFarm:[6.3,6.3],RoadsideCottage:[5.7,4],
+  EarlyBank:[6.11,5.5],Clock:[.92,.92],OakwoodCentre:[16.3,21]
 };
-function openSpace(tile,x,y,margin=.93){
+export function openSpace(tile,x,y,margin=.93){
   // Do not put trees inside the public site models. Some models have
   // irregular footprints so keep individual ranges and roofless parts open.
   for(const site of tile.sites){
-    const r=clearance[site.model];if(!r)continue;
+    const r=clearance[site.model],row=ranges[site.model];if(!r&&!row)continue;
     const dx=x-site.xy[0],dy=y-site.xy[1];
     const a=site.yaw*Math.PI/180;
-    if(Math.abs(dx*Math.cos(a)+dy*Math.sin(a))<r[0]&&Math.abs(dy*Math.cos(a)-dx*Math.sin(a))<r[1])return false;
+    const u=dx*Math.cos(a)+dy*Math.sin(a),v=dy*Math.cos(a)-dx*Math.sin(a);
+    // OfficeSquare is the outdoor floor of the plaza. The planted
+    // trees sit in shallow beds on top, in the gaps between the offices.
+    if(site.model==='OfficeSquare')continue;
+    if(r&&Math.abs(u)<r[0]&&Math.abs(v)<r[1])return false;
+    if(row)for(const [ox,oy,w,d,,yaw=0] of row){
+      const c=Math.cos(yaw*Math.PI/180),s=Math.sin(yaw*Math.PI/180);
+      if(Math.abs((u-ox)*c+(v-oy)*s)<w*.5+margin&&Math.abs((v-oy)*c-(u-ox)*s)<d*.5+margin)return false;
+    }
   }
   for(const h of tile.homes){
     const dx=h.x-x,dy=h.y-y;
@@ -59,8 +74,9 @@ function openSpace(tile,x,y,margin=.93){
   return true;
 }
 export function gardens(scene,tree){
-  const Y=scene.year,random=rng(8131);
+  const Y=scene.year;
   function plant(x,y,count,w,d,size,factor=1){
+    const random=rng(atGrid(x,y,8131));
     for(let i=0;i<count;i++){
       const tx=x+random()*w,ty=y+random()*d,h=size*(.5+random()*.9);
       tree(tx,ty,h,h*(.3+.16*random())*factor,Math.floor(random()*439531));
@@ -68,7 +84,7 @@ export function gardens(scene,tree){
   }
   // Trees and small shrubs make garden division and the banks legible.
   if(Y<1965){
-    plant(552,852,18,92,26,8.3);plant(499,765,12,99,47,7.65);
+    plant(552,852,14,49,26,8.3);plant(499,765,12,99,47,7.65);
     if(Y>=1939){
       plant(680,836,18,221,1,9.5);
       plant(661,728,22,167,3,8.1);
@@ -101,7 +117,7 @@ export function gardens(scene,tree){
     plant(748,787,5,6,1.8,2.32);
     plant(731,809,7,49,1.7,3.6);
     if(Y<2012){
-      if(Y>=1974)plant(805,816,12,41,4.15,9.61);
+      if(Y>=1974)plant(798,838,5,9.1,4.16,6.75);
       plant(727,852,9,66,5.16,9.46);
       plant(778,867,12,78,4.1,9.94);
       plant(913,778,6,5,21,9.7);
@@ -121,8 +137,8 @@ export function gardens(scene,tree){
     plant(746,74,13,3,49,2.3);
   }
   if(Y>=1974)plant(125,1112,6,6,36,5.5);
-  if(Y>=1987)plant(236,1185,5,13,6,5.4);
-  if(Y>=2004)plant(204,1332,8,9,4.04,5.41);
+  if(Y>=1986)plant(236,1182,5,13,7,5.4);
+  if(Y>=2004)plant(207,1333,5,4,8,4.27);
   for(const {x,y,a,w,d,ty,seed} of scene.homes){
     if(ty==='shed'||ty==='block'||x< -440||x>1930||y< -895||y>1740)continue;
     if(hash(1771*seed)>.45)continue;
@@ -135,11 +151,12 @@ export function gardens(scene,tree){
   }
   for(const road of scene.lines){
     if(road.k!=='river')continue;
-    const p=road.p,rel=Y<1974?12:21;
+    const p=road.p,rel=18;
     for(let i=2;i<p.length;i+=2){
       const u=p[i-2],v=p[i-1],dx=p[i]-u,dy=p[i+1]-v;
       const d=Math.hypot(dx,dy);
       for(let j=0;j<Math.floor(d/4.1);j++){
+        const random=rng(atGrid(u,v,13031+j*85483));
         const t=(j+.25)*4.1/d,r=(random()*rel+9.8)*(random()>.45?1:-1);
         const x=u+dx*t+r*dy/d,y=v+dy*t-r*dx/d;
         if(x>533&&x<582&&y>-469&&y< -388)continue;
@@ -152,11 +169,52 @@ export function gardens(scene,tree){
     const j=Math.floor((x+800)/stride),k=Math.floor((2000-y)/stride);
     return j<0||j>=16||k<0||k>=16?null:scene.grid[j+k*16];
   }
-  const trees=new Set();
+  const trees=new Set(),power=linesOfTowers(Y);
   for(const v of scene.trees){
+    if(v.seed===634404||v.seed===634403){trees.add(v);continue}
+    if(inPark(v.x,v.y,Y))continue;
+    if(brushesTower(v,power)||obstructsPath(v,Y))continue;
+    // Leave the five arch faces and the two low river views legible.
+    // Keep the riverside path and railway clear of tree crowns.
+    if(v.y< -286&&v.y> -546&&v.x>485&&v.x<709){
+      const x=(v.x-626.68)*.96055-(v.y+359.25)*.27816,y=(v.y+359.25)*.96055+(v.x-626.68)*.27816;
+      if(Y>=1849&&Math.abs(x)<46&&Math.abs(y)<9)continue;
+      if(Y>=1849&&Math.abs(x-.21*y)<29&&y> -67&&y<8&&v.h>3.2)continue;
+      const u=(v.x-552)*.84805-(v.y+473)*.52992,t=(v.y+473)*.84805+(v.x-552)*.52992;
+      if(Math.abs(u)<27&&Math.abs(t)<12)continue;
+      if(u> -43&&u< -12&&t>6&&t<18)continue;
+      if(u>3&&u<42&&t>=7&&t<55&&v.h>3.6){
+        v.r*=3.6/v.h;
+        v.h=3.6;
+      }
+      if(Math.abs(u)<24&&t> -56&&t< -8&&v.h>4.1)continue;
+    }
+    if(Y>=1963&&v.x>119&&v.x<177&&v.y>817&&v.y<872){
+      const x=(v.x-149.7)*.68962-(v.y-841.7)*.72417,y=(v.x-149.7)*.72417+(v.y-841.7)*.68962;
+      if(x> -28&&x<29&&y> -15&&y<16)continue;
+    }
+    if(Y>=2007&&v.x>137&&v.x<152&&v.y>1147&&v.y<1175){
+      if((v.seed>=311117&&v.seed<=311120)||v.seed===312155)trees.add(v);
+      continue;
+    }
+    if(Y>=1991&&v.x>600&&v.x<683&&v.y< -559&&v.y> -747)continue;
+    if(Y>=1928&&Y<1959&&v.x>546&&v.x<619&&v.y< -590&&v.y> -716){
+      if(Y>=1939&&v.x>548&&v.x<579&&Math.abs(v.y+640)<13)continue;
+      if(v.x>565&&v.y> -627)continue;
+      if(Y>=1932&&v.x>572-.174*(v.y+630))continue;
+    }
+    if(Y>=1956&&v.x>543&&v.x<608&&v.y>433&&v.y<503){
+      const dx=v.x-575,dy=v.y-458;
+      const u=.173648*dx+.984808*dy,t=.173648*dy-.984808*dx;
+      if(u> -16&&u<36&&t> -21&&t<(u>14?12.5:25.6))continue;
+    }
+    if(Y>=1939&&v.x>728&&v.x<842&&v.y>748&&v.y<803)continue;
     if(Y>=2019&&v.x>736&&v.x<820&&v.y>726&&v.y<761)continue;
     const t=tileAt(v.x,v.y);
-    if(t&&!roadOrRiver(t,v.x,v.y,.68)&&inland(t,v.x,v.y)&&openSpace(t,v.x,v.y))trees.add(v);
+    if(t&&v.x>895&&v.x<1710&&v.y> -100&&v.y<780&&
+      t.lines.some(l=>l.k==='path'&&intersects(v.x,v.y,l.p,l.width*.5+.31)))continue;
+    if(t&&!roadOrRiver(t,v.x,v.y,.68)&&inland(t,v.x,v.y)&&
+      openSpace(t,v.x,v.y,v.x>513&&v.x<887&&v.y> -402&&v.y< -242?Math.max(v.r*1.16,.93):.93))trees.add(v);
   }
   const hedges=new Set();
   for(const h of scene.hedges){

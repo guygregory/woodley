@@ -1,3 +1,4 @@
+import {minPitch} from './projection.js';
 import {fresh} from './files.js';
 import {esc,icon,act,bt,control,$,put,outbound,option,label,toggle,title} from './html.js';
 import {place,places,picture,cameras,shortPlaces,pad,plans,extraViews,repo,event,footnotes,
@@ -39,6 +40,7 @@ export function viewList(s){
         const a=read(hash);
         return viewRow(title,place.get(a.id).name+' · '+a.v.year+(a.compare?' and '+a.other:''),'recall',i,true);
       }).join(''):'')+
+      '<div class="actions">'+bt('scenes','Compare 3D scenes up close','camera')+'</div>'+
       '<h3>Look from above</h3><p class="muted">Fifteen views face north so you can compare them with an old map.</p>'+
       plans.map(p=>viewRow(p.name,place.get(p.place).name+' · '+p.width_m+' m across','preset',p.id)).join('')+
       '<h3>Look closer</h3>'+extraViews.map(([key,n,p,v],i)=>viewRow(n,place.get(key).name+' · '+(v||pairCameras[p])[5],'extra',i)).join('')};
@@ -94,7 +96,7 @@ export function angles(s){
     '<label class="slider-label">Turn <output id="h-degrees">'+Math.round(s.v.heading)+'°</output>'+
     '<input id="heading" type="range" value="'+Math.round(s.v.heading)+'" min="0" max="360"></label>'+
     (!s.flat?'<label class="slider-label">Look down <output id="p-degrees">'+Math.round(s.v.pitch)+'°</output>'+
-     '<input id="pitch" type="range" value="'+Math.round(s.v.pitch)+'" min="17" max="90"></label>':'')+
+     '<input id="pitch" type="range" value="'+Math.round(s.v.pitch)+'" min="'+minPitch+'" max="90"></label>':'')+
      '<p class="muted">Turn by dragging with two fingers, or hold Shift and drag the map. Drag up with Shift to look down.</p>'+
      '<div class="actions">'+bt('north','North up','up')+bt('top','Directly above','target')+
      bt('reset','Reset','repeat')+bt('dismiss','Done','check','','primary')+'</div>'};
@@ -132,7 +134,7 @@ export function support(s,scene,model){
     '<h3>The clue behind this story</h3>'+factSummary(e)+
     (model?'':area?'<h3>Explore a feature</h3>'+area:'<p>Roads, fields and buildings in the background are interpreted in groups. Use the model notes to check local uncertainties.</p>')+
     '<h3>What is to scale?</h3><p>The ground is a 3.2 km square on the British National Grid. One model unit is one metre. The scale bar measures across the screen. Tilt can make distances look shorter.</p>'+
-    '<p class="muted">'+(s.id==='school'&&model!=='SeniorSchool'?'The 1959 map shows a school range about 85 metres across. The model spans 84.7 metres. ':'')+'Elevations start with modern terrain data and an estimated reconstruction of older ground. This is an interpretation for teaching.</p>'+
+    '<p class="muted">'+(s.id==='school'&&model!=='SeniorSchool'?'The 1959 map shows a school range about 85 metres across. The model spans 84.6 metres. ':'')+'Elevations start with modern terrain data and an estimated reconstruction of older ground. This is an interpretation for teaching.</p>'+
     '<div class="actions">'+bt('measure','Measure distance','measure')+outbound(repo+'models/evidence.md','Reconstruction notes','quiet')+
       outbound(repo+'research/reconstruction.md','How we measured','quiet')+'</div>'+
     '<h3>Related sources</h3>'+records([...e.sources,...place.get(s.id).sources].filter(id=>!model||!references.includes(id)))};
@@ -142,15 +144,25 @@ export function credits(){
     '<p>A local history map for teachers and families in Woodley, Berkshire. The reconstruction covers 1820 to 2027. The 2027 view uses evidence gathered by 31 December 2026. The archive also includes earlier history.</p>'+
     '<h3>Maps, photographs and words</h3><p>Ordnance Survey. Reproduced with the permission of the '+openLink('https://maps.nls.uk/','National Library of Scotland')+
     '. Crops and measurements under '+openLink('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')+'.</p>'+
-    '<p>Richard Kelly’s two 2025 photographs use CC BY 4.0. The Geograph photographs are shared via Wikimedia Commons under '+openLink('https://creativecommons.org/licenses/by-sa/2.0/','CC BY-SA 2.0')+'. Open any picture to see its creator, original page and licence. Short text extracts and retellings are labelled in the viewer.</p>'+
+    '<p>Photographs have individual credits and licences. Richard Kelly’s two 2025 views use CC BY 4.0. Other photographs use '+
+    openLink('https://creativecommons.org/licenses/by-sa/2.0/','CC BY-SA 2.0')+', '+
+    openLink('https://creativecommons.org/licenses/by-sa/3.0/','3.0')+' or '+
+    openLink('https://creativecommons.org/licenses/by-sa/4.0/','4.0')+'. Open a picture to see its creator, original page and licence. Short text extracts and retellings are labelled.</p>'+
     '<h3>Geography</h3><p>Map data © '+openLink('https://www.openstreetmap.org/copyright','OpenStreetMap contributors')+' via '+openLink('https://download.geofabrik.de/europe/united-kingdom/england/berkshire.html','Geofabrik')+
     ' under the '+openLink('https://opendatacommons.org/licenses/odbl/1-0/','Open Database Licence 1.0')+'. Local extract and interpretation available in the '+openLink(repo+'map/data/README.md','downloadable data and methods')+'.</p>'+
     '<p>© Environment Agency copyright and/or database right 2025. All rights reserved. LIDAR Composite 1 m terrain and surface models used under the '+openLink('https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/','Open Government Licence v3.0')+'.</p>'+
-    '<h3>Download a Blender scene</h3><p>Explore 2027 at '+openLink('models/School-2027.blend','Rivermead Primary (12 MiB)')+
-    ' or '+openLink('models/Loddon-2027.blend','Loddon Bridge and Showcase Roundabout (38 MiB)')+
-    '.</p><p>Explore 1967 in '+openLink('models/Rivermead-1967.blend','Rivermead (16 MiB)')+
-    ' or the '+openLink('models/Woodley-1967.blend','whole map (48 MiB)')+
-    '. Each file includes the terrain, buildings and cameras. Use the left and right arrow keys to change views. '+openLink(repo+'models/README.md','Blender guide and model library')+'.</p>'+
+    '<h3>Download a Blender scene</h3><p>Every file includes terrain, buildings and cameras. Use the left and right arrow keys to change views.</p>'+
+    '<ul class="model-downloads">'+[
+      ['models/School-2027.blend','Rivermead Primary · 2027',12.6],
+      ['models/Loddon-2027.blend','Loddon Bridge and Showcase · 2027',40.9],
+      ['models/Centre-2027.blend','Town centre and park · 2027',19.5],
+      ['models/Rivermead-1939.blend','Rivermead · 1939',10.9],
+      ['models/Rivermead-1967.blend','Rivermead · 1967',15],
+      ['models/Woodley-1967.blend','The whole map · 1967',45.6],
+      ['models/Fields-1974.blend','Triangle Fields · 1974',30.5],
+      ['models/Loddon-2007.blend','Loddon flood · 2007',37.1]
+    ].map(([url,title,size])=>'<li>'+openLink(url,title)+' <small>'+size+' MiB</small></li>').join('')+'</ul>'+
+    '<p>'+openLink(repo+'models/README.md','Blender guide and model library')+' · '+openLink(repo+'research/up-close.md','All the comparisons and evidence')+'</p>'+
     '<h3>Built for the web</h3><p>Exterior models built in Blender. Three.js renders the landscape with the Meshopt decoder and fflate. Type set in Fraunces and DM Sans.</p>'+
     '<div class="actions">'+outbound('https://github.com/guygregory/woodley','Project repository','quiet')+
      outbound(repo+'models/evidence.md','Model notes','quiet')+outbound(repo+'map/NOTICE.md','Licences','quiet')+bt('archive','All records','search','all')+'</div>'};
@@ -162,7 +174,7 @@ export function guide(){
     '<div class="actions">'+bt('home-compare','Try the comparison','compare','','primary')+bt('class','Teach a lesson','book')+'</div>'+
     '<h3>On the map</h3><p>Drag to move. Pinch or scroll to zoom. Twist with two fingers to turn. Use the turn control to change your angle. Select the compass to put north at the top.</p>'+
     '<p>Choose Places for an area, or select a number on the map. The small map button shows all ten places. Tap a building for evidence where available.</p>'+
-    '<h3>Lay the survey over the model</h3><p>Choose Overlay beneath a map or use Layers. The camera looks down. Choose Find a clue to inspect a detail. Read the question, then Reveal the ring. Use See and the year to compare the same spot on the model. Move the slider to show the original ink, modern ground or a blend. The timeline changes the model year only. The cross closes the overlay and restores your earlier view.</p><h3>Travel through time</h3><p>Choose a date, drag the timeline, or select the large year to type any year. The stops are spaced for teaching, with more in the middle decades. Play shows one still view at a time.</p>'+
+    '<h3>Lay the survey over the model</h3><p>Choose Overlay beneath a map or use Layers. The camera looks down. Choose Find a clue to inspect a detail. Read the question, then Reveal the ring. Use See and the year to compare the same spot on the model. Move the slider to show the original ink, modern ground or a blend. The timeline changes the model year only. The cross closes the overlay and restores your earlier view.</p><h3>Up close</h3><p>Use the camera button to see the same spot twice. Drag the line or choose a year. These are views of the models. Open the original map or picture underneath to test a guess. Find on map takes you to the same place and dates.</p><h3>Travel through time</h3><p>Choose a date, drag the timeline, or select the large year to type any year. The stops are spaced for teaching, with more in the middle decades. Play shows one still view at a time.</p>'+
     '<p>Compare years keeps the camera still. Change either year at the top. Slide to an edge to see one date alone. Use the central button to swap sides.</p>'+
     '<h3>Keyboard</h3><p>Focus the map to use these controls. Tab moves between buttons. Escape returns from the current panel.</p>'+
     '<dl class="keys">'+[

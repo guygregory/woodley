@@ -252,28 +252,28 @@
     ]
   },
   {
-    "id": "yard-1959",
-    "source": "M09",
+    "id": "lanes-1959",
+    "source": "M10",
     "kind": "map",
-    "alt": "Norton Road above a builder’s yard. Uneven enclosed ground between two rows of long gardens.",
-    "file": "assets/maps/yard-1959.jpg",
-    "original": "https://maps.nls.uk/view/144796901",
-    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796901/2502,3227,3089,4154/!512,512/0/default.jpg",
+    "alt": "A broader house in a line of neighbours on the west of Loddon Bridge Road. The old farmyard has gone. A hall stands next to the church.",
+    "file": "assets/maps/lanes-1959.jpg",
+    "original": "https://maps.nls.uk/view/144796886",
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796886/1225,905,3260,2867/!512,512/0/default.jpg",
     "region_px": [
-      2502,
-      3227,
-      3089,
-      4154
+      1225,
+      905,
+      3260,
+      2867
     ],
-    "width_px": 7820,
-    "height_px": 9090,
+    "width_px": 7808,
+    "height_px": 9075,
     "credit": "Ordnance Survey. Reproduced with the permission of the National Library of Scotland",
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "change": "Region selected and reduced by NLS IIIF. No features added.",
-    "sha256": "a7cb4b7fd51c82eada3331123f6c29a546dd32e3692a7f615694dd3bc209da4e",
+    "sha256": "0a638a580226706fc3f745721c6e955fe4257b458859bc1a7624ece7387c65fa",
     "places": [
-      "road"
+      "school"
     ]
   },
   {
@@ -380,7 +380,7 @@
     "id": "tea-gardens-1932",
     "source": "M05",
     "kind": "map",
-    "alt": "Two crossings of the river. The George and Boat House are on one bank. Loddon Tea Gardens and the tennis court are across the water.",
+    "alt": "Two crossings of the river. The George and Boat House are on one bank. Loddon Tea Gardens and the tennis grounds are across the water.",
     "file": "assets/maps/tea-gardens-1932.jpg",
     "original": "https://maps.nls.uk/view/104198017",
     "download": "https://map-view.nls.uk/iiif/2/10419%2F104198017/9104,5382,3578,3498/!512,512/0/default.jpg",
@@ -1143,7 +1143,7 @@
     "id": "tennis-1932-river",
     "source": "M05",
     "kind": "map",
-    "alt": "A railway crosses above the inn and boat house. The river winds down the page beside the tennis court and tea gardens.",
+    "alt": "A railway crosses above the inn and boat house. The river winds down the page beside the tennis grounds and tea gardens.",
     "file": "assets/maps/tennis-1932-river.jpg",
     "original": "https://maps.nls.uk/view/104198017",
     "download": "https://map-view.nls.uk/iiif/2/10419%2F104198017/9139,5696,1929,2725/!512,512/0/default.jpg",
@@ -1420,6 +1420,1040 @@
       "precinct",
       "crockhamwell",
       "oakwood"
+    ]
+  },
+  {
+    "id": "number-six-1959",
+    "source": "M19",
+    "kind": "map",
+    "alt": "A narrow building numbered 6 to the left of a pair of houses. A shed stands behind.",
+    "file": "assets/maps/headley-m19.jpg",
+    "original": "https://maps.nls.uk/view/144796943",
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796943/2838,3271,807,1245/!512,512/0/default.jpg",
+    "region_px": [
+      2838,
+      3271,
+      807,
+      1245
+    ],
+    "width_px": 7832,
+    "height_px": 9085,
+    "credit": "Ordnance Survey. Reproduced with the permission of the National Library of Scotland",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "Region selected and reduced by NLS IIIF. No features added.",
+    "sha256": "054cfb4a542c62610dccd6a936ffeef6b0188afce0466a97eb1b489936d0be69",
+    "places": [
+      "precinct",
+      "library"
+    ]
+  },
+  {
+    "id": "number-six-1966",
+    "source": "M20",
+    "kind": "map",
+    "alt": "A narrow shop numbered 6, a row of tiny rectangles behind it and a building marked Works.",
+    "file": "assets/maps/headley-m20.jpg",
+    "original": "https://maps.nls.uk/view/144796946",
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796946/2862,3268,808,1243/!512,512/0/default.jpg",
+    "region_px": [
+      2862,
+      3268,
+      808,
+      1243
+    ],
+    "width_px": 7828,
+    "height_px": 9078,
+    "credit": "Ordnance Survey. Reproduced with the permission of the National Library of Scotland",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "Region selected and reduced by NLS IIIF. No features added.",
+    "sha256": "83f0aed5c75912aabb1392a8427a2d0c4ffaef80095bb05882690b58925bf2e2",
+    "places": [
+      "precinct",
+      "library"
+    ]
+  },
+  {
+    "id": "number-six-1974",
+    "source": "M21",
+    "kind": "map",
+    "alt": "A much wider shop numbered 6, a row of garages, public conveniences and Printing Works.",
+    "file": "assets/maps/headley-m21.jpg",
+    "original": "https://maps.nls.uk/view/144796949",
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796949/3243,3082,808,1245/!512,512/0/default.jpg",
+    "region_px": [
+      3243,
+      3082,
+      808,
+      1245
+    ],
+    "width_px": 8156,
+    "height_px": 9064,
+    "credit": "Ordnance Survey. Reproduced with the permission of the National Library of Scotland",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "Region selected and reduced by NLS IIIF. No features added.",
+    "sha256": "952d9e056107768f28492a1ad6d5fec380ee94e4c8bcb46fc323dfbd8ef96b5c",
+    "places": [
+      "precinct",
+      "library"
+    ]
+  },
+  {
+    "id": "bosco-1959",
+    "source": "M19",
+    "kind": "map",
+    "alt": "On one side of the road stand the Catholic church, presbytery and convent school. An inn and ramp are opposite.",
+    "file": "assets/maps/bosco-1959.jpg",
+    "original": "https://maps.nls.uk/view/144796943",
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796943/1260,3286,1825,1092/!512,512/0/default.jpg",
+    "region_px": [
+      1260,
+      3286,
+      1825,
+      1092
+    ],
+    "width_px": 7832,
+    "height_px": 9085,
+    "credit": "Ordnance Survey. Reproduced with the permission of the National Library of Scotland",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "Region selected and reduced by NLS IIIF. No features added.",
+    "sha256": "dfda59d48de66078cb87d07fa1599588acd692ce0b3cffe92452f02f6b5eb14e",
+    "places": [
+      "precinct",
+      "crockhamwell"
+    ]
+  },
+  {
+    "id": "bosco-1966",
+    "source": "M20",
+    "kind": "map",
+    "alt": "A row of shops below The Chequers. A bank on each side of the road, a hall and the Catholic church to the left.",
+    "file": "assets/maps/bosco-1966.jpg",
+    "original": "https://maps.nls.uk/view/144796946",
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796946/1284,3285,1826,1089/!512,512/0/default.jpg",
+    "region_px": [
+      1284,
+      3285,
+      1826,
+      1089
+    ],
+    "width_px": 7828,
+    "height_px": 9078,
+    "credit": "Ordnance Survey. Reproduced with the permission of the National Library of Scotland",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "Region selected and reduced by NLS IIIF. No features added.",
+    "sha256": "1cb157d7fdbc3bf79d5fab3e14193186c4c09eda4002c57a2005ceb6269aa0bb",
+    "places": [
+      "precinct",
+      "crockhamwell"
+    ]
+  },
+  {
+    "id": "bend-1959",
+    "source": "M08",
+    "kind": "map",
+    "alt": "A stepped shape above the name Rivermead Farm and a narrow row of little buildings on its left.",
+    "file": "assets/maps/bend-1959.jpg",
+    "original": "https://maps.nls.uk/view/144796856",
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796856/3376,999,606,376/!512,512/0/default.jpg",
+    "region_px": [
+      3376,
+      999,
+      606,
+      376
+    ],
+    "width_px": 7836,
+    "height_px": 9080,
+    "credit": "Ordnance Survey. Reproduced with the permission of the National Library of Scotland",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "Region selected and reduced by NLS IIIF. No features added.",
+    "sha256": "ecfb36eeb8a2fb208a53140a8daabd6242924048d2237ec4d5fc4b26baeee3c3",
+    "places": [
+      "road"
+    ]
+  },
+  {
+    "id": "bend-1965",
+    "source": "M11",
+    "kind": "map",
+    "alt": "A large stepped shape and short row just like the farm map. A new pair of buildings touches the right edge.",
+    "file": "assets/maps/bend-1965.jpg",
+    "original": "https://maps.nls.uk/view/144796859",
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796859/3359,978,605,376/!512,512/0/default.jpg",
+    "region_px": [
+      3359,
+      978,
+      605,
+      376
+    ],
+    "width_px": 7824,
+    "height_px": 9090,
+    "credit": "Ordnance Survey. Reproduced with the permission of the National Library of Scotland",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "Region selected and reduced by NLS IIIF. No features added.",
+    "sha256": "0ec1d8a2484705e89b0060fc90584394c549b2e59a604f48b9b65fdc5e59d45d",
+    "places": [
+      "road"
+    ]
+  },
+  {
+    "id": "bend-1974",
+    "source": "M15",
+    "kind": "map",
+    "alt": "A stepped shape still in the middle. One large rectangle sits where the divided row used to be.",
+    "file": "assets/maps/bend-1974.jpg",
+    "original": "https://maps.nls.uk/view/144796862",
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796862/3321,796,605,376/!512,512/0/default.jpg",
+    "region_px": [
+      3321,
+      796,
+      605,
+      376
+    ],
+    "width_px": 7696,
+    "height_px": 9076,
+    "credit": "Ordnance Survey. Reproduced with the permission of the National Library of Scotland",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "Region selected and reduced by NLS IIIF. No features added.",
+    "sha256": "9113a8bdf75633f6e1d8cd879787bc4cd02236b785ebf97a9db2a83a238bd0f6",
+    "places": [
+      "road"
+    ]
+  },
+  {
+    "id": "garage-court-1967",
+    "source": "M12",
+    "kind": "map",
+    "alt": "Two long outlines divided into small bays on either side of a lane.",
+    "file": "assets/maps/garage-court-1967.jpg",
+    "original": "https://maps.nls.uk/view/144796904",
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796904/4856,5410,466,389/!512,512/0/default.jpg",
+    "region_px": [
+      4856,
+      5410,
+      466,
+      389
+    ],
+    "width_px": 8060,
+    "height_px": 9076,
+    "credit": "Ordnance Survey. Reproduced with the permission of the National Library of Scotland",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "Region selected and reduced by NLS IIIF. No features added.",
+    "sha256": "c28acbc2cb9ce8786959d673545d4eae9d7f2d3596e02885536e3d873bd509bf",
+    "places": [
+      "road"
+    ]
+  },
+  {
+    "id": "yard-detail-1967",
+    "source": "M12",
+    "kind": "map",
+    "alt": "Two long parallel blocks beside the words Builder’s Yard. More homes stand above it.",
+    "file": "assets/maps/yard-detail-1967.jpg",
+    "original": "https://maps.nls.uk/view/144796904",
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796904/3905,4481,1386,1293/!512,512/0/default.jpg",
+    "region_px": [
+      3905,
+      4481,
+      1386,
+      1293
+    ],
+    "width_px": 8060,
+    "height_px": 9076,
+    "credit": "Ordnance Survey. Reproduced with the permission of the National Library of Scotland",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "Region selected and reduced by NLS IIIF. No features added.",
+    "sha256": "71be58c2f9bbece91402da6269b471939d2644efc3d6165f07ffa7ec67674dc7",
+    "places": [
+      "road"
+    ]
+  },
+  {
+    "id": "norton-loop-1959",
+    "source": "M09",
+    "kind": "map",
+    "alt": "The road loops around a space above a large building. A narrow oval is immediately to its left.",
+    "file": "assets/maps/norton-loop-1959.jpg",
+    "original": "https://maps.nls.uk/view/144796901",
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796901/3011,3849,2261,1790/!512,512/0/default.jpg",
+    "region_px": [
+      3011,
+      3849,
+      2261,
+      1790
+    ],
+    "width_px": 7820,
+    "height_px": 9090,
+    "credit": "Ordnance Survey. Reproduced with the permission of the National Library of Scotland",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "Region selected and reduced by NLS IIIF. No features added.",
+    "sha256": "0b829d2e8a9d5f0477201c8c1c36ffd37b04a0d8012c2bcda2d8b694ba89dc90",
+    "places": [
+      "road"
+    ]
+  },
+  {
+    "id": "lanes-1910",
+    "source": "M04",
+    "kind": "map",
+    "alt": "A wide farmhouse and a yard with buildings on three sides. A little range is at bottom left. A chapel stands to the right of the road.",
+    "file": "assets/maps/lanes-1910.jpg",
+    "original": "https://maps.nls.uk/view/104197993",
+    "download": "https://map-view.nls.uk/iiif/2/10419%2F104197993/9830,7562,1624,1448/!512,512/0/default.jpg",
+    "region_px": [
+      9830,
+      7562,
+      1624,
+      1448
+    ],
+    "width_px": 16448,
+    "height_px": 11693,
+    "credit": "Ordnance Survey. Reproduced with the permission of the National Library of Scotland",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "Region selected and reduced by NLS IIIF. No features added.",
+    "sha256": "2e1e6986f702ffcf15fe8287f03ecff23da7ca5ff955e3ee236ec4c8138f4619",
+    "places": [
+      "school"
+    ]
+  },
+  {
+    "id": "lanes-1932",
+    "source": "M06",
+    "kind": "map",
+    "alt": "The broad house at Lane’s Farm is above a three-sided yard. The group projecting south-west from the yard in 1910 has gone.",
+    "file": "assets/maps/lanes-1932.jpg",
+    "original": "https://maps.nls.uk/view/104197990",
+    "download": "https://map-view.nls.uk/iiif/2/10419%2F104197990/9812,7523,1634,1441/!512,512/0/default.jpg",
+    "region_px": [
+      9812,
+      7523,
+      1634,
+      1441
+    ],
+    "width_px": 16480,
+    "height_px": 11736,
+    "credit": "Ordnance Survey. Reproduced with the permission of the National Library of Scotland",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "Region selected and reduced by NLS IIIF. No features added.",
+    "sha256": "e634cb285464728322bdaf40bbb3d9b7a1a4c3b1193a3156ea5935f1dc41e50b",
+    "places": [
+      "school"
+    ]
+  },
+  {
+    "id": "lanes-1967",
+    "source": "M13",
+    "kind": "map",
+    "alt": "A wide house faces the new mouth of Vauxhall Drive. To the north-east the church is labelled Congl Ch and its neighbour is Hall.",
+    "file": "assets/maps/lanes-1967.jpg",
+    "original": "https://maps.nls.uk/view/144796889",
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796889/1492,1308,1858,2072/!512,512/0/default.jpg",
+    "region_px": [
+      1492,
+      1308,
+      1858,
+      2072
+    ],
+    "width_px": 7832,
+    "height_px": 9079,
+    "credit": "Ordnance Survey. Reproduced with the permission of the National Library of Scotland",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "Region selected and reduced by NLS IIIF. No features added.",
+    "sha256": "d31ec8d65cb161162a8dc65618f3d3c71ebf5db86724fa0d12a61af3108812ea",
+    "places": [
+      "school"
+    ]
+  },
+  {
+    "id": "yard-1959",
+    "source": "M09",
+    "kind": "map",
+    "alt": "Norton Road above a builder’s yard. Uneven enclosed ground between two rows of long gardens.",
+    "file": "assets/maps/yard-1959.jpg",
+    "original": "https://maps.nls.uk/view/144796901",
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796901/2502,3227,3089,4154/!512,512/0/default.jpg",
+    "region_px": [
+      2502,
+      3227,
+      3089,
+      4154
+    ],
+    "width_px": 7820,
+    "height_px": 9090,
+    "credit": "Ordnance Survey. Reproduced with the permission of the National Library of Scotland",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "Region selected and reduced by NLS IIIF. No features added.",
+    "sha256": "a7cb4b7fd51c82eada3331123f6c29a546dd32e3692a7f615694dd3bc209da4e",
+    "places": [
+      "road"
+    ]
+  },
+  {
+    "id": "rose-1959",
+    "source": "M28",
+    "kind": "map",
+    "alt": "Rose View stands above a road junction. Ye Olde Cot and Kafir share a long block below it. Two little squares stand behind.",
+    "file": "assets/maps/rose-1959.jpg",
+    "original": "https://maps.nls.uk/view/144796895",
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796895/1614,1590,1727,1823/!512,512/0/default.jpg",
+    "region_px": [
+      1614,
+      1590,
+      1727,
+      1823
+    ],
+    "width_px": 8044,
+    "height_px": 9072,
+    "credit": "Ordnance Survey. Reproduced with the permission of the National Library of Scotland",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "Region selected and reduced by NLS IIIF. No features added.",
+    "sha256": "9e5d63bbfb5f07db1d4c4ed099a33a270ea3bb59fe384d669f2677c26274067c",
+    "places": [
+      "crockhamwell"
+    ]
+  },
+  {
+    "id": "rose-1967",
+    "source": "M29",
+    "kind": "map",
+    "alt": "The pair by the bend now have a numbered outline. A third plot appears to their north, with a church to the south.",
+    "file": "assets/maps/rose-1967.jpg",
+    "original": "https://maps.nls.uk/view/144796898",
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796898/1442,1580,1724,1820/!512,512/0/default.jpg",
+    "region_px": [
+      1442,
+      1580,
+      1724,
+      1820
+    ],
+    "width_px": 7820,
+    "height_px": 9064,
+    "credit": "Ordnance Survey. Reproduced with the permission of the National Library of Scotland",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "Region selected and reduced by NLS IIIF. No features added.",
+    "sha256": "7c4e6f0da04c43b154f3ebbc04ec95d0e7427f2c4fdb735acfe8f632bfd40b11",
+    "places": [
+      "crockhamwell"
+    ]
+  },
+  {
+    "id": "fosters-1959",
+    "source": "M28",
+    "kind": "map",
+    "alt": "A pair of buildings beside the lane. One half has the name Crockham Well Cottage. A pair of smaller buildings sits behind them.",
+    "file": "assets/maps/fosters-1959.jpg",
+    "original": "https://maps.nls.uk/view/144796895",
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796895/4482,4501,1588,1357/!512,512/0/default.jpg",
+    "region_px": [
+      4482,
+      4501,
+      1588,
+      1357
+    ],
+    "width_px": 8044,
+    "height_px": 9072,
+    "credit": "Ordnance Survey. Reproduced with the permission of the National Library of Scotland",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "Region selected and reduced by NLS IIIF. No features added.",
+    "sha256": "a4ae1011e9b091479846f2a6c589ea2da8f81fb6f23ddb5cbf389059643fe51a",
+    "places": [
+      "crockhamwell"
+    ]
+  },
+  {
+    "id": "fosters-1967",
+    "source": "M29",
+    "kind": "map",
+    "alt": "Two joined outlines have numbers. Fosters Lane bends as it joins the wider road. A new road goes down from the corner.",
+    "file": "assets/maps/fosters-1967.jpg",
+    "original": "https://maps.nls.uk/view/144796898",
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796898/4304,4486,1586,1355/!512,512/0/default.jpg",
+    "region_px": [
+      4304,
+      4486,
+      1586,
+      1355
+    ],
+    "width_px": 7820,
+    "height_px": 9064,
+    "credit": "Ordnance Survey. Reproduced with the permission of the National Library of Scotland",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "Region selected and reduced by NLS IIIF. No features added.",
+    "sha256": "df31e48c90f9a522eb9dcfc0025724774c73cb1f9d8843bfb4f1cdf791e2854e",
+    "places": [
+      "crockhamwell"
+    ]
+  },
+  {
+    "id": "north-lake-1959",
+    "source": "M28",
+    "kind": "map",
+    "alt": "Small island and wooded eastern shore of North Lake. A sluice is marked at the far end.",
+    "file": "assets/maps/north-lake-1959.jpg",
+    "original": "https://maps.nls.uk/view/144796895",
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796895/979,3026,2522,3282/!512,512/0/default.jpg",
+    "region_px": [
+      979,
+      3026,
+      2522,
+      3282
+    ],
+    "width_px": 8044,
+    "height_px": 9072,
+    "credit": "Ordnance Survey. Reproduced with the permission of the National Library of Scotland",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "Region selected and reduced by NLS IIIF. No features added.",
+    "sha256": "be6c2294ab3cfb1cd7e5d21ebd81a30b60bbae937d1d3b17a816683bf4d9c52a",
+    "places": [
+      "crockhamwell"
+    ]
+  },
+  {
+    "id": "antrim-1967",
+    "source": "M29",
+    "kind": "map",
+    "alt": "Houses along the bends of Antrim Road. Every plot has a line around it. Small strips mark paths.",
+    "file": "assets/maps/antrim-1967.jpg",
+    "original": "https://maps.nls.uk/view/144796898",
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796898/806,3015,2517,3278/!512,512/0/default.jpg",
+    "region_px": [
+      806,
+      3015,
+      2517,
+      3278
+    ],
+    "width_px": 7820,
+    "height_px": 9064,
+    "credit": "Ordnance Survey. Reproduced with the permission of the National Library of Scotland",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "Region selected and reduced by NLS IIIF. No features added.",
+    "sha256": "104353742ab33f2e56ca223ac296d88df8de876986ff9768aa842103ea0d1358",
+    "places": [
+      "crockhamwell"
+    ]
+  },
+  {
+    "id": "islands-1959",
+    "source": "M30",
+    "kind": "map",
+    "alt": "Two islands at the western end of North Lake with trees, marsh marks and open water. Homes line the road above.",
+    "file": "assets/maps/islands-1959.jpg",
+    "original": "https://maps.nls.uk/view/144796778",
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796778/2677,2741,4369,3644/!512,512/0/default.jpg",
+    "region_px": [
+      2677,
+      2741,
+      4369,
+      3644
+    ],
+    "width_px": 7832,
+    "height_px": 9081,
+    "credit": "Ordnance Survey. Reproduced with the permission of the National Library of Scotland",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "Region selected and reduced by NLS IIIF. No features added.",
+    "sha256": "3cf0b3da88d389b5893b639bf8f6d763fd12e4b71812a9f6ef3f5286ef4d5114",
+    "places": [
+      "crockhamwell"
+    ]
+  },
+  {
+    "id": "cartmel-1968",
+    "source": "M31",
+    "kind": "map",
+    "alt": "Cartmel Drive runs below a double row of gardens. A different, older road lies above.",
+    "file": "assets/maps/cartmel-1968.jpg",
+    "original": "https://maps.nls.uk/view/144796781",
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796781/2633,2773,4391,3613/!512,512/0/default.jpg",
+    "region_px": [
+      2633,
+      2773,
+      4391,
+      3613
+    ],
+    "width_px": 7816,
+    "height_px": 9063,
+    "credit": "Ordnance Survey. Reproduced with the permission of the National Library of Scotland",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "Region selected and reduced by NLS IIIF. No features added.",
+    "sha256": "8c66fedd9f7aa79ea829b2bfd509946bc7c006db6b8404fc31cd10a2b00074b6",
+    "places": [
+      "crockhamwell"
+    ]
+  },
+  {
+    "id": "methodist-1967",
+    "source": "M29",
+    "kind": "map",
+    "alt": "Woodley Methodist Church beside the road. Three ranges make a crooked letter T. A dotted line crosses the open corner.",
+    "file": "assets/maps/methodist-1967.jpg",
+    "original": "https://maps.nls.uk/view/144796898",
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796898/2071,2428,1095,1104/!512,512/0/default.jpg",
+    "region_px": [
+      2071,
+      2428,
+      1095,
+      1104
+    ],
+    "width_px": 7820,
+    "height_px": 9064,
+    "credit": "Ordnance Survey. Reproduced with the permission of the National Library of Scotland",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "Region selected and reduced by NLS IIIF. No features added.",
+    "sha256": "f62981af77078b875982f4ff7af8b7c53bc088d43213ad1f6545c163b8908846",
+    "places": [
+      "crockhamwell"
+    ]
+  },
+  {
+    "id": "courts-1932",
+    "source": "M06",
+    "kind": "map",
+    "alt": "Two tennis courts meet at a right angle in the top left of the Memorial Recreation Ground. A long narrow building lies near Headley Road to the east.",
+    "file": "assets/maps/courts-1932.jpg",
+    "original": "https://maps.nls.uk/view/104197990",
+    "download": "https://map-view.nls.uk/iiif/2/10419%2F104197990/7076,4334,2113,1469/!512,512/0/default.jpg",
+    "region_px": [
+      7076,
+      4334,
+      2113,
+      1469
+    ],
+    "width_px": 16480,
+    "height_px": 11736,
+    "credit": "Ordnance Survey. Reproduced with the permission of the National Library of Scotland",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "Region selected and reduced by NLS IIIF. No features added.",
+    "sha256": "025d493cc8548301c76d17b5b04b0c748d8a84401acb9a8b087f2d48b2f4babc",
+    "places": [
+      "oakwood"
+    ]
+  },
+  {
+    "id": "hall-1959",
+    "source": "M19",
+    "kind": "map",
+    "alt": "The hall and small projecting porch. The low edge of the open plot beside Headley Road is dotted with trees.",
+    "file": "assets/maps/hall-1959.jpg",
+    "original": "https://maps.nls.uk/view/144796943",
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796943/4459,1746,1334,1319/!512,512/0/default.jpg",
+    "region_px": [
+      4459,
+      1746,
+      1334,
+      1319
+    ],
+    "width_px": 7832,
+    "height_px": 9085,
+    "credit": "Ordnance Survey. Reproduced with the permission of the National Library of Scotland",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "Region selected and reduced by NLS IIIF. No features added.",
+    "sha256": "01865722d7104273da052d7df63db91a068061bdd6076e8c3d0718f4f9af37dc",
+    "places": [
+      "oakwood"
+    ]
+  },
+  {
+    "id": "boat-house-1910",
+    "source": "M03",
+    "kind": "map",
+    "alt": "The George above the thin line of the road, with the words Boat House beside the bridge.",
+    "file": "assets/maps/boat-house-1910.jpg",
+    "original": "https://maps.nls.uk/view/104198020",
+    "download": "https://map-view.nls.uk/iiif/2/10419%2F104198020/9263,6181,945,755/!512,512/0/default.jpg",
+    "region_px": [
+      9263,
+      6181,
+      945,
+      755
+    ],
+    "width_px": 16412,
+    "height_px": 11661,
+    "credit": "Ordnance Survey. Reproduced with the permission of the National Library of Scotland",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "Region selected and reduced by NLS IIIF. No features added.",
+    "sha256": "27a0a05572ea77d74782e7bf3b96c5fc9741af4c595e1c7bc0071e5b7408971d",
+    "places": [
+      "bridge"
+    ]
+  },
+  {
+    "id": "bridge-phone-1959",
+    "source": "M08",
+    "kind": "map",
+    "alt": "The George, the wide road bridge over the River Loddon and the small letters T C B beside a path.",
+    "file": "assets/maps/bridge-phone-1959.jpg",
+    "original": "https://maps.nls.uk/view/144796856",
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796856/479,5995,1908,1478/!512,512/0/default.jpg",
+    "region_px": [
+      479,
+      5995,
+      1908,
+      1478
+    ],
+    "width_px": 7836,
+    "height_px": 9080,
+    "credit": "Ordnance Survey. Reproduced with the permission of the National Library of Scotland",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "Region selected and reduced by NLS IIIF. No features added.",
+    "sha256": "04471705dd41b9b7f773c74c35d1a447d87309ba10beb714d61778527b87b9f7",
+    "places": [
+      "bridge"
+    ]
+  },
+  {
+    "id": "tennis-grounds-1932",
+    "source": "M05",
+    "kind": "map",
+    "alt": "Two long lines with the words Tennis Grounds printed between them, beside a narrow pool.",
+    "file": "assets/maps/tennis-grounds-1932.jpg",
+    "original": "https://maps.nls.uk/view/104198017",
+    "download": "https://map-view.nls.uk/iiif/2/10419%2F104198017/9804,7603,404,688/!512,512/0/default.jpg",
+    "region_px": [
+      9804,
+      7603,
+      404,
+      688
+    ],
+    "width_px": 16492,
+    "height_px": 11700,
+    "credit": "Ordnance Survey. Reproduced with the permission of the National Library of Scotland",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "Region selected and reduced by NLS IIIF. No features added.",
+    "sha256": "86c10734618ed6c5dd957d3e298b60b8a46d45f0b6d7bca8de5135fdcdbf55a6",
+    "places": [
+      "bridge"
+    ]
+  },
+  {
+    "id": "river-ponds-1959",
+    "source": "M16",
+    "kind": "map",
+    "alt": "Two ponds close to the River Loddon, below a pair of buildings marked 658.",
+    "file": "assets/maps/river-ponds-1959.jpg",
+    "original": "https://maps.nls.uk/view/144796874",
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796874/724,1171,2668,2769/!512,512/0/default.jpg",
+    "region_px": [
+      724,
+      1171,
+      2668,
+      2769
+    ],
+    "width_px": 7824,
+    "height_px": 9074,
+    "credit": "Ordnance Survey. Reproduced with the permission of the National Library of Scotland",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "Region selected and reduced by NLS IIIF. No features added.",
+    "sha256": "f473314de57412051b8d3228e42f90a5dee49d1d7f1021da6c62105f45bced9c",
+    "places": [
+      "bridge"
+    ]
+  },
+  {
+    "id": "farmyard-1932",
+    "source": "M05",
+    "kind": "map",
+    "alt": "Buildings form a cross at the bottom of the farmyard. A second long building follows the sloping lane.",
+    "file": "assets/maps/farmyard-1932.jpg",
+    "original": "https://maps.nls.uk/view/104198017",
+    "download": "https://map-view.nls.uk/iiif/2/10419%2F104198017/14110,557,884,838/!512,512/0/default.jpg",
+    "region_px": [
+      14110,
+      557,
+      884,
+      838
+    ],
+    "width_px": 16492,
+    "height_px": 11700,
+    "credit": "Ordnance Survey. Reproduced with the permission of the National Library of Scotland",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "Region selected and reduced by NLS IIIF. No features added.",
+    "sha256": "0cfaa5a312641aa24909871a3108687a4ed19b682b33f498d4900838fc1b9ede",
+    "places": [
+      "fields"
+    ]
+  },
+  {
+    "id": "conveyors-1968",
+    "source": "M14",
+    "kind": "map",
+    "alt": "Colemans Moor Farm beside the words Sand and Gravel Works. Two long narrow lines run past two tanks.",
+    "file": "assets/maps/conveyors-1968.jpg",
+    "original": "https://maps.nls.uk/view/188724384",
+    "download": "https://map-view.nls.uk/iiif/2/18872%2F188724384/8520,4207,888,823/!512,512/0/default.jpg",
+    "region_px": [
+      8520,
+      4207,
+      888,
+      823
+    ],
+    "width_px": 14052,
+    "height_px": 9297,
+    "credit": "Ordnance Survey. Reproduced with the permission of the National Library of Scotland",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "Region selected and reduced by NLS IIIF. No features added.",
+    "sha256": "a5d226cd529348ae30d8b443ace7b42c6e159695f33d3d5dfbfc0cb0efee1e7d",
+    "places": [
+      "fields"
+    ]
+  },
+  {
+    "id": "workings-1968",
+    "source": "M14",
+    "kind": "map",
+    "alt": "A muddy shore at the left, long pits with islands in the middle and a winding river on the right.",
+    "file": "assets/maps/workings-1968.jpg",
+    "original": "https://maps.nls.uk/view/188724384",
+    "download": "https://map-view.nls.uk/iiif/2/18872%2F188724384/8057,3431,3525,3756/!512,512/0/default.jpg",
+    "region_px": [
+      8057,
+      3431,
+      3525,
+      3756
+    ],
+    "width_px": 14052,
+    "height_px": 9297,
+    "credit": "Ordnance Survey. Reproduced with the permission of the National Library of Scotland",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "Region selected and reduced by NLS IIIF. No features added.",
+    "sha256": "c46f4b94d169f6c737bf7f4a2d64709201f9b53c9e078eb80802b607a96e62e9",
+    "places": [
+      "fields"
+    ]
+  },
+  {
+    "id": "pheasantry-1965",
+    "source": "M18",
+    "kind": "map",
+    "alt": "The stud buildings surround a yard. Two rows of narrow pens are marked Pheasantry near the river.",
+    "file": "assets/maps/pheasantry-1965.jpg",
+    "original": "https://maps.nls.uk/view/188724381",
+    "download": "https://map-view.nls.uk/iiif/2/18872%2F188724381/7636,2606,1408,1326/!512,512/0/default.jpg",
+    "region_px": [
+      7636,
+      2606,
+      1408,
+      1326
+    ],
+    "width_px": 14044,
+    "height_px": 9278,
+    "credit": "Ordnance Survey. Reproduced with the permission of the National Library of Scotland",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "Region selected and reduced by NLS IIIF. No features added.",
+    "sha256": "0a6a6807babe817a2b283caa6c3632a699e1533119511798f083bee2ee0e41a4",
+    "places": [
+      "fields",
+      "showcase"
+    ]
+  },
+  {
+    "id": "farm-drive-1965",
+    "source": "M18",
+    "kind": "map",
+    "alt": "A narrow track between the farm and Reading Road crosses the railway. Trees and buildings lie to its west.",
+    "file": "assets/maps/farm-drive-1965.jpg",
+    "original": "https://maps.nls.uk/view/188724381",
+    "download": "https://map-view.nls.uk/iiif/2/18872%2F188724381/7493,3644,1485,2269/!512,512/0/default.jpg",
+    "region_px": [
+      7493,
+      3644,
+      1485,
+      2269
+    ],
+    "width_px": 14044,
+    "height_px": 9278,
+    "credit": "Ordnance Survey. Reproduced with the permission of the National Library of Scotland",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "Region selected and reduced by NLS IIIF. No features added.",
+    "sha256": "564705fb049e8a68bd79f3b0ec5a8a463ffbd2dadf62e225c3e87cbfba1ef047",
+    "places": [
+      "fields",
+      "showcase"
+    ]
+  },
+  {
+    "id": "garage-1959",
+    "source": "M23",
+    "kind": "map",
+    "alt": "A house numbered 658 beside a narrow garage building. There is a small hatched shape at the front.",
+    "file": "assets/maps/garage-1959.jpg",
+    "original": "https://maps.nls.uk/view/144796865",
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796865/5696,5861,1798,1474/!512,512/0/default.jpg",
+    "region_px": [
+      5696,
+      5861,
+      1798,
+      1474
+    ],
+    "width_px": 7820,
+    "height_px": 9080,
+    "credit": "Ordnance Survey. Reproduced with the permission of the National Library of Scotland",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "Region selected and reduced by NLS IIIF. No features added.",
+    "sha256": "077cc4696fa4d89698da5a2e42ffeaa56d287e23913d38aa9db9b7fa500e0c5f",
+    "places": [
+      "bridge"
+    ]
+  },
+  {
+    "id": "garage-1974",
+    "source": "M25",
+    "kind": "map",
+    "alt": "Larger wings at the back of the garage and a dotted rectangle nearer the main road.",
+    "file": "assets/maps/garage-1974.jpg",
+    "original": "https://maps.nls.uk/view/144796871",
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796871/5648,5670,1791,1482/!512,512/0/default.jpg",
+    "region_px": [
+      5648,
+      5670,
+      1791,
+      1482
+    ],
+    "width_px": 7696,
+    "height_px": 9075,
+    "credit": "Ordnance Survey. Reproduced with the permission of the National Library of Scotland",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "Region selected and reduced by NLS IIIF. No features added.",
+    "sha256": "a0ea8c826b7684d7c590d2e1d9eded09b8efabb862df10977b207d3fcc816787",
+    "places": [
+      "bridge"
+    ]
+  },
+  {
+    "id": "power-1959",
+    "source": "M16",
+    "kind": "map",
+    "alt": "Four small dots in a square on a sloping dashed line crossing several field boundaries.",
+    "file": "assets/maps/power-1959.jpg",
+    "original": "https://maps.nls.uk/view/144796874",
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796874/2571,3403,4382,3114/!512,512/0/default.jpg",
+    "region_px": [
+      2571,
+      3403,
+      4382,
+      3114
+    ],
+    "width_px": 7824,
+    "height_px": 9074,
+    "credit": "Ordnance Survey. Reproduced with the permission of the National Library of Scotland",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "Region selected and reduced by NLS IIIF. No features added.",
+    "sha256": "f8e0620579c957d6c002becba40f7b336ce1b3244b9f541f1f6ec51c039737d4",
+    "places": [
+      "showcase"
+    ]
+  },
+  {
+    "id": "power-1974",
+    "source": "M17",
+    "kind": "map",
+    "alt": "The same field edges and drains, with no broken line or small square at their crossing.",
+    "file": "assets/maps/power-1974.jpg",
+    "original": "https://maps.nls.uk/view/144796877",
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796877/2540,3153,4368,3134/!512,512/0/default.jpg",
+    "region_px": [
+      2540,
+      3153,
+      4368,
+      3134
+    ],
+    "width_px": 7692,
+    "height_px": 9062,
+    "credit": "Ordnance Survey. Reproduced with the permission of the National Library of Scotland",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "Region selected and reduced by NLS IIIF. No features added.",
+    "sha256": "6acc408b99f78185c59a5ec02d5e1f54cb49025ea02dbfff04746b548df52e32",
+    "places": [
+      "showcase"
+    ]
+  },
+  {
+    "id": "arch-1959",
+    "source": "M08",
+    "kind": "map",
+    "alt": "New Road meets Loddon Bridge Road just above a railway. A dot to the right of the crossing is marked MP.",
+    "file": "assets/maps/arch-1959.jpg",
+    "original": "https://maps.nls.uk/view/144796856",
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796856/751,4779,1604,1039/!512,512/0/default.jpg",
+    "region_px": [
+      751,
+      4779,
+      1604,
+      1039
+    ],
+    "width_px": 7836,
+    "height_px": 9080,
+    "credit": "Ordnance Survey. Reproduced with the permission of the National Library of Scotland",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "Region selected and reduced by NLS IIIF. No features added.",
+    "sha256": "9f821c192089b8e55d95e6da8ea0130a1379f8c30cc4ebce72e157b12f0ce5e7",
+    "places": [
+      "bridge",
+      "showcase"
+    ]
+  },
+  {
+    "id": "arch-1974",
+    "source": "M15",
+    "kind": "map",
+    "alt": "A wide road occupies the ground at the top. Loddon Bridge Road still goes under the railway. The tiny letters MP are in the same place.",
+    "file": "assets/maps/arch-1974.jpg",
+    "original": "https://maps.nls.uk/view/144796862",
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796862/691,4576,1603,1039/!512,512/0/default.jpg",
+    "region_px": [
+      691,
+      4576,
+      1603,
+      1039
+    ],
+    "width_px": 7696,
+    "height_px": 9076,
+    "credit": "Ordnance Survey. Reproduced with the permission of the National Library of Scotland",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "Region selected and reduced by NLS IIIF. No features added.",
+    "sha256": "0630f7fc7f0b0c8834283522f742dbe4367f7c8115a5e1b9d628178188011add",
+    "places": [
+      "bridge",
+      "showcase"
     ]
   }
 ]

@@ -22,12 +22,67 @@ def models(name):
     assert 'images' not in doc and all('uri' not in b for b in doc['buffers'])
     return {n['name'] for n in doc['nodes'] if n.get('name')}
 
+def check_views():
+    views=data('research/data/scenes.json')
+    sources={s['id']:s for s in data('research/data/sources.json')}
+    media={a['id']:a for kind in ['photos','maps'] for a in data(f'research/data/{kind}.json')}
+    pairs={p['id']:p['place'] for p in data('research/data/evidence.json')}
+    addresses={p['id'] for p in data('research/data/places.json')['places']}
+    assert {v['place'] for v in views}==addresses
+    assert len({v['id'] for v in views})==len(views)>=33
+    assert min(v['years'][0] for v in views)==1820 and max(v['years'][1] for v in views)==2027
+    output=ROOT/'map/views'
+    bundle=(ROOT/'map/woodley.js').read_text()
+    expected=set()
+    for v in views:
+        key=v['id']
+        assert re.fullmatch('[a-z][a-z0-9-]*',key)
+        assert pairs[v['pair']]==v['place'],key
+        assert all(pairs[k]==v['place'] for k in v.get('related',[])),key
+        earlier,later=v['years']
+        assert 1820<=earlier<later<=2027
+        assert v['refs'] and all(sources[k]['url'].startswith(('https://','http://')) for k in v['refs']),key
+        assert v['assets'] and all(media[k]['source'] in sources and label for k,label in v['assets']),key
+        assert v['title'] and v['question'].endswith('?') and v['answer'] and v['detail'],key
+        assert len(v['alt'])==2 and len(set(v['alt']))==2 and all(v['alt']),key
+        # The camera belongs to the pair. A change of date cannot silently
+        # change the projection, sun position or origin of one half.
+        c=v['camera']
+        assert set(c)<={'eye','look','fov','light','water','far'}
+        assert len(c['eye'])==len(c['look'])==3 and c['eye']!=c['look']
+        assert 20<=c['fov']<=110
+        assert set(v.get('water',{}))<={str(y) for y in v['years'] if y==2007}
+        x,y,span,heading,pitch=v['map']
+        assert 5<=span<=4600 and 14<=pitch<=90 and 0<=heading<360
+        assert (x-c['look'][0])**2+(y-c['look'][1])**2<(.5*span)**2,key
+        hashes=set()
+        for year in v['years']:
+            path=output/f'{key}-{year}.webp'
+            expected.add(path)
+            raw=path.read_bytes()
+            assert raw[0:4]==b'RIFF' and raw[8:12]==b'WEBP',path
+            assert 8+int.from_bytes(raw[4:8],'little')==len(raw)
+            if raw[12:16]==b'VP8X':
+                size=tuple(int.from_bytes(raw[i:i+3],'little')+1 for i in [24,27])
+            else:
+                assert raw[12:16]==b'VP8 '
+                size=struct.unpack_from('<HH',raw,26)
+            assert size==(1485,900),path
+            digest=hashlib.sha256(raw).hexdigest()[:12]
+            hashes.add(digest)
+            assert 'map/views/'+path.name in bundle and digest in bundle, 'Run npm run build for '+key
+        assert len(hashes)==2,key
+    assert expected==set(output.glob('*.webp')), 'Remove obsolete perspective pictures'
+    print(f'{len(views)} fixed-camera comparisons, {len(expected)} pictures, {len(addresses)} places')
+
+
 def check():
     sys.path.insert(0,str(ROOT/'tools'/'surveys'))
     import register, county
     sheets=register.solve(data('map/surveys/controls.json'))
     assert sheets==data('map/surveys/sheets.json')
-    assert sum(s['checks'] for s in sheets.values())==235
+    assert sum(s['checks'] for s in sheets.values())==283
+    assert sum(s['fit'] for s in sheets.values())==559
     print('Verified grid calibration of',len(sheets),'Ordnance Survey sheets')
     older=county.solve(data('map/surveys/anchors.json'),sheets)
     assert older==data('map/surveys/county.json')
@@ -50,7 +105,7 @@ def check():
         for start,length,a,b,u,r in zip(old[:2],old[2:],new[:2],new[2:],c['target'][:2],c['target'][2:]):
             assert start<=a and a+b<=start+length
             assert 0<r<100 and a<=start+length*(u-r)/300<start+length*(u+r)/300<=a+b,key
-    print('Verified the 56 questions, answer rings and closer NLS extracts')
+    print('Verified',len(clues),'questions, answer rings and closer NLS extracts')
     details=data('map/surveys/details.json')['regions']
     assert len(details)>=6
     for r in details.values():
@@ -80,6 +135,7 @@ def check():
     for p in data('research/data/places.json')['places']:
         payload=(ROOT/'map/assets'/(p['id']+'.webp')).read_bytes()
         assert payload[8:12]==b'WEBP',p['id']
+    check_views()
     geo=ROOT/'map/data'
     assert len(gzip.decompress((geo/'relief.bin.gz').read_bytes()))==5*1025*1025*2
     counts={}
@@ -111,14 +167,16 @@ def check():
     assert not sites.intersection(props)
     assert set(lib['dimensions'])==sites|props
     for name, minimum in [('Woodley',800000), ('Rivermead-1967',14_000_000), ('Woodley-1967',40_000_000),
-                          ('School-2027',11_000_000), ('Loddon-2027',32_000_000)]:
+                          ('School-2027',11_000_000), ('Loddon-2027',32_000_000),
+                          ('Centre-2027',18_000_000), ('Loddon-2007',30_000_000),
+                          ('Rivermead-1939',10_000_000), ('Fields-1974',20_000_000)]:
         scene = ROOT/'models'/(name+'.blend')
         with scene.open('rb') as f:
             assert f.read(4) == bytes.fromhex('28 b5 2f fd')  # Blender with Zstandard
         assert minimum < scene.stat().st_size < 50*1024*1024
         if name!='Woodley':
             assert ('models/'+scene.name) in (ROOT/'map/src/panels.js').read_text()
-    print('Four dated Blender downloads present')
+    print('Eight dated Blender downloads present')
     print(f'Blender library with {len(sites)} site models and {len(props)} reusable models')
     for f in ['THREE','FFLATE','MESHOPT']:
         assert 'Permission is hereby granted' in (ROOT/f'map/{f}-LICENSE.txt').read_text()

@@ -62,6 +62,7 @@ class Builder:
         self.uvs=[]
         self.normals=[]
         self.pose=(0,0,1,0,0)
+        self.tint_colours=None
         self.lod=lod
         self.rand=Random(seed)
     @contextmanager
@@ -74,6 +75,10 @@ class Builder:
     def face(self,pts,color,tex=PLAIN,ns=None):
         if len(pts)<3:return
         ix=len(self.verts)
+        if ns is not None:
+            # Mixed smooth crowns, square timbers and branch ends. Blender
+            # uses a zero custom normal to retain the computed face normal.
+            self.normals.extend([(0.,0.,0.)]*(ix-len(self.normals)))
         a,b,c,s,h=self.pose
         # For a pitched face, orient the U axis parallel to its horizontal edge.
         ex,ey,ez=pts[0]
@@ -81,6 +86,9 @@ class Builder:
         dy=pts[1][1]-ey
         length=hypot(dx,dy)
         tx,ty=(dx/length,dy/length) if length>.000001 else (1,0)
+        # Bands 8–15 reuse the underlying material but ignore the
+        # instance colour. E.g. bodywork can be blue with black tyres.
+        if self.tint_colours is not None and color not in self.tint_colours:tex+=8
         tint=linear(color)
         for j,(x,y,z) in enumerate(pts):
             self.verts.append((a+c*x-s*y,b+s*x+c*y,z+h))
@@ -134,7 +142,7 @@ class Builder:
             if top:edge.append(high[i])
             self.face(edge,col)
         if top:self.face(high,col)
-    def hip(self,x,y,z,w,d,rise,tile=CLAY,hip=1,loft=None,trim=DARK,tex=TILE,over=.21,along_x=False):
+    def hip(self,x,y,z,w,d,rise,tile=CLAY,hip=1,loft=None,trim=DARK,tex=TILE,over=.21,along_x=False,fascia=True):
         # Hip 0 gives vertical gable ends, hip 1 gives equal pitches all round.
         # Joined rows share a street-parallel ridge even when a single
         # dwelling is deeper than the width of its frontage.
@@ -145,7 +153,7 @@ class Builder:
             u=a-min(a,b*hip)
             p,q=(-u,0,z+rise),(u,0,z+rise)
             v=[(x0,y0,z) for x0,y0 in rectangle(0,0,a*2,b*2)]
-            self.box(0,0,z-.15,2*a,2*b,.15,trim,top=False,base=self.lod>1)
+            if fascia:self.box(0,0,z-.15,2*a,2*b,.15,trim,top=False,base=self.lod>1)
             self.face([v[0],v[1],q,p] if u else [v[0],v[1],q],tile,tex)
             self.face([v[2],v[3],p,q] if u else [v[2],v[3],p],tile,tex)
             for i,pt in [(1,q),(3,p)]:
@@ -188,7 +196,8 @@ class Builder:
         data.color_attributes['Colour'].data.foreach_set('color',self.colours)
         uv=data.uv_layers.new(name='Course_metres')
         uv.data.foreach_set('uv',self.uvs)
-        if len(self.normals)==len(self.verts):
+        if self.normals:
+            self.normals.extend([(0.,0.,0.)]*(len(self.verts)-len(self.normals)))
             for p in data.polygons:p.use_smooth=True
             data.normals_split_custom_set_from_vertices(self.normals)
         ob=bpy.data.objects.new(self.name,data)

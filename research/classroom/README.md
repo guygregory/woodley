@@ -16,7 +16,13 @@ Start with a puzzle. **Which came first, the school or the road with the same na
 
 **Keys.** Use Tab and Enter for controls, the left and right arrows between pictures, R to reveal or hide, and Escape to close an enlarged view or return to the choices. The year filter finds pairs that touch the selected years. Read both picture dates. Nothing records pupil names or answers.
 
-**Printing.** Pages 2–4 are the map, trails and index. Page 5 starts the pairs. Odd pages from 5 to 57 are questions. The following even page has the teacher’s answer and clickable source links. Print the desired two-page ranges in landscape, fit to paper and flip on the short edge. For a wall display print just the question pages and keep the source pages nearby.
+**Printing.** Pages 2–4 are the map, trails and index. Page 5 starts the pairs. Odd pages from 5 to 69 are questions. The following even page has the teacher’s answer and clickable source links. Print the desired two-page ranges in landscape, fit to paper and flip on the short edge. For a wall display print just the question pages and keep the source pages nearby.
+
+## Compare the model with the record
+
+Every answer page has a green **3D** link. The offline file has the same links under **Teacher & originals**. These open the [online comparisons](../up-close.md). The questions, picture pairs and teacher notes still work without a connection. Open a comparison in advance if the classroom connection is unreliable.
+
+For pair 25, [look across the playing field](https://woodley.guygregory.com/#scene=field-gate). Keep a finger on one roof. Slide between the years. Ask “What appeared in the grass?” Point to the three tubes, six tyres and the separate climbing area. Then look at the school's aerial view. Which features can pupils check? Which colours or heights are harder to tell? The camera stays still in the two models. The photograph was taken from elsewhere.
 
 ## Find the evidence behind a picture
 
@@ -30,7 +36,7 @@ Choose **Originals**. The first choices lead straight to a historic image or doc
 | Source register · All places | **D/ENS/B68/8** | Look up the auction plan. The catalogue explains what the archive holds. The actual plan still needs to be seen. |
 | Offline pictures · All places | **2007** | Find a table, a bridge, grass or a reflected arrow. Open one picture at a time. Close it to return to the same results. |
 
-In **Timeline**, a year includes any record whose span covers it. Switch the **Find** list to **Source register** to search every item’s title and notes, or to **Offline pictures** for the maps and photos stored in the file. Use **Reset** to remove the place and search words. The register lists 310 references and the timeline has 202 entries. The file contains the notes, 56 map extracts and 19 photographs. Links to full documents and additional photographs open online.
+In **Timeline**, a year includes any record whose span covers it. Switch the **Find** list to **Source register** to search every item’s title and notes, or to **Offline pictures** for the maps and photos stored in the file. Use **Reset** to remove the place and search words. The register lists 657 references and the timeline has 355 entries. The file contains the notes, 97 map extracts and 68 photographs. Links to full documents and additional photographs open online.
 
 ## A first ten minutes with Rivermead
 
@@ -96,6 +102,12 @@ The third column links straight to the evidence. Age and context matter. A newsp
 | **25 · Tunnels on the grass**<br>[Rivermead Primary School](../rivermead-school.md#play-on-the-grass) · 53–54 | Where could you crawl through a tunnel? | [S44 · School from above](../sources.md#s44)<br>[S46 · School letter](../sources.md#s46)<br>[View the reconstruction](https://woodley.guygregory.com/#pair=playground) |
 | **26 · A circle and a triangle**<br>[Showcase Cinema](../valley.md#a-cinema-beside-the-circle) · 55–56 | Which came first, the big circle or the cinema? | [T24 · Opening advert](https://cinematreasures.org/theaters/25254/photos/415893) · [T28 · Red letters](https://cinematreasures.org/theaters/25254/photos/134953) · [T30 · Purple strip](https://cinematreasures.org/theaters/25254/photos/464946) |
 | **27 · Where did the cars go?**<br>[Five Guys](../valley.md#where-did-the-cars-go) · 57–58 | What took the place of some parking spaces? | [T38 · Survey, p27](https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=6E3D1D4FC47D4240932F7AC5B7E70FB9#page=27) · [T45 · Sign plan, p3](https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=B1CFB7931CED4549B3259C01192A5679#page=3) · [T50 · Photo and opening](https://www.readingchronicle.co.uk/news/25803596.staff-garden-centre-near-reading-used-to-flooding/) |
+| **28 · Where could a car go?**<br>[Garden centre](../valley.md#the-nursery-beside-the-roundabout) · 59–60 | What can you see in front of the long roof? | [K79](../sources.md#k79) · [K80](../sources.md#k80) · [K81](../sources.md#k81) · [K83](../sources.md#k83)<br>[Compare the models](https://woodley.guygregory.com/#scene=nursery) |
+| **29 · Over the river**<br>[Triangle Fields](../valley.md#triangle-fields) · 61–62 | Can you draw the shape of the bridge in the air? | [V01](../sources.md#v01) · [V02](../sources.md#v02) · [T19](../sources.md#t19) · [V08](../sources.md#v08)<br>[Compare the models](https://woodley.guygregory.com/#scene=timber) |
+| **30 · Watch the edge**<br>[Winnersh Triangle station](../valley.md#a-platform-before-an-opening) · 63–64 | Can you spot a new line beside the tracks? | [V38](../sources.md#v38) · [V40](../sources.md#v40) · [V43](../sources.md#v43) · [V41](../sources.md#v41)<br>[Compare the models](https://woodley.guygregory.com/#scene=platform) |
+| **31 · Two cinemas or one?**<br>[Showcase Cinema](../valley.md#which-half-of-the-cinema-is-real) · 65–66 | Where did the upside-down cinema go? | [J17](../sources.md#j17) · [J18](../sources.md#j18) · [T28](../sources.md#t28) · [J16](../sources.md#j16)<br>[Compare the models](https://woodley.guygregory.com/#scene=flood) |
+| **32 · Where did New Road go?**<br>[New Road](../valley.md#where-did-new-road-go) · 67–68 | Can you spot a road that has gone? | [M08](../sources.md#m08) · [M15](../sources.md#m15) · [J28](../sources.md#j28)<br>[Compare the models](https://woodley.guygregory.com/#scene=low) |
+| **33 · Where did the path go?**<br>[Triangle Fields](../valley.md#where-did-the-path-go) · 69–70 | What is hiding the bottom step? | [J39](../sources.md#j39) · [J41](../sources.md#j41) · [J40](../sources.md#j40) · [J42](../sources.md#j42)<br>[Compare the models](https://woodley.guygregory.com/#scene=concrete) |
 
 The right side of pair 25 combines a short extract from a school letter with a **labelled model view**. It is a reconstruction. Open the school's own photographs on the teacher page. Ask the children to find the three tubes, then check the number of tyres. If working offline, use the included model and the letter, and save the photograph check for a connected screen.
 

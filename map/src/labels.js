@@ -1,3 +1,4 @@
+import {pieces} from './footprints.js';
 import {event,footnotes,places,place,shortPlaces,pad,story} from './collection.js';
 import {RAD,clamp} from './geo.js';
 import {$,esc,act,put} from './html.js';
@@ -10,7 +11,7 @@ const colloquial={
   road:y=>y<1932?'Future road site':y<1959?'Gravel pit':y<1965?'Rivermead Farm':'Rivermead Road',
   precinct:y=>y<1965?'Future precinct':'Shopping precinct',
   crockhamwell:()=> 'Crockhamwell Road',
-  library:y=>y<1987?'Future library site':'Woodley Library',
+  library:y=>y<1986?'Future library site':'Woodley Library',
   oakwood:y=>y<2004?'Future centre site':'Oakwood Centre'
 };
 const lift={school:8,companions:9,library:7,oakwood:9};
@@ -20,7 +21,7 @@ export function anchor(id,y){
   if(id==='school')return [782,793,y>=1939?7.5:0];
   if(id==='companions')return [575,459,y>=1956?8:0];
   if(id==='precinct')return [140,1200,0];
-  if(id==='library')return [258,1219,y>=1987?8:0];
+  if(id==='library')return [255.68,1214.36,y>=1986?6:0];
   if(id==='oakwood')return [221,1359,y>=2004?8:0];
   if(id==='bridge')return [552,-473,3];
   return [p.easting-476000,p.northing-172000,lift[id]||0];
@@ -28,37 +29,83 @@ export function anchor(id,y){
 // Hand-set reading points. A label links the pupil to a picture question or
 // to the relevant year. Labels outside a period cannot leak into that view.
 const stops=[
-  ['Tennis courts',885.3,798.5,2,1959,2012,'courts'],
+  ['Tennis courts',885.3,798.5,2,1959,1974,'courts'],
   ['Adventure playgrounds',773,741,2,2025,0,'playground'],
   ['Playing field',800,706,0,1939,0,'courts'],
-  ['The chapel',676,963,12,1834,1982,'appears'],
-  ['Former chapel',676,963,12,1982,0,'appears'],
-  ['Lane’s Farm',624.6,899.1,6,1871,1950,'appears'],
-  ['Addington',780,844,6,1974,2009,'older'],
+  ['The chapel',668.4,965.64,9.68,1834,1982,'appears'],
+  ['Former chapel',668.4,965.64,9.68,1982,0,'appears'],
+  ['New Farm',623.78,898.35,8,1871,1898,'appears'],
+  ['Lane’s Farm',623.78,898.35,8,1898,1950,'appears'],
+  ['Cedar Place',634.5,909.6,7.6,1979,0,'appears'],
+  ['Addington',821,838,6,1974,2009,'older'],
+  ['Addington Gardens',854,836,3,2013,0,'older'],
   ['Gravel pit',758,159,0,1932,1959,'pit'],
   ['Windpump',706.3,32.6,9,1932,1959,'pit'],
   ['Tank',757.1,62.7,2,1932,1959,'pit'],
   ['Rivermead Farm',734,-14,6,1965,1974,'name'],
   ['Builder’s yard',779,169,6,1959,1974,'gap'],
+  ['Timber yard',779,169,5.5,1974,2002,'gap'],
+  ['Carpenters Close',780,173,7.51,2002,0,'gap'],
+  ['Rivermead Open Space',788,52,1.37,2003,0,'trees'],
   ['Tree symbols',780,109,5,1967,1968,'trees'],
   ['New Road',308,-257,4,1898,1972,'ramps'],
   ['Telephone box',585.4,431.9,2.7,1959,1987,'telephone'],
   ['Boat house',563,-398,5,1871,1974,'tea'],
-  ['Tea gardens',605,-602,2,1932,1959,'tea'],
+  ['Tea gardens',581,-610,10,1928,1959,'tea'],
+  ['Diving boards',556,-639,3,1939,1959,'tea'],
   ['Changing cubicles',616,-666,3,1942,1959,'tea'],
+  ['Plant nursery',656,-724,6,1991,2000,'nursery'],
+  ['Winnersh Garden Centre',652,-724,7,2000,0,'nursery'],
+  ['House with dormers',636,-623,10,2000,0,'nursery'],
+  ['Low arch',562,-341,7,1849,0,'arch'],
+  ['Milepost',568.63,-346.04,6.69,1959,0,'arch'],
   ['Railway bridge',634,-361,10,1849,0,'crossings'],
   ['High road',765,-325,14,1974,0,'ramps'],
   ['Reading Road',900,-606,1,1974,0,'circle'],
   ['The Bader Way roundabout',950,-126,1,1995,0,'arrows'],
-  ['Winnersh Triangle station',1089,-531,12,1986,0,'ramps'],
-  ['The Moor',1039,210,0,1947,0,'pit-or-pond'],
+  ['Winnersh Triangle station',1089,-531,5,1986,0,'platform'],
+  ['Ticket office',1178,-559,5.14,1986,0,'platform'],
+  ['Farm lane',1190,-590,6,1871,1986,'platform'],
+  ['Path under the tracks',1191,-590,5.72,1986,0,'platform'],
+  ['The Moor',1039,210,0,1932,0,'pit-or-pond'],
+  ['Glowworm Garage',473.5,-452.5,5.9,1939,1965,'tables'],
+  ['Filling station',470,-455,5.3,1998,0,'tables'],
+  ['Loddon Bridge Farm',1244,-356,7,1871,1939,'pit-or-pond'],
+  ['Loddon Stud Farm',1244,-356,7,1939,1973,'pit-or-pond'],
+  ['Colemans Moor Farm',1277,482,7,1871,1970,'pit-or-pond'],
+  ['Sand and gravel works',1302,399,9,1967,1979,'pit-or-pond'],
+  ['Bridge with steps',911.15,-70.8,3.9,1995,0,'steps'],
+  ['The Bader Way bridge',991.42,-45.5,6.1,1995,0,'steps'],
+  ['Timber footbridge',1505,41,3,1995,0,'timber'],
+  ['Mortimers’ Meadow',1285,30,0,1979,0,'meadow'],
   ['Redwood Lake',1538,549,0,1987,0,'meadow'],
-  ['Crockham Well area',119,892,5,1871,1967,'well'],
-  ['Swimming pool',263.9,1194.6,2,1974,1987,'library-site'],
-  ['Printing works',202.7,1233.1,5,1974,1987,'library-site'],
-  ['The Chequers',151,1265,8,1871,1965,'shops'],
-  ['St John Bosco',65,1280,10,1948,1967,'shops'],
-  ['Clock',139,1167,7,1971,0,'clock'],
+  ['Crockham Well area',119,894,5,1871,1959,'well'],
+  ['Cottages on the bend',109,885,6,1959,0,'well'],
+  ['Cottages by Fosters Lane',318,675,5.5,1871,0,'well'],
+  ['North Lake',-39,733,0,1871,1960,'well'],
+  ['Methodist church',149,842,5.6,1963,1982,'well'],
+  ['Christ Church',136.75,850.65,9.86,1982,0,'well'],
+  ['Swimming pool',260,1195,2,1974,1986,'library-site'],
+  ['Pool site',260,1195,2,1986,2021,'library-site'],
+  ['Former pool',260,1195,2,2021,0,'library-site'],
+  ['Printing works',202.7,1233.1,5,1966,1986,'library-site'],
+  ['Number 6',195.7,1285.8,6.7,1959,2009,'library-site'],
+  ['Shops and homes',196,1274,12.5,2011,0,'library-site'],
+  ['Library Parade',201.8,1231,8.8,1986,2026,'library-words'],
+  ['Building work',201.8,1231,13.8,2026,0,'library-words'],
+  ['East Lodge',77.3,1297.5,6.5,1898,1948,'shops'],
+  ['The Chequers',138.14,1274.4,8.5,1847,1965,'shops'],
+  ['St John Bosco',69.52,1294.9,10,1948,1967,'shops'],
+  ['The Chequers',149,1285,10,1965,0,'shops'],
+  ['Clock',144.07,1201.47,8.49,1971,0,'clock'],
+  ['Waitrose',114,1179,9.4,1970,1983,'shops'],
+  ['Waitrose',150,1108,10,1983,0,'shops'],
+  ['Market',145.4,1186.69,4.06,2022,0,'clock'],
+  ['Stage',131,1269,4.81,2017,0,'clock'],
+  ['Tennis courts',200,1443,2,1932,1959,'oak'],
+  ['War memorial',298.86,1342.05,5,2014,0,'oak'],
+  ['Play area',206.83,1443.61,8,2022,0,'oak'],
+  ['Skate park',234.32,1452.58,2,2011,0,'oak'],
   ['Coronation Hall',346,1386,9,1956,0,'oak'],
   ['Memorial ground',263,1427,0,1919,1964,'oak'],
   ['Woodford Park',261,1437,0,1964,0,'oak']
@@ -194,12 +241,13 @@ export function traces(state,scene,f){
     // These outlines locate a feature, not a surveyed footprint. A solid line
     // concerns the subject of the record, not all details of the 3D model.
     for(const a of scene.sites){
-      const [x,y]=a.xy,[w,d,h]=scene.inventory.dimensions[a.model];
-      if(!f.visible(x,y,g(x,y),Math.max(w,d)+20)||f.px*Math.max(w,d)<12)continue;
       const known=a.seen.includes(state.v.year);
-      const p=polygon(f,g,x,y,w+2.5,d+2.5,a.yaw,.45);
-      if(known)outline(p,'#c3fff4');
-      else outline(p,'#ffd569','url(#hatch)','7 4',2.4);
+      for(const {x,y,w,d,yaw} of pieces(a,scene.inventory.dimensions)){
+        if(!f.visible(x,y,g(x,y),Math.max(w,d)+20)||f.px*Math.max(w,d)<12)continue;
+        const p=polygon(f,g,x,y,w+.7,d+.7,yaw,.45);
+        if(known)outline(p,'#c3fff4');
+        else outline(p,'#ffd569','url(#hatch)','7 4',2.4);
+      }
     }
     for(const a of scene.homes){
       const {x,y,w,d,a:yaw,h}=a;

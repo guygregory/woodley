@@ -306,23 +306,22 @@
   },
   {
     "id": "bader-way-2012",
-    "source": "P16",
+    "source": "V05",
     "kind": "photo",
     "title": "The Bader Way to Woodley Green",
     "date": "2012-05-05",
-    "alt": "Hedges, lampposts and a roundabout sign on the approach towards Woodley. This is the northern approach, away from the flyover.",
+    "alt": "Road markings on The Bader Way, tall lights on one side and signs by a thick hedge. A narrow strip of bare ground runs along the grass.",
     "file": "assets/photos/bader-way-2012.jpg",
-    "original": "https://www.geograph.org.uk/photo/3012817",
-    "download": "https://s0.geograph.org.uk/geophotos/03/01/28/3012817_c468c478.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:The_Bader_Way_to_Woodley_Green_-_geograph.org.uk_-_3012817.jpg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/2/20/The_Bader_Way_to_Woodley_Green_-_geograph.org.uk_-_3012817.jpg",
     "creator": "Steve Daniels",
-    "credit": "Steve Daniels · Geograph",
+    "credit": "Steve Daniels · Geograph via Wikimedia Commons",
     "license": "CC BY-SA 2.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
     "change": "Full frame. As downloaded.",
-    "sha256": "dc0a0148db3a9eb831117f10adfffd5c197fe52c0b0a0a44c686feb5bdc7310a",
+    "sha256": "06a3610d304edcb352051ec705d04ab4586ddfa1e2986fb953e7e2c64e781b0b",
     "places": [
-      "fields",
-      "showcase"
+      "fields"
     ]
   },
   {
@@ -383,6 +382,991 @@
     "sha256": "e3cd4b5c2d06d85cff692d621dddeeb07ad94558251b0c7148de277993a4b632",
     "places": [
       "showcase"
+    ]
+  },
+  {
+    "id": "screen-2008",
+    "source": "D30",
+    "kind": "photo",
+    "title": "The shopping precinct, Woodley",
+    "date": "2008-04-12",
+    "alt": "A pale screen above a canopy interrupts rows of blue panels. A bench stands in the pedestrian street.",
+    "file": "assets/photos/screen-2008.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:The_shopping_precinct,_Woodley_-_geograph.org.uk_-_769039.jpg",
+    "download": "https://s0.geograph.org.uk/photos/76/90/769039_040b783e.jpg",
+    "creator": "Andrew Smith",
+    "credit": "Andrew Smith · Geograph via Wikimedia Commons",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "change": "Full frame. As downloaded.",
+    "sha256": "c1bf5a6c8206abebdfa3b344d901a0b9671b32aac6dc139c79e76cd37d5485c5",
+    "places": [
+      "precinct"
+    ]
+  },
+  {
+    "id": "square-2020",
+    "source": "D31",
+    "kind": "photo",
+    "title": "Woodley Precinct, Crockhamwell Road",
+    "date": "2020-07-04",
+    "alt": "A clock and square lamps over a paved street. Look for flower baskets and benches.",
+    "file": "assets/photos/square-2020.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:Woodley_Precinct,_Crockhamwell_Road_-_geograph.org.uk_-_6533907.jpg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Woodley_Precinct%2C_Crockhamwell_Road_-_geograph.org.uk_-_6533907.jpg/960px-Woodley_Precinct%2C_Crockhamwell_Road_-_geograph.org.uk_-_6533907.jpg",
+    "creator": "Simon Mortimer",
+    "credit": "Simon Mortimer · Geograph via Wikimedia Commons",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "change": "Full frame. Reduced by Wikimedia Commons.",
+    "sha256": "bf3067707d650362bd81dd6cb94346c4b15e623aada16210aff14bad891459be",
+    "places": [
+      "precinct"
+    ]
+  },
+  {
+    "id": "ice-2015",
+    "source": "D47",
+    "kind": "photo",
+    "title": "Former Bejam freezer food store, Crockhamwell Road",
+    "date": "2015-05-30",
+    "alt": "A red Iceland sign under the brick arcade with flowers by a pillar.",
+    "file": "assets/photos/ice-2015.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:Former_Bejam_freezer_food_store,_Crockhamwell_Road_-_geograph.org.uk_-_6182863.jpg",
+    "download": "https://s0.geograph.org.uk/geophotos/06/18/28/6182863_518afe6f.jpg",
+    "creator": "Sam",
+    "credit": "Sam · Geograph via Wikimedia Commons",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "change": "Full frame. As downloaded.",
+    "sha256": "3474a5e65dab1ed0eb14a4a1e4c045ef404f538977c3d93d539b314a41eecbd1",
+    "places": [
+      "precinct"
+    ]
+  },
+  {
+    "id": "supermarket-2010",
+    "source": "D50",
+    "kind": "photo",
+    "title": "New supermarket development",
+    "date": "2010-06-24",
+    "alt": "A tall white block under construction with blue netting and scaffolding.",
+    "file": "assets/photos/supermarket-2010.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:New_supermarket_development_-_geograph.org.uk_-_1931725.jpg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/New_supermarket_development_-_geograph.org.uk_-_1931725.jpg/960px-New_supermarket_development_-_geograph.org.uk_-_1931725.jpg",
+    "creator": "don cload",
+    "credit": "don cload · Geograph via Wikimedia Commons",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "change": "Full frame. Reduced by Wikimedia Commons.",
+    "sha256": "129af7ea5abfd9bb16b2425457623c9e0d4d2f11344241fc6e522052e7719d6d",
+    "places": [
+      "precinct",
+      "library"
+    ]
+  },
+  {
+    "id": "window-2012",
+    "source": "D49",
+    "kind": "photo",
+    "title": "Oxfam Charity Shop, Woodley Precinct",
+    "date": "2012-05-30",
+    "alt": "Two shop windows, a cycle stand and a planter beside a sign for the pedestrian zone.",
+    "file": "assets/photos/window-2012.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:Oxfam_Charity_Shop,_Woodley_Precinct_-_geograph.org.uk_-_2979200.jpg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Oxfam_Charity_Shop%2C_Woodley_Precinct_-_geograph.org.uk_-_2979200.jpg/960px-Oxfam_Charity_Shop%2C_Woodley_Precinct_-_geograph.org.uk_-_2979200.jpg",
+    "creator": "Roger A Smith",
+    "credit": "Roger A Smith · Geograph via Wikimedia Commons",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "change": "Full frame. Reduced by Wikimedia Commons.",
+    "sha256": "7e86ef07b42aa1a25bd49df5c66ce8de2ffd815ba9430e0777196fd759e9a02b",
+    "places": [
+      "precinct"
+    ]
+  },
+  {
+    "id": "church-2005",
+    "source": "K25",
+    "kind": "photo",
+    "title": "Christ Church · five tall windows",
+    "date": "2005",
+    "alt": "A pointed roof with a cross above five tall narrow windows. A long green hedge faces the road. A white gable peeps out at the right.",
+    "file": "assets/photos/church-2005.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:Christ_Church,_Woodley_-_geograph.org.uk_-_1534736.jpg",
+    "download": "https://s0.geograph.org.uk/geophotos/01/53/47/1534736_550bbe80.jpg",
+    "creator": "Michael FORD",
+    "credit": "Michael FORD · Geograph via Wikimedia Commons",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "change": "Full frame. As downloaded.",
+    "sha256": "b08d356951d0a84369f9287895d848605bf175e7c42f8a66f5216028ce61f4c3",
+    "places": [
+      "crockhamwell"
+    ]
+  },
+  {
+    "id": "church-side-2014",
+    "source": "K26",
+    "kind": "photo",
+    "title": "Christ Church · look behind the long hall",
+    "date": "2014-07-10",
+    "alt": "A red door in a long white building with tall black windows and three shrubs. Behind it a cross and another roof stick up.",
+    "file": "assets/photos/church-side-2014.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:Christ_Church,_Woodley_-_geograph.org.uk_-_4067503.jpg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Christ_Church%2C_Woodley_-_geograph.org.uk_-_4067503.jpg/960px-Christ_Church%2C_Woodley_-_geograph.org.uk_-_4067503.jpg",
+    "creator": "don cload",
+    "credit": "don cload · Geograph via Wikimedia Commons",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "change": "Full frame. Reduced by Wikimedia Commons.",
+    "sha256": "0feef62d23efc26a2089d48a3d39c752b91039ec78d2a4d4cd0d767fb36e5963",
+    "places": [
+      "crockhamwell"
+    ]
+  },
+  {
+    "id": "memorial-2022",
+    "source": "K47",
+    "kind": "photo",
+    "title": "The war memorial on the circular path",
+    "date": "2022-05-07",
+    "alt": "A pale stone memorial on a round base. A wreath is carved near the top and a row of boards stands behind.",
+    "file": "assets/photos/memorial-2022.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:War_memorial_at_Woodley_Green_-_geograph.org.uk_-_7169006.jpg",
+    "download": "https://s0.geograph.org.uk/geophotos/07/16/90/7169006_24d403d0.jpg",
+    "creator": "Rod Allday",
+    "credit": "Rod Allday · Geograph via Wikimedia Commons",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "change": "Full frame. As downloaded.",
+    "sha256": "d940a1aafa82f34f0a507df152e5f763fb551532f23733705fcfaf74d70955c8",
+    "places": [
+      "oakwood"
+    ]
+  },
+  {
+    "id": "panels-2022",
+    "source": "K49",
+    "kind": "photo",
+    "title": "Six boards about Woodley in the First World War",
+    "date": "2022-05-07",
+    "alt": "Six dark boards line up in a curve near a hedge. Each board has a number, pictures, words and red poppies.",
+    "file": "assets/photos/panels-2022.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:Information_panels_adjacent_to_Woodley_Green_war_memorial_-_geograph.org.uk_-_7169007.jpg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/6/64/Information_panels_adjacent_to_Woodley_Green_war_memorial_-_geograph.org.uk_-_7169007.jpg",
+    "creator": "Rod Allday",
+    "credit": "Rod Allday · Geograph via Wikimedia Commons",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "change": "Full frame. As downloaded.",
+    "sha256": "b5966f5cde9270a2b386ce7500b190ae469b6bd4d5829f1dc77dc6ea4de6f622",
+    "places": [
+      "oakwood"
+    ]
+  },
+  {
+    "id": "rail-walk-2000",
+    "source": "K59",
+    "kind": "photo",
+    "title": "Reading to London railway arch Earley",
+    "date": "2000-01-23",
+    "alt": "A snowy riverside path leads towards a small opening in a long brick railway bridge.",
+    "file": "assets/photos/rail-walk-2000.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:Reading_to_London_railway_arch_Earley_-_geograph.org.uk_-_5501358.jpg",
+    "download": "https://s0.geograph.org.uk/geophotos/05/50/13/5501358_93825acb.jpg",
+    "creator": "norman griffin",
+    "credit": "norman griffin · Geograph via Wikimedia Commons",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "change": "Full frame. As downloaded.",
+    "sha256": "3e3dfa9ad66d2fddfa9ea8f68a2712e40619b9889e3816aa85f5a4fd1ea3ab2c",
+    "places": [
+      "bridge"
+    ]
+  },
+  {
+    "id": "inn-snow-2000",
+    "source": "K66",
+    "kind": "photo",
+    "title": "The George, Earley, Reading",
+    "date": "2000-12-28",
+    "alt": "Snow on the two roofs of The George and on the willow by the river. Three tall chimneys stand against the sky.",
+    "file": "assets/photos/inn-snow-2000.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:The_George,_Earley,_Reading_-_geograph.org.uk_-_5501298.jpg",
+    "download": "https://s0.geograph.org.uk/geophotos/05/50/12/5501298_86217cf3.jpg",
+    "creator": "norman griffin",
+    "credit": "norman griffin · Geograph via Wikimedia Commons",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "change": "Full frame. As downloaded.",
+    "sha256": "7624677d6fe37ea5657f3487b495373910a994abbf5212d9eeae7cbba123ea2b",
+    "places": [
+      "bridge"
+    ]
+  },
+  {
+    "id": "sign-2015",
+    "source": "K71",
+    "kind": "photo",
+    "title": "The George gets a new pub sign",
+    "date": "2015-03-20",
+    "alt": "A raised arm carries workers up to the sign outside The George.",
+    "file": "assets/photos/sign-2015.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:%27The_George%27_gets_a_new_pub_sign_-_geograph.org.uk_-_4392794.jpg",
+    "download": "https://s0.geograph.org.uk/geophotos/04/39/27/4392794_0e82390e.jpg",
+    "creator": "Roger Templeman",
+    "credit": "Roger Templeman · Geograph via Wikimedia Commons",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "change": "Full frame. As downloaded.",
+    "sha256": "60bfddab7e16cf4f8a7a73a5e2c102113f73742c257bca2c8227f5f2bd5cb724",
+    "places": [
+      "bridge"
+    ]
+  },
+  {
+    "id": "inn-summer-2022",
+    "source": "K69",
+    "kind": "photo",
+    "title": "The George, Earley",
+    "date": "2022-07-26",
+    "alt": "The two roof slopes, brick walls and sign at The George. A timber screen sits behind the bridge railing.",
+    "file": "assets/photos/inn-summer-2022.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:The_George,_Earley_-_geograph.org.uk_-_7246230.jpg",
+    "download": "https://s0.geograph.org.uk/geophotos/07/24/62/7246230_ed894461.jpg",
+    "creator": "JThomas",
+    "credit": "JThomas · Geograph via Wikimedia Commons",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "change": "Full frame. As downloaded.",
+    "sha256": "72e2b9a53c0bb33dd89cd286d78e86f688b46d7df49f3b530848fd5e32ee508e",
+    "places": [
+      "bridge"
+    ]
+  },
+  {
+    "id": "nursery-house-2007",
+    "source": "K79",
+    "kind": "photo",
+    "title": "House at Winnersh Garden Centre",
+    "date": "2007-07-22",
+    "alt": "Four windows stick out of a sloping brown roof. Baskets hang on the white walls. Water covers the ground and reflects a tall sign.",
+    "file": "assets/photos/nursery-house-2007.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:House_at_Winnersh_Garden_Centre_-_geograph.org.uk_-_504327.jpg",
+    "download": "https://s0.geograph.org.uk/photos/50/43/504327_39c8bf25.jpg",
+    "creator": "Andrew Smith",
+    "credit": "Andrew Smith · Geograph via Wikimedia Commons",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "change": "Full frame. As downloaded.",
+    "sha256": "9a3e2f5a3966e1f0d9a48f572f64d5c8c7c052bbc0d02b0f6d830179316ff8b8",
+    "places": [
+      "bridge",
+      "showcase"
+    ]
+  },
+  {
+    "id": "garden-flood-2007",
+    "source": "K80",
+    "kind": "photo",
+    "title": "Winnersh Garden Centre",
+    "date": "2007-07-22",
+    "alt": "Rippling water fills the ground behind a wire fence. A long green panel reads Winnersh Garden Centre.",
+    "file": "assets/photos/garden-flood-2007.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:Winnersh_Garden_Centre_-_geograph.org.uk_-_504315.jpg",
+    "download": "https://s0.geograph.org.uk/photos/50/43/504315_fb59ebfc.jpg",
+    "creator": "Andrew Smith",
+    "credit": "Andrew Smith · Geograph via Wikimedia Commons",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "change": "Full frame. As downloaded.",
+    "sha256": "41ef20f999b59e50772251deb90c0efb96e6420f616f4700d3fc1f2bd690606c",
+    "places": [
+      "bridge",
+      "showcase"
+    ]
+  },
+  {
+    "id": "garden-play-2008",
+    "source": "K81",
+    "kind": "photo",
+    "title": "Country Gardens Winnersh garden centre",
+    "date": "2008-06-19",
+    "alt": "A timber play tower stands on dry grass beside a gravel track and a long pale roof at Winnersh Garden Centre.",
+    "file": "assets/photos/garden-play-2008.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:Country_Gardens_Winnersh_garden_centre_-_geograph.org.uk_-_855750.jpg",
+    "download": "https://s0.geograph.org.uk/photos/85/57/855750_0e920962.jpg",
+    "creator": "Jonathan Billinger",
+    "credit": "Jonathan Billinger · Geograph via Wikimedia Commons",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "change": "Full frame. As downloaded.",
+    "sha256": "e02940445fce1165c0beafa00c2354f105b03eb34c35ee253bc428cc406a5d26",
+    "places": [
+      "showcase"
+    ]
+  },
+  {
+    "id": "garden-cars-2009",
+    "source": "K83",
+    "kind": "photo",
+    "title": "Winnersh Garden Centre",
+    "date": "2009-07-25",
+    "alt": "A line of parked cars leads towards the long shallow slope of a roof. Look for the small green panel by the entrance.",
+    "file": "assets/photos/garden-cars-2009.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:Winnersh_Garden_Centre_-_geograph.org.uk_-_1414193.jpg",
+    "download": "https://s0.geograph.org.uk/geophotos/01/41/41/1414193_19b73c1d.jpg",
+    "creator": "Steve Daniels",
+    "credit": "Steve Daniels · Geograph via Wikimedia Commons",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "change": "Full frame. As downloaded.",
+    "sha256": "a1573a09b83a13535cd4fff5f72d9f2b178bf430734052ff42d57d98a29b9735",
+    "places": [
+      "showcase"
+    ]
+  },
+  {
+    "id": "timber-2009",
+    "source": "V01",
+    "kind": "photo",
+    "title": "Bridge over the River Loddon, Dinton Pastures Country Park",
+    "date": "2009-07-22",
+    "alt": "A pale path leads between trees to a wooden bridge. The two handrails rise together.",
+    "file": "assets/photos/timber-2009.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:Bridge_over_the_River_Loddon,_Dinton_Pastures_Country_Park_-_geograph.org.uk_-_1416133.jpg",
+    "download": "https://s0.geograph.org.uk/geophotos/01/41/61/1416133_ab25bc04.jpg",
+    "creator": "don cload",
+    "credit": "don cload · Geograph via Wikimedia Commons",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "change": "Full frame. As downloaded.",
+    "sha256": "eb1820302c1f2143b37f5f8fd11fc26480a237dce9f870720fc125c3a4f34288",
+    "places": [
+      "fields"
+    ]
+  },
+  {
+    "id": "slats-2020",
+    "source": "V02",
+    "kind": "photo",
+    "title": "Footbridge over the river Loddon",
+    "date": "2020-05-16",
+    "alt": "A wooden bridge arches over the Loddon. Daylight shines between rows of thin uprights.",
+    "file": "assets/photos/slats-2020.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:Footbridge_over_the_river_Loddon_-_geograph.org.uk_-_6485779.jpg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Footbridge_over_the_river_Loddon_-_geograph.org.uk_-_6485779.jpg/960px-Footbridge_over_the_river_Loddon_-_geograph.org.uk_-_6485779.jpg",
+    "creator": "Simon Mortimer",
+    "credit": "Simon Mortimer · Geograph via Wikimedia Commons",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "change": "Full frame. Reduced by Wikimedia Commons.",
+    "sha256": "8027579de045531baaf336afef5b894aec10287169f8a85176552cba02751c1f",
+    "places": [
+      "fields"
+    ]
+  },
+  {
+    "id": "pylon-2013",
+    "source": "V03",
+    "kind": "photo",
+    "title": "Powerlines by the A329(M)",
+    "date": "2013-04-06",
+    "alt": "A pylon carrying wires rises above bare trees against a blue sky. A motorway sign is on the right.",
+    "file": "assets/photos/pylon-2013.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:Powerlines_by_the_A329(M)_-_geograph.org.uk_-_3399116.jpg",
+    "download": "https://s0.geograph.org.uk/geophotos/03/39/91/3399116_36da1b42.jpg",
+    "creator": "ad acta",
+    "credit": "ad acta · Geograph via Wikimedia Commons",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "change": "Full frame. As downloaded.",
+    "sha256": "88ae64a1195743e56a4fef3318a085ccbc8de33572aaca669323bee5aef59037",
+    "places": [
+      "fields"
+    ]
+  },
+  {
+    "id": "willows-2014",
+    "source": "V04",
+    "kind": "photo",
+    "title": "Dinton Pastures Country Park",
+    "date": "2014-02-07",
+    "alt": "Sunlight catches bare branches above a partly flooded meadow. A thin strip of green separates two patches of water.",
+    "file": "assets/photos/willows-2014.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:Dinton_Pastures_Country_Park_-_geograph.org.uk_-_3840977.jpg",
+    "download": "https://s0.geograph.org.uk/geophotos/03/84/09/3840977_797ebc90.jpg",
+    "creator": "Des Blenkinsopp",
+    "credit": "Des Blenkinsopp · Geograph via Wikimedia Commons",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "change": "Full frame. As downloaded.",
+    "sha256": "b02869cba82095c7303ec77df4a33d9bb30c848f4f2a2b80f209ee79588cc0cd",
+    "places": [
+      "fields"
+    ]
+  },
+  {
+    "id": "lake-seat-2023",
+    "source": "V09",
+    "kind": "photo",
+    "title": "Seat beside the lake at Dinton Pastures Country Park",
+    "date": "2023-04-22",
+    "alt": "One wide timber board on the back of a bench. Two trees lean over the water beside it.",
+    "file": "assets/photos/lake-seat-2023.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:Seat_beside_the_lake_at_Dinton_Pastures_Country_Park_-_geograph.org.uk_-_7464088.jpg",
+    "download": "https://s0.geograph.org.uk/geophotos/07/46/40/7464088_5c2c81db.jpg",
+    "creator": "Rod Allday",
+    "credit": "Rod Allday · Geograph via Wikimedia Commons",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "change": "Full frame. As downloaded.",
+    "sha256": "9ef4ca625c979d1c0b815285258bd05e32d1350a761e0e776c7b6500ddef5916",
+    "places": [
+      "fields"
+    ]
+  },
+  {
+    "id": "train-1987",
+    "source": "V38",
+    "kind": "photo",
+    "title": "A yellow train at Winnersh Triangle",
+    "date": "1987-01-03",
+    "alt": "A train with three front windows and a yellow nose beside a wooden platform. White paint marks the edge. The number L576 is on the front.",
+    "file": "assets/photos/train-1987.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:Winnersh_Triangle_(1987).jpg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Winnersh_Triangle_%281987%29.jpg/960px-Winnersh_Triangle_%281987%29.jpg",
+    "creator": "Lamberhurst",
+    "credit": "Lamberhurst · Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "change": "Full frame. Reduced by Wikimedia Commons.",
+    "sha256": "098a54c0774be4867a2b30b87188e8cb2a9c9b0174befd90ebb00a8c269af316",
+    "places": [
+      "showcase"
+    ]
+  },
+  {
+    "id": "platform-2014",
+    "source": "V40",
+    "kind": "photo",
+    "title": "Winnersh Triangle from the platform",
+    "date": "2014-05-23",
+    "alt": "A sign with the number 2, a wooden fence and two railway tracks. A yellow line and a bumpy strip run beside the white edge of the platform.",
+    "file": "assets/photos/platform-2014.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:Winnersh02LB.jpg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Winnersh02LB.jpg/960px-Winnersh02LB.jpg",
+    "creator": "Lesbardd",
+    "credit": "Lesbardd · Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "change": "Full frame. Reduced by Wikimedia Commons.",
+    "sha256": "e2ae630589989e6b53ebc821167ad5422853f563d224ec28f05f149800510f2a",
+    "places": [
+      "showcase"
+    ]
+  },
+  {
+    "id": "ticket-hall",
+    "source": "V41",
+    "kind": "photo",
+    "title": "Inside the windows at Winnersh Triangle",
+    "date": "2021-11-13",
+    "alt": "Green seats behind a row of glass panes, red bricks, a sloping tiled roof and a blue bin outside the ticket office.",
+    "file": "assets/photos/ticket-hall.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:Winnersh_Triangle_2021-11-13_11.59.43.jpg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Winnersh_Triangle_2021-11-13_11.59.43.jpg/960px-Winnersh_Triangle_2021-11-13_11.59.43.jpg",
+    "creator": "Chris j wood",
+    "credit": "Chris j wood · Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "change": "Full frame. Reduced by Wikimedia Commons.",
+    "sha256": "5479d49dae6ebf36c996e3ccd9df8daa19c1e7480e22a182f55fa3dfc961056d",
+    "places": [
+      "showcase"
+    ]
+  },
+  {
+    "id": "station-steps",
+    "source": "V42",
+    "kind": "photo",
+    "title": "Steps to the London platform",
+    "date": "2021-11-13",
+    "alt": "A dark wooden staircase goes up a grassy bank on the left of the ticket office. It turns at a landing. A yellow handrail follows the steps.",
+    "file": "assets/photos/station-steps.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:Winnersh_Triangle_2021-11-13_12.00.19.jpg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Winnersh_Triangle_2021-11-13_12.00.19.jpg/960px-Winnersh_Triangle_2021-11-13_12.00.19.jpg",
+    "creator": "Chris j wood",
+    "credit": "Chris j wood · Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "change": "Full frame. Reduced by Wikimedia Commons.",
+    "sha256": "8331eb03a08ed1e5f8eaf6b1a709fdf3dcf0bc2870191b4c987d50844d717b6d",
+    "places": [
+      "showcase"
+    ]
+  },
+  {
+    "id": "arch-2021",
+    "source": "V43",
+    "kind": "photo",
+    "title": "The way under the railway",
+    "date": "2021-11-13",
+    "alt": "A round brick arch below the tracks. A tall dark fence runs under it, leaving a path on either side. A tree with yellow leaves leans over the way.",
+    "file": "assets/photos/arch-2021.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:Winnersh_Triangle_2021-11-13_11.59.57.jpg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Winnersh_Triangle_2021-11-13_11.59.57.jpg/960px-Winnersh_Triangle_2021-11-13_11.59.57.jpg",
+    "creator": "Chris j wood",
+    "credit": "Chris j wood · Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "change": "Full frame. Reduced by Wikimedia Commons.",
+    "sha256": "778c9d3495dd40021a71816a56ecb5c70dcd832a4a3538d2442f5976e1905545",
+    "places": [
+      "showcase"
+    ]
+  },
+  {
+    "id": "electric-2024",
+    "source": "V51",
+    "kind": "photo",
+    "title": "Reading to London Waterloo at Winnersh Triangle",
+    "date": "2024-06-28",
+    "alt": "A blue and red electric train passes the station in sunshine. A yellow panel surrounds a door at the end of the train. Trees stand beyond a dark fence.",
+    "file": "assets/photos/electric-2024.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:458532_%26_458502,_Winnersh_Triangle,_June_28th_2024_-_54989002857.jpg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/458532_%26_458502%2C_Winnersh_Triangle%2C_June_28th_2024_-_54989002857.jpg/960px-458532_%26_458502%2C_Winnersh_Triangle%2C_June_28th_2024_-_54989002857.jpg",
+    "creator": "Southsea_Matt",
+    "credit": "Southsea_Matt · Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "change": "Full frame. Reduced by Wikimedia Commons.",
+    "sha256": "ba9f20d6478a2c7d40897c0df720864f2aa18ba82f4f34ff92de2d4b5e1f7a59",
+    "places": [
+      "showcase"
+    ]
+  },
+  {
+    "id": "redhill-1962",
+    "source": "V53",
+    "kind": "photo",
+    "title": "Steam from Redhill at Reading Southern",
+    "date": "1962-06-08",
+    "alt": "A steam engine at Reading Southern with a big round front, two white discs and a tender behind the driving wheels. The carriages disappear under the station roof.",
+    "file": "assets/photos/redhill-1962.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:Reading_Southern_station,_with_steam_train_from_Redhill_geograph-2638092-by-Ben-Brooksbank.jpg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Reading_Southern_station%2C_with_steam_train_from_Redhill_geograph-2638092-by-Ben-Brooksbank.jpg/960px-Reading_Southern_station%2C_with_steam_train_from_Redhill_geograph-2638092-by-Ben-Brooksbank.jpg",
+    "creator": "Ben Brooksbank",
+    "credit": "Ben Brooksbank · Geograph via Wikimedia Commons",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "change": "Full frame. Reduced by Wikimedia Commons.",
+    "sha256": "92a33560fc326d4daa41d288410cd6d6b985376f56d54ff350df76c3f364ebec",
+    "places": [
+      "bridge",
+      "showcase"
+    ]
+  },
+  {
+    "id": "tadpole-1979",
+    "source": "V54",
+    "kind": "photo",
+    "title": "The narrow end of a Tadpole train",
+    "date": "1979-05-29",
+    "alt": "At Reading a train has an upside-down dark triangle under the windows and two big round buffers. This is the narrow end.",
+    "file": "assets/photos/tadpole-1979.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:Diesel-electric_unit_at_Reading_-_geograph.org.uk_-_531938.jpg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/2/24/Diesel-electric_unit_at_Reading_-_geograph.org.uk_-_531938.jpg",
+    "creator": "Dr Neil Clifton",
+    "credit": "Dr Neil Clifton · Geograph via Wikimedia Commons",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "change": "Full frame. As downloaded.",
+    "sha256": "783c0aa438953308bb406cfedc5f927ec2ba06160cfae551d9d56568bd0651a4",
+    "places": [
+      "bridge",
+      "showcase"
+    ]
+  },
+  {
+    "id": "deck-work",
+    "source": "V68",
+    "kind": "photo",
+    "title": "Work at the park and ride",
+    "date": "2021-11-13",
+    "alt": "Looking down at a wide patch of bare ground. A red train is passing the station. Some cabins stand on the right and white steps twist down to the near side.",
+    "file": "assets/photos/deck-work.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:Winnersh_Triangle_2021-11-13_12.03.58.jpg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Winnersh_Triangle_2021-11-13_12.03.58.jpg/960px-Winnersh_Triangle_2021-11-13_12.03.58.jpg",
+    "creator": "Chris j wood",
+    "credit": "Chris j wood · Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "change": "Full frame. Reduced by Wikimedia Commons.",
+    "sha256": "899cb11730ae511a421b1f3a7c894a8fb0543f6d258548181c5dcf904ba69647",
+    "places": [
+      "showcase"
+    ]
+  },
+  {
+    "id": "bridge-hotel",
+    "source": "V74",
+    "kind": "photo",
+    "title": "The hotel through the bend in the bridge",
+    "date": "2011-02-24",
+    "alt": "A white bridge curls in from the left. Behind it there is a raised path, a pale building and many rows of little windows in a hotel.",
+    "file": "assets/photos/bridge-hotel.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:Hotel_and_footbridge,_Winnersh_-_geograph.org.uk_-_2334525.jpg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Hotel_and_footbridge%2C_Winnersh_-_geograph.org.uk_-_2334525.jpg",
+    "creator": "Andrew Smith",
+    "credit": "Andrew Smith · Geograph via Wikimedia Commons",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "change": "Full frame. As downloaded.",
+    "sha256": "499323ec49a703c65b68d038449a2055ec576d7f87d17dc65c617d1d20ccb07b",
+    "places": [
+      "showcase"
+    ]
+  },
+  {
+    "id": "bridge-top",
+    "source": "V75",
+    "kind": "photo",
+    "title": "What is growing on the bridge?",
+    "date": "2021-11-13",
+    "alt": "A wide path bends between tall white railings. There are no trees on the bridge. Straight ahead is a hotel with rows of dark windows.",
+    "file": "assets/photos/bridge-top.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:Winnersh_Triangle_2021-11-13_12.04.20.jpg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Winnersh_Triangle_2021-11-13_12.04.20.jpg/960px-Winnersh_Triangle_2021-11-13_12.04.20.jpg",
+    "creator": "Chris j wood",
+    "credit": "Chris j wood · Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "change": "Full frame. Reduced by Wikimedia Commons.",
+    "sha256": "7f79b9869776aa94613aa28b0c5a46b926dd18fe1943d8cd4d9e75d81eeedad8",
+    "places": [
+      "showcase"
+    ]
+  },
+  {
+    "id": "service-500",
+    "source": "V82",
+    "kind": "photo",
+    "title": "Find the number 500",
+    "date": "2014-10-18",
+    "alt": "A white bus with yellow mirrors and black windows. Loddon Bridge and 500 appear in orange lights above its windscreen in Reading.",
+    "file": "assets/photos/service-500.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:Reading_Buses_651_on_Route_500,_Reading_Station_(15576310815).jpg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Reading_Buses_651_on_Route_500%2C_Reading_Station_%2815576310815%29.jpg/960px-Reading_Buses_651_on_Route_500%2C_Reading_Station_%2815576310815%29.jpg",
+    "creator": "Au Morandarte from London, Middlesex, England",
+    "credit": "Au Morandarte from London, Middlesex, England · Wikimedia Commons",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "change": "Full frame. Reduced by Wikimedia Commons.",
+    "sha256": "8fd94c6a5f7eca2cbc363e169601685a2eddf9b6ac981e431127bedf8c7ac79d",
+    "places": [
+      "showcase"
+    ]
+  },
+  {
+    "id": "river-viaduct",
+    "source": "V96",
+    "kind": "photo",
+    "title": "The Loddon under the viaduct",
+    "date": "2012-04-06",
+    "alt": "The river runs between pale concrete walls underneath three roads. The nearest road is lower than the other two. Sunlight catches the trees on the far side.",
+    "file": "assets/photos/river-viaduct.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:Loddon_Viaduct_river_span.jpg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Loddon_Viaduct_river_span.jpg/960px-Loddon_Viaduct_river_span.jpg",
+    "creator": "Mirokado",
+    "credit": "Mirokado · Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "change": "Full frame. Reduced by Wikimedia Commons.",
+    "sha256": "5652702506b94447c9a5eb0cacf14d15cc5fa885d8d80176896ee09668a4bf95",
+    "places": [
+      "showcase"
+    ]
+  },
+  {
+    "id": "slip-road",
+    "source": "V97",
+    "kind": "photo",
+    "title": "Looking up from the side of the car park",
+    "date": "2012-04-06",
+    "alt": "A road curves below the high bridge beside the water. There is a tall red lamp post. Look at the gap between the lowest bridge and the two high ones.",
+    "file": "assets/photos/slip-road.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:Loddon_Viaduct_east_bank.jpg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Loddon_Viaduct_east_bank.jpg/960px-Loddon_Viaduct_east_bank.jpg",
+    "creator": "Mirokado",
+    "credit": "Mirokado · Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "change": "Full frame. Reduced by Wikimedia Commons.",
+    "sha256": "be5deb77b8912968e2ef6033e82e915db674cd9883f4d98354891cde13902b1c",
+    "places": [
+      "showcase"
+    ]
+  },
+  {
+    "id": "gold-500",
+    "source": "J04",
+    "kind": "photo",
+    "title": "Goldline double-decker number 837",
+    "date": "2008-05-29",
+    "alt": "A bus with two rows of windows. It is yellow with a big blue loop. The words along the side say Loddon Bridge, Park and Ride and Reading.",
+    "file": "assets/photos/gold-500.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:Reading_Transport_837.JPG",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Reading_Transport_837.JPG/960px-Reading_Transport_837.JPG",
+    "creator": "Arriva436",
+    "credit": "Arriva436 · Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "change": "Full frame. Reduced by Wikimedia Commons.",
+    "sha256": "4b7cc27e6fd58a57b55afc9034c41346b3a9ebdf2915e3fea14699685114b76b",
+    "places": [
+      "showcase"
+    ]
+  },
+  {
+    "id": "rain-500",
+    "source": "J05",
+    "kind": "photo",
+    "title": "Route 500 on a rainy day in Reading",
+    "date": "2013-12-23",
+    "alt": "The wet road shines. A yellow double-decker with the number 500 in lights has a big blue loop on the side.",
+    "file": "assets/photos/rain-500.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:Reading_Buses_835_on_Route_500,_St_Marys_Butts_(11528372025).jpg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Reading_Buses_835_on_Route_500%2C_St_Marys_Butts_%2811528372025%29.jpg/960px-Reading_Buses_835_on_Route_500%2C_St_Marys_Butts_%2811528372025%29.jpg",
+    "creator": "Au Morandarte from Chiswick/Romford, London, England",
+    "credit": "Au Morandarte from Chiswick/Romford, London, England · Wikimedia Commons",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "change": "Full frame. Reduced by Wikimedia Commons.",
+    "sha256": "41a35369cd7a31b9c7611cd6c4c55b4f3c5c88e9959c91d7f0324373d548ed14",
+    "places": [
+      "showcase"
+    ]
+  },
+  {
+    "id": "winter-piers",
+    "source": "J07",
+    "kind": "photo",
+    "title": "Colours in the water on Boxing Day",
+    "date": "2022-12-26",
+    "alt": "The painted walls under a wide bridge make bright pink and yellow reflections in the water. On the left an arch and its reflection make a round shape.",
+    "file": "assets/photos/winter-piers.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:The_decorated_viaduct_carrying_the_A329(M)_road_over_the_River_Loddon._-_geograph.org.uk_-_7369736.jpg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/The_decorated_viaduct_carrying_the_A329%28M%29_road_over_the_River_Loddon._-_geograph.org.uk_-_7369736.jpg/960px-The_decorated_viaduct_carrying_the_A329%28M%29_road_over_the_River_Loddon._-_geograph.org.uk_-_7369736.jpg",
+    "creator": "john bristow",
+    "credit": "john bristow · Geograph via Wikimedia Commons",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "change": "Full frame. Reduced by Wikimedia Commons.",
+    "sha256": "c23bb0c1badf98daee1ca01639a265917af141da281b318362af4ea102057c51",
+    "places": [
+      "showcase"
+    ]
+  },
+  {
+    "id": "paint-2011",
+    "source": "J11",
+    "kind": "photo",
+    "title": "Three walls in a row",
+    "date": "2011-03-26",
+    "alt": "A long thin picture with three painted concrete walls in a row. Thin lines of sky show through two gaps above the walls.",
+    "file": "assets/photos/paint-2011.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:Bridge_Art_-_geograph.org.uk_-_2325356.jpg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Bridge_Art_-_geograph.org.uk_-_2325356.jpg/960px-Bridge_Art_-_geograph.org.uk_-_2325356.jpg",
+    "creator": "Rob Motha",
+    "credit": "Rob Motha · Geograph via Wikimedia Commons",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "change": "Full frame. Reduced by Wikimedia Commons.",
+    "sha256": "a82d0b15ace342bfa9888d6e8600e583c8e3373bf0b16e165acde4b5a1fb26bf",
+    "places": [
+      "showcase"
+    ]
+  },
+  {
+    "id": "another-circle",
+    "source": "J15",
+    "kind": "photo",
+    "title": "A roundabout north of the tracks",
+    "date": "2016-02-13",
+    "alt": "An upper road on concrete walls. A roundabout on the near side has lights on tall poles and white arrows on blue signs.",
+    "file": "assets/photos/another-circle.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:A3290_-_geograph.org.uk_-_4968818.jpg",
+    "download": "https://s0.geograph.org.uk/geophotos/04/96/88/4968818_c2cc0350.jpg",
+    "creator": "N Chadwick",
+    "credit": "N Chadwick · Geograph via Wikimedia Commons",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "change": "Full frame. As downloaded.",
+    "sha256": "dedcbf1c9145a1de471763e4f0377446771b33db3852812e42b7b661d1ce4b55",
+    "places": [
+      "showcase"
+    ]
+  },
+  {
+    "id": "crossing-flood",
+    "source": "J16",
+    "kind": "photo",
+    "title": "Lower Earley Way disappears under the water",
+    "date": "2007-07-22",
+    "alt": "Roads have disappeared beneath floodwater. Poles with lights, trees and electricity towers rise above the water and reflect in it.",
+    "file": "assets/photos/crossing-flood.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:Flooded_junction_on_the_A329,_Winnersh_-_geograph.org.uk_-_504304.jpg",
+    "download": "https://s0.geograph.org.uk/photos/50/43/504304_b9e827d4.jpg",
+    "creator": "Andrew Smith",
+    "credit": "Andrew Smith · Geograph via Wikimedia Commons",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "change": "Full frame. As downloaded.",
+    "sha256": "cd0e57e518de1f9b72040e29e0db1f82e09299c43c3c470c0845b788fbdc7072",
+    "places": [
+      "showcase"
+    ]
+  },
+  {
+    "id": "cinema-flood",
+    "source": "J17",
+    "kind": "photo",
+    "title": "The cinema reflected in the car park",
+    "date": "2007-07-22",
+    "alt": "A red brick cinema stands beside floodwater. There is one triangle of glass above the doors and another in the water. A dark car stands between them.",
+    "file": "assets/photos/cinema-flood.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:The_Showcase_Cinema,_Winnersh_-_geograph.org.uk_-_504297.jpg",
+    "download": "https://s0.geograph.org.uk/photos/50/42/504297_7f851039.jpg",
+    "creator": "Andrew Smith",
+    "credit": "Andrew Smith · Geograph via Wikimedia Commons",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "change": "Full frame. As downloaded.",
+    "sha256": "997b87719e8c674c0da0289462494c63f728ab021cafe86e0aa1b5f9a903f9e0",
+    "places": [
+      "showcase"
+    ]
+  },
+  {
+    "id": "cinema-dry",
+    "source": "J18",
+    "kind": "photo",
+    "title": "The glass triangle in July",
+    "date": "2022-07-26",
+    "alt": "The same glass triangle and brick cinema with a new sign above the doors. A hedge runs across the picture. The road in front is dry.",
+    "file": "assets/photos/cinema-dry.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:Showcase_Cinema_de_Lux,_Reading_-_geograph.org.uk_-_7245897.jpg",
+    "download": "https://s0.geograph.org.uk/geophotos/07/24/58/7245897_3984fbd4.jpg",
+    "creator": "JThomas",
+    "credit": "JThomas · Geograph via Wikimedia Commons",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "change": "Full frame. As downloaded.",
+    "sha256": "a7c5db02a3b58151e61af2f12ca8032b7e8ab0612b479c27de1c432c8effd7e7",
+    "places": [
+      "showcase"
+    ]
+  },
+  {
+    "id": "circle-dry",
+    "source": "J20",
+    "kind": "photo",
+    "title": "A dry road to Lower Earley",
+    "date": "2022-07-26",
+    "alt": "A road with a path on the left and trees on both sides. Beyond the cars there are thin electricity towers in the sky.",
+    "file": "assets/photos/circle-dry.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:Lower_Earley_Way_North,_Winnersh_(B3270)_-_geograph.org.uk_-_7246227.jpg",
+    "download": "https://s0.geograph.org.uk/geophotos/07/24/62/7246227_43f3b287.jpg",
+    "creator": "JThomas",
+    "credit": "JThomas · Geograph via Wikimedia Commons",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "change": "Full frame. As downloaded.",
+    "sha256": "05cfa7b826f9627d4fd6dbd47a7680e6cc3ed6d577ba8a71603e6630df9e4139",
+    "places": [
+      "showcase"
+    ]
+  },
+  {
+    "id": "water-steps",
+    "source": "J39",
+    "kind": "photo",
+    "title": "Flooded bridge over the Loddon",
+    "date": "2014-02-07",
+    "alt": "Floodwater covers the lowest wooden steps. The sides rise in two stages. There is a pale post in front.",
+    "file": "assets/photos/water-steps.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:Flooded_Bridge_over_the_Loddon_-_geograph.org.uk_-_3840779.jpg",
+    "download": "https://s0.geograph.org.uk/geophotos/03/84/07/3840779_ad9cc86c.jpg",
+    "creator": "Des Blenkinsopp",
+    "credit": "Des Blenkinsopp · Geograph via Wikimedia Commons",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "change": "Full frame. As downloaded.",
+    "sha256": "390cac76582817e0d092cc8c44e8994b5dbf0213eb477a743cb88bbb0eab5866",
+    "places": [
+      "fields"
+    ]
+  },
+  {
+    "id": "high-water",
+    "source": "J40",
+    "kind": "photo",
+    "title": "High levels in the Loddon",
+    "date": "2014-02-07",
+    "alt": "A view along the swollen river. A white lorry is on the bridge between two rows of trees.",
+    "file": "assets/photos/high-water.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:High_Levels_in_the_Loddon_-_geograph.org.uk_-_3840789.jpg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/3/38/High_Levels_in_the_Loddon_-_geograph.org.uk_-_3840789.jpg",
+    "creator": "Des Blenkinsopp",
+    "credit": "Des Blenkinsopp · Geograph via Wikimedia Commons",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "change": "Full frame. As downloaded.",
+    "sha256": "6094f102744192886d3e1ac6186a66c65bd7a30892f4d852aeb6d8ba1102ddab",
+    "places": [
+      "fields"
+    ]
+  },
+  {
+    "id": "hidden-walk",
+    "source": "J41",
+    "kind": "photo",
+    "title": "Underwater walkway 2",
+    "date": "2014-02-07",
+    "alt": "Looking down between wooden rails. Water hides a path through the trees. The signpost still sticks up.",
+    "file": "assets/photos/hidden-walk.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:Underwater_Walkway_2_-_geograph.org.uk_-_3874857.jpg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Underwater_Walkway_2_-_geograph.org.uk_-_3874857.jpg",
+    "creator": "Des Blenkinsopp",
+    "credit": "Des Blenkinsopp · Geograph via Wikimedia Commons",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "change": "Full frame. As downloaded.",
+    "sha256": "c490351b12e586690e3b244313fa5f67b269f314f6ae758cc60007c90e257cef",
+    "places": [
+      "fields"
+    ]
+  },
+  {
+    "id": "hidden-path",
+    "source": "J42",
+    "kind": "photo",
+    "title": "Underwater walkway",
+    "date": "2014-02-07",
+    "alt": "Brown water lies between winter trees. A narrow edge of dry path is visible at the front.",
+    "file": "assets/photos/hidden-path.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:Underwater_Walkway_-_geograph.org.uk_-_3858721.jpg",
+    "download": "https://s0.geograph.org.uk/geophotos/03/85/87/3858721_7af3d159.jpg",
+    "creator": "Des Blenkinsopp",
+    "credit": "Des Blenkinsopp · Geograph via Wikimedia Commons",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "change": "Full frame. As downloaded.",
+    "sha256": "a9094af34dd4823a8732598df0c07e550e7705d106cb2737ccaed34bcfe190bf",
+    "places": [
+      "fields"
     ]
   }
 ]

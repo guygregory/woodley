@@ -11,6 +11,19 @@ def data(key):
     return json.loads((ROOT / 'data' / (key + '.json')).read_text(encoding='utf-8'))
 
 
+def related_views(cards):
+    # Activities about a text or an event can share a view of that site.
+    # Keep the original activity and its references separate from the model.
+    scenes = data('scenes')
+    linked = {}
+    for c in cards:
+        key = c['id']
+        matches = [s for s in scenes if s['pair'] == key or key in s.get('related', [])]
+        assert 1 <= len(matches) <= 2 and all(s['place'] == c['place'] for s in matches), key
+        linked[key] = [dict(id=s['id'], years=s['years'], title=s['title']) for s in matches]
+    return linked
+
+
 def build():
     cards = data('evidence')
     gallery = data('gallery')
@@ -35,12 +48,14 @@ def build():
     if not used <= media.keys() or not codes <= sources.keys():
         raise ValueError('Unresolved classroom reference')
     payload = dict(cards=cards, gallery=gallery, places=data('places')['places'], trails=data('trails'),
-                   media=media, models=models, sources=sources, timeline=timeline)
+                   media=media, models=models, sources=sources, timeline=timeline, views=related_views(cards))
     encoded = json.dumps(payload, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
     locator = (ROOT / 'assets' / 'locator.svg').read_text(encoding='utf-8')
     locator = locator.replace('role="img"', 'role="group"')
     template = Path(__file__).with_name('reader.html.in').read_text(encoding='utf-8')
-    return template.replace('<!--LOCATOR-->', locator).replace('<!--BOOK-->', encoded)
+    return (template.replace('<!--LOCATOR-->', locator)
+            .replace('<!--PAIR_COUNT-->', str(len(cards)))
+            .replace('<!--BOOK-->', encoded))
 
 
 if __name__ == '__main__':

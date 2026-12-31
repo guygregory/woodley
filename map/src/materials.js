@@ -53,6 +53,7 @@ float noise2(vec2 p) {
 const vertex=`
 varying vec3 vScene;
 varying vec2 vDesign;
+varying float vAboveBase;
 `;
 const world=`
 #include <begin_vertex>
@@ -60,75 +61,214 @@ vec4 woodley=vec4(position,1.);
 #ifdef USE_INSTANCING
   woodley=instanceMatrix*woodley;
 #endif
+#if defined(USE_COLOR) && defined(USE_INSTANCING_COLOR)
+  if(uv.x>1920.)vColor.rgb=color.rgb;
+#endif
+vAboveBase=position.y;
 vScene=(modelMatrix*woodley).xyz;
 vDesign=uv;`;
-const surface=`
-float typeId=floor((vDesign.x+128.)/256.);
-vec2 uvLocal=vec2(vDesign.x-256.*typeId,vDesign.y);
-vec2 gpos=vScene.xz+vScene.y*vec2(.3,.87);
-float grain=hash21(floor(gpos*19.));
-float crisp=1.-smoothstep(.08,.31,length(fwidth(gpos)));
-if (typeId>.5 && typeId<2.5) {
-  bool clay=typeId>=1.5;
-  vec2 course=uvLocal/(clay?vec2(.214,.298):vec2(.254,.106));
-  course.x+=mod(floor(course.y),2.)*.5;
-  vec2 within=fract(course);
-  float variation=hash21(floor(course))-.5;
-  float edge=smoothstep(.018,.075,within.y);
-  float mortar=1.-edge*smoothstep(.01,.061,within.x);
-  float line=smoothstep(.77,.99,within.y);
-  float tile=1.+variation*.23-mortar*.27+line*.13;
-  float brick=1.+variation*.24+mortar*.28;
-  diffuseColor.rgb*=mix(1.,clay?tile:brick,crisp);
-  diffuseColor.rgb*=.955+.085*noise2(gpos*1.2);
-} else if (typeId>2.5 && typeId<3.5){
-  float shine=clamp(.06*vScene.y,.0,.74);
-  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.41,.56,.62),.09+shine*.24);
-  diffuseColor.rgb+=.027*noise2(gpos*.87);
-} else if (typeId>3.5 && typeId<5.5){
-  float strips=1.-smoothstep(.0,.08,fract(typeId>4.5?uvLocal.y*5.5:uvLocal.x*3.2));
-  diffuseColor.rgb*=1.-.2*strips*crisp;
-} else if(typeId>5.5 && typeId<6.5){
-  float mottling=(noise2(gpos*1.83)-.45)*.4;
-  diffuseColor.rgb*=1.+mottling+crisp*(grain-.47)*.35;
+// A line on a repeating grid. When its spacing becomes sub-pixel the
+// result converges to its coverage instead of flashing as the camera moves.
+const relief=`
+float seam(float unit, float width, float footprint) {
+  float d=abs(fract(unit+.5)-.5);
+  float edge=max(footprint*.48,.003);
+  float c=clamp((width*.5+edge-d)/(2.*edge),0.,1.);
+  c=min(c,width/(2.*edge));
+  return mix(c,width,smoothstep(.26,.78,footprint));
 }
-diffuseColor.rgb*=1.+(grain-.5)*.064*crisp;
-if(typeId>1.5&&typeId<2.5)diffuseColor.rgb*=vec3(.8,.86,.88);
+`;
+const surface=`
+float bandId=floor((vDesign.x+128.)/256.);
+float typeId=mod(bandId,8.);
+vec2 uvLocal=vec2(vDesign.x-256.*bandId,vDesign.y);
+vec2 gpos=vScene.xz+vScene.y*vec2(.349,.817);
+vec2 metre=max(fwidth(uvLocal),vec2(.0001));
+float viewScale=length(fwidth(vScene));
+float crisp=1.-smoothstep(.049,.27,viewScale);
+float grain=hash21(floor(gpos*38.))-.5;
+float field=noise2(gpos*.92)-.5;
+float patina=noise2(gpos*3.44)-.5;
+float visibility=1.-smoothstep(.23,1.12,viewScale);
+float dryBase=smoothstep(.015,.71,vAboveBase+field*.24);
+if (typeId>.5 && (typeId<2.5 || (typeId>3.5 && typeId<4.5))) {
+  bool clay=typeId>=1.5&&typeId<2.5;
+  bool slate=typeId>3.5;
+  // English stock brick with a 10 mm joint. Plain tiles and slate have
+  // a shorter visible gauge than the length of the tile under the lap.
+  vec2 size=slate?vec2(.251,.178):clay?vec2(.166,.11):vec2(.225,.075);
+  vec2 course=uvLocal/size;
+  course.x+=mod(floor(course.y),2.)*.5;
+  vec2 footprint=metre/size;
+  vec2 cell=floor(course);
+  float unitNoise=hash21(cell)-.5;
+  float second=hash21(cell+151.6)-.5;
+  float individual=1.-smoothstep(.52,2.,max(footprint.x,footprint.y));
+  if (clay||slate) {
+    float overlap=seam(course.y,.107,footprint.y);
+    float lip=seam(course.y-.108,.069,footprint.y);
+    float gap=seam(course.x,.039,footprint.x);
+    vec3 change=vec3(.35*unitNoise+.058*second,.31*unitNoise,.27*unitNoise-.073*second);
+    diffuseColor.rgb*=1.+change*individual;
+    diffuseColor.rgb*=1.-.41*overlap-.36*gap+.29*lip;
+    vec2 st=gpos*vec2(.54,.79);
+    float weather=noise2(st)-.5;
+    float moss=smoothstep(.16,.67,weather+.51*field+.29*patina);
+    diffuseColor.rgb*=1.+(.18*weather+.16*field+.13*patina)*visibility;
+    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.118,.123,.067),moss*.29);
+    if(clay)diffuseColor.rgb*=vec3(.864,.934,.962);
+  } else {
+    float joint=seam(course.y,.122,footprint.y);
+    float head=seam(course.x,.041,footprint.x);
+    float edge=seam(course.y-.094,.062,footprint.y);
+    vec3 base=diffuseColor.rgb;
+    vec3 facing=base*(1.+vec3(.39*unitNoise+.077*second,.385*unitNoise+.18*second,.33*unitNoise+.21*second)*individual);
+    vec3 mortar=mix(base,vec3(.422,.366,.286),.69);
+    diffuseColor.rgb=mix(facing,mortar,max(joint,head)*.76);
+    diffuseColor.rgb*=1.-.18*edge;
+    diffuseColor.rgb*=(1.+(.154*field+.12*patina)*visibility)*(.8+.2*dryBase);
+  }
+} else if (typeId>2.5 && typeId<3.5){
+  // A pane intercepts different light above its sill and under the eaves.
+  diffuseColor.rgb*=.45+.113*field+.1*patina;
+} else if (typeId>4.5 && typeId<5.5){
+  float gaps=seam(uvLocal.x/.142,.056,metre.x/.142);
+  float fibre=noise2(vec2(96.,1.3)*uvLocal);
+  float board=hash21(vec2(floor(uvLocal.x/.142),2.))-.5;
+  diffuseColor.rgb*=1.-.46*gaps+crisp*(.22*(fibre-.5)+.23*board)+.11*field;
+  diffuseColor.rgb*=.81+.19*dryBase;
+} else if(typeId>5.5 && typeId<6.5){
+  vec2 stem=vScene.xy+vec2(vScene.z*.433,-vScene.z*.581);
+  float crown=noise2(gpos*2.28)-.48;
+  float spray=noise2(stem*5.152)-.482;
+  float leaf=noise2(gpos*11.548)-.503;
+  float light=smoothstep(-.083,.147,leaf+spray*.61+.441*grain);
+  float sunlitPatch=smoothstep(.01,.273,crown+.66*spray+.481*field);
+  float volume=.858+.27*field+.384*crown+.252*spray+.176*sunlitPatch;
+  diffuseColor.rgb*=max(.193,volume+(.39*leaf+.343*grain+.61*(light-.41))*crisp);
+  diffuseColor.rgb+=vec3(.021,.014,.003)*max(0.,crown+field+leaf*crisp);
+  // At close range allow gaps at the rim of a spray. The coherent
+  // branch mass is left intact in the middle distance for stability.
+  if(crisp>.081){
+    float rim=1.-abs(dot(normalize(vNormal),normalize(vViewPosition)));
+    if(grain+spray*.72+leaf*.54<-.951+.414*rim*rim*crisp)discard;
+  }
+} else {
+  diffuseColor.rgb*=1.+(.061*patina+.049*field)*visibility;
+}
+diffuseColor.rgb*=1.+grain*.098*crisp;
+`;
 
+// Reflect the sky and nearby trees. Use the same surroundings for neighbouring
+// panes and keep the treeline anchored to the building as the year changes.
+const light=`
+vec3 wn=inverseTransformDirection(normal,viewMatrix);
+if (typeId>2.5 && typeId<3.5){
+  vec3 incident=isOrthographic?inverseTransformDirection(vec3(0.,0.,-1.),viewMatrix):normalize(vScene-cameraPosition);
+  vec3 reflected=reflect(incident,wn);
+  float grazing=pow(1.-max(0.,dot(-incident,wn)),3.);
+  float pane=dot(vScene.xz,vec2(-wn.z,wn.x));
+  vec2 street=vec2(pane*.207,vScene.y*.17)+vec2(dot(reflected.xz,vec2(-wn.z,wn.x))*3.,reflected.y*2.);
+  float high=clamp(.26+.125*vAboveBase+.67*reflected.y,.0,1.);
+  float cloud=noise2(street*vec2(.63,1.62));
+  float canopy=noise2(street*vec2(1.,.39))*.59+noise2(street*2.67)*.26+.081*field;
+  float sky=smoothstep(canopy-.061,canopy+.06,high);
+  vec3 trees=mix(vec3(.057,.092,.079),vec3(.19,.205,.179),canopy);
+  vec3 airy=mix(vec3(.271,.39,.49),vec3(.61,.678,.73),cloud);
+  vec3 sceneLight=mix(trees,airy,sky);
+  float horizon=1.-smoothstep(.004,.021,abs(high-canopy));
+  vec3 glint=vec3(.014,.016,.019)*horizon;
+  outgoingLight+=sceneLight*(.232+.362*grazing)+glint;
+} else if(typeId>5.5 && typeId<6.5) {
+  outgoingLight+=diffuseColor.rgb*.079*max(0.,-wn.y);
+} else if(typeId>1.5 && typeId<4.5) {
+  outgoingLight+=vec3(.011,.012,.014)*pow(max(0.,wn.y),4.);
+}
 `;
 
 export function architecture(){
   const m=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide});
   m.onBeforeCompile=shader=>{
     shader.vertexShader=vertex+shader.vertexShader.replace('#include <begin_vertex>',world);
-    shader.fragmentShader=vertex+noise+shader.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+surface);
+    shader.fragmentShader=vertex+noise+relief+shader.fragmentShader
+      .replace('#include <color_fragment>','#include <color_fragment>\n'+surface)
+      .replace('#include <opaque_fragment>',light+'\n#include <opaque_fragment>');
   };
-  m.customProgramCacheKey=()=> 'woodley-metre-v2';
+  m.customProgramCacheKey=()=> 'woodley-metre-v3';
   return m;
 }
 
 const land=`
 vec2 p=vScene.xz;
-float green=smoothstep(.006,.085,diffuseColor.g-diffuseColor.r);
-float water=smoothstep(.02,.127,min(diffuseColor.g,diffuseColor.b)-diffuseColor.r);
-float grain=hash21(floor(p*16.0));
+float green=smoothstep(.005,.069,diffuseColor.g-diffuseColor.r)*(1.-smoothstep(-.025,.097,diffuseColor.b-diffuseColor.r));
+float water=smoothstep(.031,.157,min(diffuseColor.g,diffuseColor.b)-diffuseColor.r);
+float grain=hash21(floor(p*31.0))-.5;
 float viewScale=length(fwidth(p));
-float detail=1.-smoothstep(.21,.78,viewScale);
-float cover=(noise2(p*.087)-.5)*.13+(noise2(p*.38)-.5)*.123+(noise2(p*.025)-.5)*.17;
-diffuseColor.rgb*=1.+cover*(.49+green*.62)+(.063+green*.16)*(grain-.5)*detail;
-diffuseColor.rgb+=vec3(.012,.005,.0)*(green*.68)*noise2(p*1.67);
+float detail=1.-smoothstep(.132,.58,viewScale);
+float field=noise2(p*.045)-.5;
+float rough=noise2(p*.468)-.5;
+float broken=noise2(p*1.876)-.5;
+float fine=noise2(p*8.832)-.5;
+float cover=field*.257+rough*.175+broken*.154;
+diffuseColor.rgb*=1.+cover*(.49+green*.62)+((.135+green*.11)*grain+(.13+green*.18)*fine)*detail;
+if(green>.02&&water<.6) {
+  float band=sin(.87*p.y+.287*p.x+.5*field);
+  float sun=clamp(.32+field+.57*broken+.257*band,0.,1.);
+  diffuseColor.rgb+=green*vec3(.039,.017,.002)*sun;
+  diffuseColor.rgb*=mix(vec3(1.),vec3(.838,.93,.815),green);
+}
 if(water>.05) {
-  float ripple=pow(noise2(p*vec2(1.51,8.1)),3.);
-  diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*(.76+.36*noise2(p*.114))+
-                          (vec3(.071,.097,.09)*ripple)*detail,water);
+  vec3 flow=mix(vec3(.032,.06,.049),vec3(.075,.154,.155),.57+field);
+  diffuseColor.rgb=mix(diffuseColor.rgb,flow,water*.922);
 }
 `;
-export function groundMaterial(texture){
-  const m=new T.MeshLambertMaterial({map:texture});
+const reflectionUniforms=`
+uniform sampler2D riverMap;
+uniform mat4 riverProjection;
+uniform float riverStrength;
+uniform vec2 riverPixel;
+`;
+const reflection=`
+// Surface colour remains in shadow. The reflected sky and faces of the
+// dated models bring light back under a bridge. Use restrained, stationary
+// wavelets in east/north metres so a date change doesn't move the water.
+if (water>.018) {
+  vec3 eye=isOrthographic?normalize(vec3(viewMatrix[0].z,viewMatrix[1].z,viewMatrix[2].z)):normalize(cameraPosition-vScene);
+  float grazing=1.-abs(eye.y);
+  float fresnel=.277+.621*pow(grazing,1.88);
+  vec2 rippleSpace=p*vec2(.98,3.841)+rough*.87;
+  float ripple=noise2(rippleSpace)-.5;
+  float glint=noise2(rippleSpace*2.934)-.5;
+  vec3 sky=mix(vec3(.198,.331,.459),vec3(.617,.675,.737),
+               smoothstep(-.059,.423,field+.22*rough+.066*ripple));
+  vec3 reflected=sky;
+  if (riverStrength>.001) {
+    vec4 q=riverProjection*vec4(vScene,1.);
+    vec2 ruv=.5+.5*q.xy/q.w;
+    vec2 offset=vec2(.38*ripple+.26*glint,.56*ripple+glint*.414+.51*broken);
+    vec2 sampleAt=ruv+offset*riverPixel*(.689+6.13*detail);
+    vec4 sceneView=texture2D(riverMap,sampleAt);
+    vec2 edge=min(1.-sampleAt,sampleAt);
+    float strength=smoothstep(.001,.027,min(edge.x,edge.y))*riverStrength;
+    // The render target is transparent where the reflected eye sees sky.
+    reflected=mix(sky,sceneView.rgb,strength*sceneView.a);
+  }
+  float crest=pow(clamp(.48+glint+.21*ripple,0.,1.),7.);
+  vec3 shimmer=vec3(.173,.191,.201)*crest*detail;
+  outgoingLight=mix(outgoingLight,reflected,water*fresnel);
+  outgoingLight+=shimmer*water;
+}
+`;
+
+export function groundMaterial(texture,uniforms){
+  const m=new T.MeshLambertMaterial(texture?{map:texture}:{color:0x659e9a,side:T.DoubleSide});
   m.onBeforeCompile=shader=>{
+    Object.assign(shader.uniforms,uniforms);
     shader.vertexShader=vertex+shader.vertexShader.replace('#include <begin_vertex>',world);
-    shader.fragmentShader=vertex+noise+shader.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n'+land);
+    shader.fragmentShader=vertex+noise+reflectionUniforms+shader.fragmentShader
+      .replace('#include <map_fragment>','#include <map_fragment>\n'+land)
+      .replace('#include <opaque_fragment>',reflection+'\n#include <opaque_fragment>');
   };
-  m.customProgramCacheKey=()=> 'woodley-land-v1';
+  m.customProgramCacheKey=()=> 'woodley-land-v3';
   return m;
 }

@@ -18,6 +18,13 @@
         "page": null
       },
       {
+        "source": "M15",
+        "label": "1974 · Same outline?",
+        "cue": "Stay on the top edge. The small row of sheds has gone.",
+        "page": null,
+        "target": "url"
+      },
+      {
         "source": "H01",
         "label": "1944 · Aerial preview",
         "target": "url",
@@ -121,7 +128,7 @@
     "place": "school",
     "pair": "appears",
     "title": "Spot the spire",
-    "cue": "Find the church just above Lane’s Farm on the pair. Trace the spire in the air. What else has a point?",
+    "cue": "Compare the tops of the railings and the wall. Point to the same spire in both pictures. Now count the tall windows facing the hall.",
     "originals": [
       {
         "source": "L09",
@@ -134,6 +141,13 @@
         "label": "2004 · Chapel",
         "target": "url",
         "page": null
+      },
+      {
+        "source": "K02",
+        "label": "From the hall",
+        "cue": "Find the five pointed windows.",
+        "page": null,
+        "target": "other_url"
       },
       {
         "source": "L07",
@@ -403,6 +417,1652 @@
         "source": "T50",
         "label": "January 2026 · opening week",
         "cue": "Find the open restaurant and the flooded cinema in the same report. Preview the news page first.",
+        "page": null,
+        "target": "url"
+      }
+    ]
+  },
+  {
+    "place": "companions",
+    "pair": "telephone",
+    "title": "Round the corner and into the garden",
+    "cue": "Follow the curved glass round the pub. How many seats hang from the swing frame?",
+    "originals": [
+      {
+        "source": "D02",
+        "label": "2019 · Two sides of the pub",
+        "cue": "Can you see the shop next door?",
+        "page": 1,
+        "target": "url"
+      },
+      {
+        "source": "D02",
+        "label": "2019 · In the garden",
+        "cue": "Find the two swings. Can you see them from the front door?",
+        "page": 2,
+        "target": "url"
+      }
+    ]
+  },
+  {
+    "place": "library",
+    "pair": "library-site",
+    "title": "A square with a hole",
+    "cue": "Trace the square with your finger. Is there a roof over the diamond in the middle?",
+    "originals": [
+      {
+        "source": "D08",
+        "label": "2021 · Spot the pool",
+        "cue": "Look below the big square for the long rectangle.",
+        "page": null,
+        "target": "other_url"
+      },
+      {
+        "source": "D09",
+        "label": "2022 · Find the solar panels",
+        "cue": "Why is there still a gap in the middle?",
+        "page": null,
+        "target": "other_url"
+      }
+    ]
+  },
+  {
+    "place": "precinct",
+    "pair": "shops",
+    "title": "Can you find number 6?",
+    "cue": "Find the long shop at the top. Follow its walls with your finger. Can you still see the row of little garages when the shop gets wider?",
+    "originals": [
+      {
+        "source": "D27",
+        "label": "1959 · A narrow shop",
+        "cue": "Find the little 6.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "D28",
+        "label": "1966 · A line of little boxes",
+        "cue": "Which row could be garages?",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "D29",
+        "label": "1974 · A wider shape",
+        "cue": "Which shape stayed the same?",
+        "page": null,
+        "target": "url"
+      }
+    ]
+  },
+  {
+    "place": "library",
+    "pair": "library-words",
+    "title": "Two roofs beside a path",
+    "cue": "Point to the brown roof on the left, then the white wall on the right. Can you find the way between them?",
+    "originals": [
+      {
+        "source": "D14",
+        "label": "2023 · Follow the passage",
+        "cue": "Look for bicycle racks beside a tall shop.",
+        "page": 8,
+        "target": "url"
+      },
+      {
+        "source": "D15",
+        "label": "Roof and windows from the front",
+        "cue": "On the bottom left there is a little pointed roof inside a big roof.",
+        "page": null,
+        "target": "url"
+      }
+    ]
+  },
+  {
+    "place": "precinct",
+    "pair": "shops",
+    "title": "One shop, two doors",
+    "cue": "Which door would you use if you had come by car? Now look for the different roof on the new shop.",
+    "originals": [
+      {
+        "source": "D39",
+        "label": "About 1970 · both entrances",
+        "cue": "Use the first two black-and-white pictures. Count the cars.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "D40",
+        "label": "A shop across the road",
+        "cue": "Follow the sloping tiles. Where could you leave a trolley?",
+        "page": null,
+        "target": "url"
+      }
+    ]
+  },
+  {
+    "place": "precinct",
+    "pair": "clock",
+    "title": "Two white sails",
+    "cue": "One sail is near the fruit stalls. The other shelters a stage. How could someone in a wheelchair get on to the stage?",
+    "originals": [
+      {
+        "source": "P12",
+        "label": "2025 · Clock and play space",
+        "cue": "Can you spot a red postbox?",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "D34",
+        "label": "Stage and ramp",
+        "cue": "Start at the wheel on the left of the lower picture. Trace the slope with your finger.",
+        "page": 1,
+        "target": "other_url"
+      }
+    ]
+  },
+  {
+    "place": "precinct",
+    "pair": "shops",
+    "title": "Find the wall with tiny holes",
+    "cue": "Cover the ground with a sheet of paper. Which part of the building still looks the same?",
+    "originals": [
+      {
+        "source": "C06",
+        "label": "Before the street closed to cars",
+        "cue": "Look just above the car roofs.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "D30",
+        "label": "2008 · the same screen",
+        "cue": "Trace the bit that sticks out above the shops.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "D14",
+        "label": "2023 · find the flower baskets",
+        "cue": "Can you still see that wall?",
+        "page": 7,
+        "target": "url"
+      }
+    ]
+  },
+  {
+    "place": "precinct",
+    "pair": "shops",
+    "title": "Same name, different building",
+    "cue": "Follow the roof of the old inn. Look for the red sign on the newer building. Which photograph shows the shops next door?",
+    "originals": [
+      {
+        "source": "D57",
+        "label": "Before · a white inn",
+        "cue": "Can you spot the tall sign by the road?",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "D58",
+        "label": "After · shops next door",
+        "cue": "Find the flat roof above the red doors.",
+        "page": null,
+        "target": "url"
+      }
+    ]
+  },
+  {
+    "place": "precinct",
+    "pair": "shops",
+    "title": "Two buildings on one patch of land",
+    "cue": "Run a finger up each roof. Which one has the most sloping sides?",
+    "originals": [
+      {
+        "source": "C34",
+        "label": "First · a lodge by a gate",
+        "cue": "Look for the chimney.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "C33",
+        "label": "1948 · opening the church",
+        "cue": "Look up above the people. How many high windows are there?",
+        "page": null,
+        "target": "url"
+      }
+    ]
+  },
+  {
+    "place": "road",
+    "pair": "gap",
+    "title": "One yard, three plans",
+    "cue": "Follow the road into the yard. Can you find one big L and then three smaller roofs?",
+    "originals": [
+      {
+        "source": "D79",
+        "label": "1999 · one block of flats",
+        "cue": "Find the L in the middle of the block plan. This was an idea.",
+        "page": 2,
+        "target": "url"
+      },
+      {
+        "source": "D72",
+        "label": "2000 · three groups of houses",
+        "cue": "Look for three sets of roofs around the parking court.",
+        "page": 16,
+        "target": "url"
+      },
+      {
+        "source": "D71",
+        "label": "2001 · the old walls",
+        "cue": "Teacher reading. The inspector describes the walls in paragraph 8.",
+        "page": 3,
+        "target": "url"
+      }
+    ]
+  },
+  {
+    "place": "school",
+    "pair": "courts",
+    "title": "Which wall stepped forward?",
+    "cue": "Hold a hand flat like the wall. Move two fingers towards the grass.",
+    "originals": [
+      {
+        "source": "D80",
+        "label": "Look at the bottom row",
+        "cue": "Find the little steps along the top of the bricks. Look for them again in the row above.",
+        "page": 1,
+        "target": "url"
+      },
+      {
+        "source": "D81",
+        "label": "Find the four new windows",
+        "cue": "Look at the wall that comes towards you in the middle row.",
+        "page": 1,
+        "target": "url"
+      },
+      {
+        "source": "D82",
+        "label": "Look down on both rooms",
+        "cue": "Turn the page so the long wing is at the top. Trace the bumpy edge below it.",
+        "page": 5,
+        "target": "url"
+      },
+      {
+        "source": "D84",
+        "label": "Count the tall windows",
+        "cue": "Ignore the little house for a moment. Count the windows on the wall behind the tunnel.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "S44",
+        "label": "Look across the grass",
+        "cue": "Find the same four windows again.",
+        "page": null,
+        "target": "other_url"
+      }
+    ]
+  },
+  {
+    "place": "school",
+    "pair": "older",
+    "title": "Who was watching the roof?",
+    "cue": "Look for the long roof next to the playground. Imagine waiting there at dusk.",
+    "originals": [
+      {
+        "source": "D88",
+        "label": "Find the arrows",
+        "cue": "The watchers looked up for bats. Can you follow their arrows to one roof?",
+        "page": 14,
+        "target": "url"
+      },
+      {
+        "source": "D86",
+        "label": "Follow a car round the trees",
+        "cue": "Trace the loop with a finger. How could a car turn back?",
+        "page": 1,
+        "target": "url"
+      },
+      {
+        "source": "D92",
+        "label": "The road after the move",
+        "cue": "Find the big green tree. Does the road still go round a group of trees?",
+        "page": 1,
+        "target": "url"
+      },
+      {
+        "source": "S11",
+        "label": "Find the tall chimney",
+        "cue": "Point to the old school and the newer houses in the photograph.",
+        "page": 4,
+        "target": "url"
+      }
+    ]
+  },
+  {
+    "place": "school",
+    "pair": "appears",
+    "title": "Through the arch",
+    "cue": "Find the red roof. Put your finger on the brick arch beside it. Which little roofs can you see through the hole?",
+    "originals": [
+      {
+        "source": "K07",
+        "label": "A house between two wings",
+        "cue": "Compare the tiles and window shapes.",
+        "page": null,
+        "target": "other_url"
+      },
+      {
+        "source": "K11",
+        "label": "A doorway for cars",
+        "cue": "Look under the arch.",
+        "page": null,
+        "target": "other_url"
+      },
+      {
+        "source": "K08",
+        "label": "Where did the tree stand?",
+        "cue": "Look beside the window and find the tall tree.",
+        "page": 1,
+        "target": "url"
+      }
+    ]
+  },
+  {
+    "place": "crockhamwell",
+    "pair": "well",
+    "title": "A house with two names?",
+    "cue": "The walk uses later names. Start with shapes. Which pair has a dormer and which has shutters?",
+    "originals": [
+      {
+        "source": "M28",
+        "label": "Find the two plots",
+        "cue": "Look for the names near the bend, then follow the road down towards Fosters Lane.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "K12",
+        "label": "One tiny upstairs window",
+        "cue": "Find the window on the sloping roof.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "K13",
+        "label": "Two tall chimneys",
+        "cue": "Look at the black shutters and the white garage door.",
+        "page": null,
+        "target": "url"
+      }
+    ]
+  },
+  {
+    "place": "crockhamwell",
+    "pair": "well",
+    "title": "A roof on the ground",
+    "cue": "Why might a roof be down by your feet? Use the two old photographs and follow the crane.",
+    "originals": [
+      {
+        "source": "K28",
+        "label": "The roof goes up",
+        "cue": "Look at the second row for the blue steel frame and a crane. The archive can lack pictures. The original album is at www.christ-church-woodley.org.uk/bild.html. Preview it before class.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "K25",
+        "label": "Five tall windows",
+        "cue": "Count the openings. What shape is the roof?",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "K26",
+        "label": "Two different roofs",
+        "cue": "The first church is now a hall. Which roof can you see behind it?",
+        "page": null,
+        "target": "url"
+      }
+    ]
+  },
+  {
+    "place": "crockhamwell",
+    "pair": "well",
+    "title": "Can you find the lake in a window?",
+    "cue": "Use the two tall pictures. Find a bird in one and an aeroplane in the other. What else can fly?",
+    "originals": [
+      {
+        "source": "K21",
+        "label": "A bird above the water",
+        "cue": "Look for the bright blue bird and a rainbow.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "K22",
+        "label": "A plane above two roofs",
+        "cue": "Look for a plane, a tall pylon and the spire we saw near the school.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "K20",
+        "label": "What did the artists choose?",
+        "cue": "The church explains which pictures tell us about Woodley.",
+        "page": null,
+        "target": "url"
+      }
+    ]
+  },
+  {
+    "place": "crockhamwell",
+    "pair": "well",
+    "title": "A lake under the streets",
+    "cue": "Which clues would you find on a walk today? Which clues need an old map?",
+    "originals": [
+      {
+        "source": "M30",
+        "label": "Two islands and a row of houses",
+        "cue": "Find the two narrow shapes. Trees grow on them.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "M31",
+        "label": "Follow the same top row",
+        "cue": "Use the bend in the old road to line up the two maps. What fills the gap below?",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "T21",
+        "label": "More than a thousand teal",
+        "cue": "Read the North Lake section together. Teal are small ducks. Imagine the sound.",
+        "page": null,
+        "target": "url"
+      }
+    ]
+  },
+  {
+    "place": "oakwood",
+    "pair": "oak",
+    "title": "The same roof, a new seat in the shade",
+    "cue": "Point to two triangles. Is the same sign still there? What kept the rain off the chairs?",
+    "originals": [
+      {
+        "source": "K34",
+        "label": "A drawing from Headley Road",
+        "cue": "Point to the tops of the two roofs.",
+        "page": 7,
+        "target": "url"
+      },
+      {
+        "source": "P14",
+        "label": "The entrance in May",
+        "cue": "Can you see a sunshade?",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "K37",
+        "label": "The cover on paper",
+        "cue": "Count the spaces between the posts.",
+        "page": 2,
+        "target": "url"
+      },
+      {
+        "source": "K39",
+        "label": "The finished shelter",
+        "cue": "Find the old wall behind the new roof.",
+        "page": null,
+        "target": "url"
+      }
+    ]
+  },
+  {
+    "place": "oakwood",
+    "pair": "oak",
+    "title": "From tennis courts to a curly slide",
+    "cue": "Turn one hand sideways. Can you make a corner like the two courts? Compare the shapes in the play area.",
+    "originals": [
+      {
+        "source": "K41",
+        "label": "The hall door",
+        "cue": "Look at the little holes either side.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "K54",
+        "label": "Steps and a ramp",
+        "cue": "Find the slide behind the curved end.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "K56",
+        "label": "A tower on paper",
+        "cue": "Trace the twist with a finger.",
+        "page": 1,
+        "target": "url"
+      },
+      {
+        "source": "K57",
+        "label": "Through the wooden arch",
+        "cue": "Is the real tube the same colour?",
+        "page": null,
+        "target": "url"
+      }
+    ]
+  },
+  {
+    "place": "oakwood",
+    "pair": "oak",
+    "title": "A place to remember",
+    "cue": "Look for the flowers. A memorial is a place where we remember people together.",
+    "originals": [
+      {
+        "source": "K48",
+        "label": "Poppies in the gates",
+        "cue": "Can you spot the shape of a tree?",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "K47",
+        "label": "A stone wreath",
+        "cue": "Find a circle near the top.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "K49",
+        "label": "Six boards",
+        "cue": "How many little numbers can you see?",
+        "page": null,
+        "target": "url"
+      }
+    ]
+  },
+  {
+    "place": "bridge",
+    "pair": "crossings",
+    "title": "One big arch and some small ones",
+    "cue": "Find the train. Point to the biggest arch. What can go through a little one?",
+    "originals": [
+      {
+        "source": "B15",
+        "label": "Train, boats and a horse",
+        "cue": "Trace the five openings in the illustration. Trees partly hide the ends.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "K59",
+        "label": "A walk in the snow",
+        "cue": "Find the little opening at the end of the path. Where will the walker go?",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "B16",
+        "label": "The older road bridge",
+        "cue": "Follow the line of the steep bridge to the white fence.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "K60",
+        "label": "Look back from the road",
+        "cue": "Can you spot another arch through the branches?",
+        "page": null,
+        "target": "url"
+      }
+    ]
+  },
+  {
+    "place": "bridge",
+    "pair": "tables",
+    "title": "Can a roof wear a white hat?",
+    "cue": "Find the two roofs. What has settled on them? See what you can still recognise in a summer picture.",
+    "originals": [
+      {
+        "source": "K66",
+        "label": "A snowy morning",
+        "cue": "Follow the two roof slopes and find three tall chimneys.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "K71",
+        "label": "Changing the sign",
+        "cue": "What helps someone reach so high?",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "K69",
+        "label": "A summer day",
+        "cue": "Where is the red roof? Look for the dark sign by the door.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "K64",
+        "label": "The building drawn from the side",
+        "cue": "Page 3 shows the building before the proposed work. Count the windows facing the road.",
+        "page": 3,
+        "target": "url"
+      }
+    ]
+  },
+  {
+    "place": "bridge",
+    "pair": "tea",
+    "title": "Tea, dancing and a swim",
+    "cue": "Point to a long box on the map. Can you spot the tall letters? Now listen to the three lists.",
+    "originals": [
+      {
+        "source": "K73",
+        "label": "Tea or dancing in 1928",
+        "cue": "Read the Winnersh part. A bungalow was listed too.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "M05",
+        "label": "Tennis Grounds in 1932",
+        "cue": "The letters run down the page. What is the winding line nearby?",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "B13",
+        "label": "Games in 1939",
+        "cue": "Two courts, a room for dancing and diving boards. Which would go beside water?",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "B14",
+        "label": "Thirty places to change in 1942",
+        "cue": "Count three groups of ten on our model. Only the number comes from this list.",
+        "page": null,
+        "target": "url"
+      }
+    ]
+  },
+  {
+    "place": "showcase",
+    "pair": "nursery",
+    "title": "Count the windows that peep out",
+    "cue": "In the sloping roof of the white house, how many little windows can you see?",
+    "originals": [
+      {
+        "source": "K79",
+        "label": "The house in water",
+        "cue": "Find the four windows and the hanging baskets. Can you find a sign twice?",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "K84",
+        "label": "The same roof in a drawing",
+        "cue": "Count again in the top left view. Then look at the drawing below.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "K81",
+        "label": "A low fence and a little tower",
+        "cue": "Look for the roof over the play equipment.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "K88",
+        "label": "A new colour on a shop",
+        "cue": "Find the orange letters. Look up at the pale roof.",
+        "page": null,
+        "target": "url"
+      }
+    ]
+  },
+  {
+    "place": "fields",
+    "pair": "pit-or-pond",
+    "title": "Did the farm change shape?",
+    "cue": "Compare the long arms of a cross. Follow a belt from the yard past two tanks.",
+    "originals": [
+      {
+        "source": "M05",
+        "label": "The farm before the works",
+        "cue": "Look just south of the farm name.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "K99",
+        "label": "Where was The Moor?",
+        "cue": "Find the bend in the river and the railway. The map combines several dates.",
+        "page": null,
+        "target": "other_url"
+      },
+      {
+        "source": "M14",
+        "label": "Islands beside the works",
+        "cue": "Look for the dashed lines marked Conveyors.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "R19",
+        "label": "An auction in 1953",
+        "cue": "The archive lists a farm photograph. The catalogue text alone cannot show a roof.",
+        "page": null,
+        "target": "url"
+      }
+    ]
+  },
+  {
+    "place": "fields",
+    "pair": "meadow",
+    "title": "Look up, then look down",
+    "cue": "Find lights and wires high up. What is under your feet in each photograph?",
+    "originals": [
+      {
+        "source": "V03",
+        "label": "Wires over the road",
+        "cue": "Can you see the three pairs of arms?",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "V05",
+        "label": "Lamps beside the road",
+        "cue": "Look at the narrow strip worn in the grass.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "P07",
+        "label": "A curving path",
+        "cue": "Find the pylon above the hedge.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "V04",
+        "label": "Water in winter",
+        "cue": "Look for grass left above the water.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "V09",
+        "label": "Sit and look across a lake",
+        "cue": "How many boards are on the back of this bench?",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "V06",
+        "label": "A new route for bikes",
+        "cue": "Which part had been made by April 2021?",
+        "page": null,
+        "target": "url"
+      }
+    ]
+  },
+  {
+    "place": "fields",
+    "pair": "pit-or-pond",
+    "title": "A farm between the river and the railway",
+    "cue": "Turn the sale plan so the river runs across the top. How could you get to the farm?",
+    "originals": [
+      {
+        "source": "V18",
+        "label": "A plan to sell a farm",
+        "cue": "Look for the shaded land. Follow a thin strip from the road to the yard.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "V16",
+        "label": "A railway in the foreground",
+        "cue": "Find the little lane to the farm in the photograph from 1950.",
+        "page": null,
+        "target": "other_url"
+      },
+      {
+        "source": "M18",
+        "label": "Pens by the river",
+        "cue": "Find Pheasantry above the buildings.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "V17",
+        "label": "What was for sale?",
+        "cue": "The catalogue describes the land, a house and cottages.",
+        "page": null,
+        "target": "url"
+      }
+    ]
+  },
+  {
+    "place": "bridge",
+    "pair": "tables",
+    "title": "Crossing the bridge for a day out",
+    "cue": "Find the inn on one bank. Where might people have hired a boat?",
+    "originals": [
+      {
+        "source": "V23",
+        "label": "A summer memory",
+        "cue": "A short account of the hump bridge and punts. Opens a text document.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "V25",
+        "label": "Glowing globes at the garage",
+        "cue": "Look for the round tops on the petrol pumps.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "V21",
+        "label": "Two similar names",
+        "cue": "Under 1939 find the café and garage. Opens a text document.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "V20",
+        "label": "Over to the tea gardens",
+        "cue": "Find Tea Gardens in this directory transcription. Opens a text document.",
+        "page": null,
+        "target": "url"
+      }
+    ]
+  },
+  {
+    "place": "bridge",
+    "pair": "tables",
+    "title": "How many buildings did they keep?",
+    "cue": "Find the high workshop in each picture. What has changed in front of it?",
+    "originals": [
+      {
+        "source": "V29",
+        "label": "A boarded window",
+        "cue": "On pages 12 and 13 find a pointed roof and a taller dark workshop.",
+        "page": 12,
+        "target": "url"
+      },
+      {
+        "source": "V31",
+        "label": "Orange shapes on a plan",
+        "cue": "Follow the outline of the two buildings. The next page imagines how it could look.",
+        "page": 2,
+        "target": "url"
+      },
+      {
+        "source": "V35",
+        "label": "Two wheels at a birthday",
+        "cue": "See the rows of bikes outside the finished showroom.",
+        "page": null,
+        "target": "other_url"
+      },
+      {
+        "source": "V36",
+        "label": "Look across the road",
+        "cue": "Who can find The George in the first street photo?",
+        "page": 10,
+        "target": "url"
+      }
+    ]
+  },
+  {
+    "place": "showcase",
+    "pair": "platform",
+    "title": "Which way to the train?",
+    "cue": "Imagine you have just bought a ticket. How would you get to the other side of the tracks?",
+    "originals": [
+      {
+        "source": "V41",
+        "label": "Inside the ticket office",
+        "cue": "Look for a row of green seats.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "V42",
+        "label": "Find the steps",
+        "cue": "Follow the handrail. When does it turn?",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "V43",
+        "label": "A tunnel split in two",
+        "cue": "Look for the fence inside the arch.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "V51",
+        "label": "A different yellow front",
+        "cue": "Is there a door in the middle?",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "V48",
+        "label": "The farm lane",
+        "cue": "On page 1 follow the lane south from Loddonbridge Farm. On page 15 look for a new name above the same crossing. Large file.",
+        "page": 1,
+        "target": "url"
+      }
+    ]
+  },
+  {
+    "place": "bridge",
+    "pair": "crossings",
+    "title": "Which train crossed the river?",
+    "cue": "One picture shows this bridge. Two were taken further along the same route at Reading. Can you tell which is which?",
+    "originals": [
+      {
+        "source": "B15",
+        "label": "A tiny train above the water",
+        "cue": "Follow the smoke back to the engine.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "V53",
+        "label": "Steam from Redhill",
+        "cue": "Find the big round wheels behind the smaller ones.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "V54",
+        "label": "A train called a Tadpole",
+        "cue": "Trace the triangle with your finger.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "V57",
+        "label": "Where could a train take us?",
+        "cue": "Ask an adult to find the 1965 route diagram. Start at Reading.",
+        "page": null,
+        "target": "url"
+      }
+    ]
+  },
+  {
+    "place": "showcase",
+    "pair": "platform",
+    "title": "How many windows?",
+    "cue": "Compare the cabs first. Then follow the sides of the carriages.",
+    "originals": [
+      {
+        "source": "V38",
+        "label": "Three windows",
+        "cue": "Look below the right-hand window for L576.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "V51",
+        "label": "A door in the middle",
+        "cue": "Which colours catch your eye first?",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "V55",
+        "label": "Drawings from the railway",
+        "cue": "Can you find a large space without windows? Look at the end marked LUGGAGE VAN.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "V59",
+        "label": "Measure one carriage",
+        "cue": "Find the length in metres. Could it fit in our classroom?",
+        "page": null,
+        "target": "url"
+      }
+    ]
+  },
+  {
+    "place": "showcase",
+    "pair": "platform",
+    "title": "Would a tree fit here?",
+    "cue": "Trace the bend in the drawing. Find the same bend in a photo. What changed between the idea and the walk?",
+    "originals": [
+      {
+        "source": "V73",
+        "label": "The plan",
+        "cue": "Look at the circles on top. What might they be?",
+        "page": 4,
+        "target": "url"
+      },
+      {
+        "source": "V73",
+        "label": "The side view",
+        "cue": "Find the row of trees.",
+        "page": 5,
+        "target": "url"
+      },
+      {
+        "source": "V74",
+        "label": "Look up",
+        "cue": "Follow the white line towards the hotel.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "V75",
+        "label": "Stand on the bridge",
+        "cue": "Where could the trees go? Can you see any?",
+        "page": null,
+        "target": "url"
+      }
+    ]
+  },
+  {
+    "place": "showcase",
+    "pair": "platform",
+    "title": "Where have the cars gone?",
+    "cue": "Find a train and the white steps first. Then use the arrows to trace how a car might get to the top.",
+    "originals": [
+      {
+        "source": "V68",
+        "label": "An empty space",
+        "cue": "Look under the train. What is missing?",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "V66",
+        "label": "The new top floor",
+        "cue": "Which way do the arrows go?",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "V70",
+        "label": "An empty car park",
+        "cue": "Ask an adult to show the picture of the new deck.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "V78",
+        "label": "A bus comes back",
+        "cue": "Look for the number 500.",
+        "page": null,
+        "target": "url"
+      }
+    ]
+  },
+  {
+    "place": "showcase",
+    "pair": "platform",
+    "title": "Can you spot the same bus?",
+    "cue": "First find 500 in bright lights. Ask an adult to open the second photograph. Look for matching letters and numbers low down on the front.",
+    "originals": [
+      {
+        "source": "V82",
+        "label": "The white bus",
+        "cue": "Look at the mirrors and count the little lights. What does the sign say?",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "V83",
+        "label": "A blue bus",
+        "cue": "What changed? The photograph may be older than this story.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "T11",
+        "label": "Why did the name change?",
+        "cue": "Trace the short move from under the road to beside the station.",
+        "page": null,
+        "target": "url"
+      }
+    ]
+  },
+  {
+    "place": "showcase",
+    "pair": "platform",
+    "title": "Same windows, new name",
+    "cue": "Point at the long dark line under the roof in both pictures. How can we tell if this is still the same building?",
+    "originals": [
+      {
+        "source": "V84",
+        "label": "Before the hotel",
+        "cue": "Find the striped roofs in the red line. This PDF is about 10 MB.",
+        "page": 10,
+        "target": "other_url"
+      },
+      {
+        "source": "V74",
+        "label": "The old name",
+        "cue": "Find the green sign.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "V75",
+        "label": "A new name",
+        "cue": "Look in the gap between the windows.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "V90",
+        "label": "What happened?",
+        "cue": "Ask an adult to read the first two sentences.",
+        "page": null,
+        "target": "url"
+      }
+    ]
+  },
+  {
+    "place": "showcase",
+    "pair": "ramps",
+    "title": "A road just for the bus",
+    "cue": "First spot a red lamp. Which road would the bus climb? Trace the bus and car journeys on the two diagrams.",
+    "originals": [
+      {
+        "source": "V97",
+        "label": "A low road and two high ones",
+        "cue": "Find the red post.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "V98",
+        "label": "How the bus got out",
+        "cue": "Start at the car park.",
+        "page": 15,
+        "target": "url"
+      },
+      {
+        "source": "V98",
+        "label": "Which way could a car go?",
+        "cue": "Look for the point where the two routes split.",
+        "page": 16,
+        "target": "url"
+      },
+      {
+        "source": "V95",
+        "label": "What was left on the road?",
+        "cue": "Ask an adult to zoom in near the right-hand edge of the parking places. Look for BUSES ONLY.",
+        "page": 2,
+        "target": "url"
+      }
+    ]
+  },
+  {
+    "place": "showcase",
+    "pair": "arrows",
+    "title": "When the water came up",
+    "cue": "Look at the same kind of bridge support in a flood and in dry weather. What made the white arrow?",
+    "originals": [
+      {
+        "source": "P05",
+        "label": "Light on the water",
+        "cue": "Cover the bottom half. Which bit of the arrow has gone?",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "P19",
+        "label": "The river takes over",
+        "cue": "Can you see any lines for cars?",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "V96",
+        "label": "Under the bridge",
+        "cue": "Find the edge of the river.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "J01",
+        "label": "After the buses moved",
+        "cue": "Find the barrier across the way in.",
+        "page": null,
+        "target": "url"
+      }
+    ]
+  },
+  {
+    "place": "showcase",
+    "pair": "ramps",
+    "title": "An upstairs seat on the 500",
+    "cue": "Point to the top row of windows. Can you find the name of the bridge on two different buses?",
+    "originals": [
+      {
+        "source": "J04",
+        "label": "A yellow bus",
+        "cue": "Find the big blue loop.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "J05",
+        "label": "Same bus or different bus?",
+        "cue": "Ask an adult to read the little fleet numbers on the front corner.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "J06",
+        "label": "Another double-decker",
+        "cue": "Find the name in lights.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "V82",
+        "label": "What has gone?",
+        "cue": "Which row of seats is missing now?",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "V98",
+        "label": "Where did you wait?",
+        "cue": "Ask an adult to find the two shelters in paragraph 3.1.4.",
+        "page": 15,
+        "target": "url"
+      }
+    ]
+  },
+  {
+    "place": "showcase",
+    "pair": "arrows",
+    "title": "Turn the picture upside down",
+    "cue": "Compare the shape of the railway bridge and the roads. Can you find pink paint in the water? Point to the real wall.",
+    "originals": [
+      {
+        "source": "J11",
+        "label": "March 2011",
+        "cue": "Count the lines of sky.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "V96",
+        "label": "April 2012",
+        "cue": "Find the patch of blue on the left.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "J07",
+        "label": "Boxing Day 2022",
+        "cue": "How many arches are real?",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "J08",
+        "label": "The same day",
+        "cue": "Find this bit in the big picture.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "J09",
+        "label": "How wet was it?",
+        "cue": "Look between the trees.",
+        "page": null,
+        "target": "url"
+      }
+    ]
+  },
+  {
+    "place": "showcase",
+    "pair": "circle",
+    "title": "Which circle is it?",
+    "cue": "Find the road that goes across a roundabout. At the other circle a high road passes by. Which has water on it in the picture?",
+    "originals": [
+      {
+        "source": "J16",
+        "label": "Through the middle",
+        "cue": "Find the lights and the tall electricity towers.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "J20",
+        "label": "A road with cars again",
+        "cue": "Where are the towers now?",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "J15",
+        "label": "Beyond the railway",
+        "cue": "Point to the other road above the cars.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "J19",
+        "label": "The path towards the cinema",
+        "cue": "How many little triangles can you see?",
+        "page": null,
+        "target": "url"
+      }
+    ]
+  },
+  {
+    "place": "showcase",
+    "pair": "mirror",
+    "title": "Look under the big triangle",
+    "cue": "Compare the wet day with another day in July fifteen years later. Look at the doorway.",
+    "originals": [
+      {
+        "source": "J17",
+        "label": "What is real?",
+        "cue": "Point to the top of the dark car.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "J18",
+        "label": "A dry summer day",
+        "cue": "Find the triangle and the letters.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "T28",
+        "label": "Before the flood",
+        "cue": "What colour was the name over the doors?",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "J16",
+        "label": "The next road",
+        "cue": "What else made a reflection?",
+        "page": null,
+        "target": "url"
+      }
+    ]
+  },
+  {
+    "place": "showcase",
+    "pair": "mirror",
+    "title": "A sign moves sideways",
+    "cue": "Look for the small red sign high on the bricks. Compare the two drawings with the two photographs.",
+    "originals": [
+      {
+        "source": "J24",
+        "label": "What did the designer want to change?",
+        "cue": "The top picture shows how it was. Look further left in the bottom picture.",
+        "page": 3,
+        "target": "url"
+      },
+      {
+        "source": "J18",
+        "label": "How it looked in 2022",
+        "cue": "Find the new place on the brick wall.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "T50",
+        "label": "Look under the sign",
+        "cue": "Compare the dark red strip along the café windows.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "J21",
+        "label": "The old cinema plan",
+        "cue": "Find the doors on each end of the long hall.",
+        "page": 3,
+        "target": "url"
+      }
+    ]
+  },
+  {
+    "place": "showcase",
+    "pair": "ramps",
+    "title": "Find the way out",
+    "cue": "Follow the row of parking places from one end of the car park to the other. Which way does the bus go?",
+    "originals": [
+      {
+        "source": "J21",
+        "label": "Which area is new?",
+        "cue": "Find the big words across the car spaces.",
+        "page": 1,
+        "target": "url"
+      },
+      {
+        "source": "J21",
+        "label": "Two car parks",
+        "cue": "Use the railway to split them.",
+        "page": 11,
+        "target": "url"
+      },
+      {
+        "source": "J26",
+        "label": "Beyond the tracks",
+        "cue": "Find the two other circles.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "J10",
+        "label": "After the buses left",
+        "cue": "Follow the trees between the car park and the river.",
+        "page": null,
+        "target": "url"
+      }
+    ]
+  },
+  {
+    "place": "bridge",
+    "pair": "arch",
+    "title": "Two little letters",
+    "cue": "Find the railway first. Spot MP on both maps. Cover the top of the maps with your hand, then lift it to see the change.",
+    "originals": [
+      {
+        "source": "M08",
+        "label": "New Road in 1959",
+        "cue": "Start at the little house below the lines.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "M15",
+        "label": "The same crossing in 1974",
+        "cue": "Look for the same house. Where is New Road?",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "J19",
+        "label": "Warning triangles",
+        "cue": "Can you find two triangles above one arrow?",
+        "page": null,
+        "target": "url"
+      }
+    ]
+  },
+  {
+    "place": "showcase",
+    "pair": "ramps",
+    "title": "A roof like half a wheel",
+    "cue": "Use a finger to draw the roof in the air. Which shelter has more hoops? Look for a big number 1.",
+    "originals": [
+      {
+        "source": "J38",
+        "label": "Which number is on the shelter?",
+        "cue": "The little blue square is at the end. Look by the bin.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "J35",
+        "label": "How deep is the puddle?",
+        "cue": "Can you see the feet of the posts?",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "J37",
+        "label": "Look past the lamp",
+        "cue": "Point to the dry ground. Which side has a shelter?",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "V98",
+        "label": "How many stops?",
+        "cue": "The first sentence at 3.1.4 gives a clue.",
+        "page": 15,
+        "target": "url"
+      }
+    ]
+  },
+  {
+    "place": "fields",
+    "pair": "steps",
+    "title": "Walking or driving?",
+    "cue": "Two bridges close together. One has steps. The other carries traffic.",
+    "originals": [
+      {
+        "source": "J39",
+        "label": "Start here",
+        "cue": "Count the dry steps.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "J41",
+        "label": "Look down the steps",
+        "cue": "Find the sign.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "J40",
+        "label": "Follow the river",
+        "cue": "Can you see the little lorry?",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "V05",
+        "label": "The Bader Way",
+        "cue": "Find the white marks down the middle of the road.",
+        "page": null,
+        "target": "url"
+      }
+    ]
+  },
+  {
+    "place": "precinct",
+    "pair": "clock",
+    "title": "Where can we fill a bottle?",
+    "cue": "Walk past the trees with your eyes. Look for a blue post in the second picture.",
+    "originals": [
+      {
+        "source": "J44",
+        "label": "Find the wall",
+        "cue": "What is growing inside it?",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "J43",
+        "label": "Find the drop",
+        "cue": "What shape is just below the little drop?",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "C07",
+        "label": "Look back to 2020",
+        "cue": "What did the brick wall protect?",
+        "page": null,
+        "target": "url"
+      }
+    ]
+  },
+  {
+    "place": "oakwood",
+    "pair": "oak",
+    "title": "Which way to the theatre?",
+    "cue": "The same two pointed roofs let us line up the pictures.",
+    "originals": [
+      {
+        "source": "J45",
+        "label": "Across the road",
+        "cue": "Where would you walk between the plants?",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "P14",
+        "label": "Look at the tables",
+        "cue": "What is above the chairs?",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "K39",
+        "label": "Under the new roof",
+        "cue": "Which sign can you still see?",
+        "page": null,
+        "target": "url"
+      }
+    ]
+  },
+  {
+    "place": "showcase",
+    "pair": "platform",
+    "title": "Turn the bus around",
+    "cue": "Find the station building and look beside it.",
+    "originals": [
+      {
+        "source": "V68",
+        "label": "Zoom in on 2021",
+        "cue": "Can you see a roof step up, just below the train?",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "J46",
+        "label": "The new turning place",
+        "cue": "The little purple island has a round end. Can you trace a path all the way round it?",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "V70",
+        "label": "White stripes",
+        "cue": "Find the way across the road into the car park.",
         "page": null,
         "target": "url"
       }

@@ -1,3 +1,4 @@
+import {sceneById,sceneFor,comparison,bindComparison,shareScene} from './closeups.js';
 import {surveyMenu,registration} from './surveys.js';
 import * as R from './exhibits.js';
 import * as P from './panels.js';
@@ -23,6 +24,7 @@ export class Sheets{
     this.el.addEventListener('click',e=>{if(e.target===this.el&&down&&outside(e))this.dismiss()});
   }
   get live(){return this.stack.at(-1)}
+  get activeScene(){return sceneById.get(this.stack.find(p=>p.name==='scenes')?.value)}
   get inActivity(){return this.stack.some(p=>['pictures','zoom-panel'].includes(p.name))}
   dismiss(reset=true){
     this.stack.length=0;
@@ -43,6 +45,7 @@ export class Sheets{
       this.live.returnFocus=el?.dataset.do?[el.dataset.do,el.dataset.val]:null;
     }
     if(replace&&this.live)this.stack.pop();
+    if(name==='scenes'&&!sceneById.has(value))value=sceneFor(this.state);
     this.stack.push({name,value});
     if(this.stack.length>12)this.stack.shift();
     this.show();
@@ -67,7 +70,8 @@ export class Sheets{
       case 'all-plans':page=R.archivePage(s,'all',p.query||{id:'',word:'',kind:'proposals'});break;
       case 'places':page=P.directory(s,this.keep);break;
       case 'saved':page=P.viewList(s);break;
-      case 'share':page=P.sharePage(s,this.inActivity);break;
+      case 'scenes':page=comparison(v);break;
+      case 'share':page=this.activeScene?shareScene(this.activeScene,encode(s)):P.sharePage(s,this.inActivity);break;
       case 'years':page=P.yearList(s,v);break;
       case 'angle':page=P.angles(s);break;
       case 'layers':page=P.mapOptions(s);break;
@@ -79,13 +83,14 @@ export class Sheets{
       default:throw Error('Unknown sheet '+name);
     }
     this.el.className=page.style||'';
-    const showShare=['pictures','zoom-panel','trail-detail'].includes(name);
+    const showShare=['pictures','zoom-panel','trail-detail','scenes'].includes(name);
     put('sheetTop',(this.stack.length>1?control('back','Back','back'):'')+
       '<div class="sheet-heading">'+(page.over?label(page.over):'')+'<h2 id="sheetTitle" tabindex="-1">'+esc(page.title)+'</h2></div>'+
       (showShare?control('share','Share this view','share'):'')+control('dismiss','Close and return to map','close'));
     put('sheetBody',page.body);
     if(!this.el.open)this.el.showModal();
     if(name==='zoom-panel'||name==='asset')R.bindEnlarge();
+    if(name==='scenes')bindComparison(p,id=>this.open('scenes',id,true));
     if(name==='archive'||name==='all-plans')R.bindSearch(query=>{p.query=query});
     if(name==='places')$('keep').onchange=e=>{this.keep=!!e.target.checked};
     if(name==='years'){
@@ -102,7 +107,7 @@ export class Sheets{
       };
     }
     if(name==='share'){
-      $('share-pair').onchange=e=>{$('share-url').value=host+encode(s,e.target.checked);$('copy-status').textContent=''};
+      if($('share-pair'))$('share-pair').onchange=e=>{$('share-url').value=host+encode(s,e.target.checked);$('copy-status').textContent=''};
       $('share-url').onfocus=e=>e.target.select();
     }
     if(name==='angle'){

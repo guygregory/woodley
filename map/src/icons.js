@@ -1,5 +1,6 @@
 // Small stroke icons use currentColor so contrast follows the labelled control.
 const parts={
+  camera:'M3 6.5h4l1.5-3h7l1.5 3h4a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-12a1 1 0 0 1 1-1ZM16.5 13a4.5 4.5 0 1 0-9 0 4.5 4.5 0 1 0 9 0M19 9.5h.1',
   book:'M12 6C9 4 6 3 2 4v15q5-1.5 10 1 5-2.5 10-1V4q-6-1-10 2Zm0 0v14',
   map:'m2 5 6-2 8 3 6-2v15l-6 2-8-3-6 2zm6-2v15m8 3V6',
   pin:'M20 10c0 5.5-8 12-8 12s-8-6.5-8-12a8 8 0 1 1 16 0ZM15 10a3 3 0 1 0-6 0 3 3 0 1 0 6 0',

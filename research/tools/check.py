@@ -7,8 +7,10 @@ import xml.etree.ElementTree as ET
 from functools import lru_cache
 from urllib.parse import unquote, urlsplit
 
-from pack import ROOT, build, data
+from pack import ROOT, build, data, related_views
+import comparisons
 import timeline
+import media
 
 
 def require(condition, detail):
@@ -175,12 +177,22 @@ def main():
         links(v['events'], event, v['id'])
     for t in trail.values():
         links(t['cards'], card, t['id'])
+    require((ROOT/'up-close.md').read_text(encoding='utf-8') == comparisons.build(), 'Rebuild with comparisons.py')
     count = check_markdown(source)
+    register = (ROOT / 'media.md').read_text(encoding='utf-8')
+    require(media.updated(register) == register, 'Refresh the illustrated registers with media.py')
     require((ROOT / 'classroom/woodley.html').read_text(encoding='utf-8') == build(), 'Rebuild with pack.py')
     pdf = (ROOT / 'classroom/woodley.pdf').read_bytes()
     # The bundled ReportLab edition has uncompressed page dictionaries.
     pages = len(re.findall(rb'/Type\s*/Page\b', pdf))
     require(pages == 4 + len(card)*2, 'Rebuild the printable edition')
+    # An answer page can point to a second comparison for the same place.
+    # Count the links rather than accepting a single link on an index page.
+    choices = related_views(data('evidence'))
+    expected = [item['id'] for group in choices.values() for item in group]
+    require(set(expected)=={s['id'] for s in data('scenes')}, 'Missing model comparison in teacher materials')
+    found = re.findall(rb'https://woodley.guygregory.com/#scene=([a-z0-9-]+)',pdf)
+    require([s.decode() for s in found] == expected, 'Check model links in the printable edition')
     sheet = (ROOT / 'classroom/shapes.pdf').read_bytes()
     require(len(re.findall(rb'/Type\s*/Page\b', sheet)) == 2, 'Check the shape card handout')
     for code in ['M16','M17','T24','T28','T39','T50']:

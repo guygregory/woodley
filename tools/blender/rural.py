@@ -4,6 +4,7 @@ The small rectangles in M05 and M06 constrain plans only. Each function
 here builds an exterior, with open bays in the agricultural ranges.
 """
 from masonry import *
+from detail import rain
 
 
 def cartshed(b, bays, pitch, depth, wall, stone):
@@ -32,7 +33,7 @@ def cartshed(b, bays, pitch, depth, wall, stone):
 
 
 def long_shed(b):
-    cartshed(b, 6, 3.69, 5.36, '955943', STONE)
+    cartshed(b, 7, 3.56, 5.36, '955943', STONE)
 
 
 def short_shed(b):
@@ -108,3 +109,98 @@ def windpump(b):
         b.face([polar(a,1.09),polar(a,2.23),polar(a+.296,2.22,-1.05),
                 polar(a+.223,1.12,-1.08)],'b6b6a1')
     b.box(0,-1.34,9.45,.31,.31,.32,'793b30')
+
+# Lane's Farm. The plans give ground shapes. An agricultural vocabulary,
+# incl. a high cart door, low brick plinths and boarded upper walls,
+# is used to interpret them. No dated photograph of the farm is implied.
+def strap(b,x,y,z,w,h,timber='745039',open_left=False):
+    b.box(x,y,z,w,.106,h,timber,TIMBER,base=True)
+    for level in [z+.124,z+h-.184]:
+        b.box(x,y-.073,level,w+.035,.075,.127,shade(timber,1.12))
+    s=-1 if open_left else 1
+    b.beam((x-s*.464*w,y-.086,z+.251),(x+s*.464*w,y-.086,z+h-.178),.103,shade(timber,1.13))
+    for level in [z+.15,z+h-.17]:
+        b.box(x-s*.296*w,y-.12,level,.462*w,.037,.064,IRON)
+
+
+def barn(b):
+    boards='694930'
+    w,d=18.78,6.548
+    b.box(0,0,-.682,w+.076,d+.08,1.473,'935139',BRICK)
+    b.box(0,0,.773,w,d,3.381,boards,TIMBER)
+    b.hip(0,0,4.154,w,d,2.862,'75483a',.307,boards)
+    for k in [-1,1]:
+        with b.at(0,-k*d/2,(1-k)*pi/2):
+            for i in range(9):
+                x=(i-4)*2.309
+                if i==4:continue
+                b.box(x,-.062,.786,.146,.156,3.375,'4a3529')
+            for s in [-1,1]:
+                for z in [1.02,2.792]:
+                    b.window(6.686*s,-.051,z,1.364,.657,'916846',3,1,True,'342e28')
+                # Full height door and heavy latch. The gap is a dark reveal.
+                x=1.252*s if k<0 else 2.518*s
+                strap(b,x,-.216,.074,2.459,3.715,'805737',s>0)
+            b.box(0,-.091,-.221,4.529,.065,4.103,'271f1b')
+            b.box(0,-.239,3.886,5.283,.391,.174,'6c4933')
+            rain(b,0,-.143,4.176,19.21,[-8.83,8.83],'44382f')
+        with b.at(k*w/2,0,k*pi/2):
+            for i in [-1,0,1]:
+                b.front(i*1.032,-.044,3.019,.083,.813,'29231e')
+            for i in [-1,1]:
+                b.box(i*2.21,-.027,.754,.136,.143,3.36,'574336')
+
+
+def west_shed(b):
+    cartshed(b,5,3.52,4.68,'95563e',STONE)
+    for x in [-7.04,-3.52,3.52]:
+        b.box(x,-2.19,-.21,3.461,.133,2.969,'86543e',BRICK)
+        b.front(x,-2.27,.07,1.404,2.218,'35291f')
+        strap(b,x,-2.32,.085,1.297,1.111)
+        b.box(x,-2.361,2.302,1.782,.24,.162,WOOD)
+
+
+def south_shed(b):
+    cartshed(b,4,3.961,6.09,'8b5335','826d50')
+    with b.at(-7.384,-4.926,pi/2):
+        cartshed(b,2,3.147,4.523,'905336',STONE)
+
+
+def wheel(b,x,y,r):
+    # Straight spokes, wooden felloes, iron tyre.
+    with b.at(x,y,0,r-.018):
+        b.beam((-.178,0,0),(.178,0,0),.165,'925035')
+        def rim(t):return (0,r*cos(t),r*sin(t))
+        for i in range(24):
+            p=rim(i*pi/12)
+            b.beam(p,rim((i+1)*pi/12),.073,'433934',.078)
+            if i%2==0:b.beam((0,0,0),p,.049,'a2663b')
+
+
+def cart(b):
+    for x in [-.841,.841]:
+        wheel(b,x,0,.772)
+        b.box(.879*x,-.011,.92,.078,2.623,.607,'946b41',TIMBER)
+        for j in range(4):b.box(x*.924,(j-1.5)*.783,.811,.064,.093,.922,WOOD)
+        b.beam((x*.78,-1.214,.866),(x*.701,-3.868,.152),.108,'91603a')
+    b.beam((-1,0,.754),(1,0,.754),.113,IRON)
+    b.box(0,.012,.845,1.459,2.604,.138,'735437',TIMBER,base=True)
+    b.box(0,1.248,.931,1.531,.13,.615,'815932',TIMBER)
+    b.box(0,-1.286,.932,1.531,.13,.481,'a77c49',TIMBER)
+    b.box(0,.121,.985,1.273,1.904,.368,'c49e57')
+
+
+def yard(b):
+    with b.at(1.691,1.04,-.44):
+        cart(b)
+    with b.at(7.16,-1.171,pi/2):
+        b.box(0,0,-.483,3.123,1.061,1.148,'94846b')
+        b.flat(0,0,.684,2.94,.898,'52706a',GLASS)
+        for s in [-1,1]:
+            b.box(0,.486*s,.659,3.128,.098,.139,'aa9b82')
+            b.box(1.511*s,0,.659,.112,1.062,.138,'998d73')
+    with b.at(-7.514,1.81,.248):
+        for i in range(3):
+            for j in range(2):
+                b.box(0,(i-1)*.821,.321*j,1.372,.781,.317,'bf9350',TIMBER)
+                for s in [-1,1]:b.box(s*.39,(i-1)*.821,.319*j,.039,.799,.34,'907345')

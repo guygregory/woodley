@@ -1,8 +1,10 @@
 """Open an assembled file in Blender and verify source, camera and packing invariants."""
 import json
+import math
 from pathlib import Path
 
 import bpy
+import numpy as np
 from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view
 
@@ -42,19 +44,52 @@ for ob in named.objects:
 for mesh in bpy.data.meshes:
     if 'Studio swatches' in mesh.uv_layers:
         swatch = mesh.uv_layers['Studio swatches'].data
-        for polygon in mesh.polygons:
-            assert len({tuple(swatch[i].uv) for i in polygon.loop_indices}) == 1
+        coords = np.empty((len(swatch),2),dtype=np.float32)
+        starts = np.empty(len(mesh.polygons),dtype=np.int32)
+        swatch.foreach_get('uv',coords.ravel())
+        mesh.polygons.foreach_get('loop_start',starts)
+        # Every change in coordinates must coincide with a face boundary.
+        changed = np.any(coords[1:] != coords[:-1],axis=1)
+        changed[starts[1:]-1] = False
+        assert not changed.any(), mesh.name
 assert len(scene.timeline_markers) == scene.frame_end
+comparisons = {}
+for item in json.loads((ROOT/'research/data/scenes.json').read_text()):
+    def inside(coords):
+        return west <= coords[0]+476000 < east and south <= coords[1]+172000 < north
+    if (year in item['years'] and all(inside(item['camera'][k]) for k in ['eye','look']) and
+            (str(year) not in item.get('water',{}) or scene['Weather']=='flood')):
+        comparisons[item['id']] = item
+light = next(o for o in scene.objects if o.type=='LIGHT' and o.data.type=='SUN')
+assert scene.render.resolution_x * 900 == scene.render.resolution_y * 1485
 for marker in scene.timeline_markers:
     scene.frame_set(marker.frame)
     ob = marker.camera
-    assert ob == scene.camera and ob.data.type=='ORTHO'
+    assert ob == scene.camera
     x,y=ob['Map centre (BNG)']
     assert west<=x<east and south<=y<north
-    assert abs(ob.data.ortho_scale-ob['View width m'])<.001
-    center = ob.matrix_world @ Vector((0.,0.,-4400.))
+    sun = [-817,999,533]
+    if ob.data.type=='ORTHO':
+        assert abs(ob.data.ortho_scale-ob['View width m'])<.001
+        center = ob.matrix_world @ Vector((0.,0.,-4400.))
+    else:
+        assert ob.data.type=='PERSP'
+        rec = comparisons.pop(ob['Comparison'])
+        assert ob['View on the map'].endswith('#scene='+rec['id'])
+        assert ob['Records'] == ', '.join(rec['refs'])
+        lens = rec['camera']
+        sun = lens.get('light',sun)
+        assert abs(math.degrees(ob.data.angle_x)-lens['fov']) < .001
+        def local(p):
+            return Vector((p[0]-800,p[1]-400,p[2]))
+        assert (ob.location-local(lens['eye'])).length<.001
+        center = local(lens['look'])
+        assert ob.data.clip_start<(center-ob.location).length<ob.data.clip_end
     assert abs(center.x+476800-x)<.003 and abs(center.y+172400-y)<.003
+    aim = light.matrix_world.to_quaternion() @ Vector((0,0,1))
+    assert aim.dot(Vector((sun[0],-sun[2],sun[1])).normalized())>.99999
     point = world_to_camera_view(scene, ob, center)
     assert max(abs(point.x-.5),abs(point.y-.5))<.001
+assert not comparisons, comparisons.keys()
 print(scene.name,len(scene.objects),'objects,',len(named.objects),'landmarks,',len(extents),'tiles,',
       len(scene.timeline_markers),'verified cameras. All images embedded.')

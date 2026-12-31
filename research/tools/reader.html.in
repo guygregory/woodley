@@ -181,7 +181,7 @@ Woodley through time</button>
 <p>Look at two clues. Tell a partner what you see. What makes you think that?</p>
 <nav class="filter" aria-label="Find a picture pair"><button data-mode="places" aria-pressed="true">Places</button><button data-mode="years" aria-pressed="false">Years</button><button data-mode="trails" aria-pressed="false">Short trails</button></nav>
 <div id="picks"></div>
-<p class="help" id="homehint">Choose a numbered place on the map or in the list. All 27 picture pairs work offline.</p>
+<p class="help" id="homehint">Choose a numbered place on the map or in the list. All <!--PAIR_COUNT--> picture pairs work offline.</p>
 </div>
 </section>
 <section class="stage" id="stage" aria-labelledby="question" hidden>
@@ -206,7 +206,7 @@ Woodley through time</button>
 <script>
 'use strict';
 const byId = id => document.getElementById(id);
-const {cards,places,trails,media,models,sources,gallery,timeline} = JSON.parse(byId('book').textContent);
+const {cards,places,trails,media,models,sources,gallery,timeline,views} = JSON.parse(byId('book').textContent);
 const number = n => String(n).padStart(2,'0');
 const letter = i => 'AB'[i];
 const place = id => places.find(p=>p.id===id);
@@ -238,7 +238,7 @@ function mode(name) {
   if(name==='places') {
     places.forEach(p=>btn('<span class="num">'+p.number+'</span><span>'+esc(p.name)+'</span>',()=>pick(p.id)));
     btn('All '+cards.length+' pairs &nbsp; ›',()=>start(cards),'primary');
-    byId('homehint').textContent='Choose a numbered place on the map or in the list. All 27 picture pairs work offline.';
+    byId('homehint').textContent='Choose a numbered place on the map or in the list. All <!--PAIR_COUNT--> picture pairs work offline.';
   } else if(name==='years') {
     const cuts=[[1820,1918],[1919,1945],[1946,1959],[1960,1969],[1970,1989],[1990,2006],[2007,2015],[2016,2026]];
     for (const [lo,hi] of cuts) {
@@ -344,7 +344,10 @@ function details(){
   }).join('');
   const rest=c.sources.filter(k=>!c.originals.some(l=>l.source===k)&&!c.panels.some(p=>p.source===k));
   showBox('Teacher · '+number(c.number)+' · '+c.name,
-    '<p class="lead">'+esc(c.reveal)+'</p><p>'+esc(c.teacher_note)+'</p><h3>Look at the records</h3><p>Open these links online. Check the page before projecting. A catalogue entry describes a document held elsewhere.</p>'+links+
+    '<p class="lead">'+esc(c.reveal)+'</p><p>'+esc(c.teacher_note)+'</p>'+
+    '<h3>Explore this place in 3D</h3><p>Open a model online. Some details are estimates. What can we check in the records?</p>'+
+    views[c.id].map(v=>'<p>'+external('https://woodley.guygregory.com/#scene='+v.id,v.title+' · '+v.years.join(' and '))+'</p>').join('')+
+    '<h3>Look at the records</h3><p>Open these links online. Check the page before projecting. A catalogue entry describes a document held elsewhere.</p>'+links+
     '<p><button class="primary" id="search-pair">Search records for this place</button></p><h3>Sources for the pair</h3>'+c.panels.map((p,i)=>'<p>'+letter(i)+' · '+credit(p,true)+'<br>'+esc(p.alt)+'</p>').join('')+
     (rest.length?'<h3>Further evidence</h3>'+rest.map(k=>'<p>'+external(sources[k].url,k+' · '+sources[k].title)+'</p>').join(''):'')+
     '<p class="help">Map regions are from Ordnance Survey sheets. Reproduced with the permission of the '+external('https://maps.nls.uk/','National Library of Scotland')+'. Linked material retains its own rights.</p>');

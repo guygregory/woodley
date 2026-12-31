@@ -15,6 +15,19 @@ Ordnance Survey, SU7671NE A and B, 1:1,250, cropped. Reproduced with the permiss
 
 North is up. The road on the left is Loddon Bridge Road, the diagonal is Colemans Moor Road. The small, irregular building in the top left of the **1965** extract closely resembles the 1959 one beside the farm label. Compare orientation, corners and the small outbuilding to its north-west. This is a useful **candidate for continuity**, subject to checking the site plan and title history. [A grid check](reconstruction.md#check-the-street-too) places both centres near 476735, 171985, rounded to five metres. A matching outline alone cannot identify surviving walls, a particular owner or when farming ceased.
 
+### The shape that stays
+
+| [October 1959](https://woodley.guygregory.com/#sheet=bend-1959) | [September 1965](https://woodley.guygregory.com/#sheet=bend-1965) | [July 1974](https://woodley.guygregory.com/#sheet=bend-1974) |
+|---|---|---|
+| ![A stepped outline beside the name Rivermead Farm](assets/maps/bend-1959.jpg) | ![A short divided strip above and left of the same large outline](assets/maps/bend-1965.jpg) | ![One bigger rectangle at the upper left](assets/maps/bend-1974.jpg) |
+| Find the word **Farm**. | Trace the same outline with your finger. | What changed above it? |
+
+Ordnance Survey, SU7671NE A, B and C, 1:1,250. Reproduced with the permission of the [National Library of Scotland](https://maps.nls.uk/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The three extracts cover the same 48 × 30 m window. [M08](sources.md#m08) [M11](sources.md#m11) [M15](sources.md#m15)
+
+The little setbacks along the southern and eastern edges repeat on all three revisions. In the corner to the north-west the narrow outbuilding strip gives way to a larger rectangle. A council report lists both outline options for that adjacent ground in 1971, a detached house approved in April 1972, a second decision on the same day and garage permissions in 1974. Another 2011 record describes a detached house set back from the road. The existing block plan shows the familiar large stepped shape. This is why the model keeps the main outline while changing its setting. We cannot assign a date to sale, demolition or rebuilding from any of these documents. [D62](sources.md#d62) [D63](sources.md#d63)
+
+The 1932 block falls close enough to use the same alignment, within the uncertainty of fitting the county sheet. The 1 m modern height model has a high hipped centre with two lower ridges at the forward and rear projections. A similar earlier roof is a reconstruction. The absence of a label does not tell us when the name stopped being used. [M05](sources.md#m05) [D61](sources.md#d61) [Measurements](../models/evidence.md#the-bend-and-the-western-rows)
+
 ## Before the street
 
 **1820 to the late nineteenth century.** Francis Hawkes’s enclosure map includes the river, scattered building groups, strips of roadside land and numbered fields. Its colours record legal allocations and exchanges. Green does not simply mean grass. To follow the area at the foot of the map, use the compass rose, scale of chains, Loddon and the crossing before comparing it with the more familiar OS orientation. The later six-inch survey puts Wheeler’s Green, farms and the long connecting road into context. Plot the modern street on a separate, clearly marked locator layer until the two maps have been aligned. [E01](sources.md#e01) [M01](sources.md#m01)
@@ -92,9 +105,38 @@ The early decisions recur in histories for **several** sites. They describe two-
 
 An officer in 2013 noticed a detail that a row of identical boxes would miss. Part of a terrace sits **about four metres back** from its neighbours. Another report describes a two-storey end terrace. Use the offset as a check on modern footprints, with the 1960s appearance still subject to verification. Compare the closely spaced outlines in [the 1967 detail](assets/maps/trees-1967.jpg) with [the 1967–68 overview](assets/maps/road-overview-1967-68.jpg). This is the difference between a planning history, a surveyed outline and what someone later saw on site. [R24](sources.md#r24) [R25](sources.md#r25) [M12](sources.md#m12) [M14](sources.md#m14)
 
+In the [current front elevation](sources.md#d66) filed in 2013, look for paired front doors, larger panes below and narrower lights on a patterned upper front. Compare the [flank](sources.md#d67) and the offset marked in the 2018 [consultation map](sources.md#d77). At the southern end compare the [garage](sources.md#d69), the horizontal canopy and unequal window openings in [2020](sources.md#d65) and the gable and lower side roof in [2023](sources.md#d64). These are external types for a teaching model. A modern elevation is not evidence for the original colour of any one home.
+
 **Best date statement for a public label**
 
 “Surveyors drew a farm here in 1959. By 1965 they could write the name of a new road. In 1967 there was still room for more homes.”
+
+## Two sites beside Norton Road
+
+| [A loop and a separate oval](https://woodley.guygregory.com/#sheet=norton-loop-1959) | [The yard in 1967](https://woodley.guygregory.com/#sheet=yard-detail-1967) | [The garage court](https://woodley.guygregory.com/#sheet=garage-court-1967) |
+|---|---|---|
+| ![Two different rounded shapes on the 1959 map](assets/maps/norton-loop-1959.jpg) | ![Builder’s Yard flanked by two long blocks](assets/maps/yard-detail-1967.jpg) | ![Two sets of narrow bays facing a lane](assets/maps/garage-court-1967.jpg) |
+| Follow the road with a finger. Can you get back to where you started? | Where could a lorry turn? | Count nine boxes above the lane and seven below. |
+
+Ordnance Survey, SU7672SE A and B, 1:1,250, cropped. Reproduced with the permission of the [National Library of Scotland](https://maps.nls.uk/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [M09](sources.md#m09) [M12](sources.md#m12)
+
+**How can a 2007 file show a yard that had already gone?** A location map in that file shows the old return loop, a *Timber Yard* and the western houses together. The same outline around the two long buildings appears on the 1959 and 1967 plans, where the words are *Builder’s Yard*. The later street layout has two closes. The drawings, inspector’s visit and street-level transaction evidence below establish their sequence. A date stamped on a planning folder is a poor date for its underlying map. [D68](sources.md#d68) [D74](sources.md#d74)
+
+**Triumph Close.** Look immediately west of the works. A 1996 application describes the dance studio site. An alternative scheme for 17 dwellings was withdrawn in August 1997. The council had approved 14 homes on 11 August 1997 under reference 970492. A new-build transfer is recorded in December 1997, eight more in 1998. By March 1998 a householder was applying for a conservatory. The name recorded for the studio in the 1997 register is *Phillips Dance Studio*. These sources do not establish that the earlier building at the end of the loop was already used for dancing when it first appears. [D70](sources.md#d70) [D75](sources.md#d75) [D76](sources.md#d76) [D78](sources.md#d78)
+
+**Carpenters Close.** The neighbouring timber yard had three strikingly different plans.
+
+| Scheme | What to look at | What the outcome means |
+|---|---|---|
+| [Six flats, 1999](sources.md#d79) | One L-shaped building with green space and parking, scan p.2 | Permitted on 12 October. Triumph Close is already present next door. |
+| [Seven houses, 2000–01](sources.md#d72) | Three groups around a court. North and east elevations on scan p.13 and site plan on p.16 | Refused locally. The inspector [allowed the appeal](sources.md#d71) in June 2001 after visiting on 8 May. |
+| [Six houses, 2001](sources.md#d73) | In a separate application a terrace of three became two detached houses. Compare the committee report on scan pp.25–28 with the appeal attached to the same file. | A competing scheme. The decision about seven homes belongs to F/2000/1247. |
+
+Paragraph 8 of [APP/X0360/A/01/1058463](sources.md#d71) distinguishes a wall about **3 m** high towards Rivermead Road from one about **2.5 m** high on the Triumph Close side. The plans called for wall tops to be capped and openings filled. The inspector also saw an existing fence and discussed a proposed line of trees. The model shows the side walls on the yard alignment. Some details could have changed on site or since. The 2001 view keeps a working yard as a comparison. At the inspection it was already described as the former yard. We have no firm date for the end of trading.
+
+**A second check.** Carpenters Close has one new-build transaction in February 2002 and five in March. The 2003 case map names the close. Three roof groups in the modern last returns and the subdivisions in the modern mapping fit the seven-house plan more closely than the earlier single L or a pair of detached replacements for the northern row. The transaction count cannot settle the layout. [D78](sources.md#d78) [D74](sources.md#d74) [D61](sources.md#d61) [M22](sources.md#m22)
+
+For the counts, filter the [HM Land Registry yearly files](sources.md#d78) for 1997–98 and 2001–03 to postcode district RG5, street name and old/new flag Y. Group by transfer month. No prices, personal names or individual transactions are needed. Contains HM Land Registry data © Crown copyright and database right 2021, [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Use the [publisher’s conditions](https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads#using-or-publishing-our-price-paid-data) for address data.
 
 ## A lived-in road
 
@@ -102,7 +144,7 @@ A Wokingham planning search for *Rivermead Road*, matching site addresses and co
 
 A surviving plot card refers to land beside Norton’s Studio. Outline and detailed proposals for a single home recur around the turn of the millennium. Repeated applications make a useful contrast with the rows of housing from the 1960s. More recently, a report on **21 April 2025** describes temporary gas main works between the Rivermead Road and Loddon Bridge Road junctions, and a diversion of the 13/14 bus loop. The two junctions used to line up the old maps still mattered to people getting about. [R14](sources.md#r14) [R13](sources.md#r13)
 
-Woodley Town Council describes **Rivermead Open Space** as a small fenced grassed area on the road and lists **Loddon Mead** separately. For a present-day scene use the former as a public landmark. The 1967 tree marks are inviting visual clues, but there is no evidence yet that they mark today’s green or that either tree survives. [R07](sources.md#r07) [M12](sources.md#m12)
+Woodley Town Council describes **Rivermead Open Space** as a small fenced grassed area on the road and lists **Loddon Mead** separately. For a present-day scene use the former as a public landmark. A map in [a 2003 case](sources.md#d74) marks a small **Playground** east of Rivermead Road. The current map [M22](sources.md#m22) gives a 37 m long wedge. We show the fenced grass with an entrance. The word alone does not justify inventing equipment, and this is a separate green from the school. The 1967 tree marks are inviting visual clues, but there is no evidence yet that they mark today’s green or that either tree survives. [R07](sources.md#r07) [M12](sources.md#m12)
 
 ## How to put this on the map
 

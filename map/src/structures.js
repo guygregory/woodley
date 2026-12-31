@@ -1,4 +1,6 @@
+import {elevated,motorway} from './viaduct.js';
 import * as T from 'three';
+import {linesOfTowers} from './electricity.js';
 import {track} from './rail.js';
 import {hash,mix,clamp} from './geo.js';
 
@@ -53,35 +55,23 @@ function block(f,{foot:p,h,x,y,seed},base,detail){
   }
 }
 
-// Physical lower and upper crossings. The mesh respects the drop beneath
-// the decks. Heights come from sample runs on the 1 m surface returns.
-function viaduct(f,segment,ground,year,instance){
+// Only the minor outlying crossings still use the common section.
+// Individual measured bridges and footbridges come from Blender.
+const crossings=new Set([31672179,492098409,104111543,168217606]);
+function viaduct(f,segment,ground){
   const {i:id,p,width:w}=segment;
-  if(segment.flag!==1)return;
-  const fly=id===32880819||id===32880822||id===153237955;
-  const major=fly||id===168217606;
-  let width=w+.64;
-  if(fly&&w<4)width=6.01;
+  if(segment.flag!==1||crossings.has(id)||elevated.has(id))return;
+  const width=w+.64;
   const start=ground(p[0],p[1]),end=ground(p.at(-2),p.at(-1));
-  const depth=fly?1.43:major?.88:.39;
+  const depth=.39;
   const totalLength=p.slice(2).reduce((a,c,j)=>j%2?a:a+Math.hypot(c-p[j],p[j+3]-p[j+1]),0);
-  const nPiers=fly?Math.max(3,Math.floor(totalLength/27.5)):id===168217606?2:0;
-  let dx=0,atPier=1,nextCar=id===32880819?18:27;
-  function level(x,y,u){
-    if(id===32880819)return 13.64-(x-562)*.0062;
-    if(id===32880822)return 14.01-(x-553)*.00656;
-    if(id===153237955)return 8.18+4.19*u;
-    if(id===153237959)return 8.18-4.91*(x-729)/81.1;
-    if(id===-15)return 8.18-4.45*Math.min(1,u*1.34);
-    if(id===168217606)return mix(Math.max(6.9,start),Math.max(6.43,end),u)+Math.sin(u*Math.PI)*.18;
-    if(id===104111543)return 4.61+.44*Math.sin(u*Math.PI);
-    return mix(start,end,u)+.36+Math.sin(Math.PI*u)*2.1;
-  }
+  let dx=0;
+  function level(u){return mix(start,end,u)+.36+Math.sin(Math.PI*u)*2.1}
   for(let i=2;i<p.length;i+=2){
     const x=p[i-2],y=p[i-1],ex=p[i],ey=p[i+1];
     const a=Math.atan2(ey-y,ex-x),len=Math.hypot(ex-x,ey-y);
     const right=Math.sin(a),up=Math.cos(a);
-    const prep=(d,v,h)=>[x-800+d*up+v*right,h+level(x+d*up,y+d*right,(dx+d)/totalLength),400-y-d*right+v*up];
+    const prep=(d,v,h)=>[x-800+d*up+v*right,h+level((dx+d)/totalLength),400-y-d*right+v*up];
     if(len<.03)continue;
     const panel=(u,v,z1,z2,col,d1=-.19,d2=len+.19)=>{
       f.quad(prep(d1,u,z1),prep(d2,u,z1),prep(d2,v,z2),prep(d1,v,z2),col);
@@ -92,10 +82,6 @@ function viaduct(f,segment,ground,year,instance){
     for(const side of [-1,1]){
       const y=side*r;
       panel(y,y,-depth,.23,0xb2aa99);
-      if(major){
-        panel(y-side*.4,y-side*.6,.021,.021,0xe3decd);
-        if(w>7)for(let t=0;t<len;t+=9)panel(-.097,.097,.024,.024,0xe9e2cf,t,Math.min(t+2.9,len));
-      }
       const offset=y-side*.114;
       {
         panel(offset,offset,.39,.47,0x706e67);
@@ -103,43 +89,45 @@ function viaduct(f,segment,ground,year,instance){
         for(let l=0;l<len;l+=2.99)panel(offset,offset,.13,.98,0x616662,l,l+.11);
       }
     }
-    if(id===32880819||id===32880822){
-      // The north deck runs east and the south deck runs west. Place the
-      // vehicle on the deck surface, independently of the road below.
-      while(nextCar<dx+len){
-        const seed=id+Math.round(nextCar*21);
-        const lane=hash(seed*3)>.32?-1.89:1.89;
-        const [cx,cz,cy]=prep(nextCar-dx,lane,.08);
-        const color=[0xe4d8c4,0x707979,0x78463e,0xd0933d,0x344f5e,0x7d897a][Math.floor(hash(seed)*6)];
-        instance('Car',cx+800,400-cy,cz,a,1,1,1,color);
-        nextCar+=29+hash(seed*7)*57;
+    dx+=len;
+  }
+}
+// Repeat the same lower saddle and arm spacing in each period.
+// Use the ground at each individual leg group, including the early farm.
+function power(f,show,instance,line,ground){
+  const towers=line.map(row=>[...row,ground(row[0],row[1])]);
+  for(const [x,y,a,h,z] of towers)if(show.visible(x,y,z+h*.5,h+9))
+    instance('Pylon',x,y,z,a*Math.PI/180,1,h/30,1);
+  for(let i=1;i<towers.length;i++){
+    const c=towers[i-1],d=towers[i];
+    if(!show.visible((c[0]+d[0])/2,(c[1]+d[1])/2,18,173))continue;
+    const sag=Math.hypot(c[0]-d[0],c[1]-d[1])*.03;
+    for(const [run,rise] of [[4.41,14.85],[5.19,19.05],[4.23,23.23],[0,30]]){
+      for(const s of run?[-1,1]:[0]){
+        const anchor=([x,y,a,h,z])=>[x-800+s*run*Math.cos(a*Math.PI/180),z+rise*h/30,400-y-s*run*Math.sin(a*Math.PI/180)];
+        const start=anchor(c),end=anchor(d);
+        const point=(t,dy)=>[mix(start[0],end[0],t)+dy*.2,mix(start[1],end[1],t)-t*(1-t)*4*sag+dy,mix(start[2],end[2],t)];
+        const radius=.024;
+        for(let j=0;j<20;j++){
+          const u=j/20,v=(j+1)/20;
+          f.quad(point(u,radius),point(u,-radius),point(v,-radius),point(v,radius),0x434747);
+        }
       }
     }
-    while(atPier<=nPiers){
-      const dist=atPier*totalLength/(nPiers+1)-dx;
-      if(dist>=len)break;
-      atPier++;
-      const cx=x+up*dist,cy=y+right*dist;
-      if((cx>832&&cx<869)||cx<581)continue;
-      const isRiver=cx>645&&cx<721&&Math.abs(cy+323)<40;
-      if(isRiver&&cx>659&&cx<700)continue;
-      const z=ground(cx,cy)-.72;
-      const dz=level(cx,cy,(dist+dx)/totalLength)-z-.22;
-      if(dz>1.13)instance('Pier',cx,cy,z,a,.96,dz/10,width/12.1);
-    }
-    dx+=len;
   }
 }
 export function infrastructure(scene,show,instance){
   const faces=new Faces();
+  motorway(scene.year,show,instance);
+  for(const line of linesOfTowers(scene.year))power(faces,show,instance,line,scene.ground);
   for(const v of scene.homes){
     if(v.ty!=='block')continue;
     const h=scene.ground(v.x,v.y);
     if(show.visible(v.x,v.y,h,Math.max(v.w,v.d)+50))block(faces,v,h,show.px>.76);
   }
   for(const line of scene.lines){
-    if(line.k==='rail')track(faces,line,scene.ground,show);
-    else if(line.flag===1)viaduct(faces,line,scene.ground,scene.year,instance);
+    if(line.k==='rail')track(faces,line,scene.ground,show,scene.year);
+    else if(line.flag===1)viaduct(faces,line,scene.ground);
   }
   return faces.end();
 }

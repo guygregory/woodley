@@ -1,4 +1,4 @@
-"""Rivermead, south of the classrooms. See S02 and S43–S48.
+"""Rivermead, south of the classrooms. See S02 and S43–S49 and D84.
 
 All dimensions are interpretive exterior geometry for the atlas. Use only
 as a reconstruction. The photographs are not redistributed or textured
@@ -82,15 +82,15 @@ def tube(b,p,q):
             return [point(a,x,r),point(a+1,x,r),point(a+1,y,s),point(a,y,s)]
         for j in range(16):
             b.face(layer(j,length,.468,0,.468),'60615c')
-            b.face(layer(j,0,.504,length,.504),'b2b5af')
+            b.face(layer(j,0,.504,length,.504),'5c6463')
             b.face(layer(j,0,.468,0,.536),'e4e4d8')
             b.face(layer(j,length,.536,length,.468),'e4e4d8')
             ribs=round(length/.173)
             for k in range(ribs):
                 x=length*(k+.5)/ribs
-                b.face(layer(j,x-.044,.504,x-.028,.545),'bdc0b8')
-                b.face(layer(j,x-.028,.545,x+.028,.545),'ebe9db')
-                b.face(layer(j,x+.028,.545,x+.044,.504),'949894')
+                b.face(layer(j,x-.044,.504,x-.028,.545),'737d7b')
+                b.face(layer(j,x-.028,.545,x+.028,.545),'afb3ad')
+                b.face(layer(j,x+.028,.545,x+.044,.504),'777b72')
 
 
 def tunnels(b):
@@ -101,9 +101,10 @@ def tunnels(b):
             # Square turn with open connections, bright side panels.
             s=1 if i==1 else -1
             b.box(0,0,.106,1.07,1.03,.1,OAK)
-            b.box(0,s*.379,.116,1.13,.233,1.12,YELLOW if i==2 else WORN)
+            b.box(0,s*.379,.116,1.13,.233,1.12,YELLOW if i==2 else BLUE)
             b.box(0,0,1.19,1.14,1.08,.091,'c0af8d')
             for sign in (-1,1):b.post(.52*sign,s*.29,-.18,.079,1.5,WOOD,6)
+            for j in range(6):b.box(0,s*.507,.242+j*.179,1.05,.035,.025,shade(YELLOW if i==2 else BLUE,.74))
 
 
 def tower(b):
@@ -128,6 +129,14 @@ def tower(b):
         b.box(0,-1.715+j*.21,.134+j*.189,.93,.105,.087,WOOD,TIMBER)
     b.box(0,.72,1.152,1.48,.066,.61,'408174')
     b.box(.717,0,1.15,.073,1.47,.67,'457868')
+    for j in range(5):
+        b.box((j-2)*.27,-.704,1.16,.149,.093,.633,'866240',TIMBER)
+    for s in (-1,1):
+        b.beam((s*.73,.74,1.79),(s*.73,1.6,2.51),.084,OAK)
+        b.beam((s*.73,1.6,2.51),(s*.73,2.24,1.79),.084,OAK)
+        b.box(s*.73,2.15,-.27,.091,.105,2.12,OAK)
+    b.box(0,1.59,1.038,1.49,1.397,.112,'835c41',TIMBER)
+    for s in (-1,1):b.beam((0,1.6,2.51),(0,1.6+s*.71,1.804),1.56,'487342',.062)
     # The slide falls in two stages. Caps keep the edge visible.
     path=[(-.68,1.16),(-1.11,1.102),(-2.77,.29),(-3.44,.19)]
     for (x,z),(u,w) in zip(path,path[1:]):
@@ -232,41 +241,76 @@ def planters(b):
     b.box(0,0,-.19,.911,.911,.788,'7897ad')
     b.post(0,0,.607,.337,.265,'789247',8,top=.247)
 
+def house(b):
+    # D84, S44, S49. A movable toy outside the timber fence. Approximate
+    # position on the bright mat, shown only in the latest phase.
+    rose='df7988'
+    pink='f598a0'
+    blue='387fa7'
+    b.box(0,0,-.21,1.38,1.12,1.31,rose)
+    b.hip(0,0,1.115,1.49,1.19,.336,'b6bfd9',0,loft=pink,trim='949fc6',over=.046)
+    for a in (0,pi,-pi/2,pi/2):
+        with b.at(0,0,a):
+            half=.56 if a in (0,pi) else .69
+            w=2.5-2*half
+            for i in range(1,9):
+                b.box(0,-half-.016,.119*i,w-.126,.036,.024,'bc5364')
+            for s in (-1,1):b.box(s*(w/2-.048),-half-.026,-.062,.088,.089,1.19,pink)
+            if a==pi:
+                b.box(0,-half-.034,.046,.614,.071,.914,'af4655')
+                b.front(0,-half-.076,.056,.532,.801,'577999')
+                b.front(0,-half-.089,.5,.426,.307,'374b62')
+                b.box(.166,-half-.111,.419,.055,.042,.048,'f4d864')
+            else:
+                y=-half-.069
+                b.box(0,y+.033,.42,.452,.061,.44,blue)
+                for j in range(8):
+                    t=pi*j/8
+                    u=t+pi/8
+                    b.face([(0,y,.859),(.226*cos(t),y,.859+.193*sin(t)),(.226*cos(u),y,.859+.193*sin(u))],blue)
+                for x in (-.116,.116):
+                    b.front(x,y-.006,.468,.17,.317,'518fad')
+                    for k in range(3):b.front(x,y-.012,.49+.092*k,.149,.015,'397da1')
+                b.box(0,y,.405,.505,.076,.035,'4985a9')
+                b.box(0,y,.416,.023,.029,.588,'76aac1')
+    with b.at(0,-.36,pi/2):
+        b.hip(0,0,1.091,.51,.607,.236,'b6bfd9',0,loft=pink,over=.044)
+    for j in range(7):
+        for s in (-1,1):
+            u=(j-3)*.212
+            b.beam((u,0,1.462),(u,.625*s,1.138),.041,'c7d0dc')
 
-def panels(b):
-    # Groups flanking the two inner courts, with space between modules.
-    # S43 shows their positions. Cell counts and wattage are unknown.
-    def group(x,y,j,k,z):
-        for u in range(j):
-            for v in range(k):
-                X,Y=x+u*1.87,y+v*1.11
-                b.box(X,Y,z-.17,1.85,1.102,.181,'bdbcb4')
-                b.box(X,Y,z,1.751,1.008,.037,'34445b')
-                b.box(X,Y,z+.038,.027,.963,.009,'728399')
-    # Narrow flat roofs frame the open courts. Site z is that of the
-    # main building. Vertical posts support the covered walkways.
-    for x,y,w,d in [(-18.88,-2.39,4.94,12.81),(-10.94,-7.87,11.86,1.9),
-                      (-13.19,7.53,15.22,11.12),(18.78,1.75,5.13,22.24),
-                      (11.1,10.89,12.18,6.18),(11.13,-7.81,12.1,2.08)]:
-        b.box(x,y,3.21,w,d,.295,'898b88',base=True)
-        n=round(max(w,d)/3.63)
-        for j in range(n+1):
-            t=j/n-.5
-            X,Y=(x+t*w,y+(.5*d if y<0 else -.5*d)) if w>d else (x+(.5*w if x<0 else -.5*w),y+t*d)
-            b.post(X,Y,-.19,.079,3.56,IRON)
-    group(-18.94,3.79,7,4,3.65)
-    group(-20.01,-7.94,1,10,3.665)
-    group(-18.11,-8.02,7,1,3.65)
-    group(6.21,9.92,8,2,3.65)
-    group(19.91,-7.18,1,15,3.665)
-    group(6.51,-8.194,7,1,3.65)
-    # The white roof lantern on the east side is a separate feature.
-    for x in [8.86,16.02]:
-        for y in [-7.21,-2.65]:b.post(x,y,-.147,.076,3.68,IRON)
-    b.box(12.46,-4.94,3.49,7.53,4.98,.59,'cacbc4',base=True)
-    b.hip(12.46,-4.96,4.062,7.29,4.81,.704,'78818b',1,trim='e9e8e2',tex=GLASS,over=.05)
-    for i in [-1,0,1]:
-        for s in [-1,1]:
-            b.beam((12.46+i*1.21,-4.96,4.811),(12.46+i*2.11,-4.96+2.453*s,4.088),.073,WHITE)
-            if i:
-                b.beam((12.46+i*1.21,-4.96,4.81),(12.46+i*3.696,-4.96+2.46*s,4.08),.089,WHITE)
+
+def low_boxes(b):
+    # S44. Two long powder-blue boxes on the hard surface in addition to
+    # the three V-shaped seat clusters. Compare the fence line in S43.
+    from planting import leafmass
+    b.box(0,0,-.124,3.353,.672,.51,'7299b3',top='4c452b')
+    for t in [-1,1]:
+        b.box(0,t*.321,.345,3.391,.049,.077,'88b5c7')
+        for x in [-1.59,-.547,.544,1.59]:b.box(x,t*.333,.019,.034,.035,.376,'6892ac')
+    for k in range(8):
+        with b.at((k-3.5)*.402,b.rand.uniform(-.11,.11)):
+            leafmass(b,(0,0,.513),(.308,.283,b.rand.uniform(.194,.414)),
+                     b.rand.choice(['405a31','576b3a','59632f','334f27']),2,.219)
+            if k%3==1:
+                b.post(.053,.014,.636,.068,.133,'e4c562',6,.113)
+                b.post(-.026,-.115,.629,.058,.114,'ae9391',6,.104)
+
+def low_table(b):
+    # The yellow square beside the steps. Small items and their colour
+    # in the box cannot be distinguished securely.
+    for i in range(4):
+        with b.at(0,0,i*pi/2):
+            b.box(.564,-.564,-.172,.099,.096,.633,'786040',TIMBER)
+            b.box(0,-.632,.387,1.302,.089,.107,YELLOW)
+            b.box(0,-.542,.241,1.148,.067,.154,BLUE)
+    b.box(0,0,.355,1.221,1.221,.092,'eee2bd')
+    b.box(.292,.314,.446,.43,.347,.072,'7a9589')
+    b.box(-.36,-.067,.445,.293,.421,.083,'b39376')
+
+def outside_seat(b):
+    for s in [-1,1]:
+        b.box(.804*s,0,-.188,.085,.449,.508,'5c4835',TIMBER)
+    for j in range(4):
+        b.box(0,(j-1.5)*.116,.312,1.861,.105,.064,'a48452',TIMBER)

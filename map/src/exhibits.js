@@ -1,3 +1,4 @@
+import {forActivity} from './closeups.js';
 import {overlayLink} from './surveys.js';
 import {esc,$,act,bt,control,icon,row,outbound,option,label,put} from './html.js';
 import {places,place,picture,trail,asset,link,event,story,pad,choices,displayYear,
@@ -9,10 +10,13 @@ const shapeLink=()=>outbound(shapeSheet,'Print the shape cards','quiet','downloa
 const openExternal=(url,text)=>outbound(url,text,'source-link','link');
 const original=(o)=>{
   const s=link.get(o.source);
+  const local=[...asset.values()].find(a=>a.download===s.url||a.kind==='photo'&&a.source===s.id);
+  const nearby=local?'<div class="actions">'+bt('asset','Enlarge','picture',local.id,'quiet')+
+    overlayLink({asset:local.id,label:o.label})+'</div>':'';
   const url=s[o.target||'url']+(o.page?'#page='+o.page:'');
   return '<div class="record"><div>'+label(s.id+' · '+s.kind)+
     '<h3>'+esc(o.label)+'</h3>'+(o.cue?'<p>'+esc(o.cue)+'</p>':'')+
-    '<p class="muted">'+esc(s.title)+' · '+esc(s.by)+(o.page?' · page '+o.page:'')+'</p></div>'+
+    '<p class="muted">'+esc(s.title)+' · '+esc(s.by)+(o.page?' · page '+o.page:'')+'</p>'+nearby+'</div>'+
     openExternal(url,s.kind.includes('Catalogue')?'Read catalogue':o.page?'Open p. '+o.page:'See original')+'</div>';
 };
 export function credit(p,full=false){
@@ -148,6 +152,8 @@ export function teacher(s){
   return {title:q.name,over:'Teacher & originals · '+place.get(s.id).name,body:
     '<div class="intro"><h3>'+esc(q.question)+'</h3><p>'+esc(q.reveal)+'</p></div><p>'+esc(q.teacher_note)+'</p>'+
     (trail.get('shapes').cards.includes(q.id)?'<div class="actions">'+shapeLink()+'</div>':'')+
+    '<h3>Compare this place in 3D</h3><div class="actions">'+forActivity(q.id).map(f=>
+      bt('scenes',f.title+' · '+f.years.join(' / '),'camera',f.id)).join('')+'</div>'+
     '<h3>Open the originals</h3><p class="muted">Check each external page privately before sharing it. A catalogue tells you where a document is kept.</p>'+
     q.panels.map((p,j)=>{
       const a=asset.get(p.asset),src=link.get(p.source);
@@ -167,6 +173,7 @@ export function classroom(s){
   return {title:'Classroom',over:'Key Stage 1 · teacher led',style:'classroom',body:
     '<div class="intro">'+icon('chat',27)+'<div><h3>Start with a picture</h3><p>Read the question aloud. Ask the class to point to a clue. Try Help, then Reveal when everyone has had a go.</p></div></div>'+
     '<div class="actions">'+bt('pictures','Try this question','picture','','primary')+bt('all-pairs','All '+evidence.length+' activities','book')+
+    bt('scenes','3D scenes up close','camera')+
     bt('archive','Find a record','search','all')+bt('all-surveys','Historic overlays','layers')+'</div>'+
     '<h3>Take a short trail</h3><div class="trails">'+trailsList()+'</div>'+
     '<h3>Plan a lesson</h3><p>Each trail sets the map at a useful viewpoint. Choose Teacher & originals to preview the external records. You can return to the map without losing your place.</p>'+
@@ -222,7 +229,7 @@ export function archivePage(s,id,query){
   return {title:'Search the records',over:'Teacher collection · '+history.length+' findings · '+catalogue.length+' sources',style:'archive',body:
     '<div class="search-filters"><label>Place<select id="area">'+option('','All ten places')+
     places.map(p=>option(p.id,p.name,p.id===a.id)).join('')+'</select></label>'+
-    '<label>Look in<select id="kind">'+[['events','Dated findings'],['assets','75 pictures'],['sources','Source register'],['proposals','Plans and proposals']].map(([k,n])=>option(k,n,k===a.kind)).join('')+'</select></label>'+
+    '<label>Look in<select id="kind">'+[['events','Dated findings'],['assets',asset.size+' pictures'],['sources','Source register'],['proposals','Plans and proposals']].map(([k,n])=>option(k,n,k===a.kind)).join('')+'</select></label>'+
     '<label>Search<input id="query" type="search" placeholder="Year, word or code" value="'+esc(a.word)+'" autocomplete="off"></label></div>'+
     '<p role="status" class="muted" id="resultsCount"></p><div id="results"></div>'};
 }

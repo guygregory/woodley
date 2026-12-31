@@ -8,6 +8,7 @@ from contextlib import contextmanager
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import math
+import json
 import os
 from pathlib import Path
 import shutil
@@ -17,9 +18,11 @@ from urllib.parse import urlparse, parse_qs
 from playwright.sync_api import sync_playwright
 
 ROOT=Path(__file__).resolve().parents[1]
+def get_data(name):
+    return json.loads((ROOT/'research/data'/(name+'.json')).read_text())
 parser=argparse.ArgumentParser()
 parser.add_argument('--url')
-parser.add_argument('--suite', choices=['core','registration','clues','flat','small','direct','failure','classroom','showcase','gallery','all'], default='all')
+parser.add_argument('--suite', choices=['core','registration','clues','flat','small','direct','failure','classroom','showcase','gallery','scenes','all'], default='all')
 parser.add_argument('--screens', action='store_true')
 args=parser.parse_args()
 SHOTS=ROOT/'.test-output'/'screens'
@@ -104,12 +107,18 @@ def test_core(p,base):
     assert p.locator('#answer').is_hidden()
     click(p,'teacher')
     assert p.locator('dialog a[href*="maps.nls.uk"]').count()>=2
+    click(p,'scenes','courts')
+    assert fragment(p)['scene']=='courts'
+    click(p,'back')
+    assert p.locator('dialog a[href*="maps.nls.uk"]').count()>=2
     click(p,'dismiss');assert fragment(p)['view']==initial['view']
     click(p,'layers')
     p.locator('label.switch').nth(1).click()
     click(p,'dismiss')
     check(p,'document.querySelectorAll("#traces polygon").length>1')
-    click(p,'basis',parent='#mapnote');check(p,'document.querySelector("dialog").innerText.includes("84.7")')
+    click(p,'basis',parent='#mapnote')
+    width=json.loads((ROOT/'map/models/inventory.json').read_text())['dimensions']['SeniorSchool'][0]
+    assert f'{width:.1f} metres' in p.locator('dialog').inner_text()
     click(p,'basis','SeniorSchool',parent='dialog')
     assert p.locator('dialog [data-do="asset"]').get_attribute('data-val')=='courts-1967'
     assert 'S12' in p.locator('dialog .clue-proof').inner_text()
@@ -143,7 +152,8 @@ def test_core(p,base):
     click(p,'dismiss')
     click(p,'layers')
     click(p,'credits')
-    for name in ['Rivermead-1967','Woodley-1967','School-2027','Loddon-2027']:
+    for name in ['Rivermead-1967','Woodley-1967','School-2027','Loddon-2027',
+                 'Centre-2027','Loddon-2007','Rivermead-1939','Fields-1974']:
         a=p.locator(f'dialog a[href="models/{name}.blend"]')
         assert a.count()==1 and a.is_visible()
     click(p,'dismiss')
@@ -196,7 +206,7 @@ def test_registration(p,base):
     click(p,'flat');draw(p,1967)
     click(p,'class');click(p,'all-surveys')
     lst=p.locator('.map-choice').evaluate_all('a=>a.map(e=>[e.dataset.val,e.dataset.area])')
-    assert len(set(row[0] for row in lst))==56
+    assert len(set(row[0] for row in lst))==len(get_data("maps"))
     assert len(set(row[1] for row in lst))==10
     click(p,'overlay','farm-1959');draw(p,1959)
     assert fragment(p)['place']=='road'
@@ -228,7 +238,7 @@ def test_registration(p,base):
     assert p.locator('.survey-controls').bounding_box()['x']>=0
     p.locator('#opacity').focus();p.keyboard.press('Escape')
     assert scan.is_hidden()
-    print('Map overlays, history callouts and all 56 extracts at 10 places passed',flush=True)
+    print('Map overlays, history callouts and all registered extracts at 10 places passed',flush=True)
 
 
 def test_clues(p,base):
@@ -318,7 +328,7 @@ def test_flat(p,base):
     assert 'One last question'.lower() in p.locator('dialog').inner_text().lower()
     click(p,'end-trail');assert 'trail' not in fragment(p)
     click(p,'class');click(p,'archive','all')
-    assert p.locator('#resultsCount').inner_text()=='202 results'
+    assert p.locator('#resultsCount').inner_text()==str(len(get_data('timeline')))+' results'
     p.locator('#area').select_option('school')
     p.fill('#query','1939')
     assert 'five classes' in p.locator('#results').inner_text()
@@ -326,7 +336,7 @@ def test_flat(p,base):
     p.fill('#query','S01')
     assert p.locator('dialog .citation').count()>=1
     p.fill('#query','');p.locator('#kind').select_option('assets');p.locator('#area').select_option('')
-    assert p.locator('#results .asset-grid button').count()==75
+    assert p.locator('#results .asset-grid button').count()==len(get_data('maps'))+len(get_data('photos'))
     click(p,'asset','courts-1967')
     assert p.locator('#zoom-image img').is_visible()
     click(p,'dismiss')
@@ -405,7 +415,16 @@ def test_classroom(p,base):
     assert 'crawl' in p.locator('#question').inner_text()
     assert p.locator('#tell').get_attribute('aria-pressed')=='false'
     assert p.locator('#pair .reconstruction img').evaluate('img=>img.naturalWidth>300 && img.src.startsWith("data:")')
-    assert p.locator('#jump option').count()==27
+    assert p.locator('#jump option').count()==len(get_data('evidence'))
+    for index,c in enumerate(get_data('evidence')):
+        p.select_option('#jump',value=str(index))
+        assert p.inner_text('#question')==c['question']
+        p.locator('#notes').click()
+        expected=['https://woodley.guygregory.com/#scene='+v['id'] for v in get_data('scenes')
+                  if c['id']==v['pair'] or c['id'] in v.get('related',[])]
+        assert p.locator('#contents a[href*="#scene="]').evaluate_all('els=>els.map(a=>a.href)')==expected
+        p.locator('#close').click()
+    p.select_option('#jump',value='24')
     shot(p,'classroom-play')
     p.locator('#tell').click()
     assert 'six' not in p.locator('#clue').inner_text()
@@ -424,7 +443,7 @@ def test_classroom(p,base):
     assert '2026' in p.locator('#recordResults').inner_text()
     p.goto(url+'#records&pictures')
     p.wait_for_selector('[data-project]')
-    assert p.locator('#recordResults [data-project]').count()==75
+    assert p.locator('#recordResults [data-project]').count()==len(get_data('maps'))+len(get_data('photos'))
     p.goto(url+'#pair=five-guys')
     assert p.locator('#pair .reconstruction img').count()==2
     assert '2027' in p.locator('#pair').inner_text() and '2017' in p.locator('#pair').inner_text()
@@ -526,10 +545,91 @@ def test_gallery(p,base):
     click(p,'overview');draw(p);shot(p,'wide')
     print('All ten 3D views plus the overview passed',flush=True)
 
+def test_scenes(p,base):
+    # A projected model comparison must also work on devices in 2D mode.
+    frames=get_data('scenes')
+    media={x['id']:x for n in ['photos','maps'] for x in get_data(n)}
+    loaded=set()
+    p.on('response',lambda r:loaded.add(Path(urlparse(r.url).path).name) if '/map/views/' in r.url else None)
+    p.goto(base+'#place=school&mode=2d',wait_until='domcontentloaded')
+    draw(p)
+    assert not loaded
+    click(p,'scenes',parent='#story')
+    assert fragment(p)['scene'] in {v['id'] for v in frames if v['place']=='school'}
+    def visible():
+        check(p,"document.querySelectorAll('.scene-frame img').length===2 && [...document.querySelectorAll('.scene-frame img')].every(i=>i.complete&&i.naturalWidth===1485&&i.naturalHeight===900)")
+        assert p.locator('#sheetBody').evaluate('el=>el.scrollWidth<=el.clientWidth')
+        assert not p.locator('.missing-scene').count()
+    visible()
+    assert len(loaded)==2,loaded
+    # Check every original and every image URL without opening a third party.
+    for f in frames:
+        slug=f['id']
+        p.select_option('#pick-scene',value=slug)
+        visible()
+        assert fragment(p)['scene']==slug and p.inner_text('#sheetTitle')==f['title']
+        assert p.locator('#scene-docs a').count()==len(f['refs'])
+        assert p.locator('.scene-source').count()==len(f['assets'])
+        assert not p.locator('#scene-answer').evaluate('e=>e.open')
+        for item,(k,label) in enumerate(f['assets']):
+            b=p.locator('.scene-source').nth(item)
+            assert b.get_attribute('data-val')==k and b.locator('img').get_attribute('src')=='research/'+media[k]['file']
+        assert p.locator('.scene-frame img').evaluate_all('els=>els.every(i=>i.src.includes("?v="))')
+    assert len(loaded)==2*len(frames),loaded
+    p.select_option('#pick-scene',value='field-gate')
+    visible()
+    shot(p,'up-close')
+    p.locator('#scene-split').focus()
+    p.keyboard.press('ArrowRight')
+    assert p.input_value('#scene-split')=='51'
+    p.locator('#scene-answer summary').click()
+    p.locator('.scene-source').first.click()
+    assert p.locator('#zoom-area').is_visible()
+    click(p,'back')
+    assert p.input_value('#scene-split')=='51'
+    assert p.locator('#scene-answer').evaluate('e=>e.open')
+    click(p,'share')
+    href=p.input_value('#share-url')
+    assert href.startswith('https://woodley.guygregory.com/#') and 'scene=field-gate' in href
+    assert 'answer' not in href
+    click(p,'back')
+    p.click('#big-scene')
+    assert not p.locator('.scene-notes').is_visible()
+    p.click('#big-scene')
+    click(p,'scene-map')
+    draw(p,2027)
+    args=fragment(p)
+    assert args['compare']=='1967' and args['split']=='51' and 'scene' not in args,args
+    click(p,'compare')
+    p.goto(base+'#scene=inn&mode=2d')
+    visible()
+    assert not p.locator('#scene-answer').evaluate('e=>e.open')
+    p.set_viewport_size({'width':390,'height':844})
+    visible()
+    p.click('[data-show="100"]')
+    assert p.input_value('#scene-split')=='100'
+    p.click('[data-show="0"]')
+    assert p.input_value('#scene-split')=='0'
+    p.click('[data-show="50"]')
+    shot(p,'up-close-mobile')
+    click(p,'switch-scene')
+    assert fragment(p)['scene']!='inn'
+    p.select_option('#pick-scene',value='shutters')
+    visible()
+    p.click('[data-show="100"]')
+    click(p,'scene-map')
+    draw(p,2025)
+    args=fragment(p)
+    assert args['place']=='showcase' and 'compare' not in args and 'scene' not in args,args
+    p.goto(base+'#scene=bad-link&place=bridge&mode=2d')
+    draw(p)
+    assert not p.locator('dialog').is_visible()
+    print(f"{len(frames)} comparisons passed, including keyboard, navigation, original links and sharing",flush=True)
+
 with address() as base,sync_playwright() as api:
     browser=api.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH') or shutil.which('chromium'),
                                 args=['--enable-unsafe-swiftshader','--disable-dev-shm-usage'])
-    for suite in ['core','registration','clues','flat','small','direct','failure','classroom','showcase','gallery']:
+    for suite in ['core','registration','clues','flat','small','direct','failure','classroom','showcase','gallery','scenes']:
         if args.suite not in ('all',suite):continue
         w,h=(390,844) if suite=='small' else (1144,751)
         errors=[]

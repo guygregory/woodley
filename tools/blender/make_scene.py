@@ -12,6 +12,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+from packing import compact
 
 ROOT = Path(__file__).resolve().parents[2]
 CACHE = ROOT / '.terrain-cache'
@@ -22,7 +23,7 @@ AREAS = {
     'road': (400, -200, 1000, 600),
     'valley': (0, -1000, 1600, 200),
     'centre': (-200, 600, 600, 1800),
-    'fields': (600, -400, 2000, 1200),
+    'fields': (400, -600, 2000, 1200),
     'woodley': (-800, -1200, 2400, 2000)
 }
 
@@ -92,7 +93,7 @@ def collect(p, work):
             for i in range(scene['tileCount']):
                 tile = page.evaluate('(p)=>window.groundTile(p)', {
                     'id': i, 'size': p.resolution, 'steps': 32 if p.detail == 'light' else 64})
-                (work / f'{i}.png').write_bytes(base64.b64decode(tile.pop('png')))
+                (work / f'{i}.png').write_bytes(compact(base64.b64decode(tile.pop('png'))))
                 (work / f'{i}.json').write_text(json.dumps(tile), encoding='utf-8')
             (work / 'scene.json').write_text(json.dumps(scene), encoding='utf-8')
             browser.close()

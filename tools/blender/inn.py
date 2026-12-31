@@ -6,11 +6,12 @@ date for all the features. Earlier and later groups are scheduled separately.
 """
 from masonry import *
 from rivermead import block
+from detail import rain, panel_door
 
 WALL='a86548'
 OLD='935a43'
 FIRE='b76440'
-THATCH='764135'
+THATCH='874936'
 TRIM='3c332b'
 FRAME='eee5cc'
 DRESSED='d4b997'
@@ -18,7 +19,8 @@ DARKGLASS='334449'
 INK='272c2d'
 SAGE='6a7d73'
 STONEWORK='987a5c'
-TILE_RED='a35336'
+TILE_RED='985039'
+FRONT='4b5861'
 
 
 def lettering(b,words,x,y,z,w,h,col):
@@ -58,6 +60,11 @@ def sash(b,x,y,z,w=1.78,h=1.62,three=True):
     b.box(x,y-.149,z+h*.497,w,.077,.052,'eddeca')
     b.box(x,y-.145,z-.101,w+.21,.218,.088,DRESSED)
     b.box(x,y-.079,z+h+.071,w+.157,.16,.153,OLD,BRICK)
+    for j in range(1,10):
+        u=x-w*.5+j*w/10
+        b.beam((u,y-.164,z+h+.004),(u+(u-x)*.11,y-.164,z+h+.146),.008,'b09276')
+    for k in (-1,1):
+        b.box(x+k*w*.489,y-.136,z,.048,.071,h,'362d29')
 
 
 def stack(b,x,y,width,depth,base,top,count=1):
@@ -100,6 +107,13 @@ def frontage(b):
     b.face([v[3],v[0],p],WALL,BRICK)
     b.box(mx,my,z-.12,13.57,5.81,.13,TRIM,top=False,base=True)
     b.beam(p,q,.178,COPING)
+    for j in range(34):
+        b.beam((p[0]+.322*j,my,8.26),(p[0]+.322*j+.307,my,8.26),.193,shade('93503b',1.045-.032*(j%4)),.183)
+    for j in range(16):
+        x=5.625-.159*j
+        for k in (-1,1):
+            b.beam((x,my+k*(2.91-.181*j),z+.196*j),(x-.15,my+k*(2.74-.181*j),z+.196*j+.181),.171,shade('a26446',1.02-.051*(j%3)),.15)
+    rain(b,mx,y0-.292,5.062,13.65,(),INK)
     for a,u in [(v[0],p),(v[3],p),(v[1],q),(v[2],q)]:
         b.beam(a,u,.15,TRIM if a[0]<0 else COPING)
     with b.at(x0-.265,my,-pi/2):
@@ -138,9 +152,11 @@ def frontage(b):
         b.post(x,y0-.16,-.51,.055,5.66,INK,7)
         b.beam((x,y0-.15,4.53),(x,y0-.351,5.056),.114,INK)
     b.beam((-7.762,y0-.332,4.97),(5.58,y0-.332,4.97),.099,INK)
+    # Lead at the junction of the tall stack and the old plain tiles.
+    b.beam((-7.55,-4.69,7.146),(-7.55,-3.517,8.275),.99,'88847d',.133)
     with b.at(x1,my,pi/2):
         sash(b,0,0,3.36,1.095,1.552,False)
-        sash(b,0,0,.776,1.562,1.539)
+
 
 
 def bay(b,x,y):
@@ -160,12 +176,12 @@ def bay(b,x,y):
 def return_wing(b):
     # A second parallel hip, then a lower return into the yard. The maps
     # constrain the envelope more reliably than they date individual bays.
-    block(b,-1.19,1.38,13.16,5.51,5.057,2.23,THATCH,WALL)
+    block(b,-1.19,1.38,13.16,5.51,5.057,2.775,THATCH,WALL)
     block(b,-4.39,5.48,6.61,7.51,4.472,2.04,'774531',OLD)
     with b.at(5.397,0,pi/2):
         sash(b,1.38,0,3.33,1.09,1.55,False)
-        bay(b,1.32,0)
-        bay(b,-3.36,0)
+
+        rain(b,1.46,-.259,5.059,5.73,(2.51,),INK)
         sash(b,-1.16,0,.691,.839,1.371,False)
     stack(b,-1.15,1.15,.735,.741,5.74,8.017)
     stack(b,-4.79,5.34,.653,.688,5.16,7.421)
@@ -178,23 +194,86 @@ def return_wing(b):
         b.door(0,0,.012,1.45,2.273)
     with b.at(-1.082,6.017,pi/2):
         sash(b,0,0,2.947,1.13,1.11,False)
+    with b.at(-4.411,9.46,pi):rain(b,0,0,4.457,6.97,(2.94,),INK)
     # Lower infill to the north-east of the hipped roofs.
     block(b,2.21,5.89,6.32,3.76,2.85,0,wall=OLD)
     with b.at(5.393,5.911,pi/2):
         sash(b,.22,0,.95,1.412,.98)
 
 
+def first_windows(b):
+    with b.at(5.397,0,pi/2):
+        for u in (1.32,-3.36):sash(b,u,0,.792,1.662,1.539)
+
+def projections(b):
+    with b.at(5.446,0,pi/2):
+        for u in (1.32,-3.36):
+            bay(b,u,0)
+            b.box(u,-.35,2.218,2.638,.78,.067,'61574d')
+            for s in (-1,1):b.box(u+s*1.188,-.048,.56,.083,.112,1.537,TRIM)
+
+def north_roofs(b):
+    # The 1959 and 1974 outlines overlap the two pitched ranges of K63
+    # and K64 to within about a metre. Use the same eaves for each.
+    for x,y,w,d,h,r in [(-11.45,20.99,15.53,7.81,3.04,2.47),(-3.22,19.88,6.53,9.31,3.19,2.44)]:
+        b.box(x,y,-1.278,w,d,h+1.278,OLD,BRICK,top=False)
+        b.hip(x,y,h,w,d,r,'575454',0,OLD,tex=SLATE)
+    rain(b,-12.417,16.901,3.054,14.13,(-6.321,3.92),INK)
+    with b.at(-11.38,25.1,pi):rain(b,0,0,3.062,16.002,(-6.837,5.16),INK)
+    with b.at(-19.28,20.99,-pi/2):
+        b.beam((-4.05,-.124,3.046),(0,-.124,5.54),.117,TRIM)
+        b.beam((4.05,-.124,3.046),(0,-.124,5.54),.117,TRIM)
+        b.window(.5,0,1.24,1.13,.786,FRAME,3,2,False)
+        for q in (-1.85,1.85):
+            b.front(q,-.041,2.157,.61,.233,TRIM)
+            for k in range(4):b.box(q,-.059,2.161+k*.058,.612,.059,.021,'957463')
+
+
+def outbuildings(b):
+    north_roofs(b)
+    # Interpret the pre-alteration range as a cart or stable yard. There
+    # is no claim about what each bay held.
+    for j in range(4):
+        x=-17.46+j*3.161
+        b.front(x,17.019,.01,2.639,2.438,'3e3832')
+        b.box(x,16.955,2.406,2.745,.22,.21,'af8765',TIMBER)
+        for k in (-1,1):
+            u=x+.639*k
+            b.box(u,16.992,.019,1.233,.102,2.345,'614635',TIMBER)
+            for h in (.346,2.077):
+                b.box(u,16.932,h,1.177,.061,.105,'907055',TIMBER)
+                b.box(u+.213*k,16.888,h+.021,.661,.031,.066,IRON)
+            b.beam((u-.537*k,16.923,.442),(u+.537*k,16.923,2.047),.062,'866145',.098)
+    with b.at(.061,19.77,pi/2):
+        for x in (-2.576,2.576):b.window(x,0,1.177,1.161,.95,FRAME,3,2)
+        panel_door(b,0,0,.061,1.221,2.15,'654632',FRAME)
+    with b.at(-11.26,25.012,pi):
+        for j in range(-2,3):b.window(j*3.15,0,1.609,.956,.617,FRAME,3,2)
+    for x in (-13.925,-.97):
+        b.post(x,13.516,-.772,.121,2.06,'674937')
+        b.post(x,13.516,1.259,.136,.149,'514337',8,.06)
+    b.beam((-13.925,13.516,.97),(-.97,13.516,.97),.125,'7e5a3f')
+
 def car_park(b):
     # Northern dining wing with pitched ends and a projecting gabled lobby.
     # Scale and positions interpreted from B27/B28. No interiors modelled.
-    block(b,-11.45,20.99,15.53,7.81,3.04,2.47,THATCH,OLD,False)
-    block(b,-3.22,19.88,6.53,9.31,3.19,2.44,THATCH,WALL,False)
-    block(b,-5.28,12.47,12.1,6.02,3.09,2.48,'784835',OLD,False)
+    north_roofs(b)
+    b.box(-5.28,12.47,-1,12.1,6.02,4.09,OLD,BRICK,top=False)
+    b.hip(-5.28,12.47,3.09,12.1,6.02,2.48,'665a52',0,OLD,tex=SLATE)
     block(b,-4.72,8.46,7.43,3.03,2.86,0,wall=OLD)
     block(b,1.53,12.49,3.01,2.94,2.868,1.409,'82503e',OLD,False)
     with b.at(.051,19.83,pi/2):
         for x in [-2.412,0,2.412]:
-            sash(b,x,0,.768,1.743,1.907)
+            b.front(x,-.035,.021,1.902,2.42,TRIM)
+            for s in (-1,1):
+                b.box(x+s*.45,-.063,.048,.887,.095,2.282,'3b4347',TIMBER)
+                b.window(x+s*.45,-.122,.617,.766,1.566,'465057',2,3,False)
+                b.box(x+.096*s,-.21,.916,.156,.053,.039,'d4ae62')
+            for j in range(-8,9):
+                u=x+j*.119
+                b.beam((u,-.059,2.445-.075*(j/8)**2),(u+.008*j,-.059,2.668-.078*(j/8)**2),.083,'a76850' if j%2 else 'b27152',.106)
+        rain(b,0,-.236,3.206,9.733,(-4.184,3.965),INK)
+        for u in (-3.679,3.683):hanging_basket(b,u,-.061,1.986)
     with b.at(3.054,12.487,pi/2):
         b.door(0,0,.147,1.487,2.426,'374545')
         for s in [-1,1]:
@@ -207,6 +286,14 @@ def car_park(b):
         for x in [-1.18,1.182]:
             sash(b,x,0,1.171,.898,.964,False)
             lantern(b,x*2.075,0,2.366)
+    with b.at(-11.427,12.467,-pi/2):
+        b.box(0,-.055,2.671,3.24,.156,.161,TRIM)
+        b.box(0,-.061,3.59,2.93,.107,.759,TRIM)
+        for j in range(-3,4):b.window(j*.381,-.127,3.66,.36,.617,FRAME,1,2,False)
+        for k in (-1,1):
+            b.beam((k*3.197,-.114,3.069),(0,-.114,5.603),.177,TRIM,.147)
+    with b.at(-11.14,24.956,pi):
+        for u in (-5.79,-2.41,1.814,5.383):b.window(u,0,1.38,1.184,1.04,TRIM,3,2)
     for x in [-15.38,-9.71,-6.88]:
         b.window(x,17.054,1.512,1.18,.599,FRAME,3,2,False)
     stack(b,-6.02,12.55,.412,.514,4.3,6.142)
@@ -248,21 +335,6 @@ def exterior(b):
     for x in [-2.594,.946]:
         b.box(x,-6.189,1.724,.567,.13,.634,'544a36')
         b.front(x,-6.264,1.837,.459,.42,'8c744a')
-    with b.at(-7.61,-.47,-pi/2):
-        b.box(0,-.943,2.407,9.261,2.469,.202,INK,base=True)
-        b.box(0,-1.009,2.599,9.373,2.381,.041,'534e48')
-        b.box(2.916,-.912,-.492,3.236,1.674,2.913,OLD,BRICK)
-        for x in [2.035,3.93]:
-            b.window(x,-1.768,1.051,1.068,.694,FRAME,3,2)
-            hanging_basket(b,x,-1.807,1.041)
-        for x in [-4.235,-1.41,1.33]:
-            b.box(x,-2.042,-.602,.173,.214,3.041,TRIM,TIMBER)
-        b.box(0,-.357,-.57,2.343,.42,2.987,OLD,BRICK)
-        for j in [0,1]:
-            xx=-.457+j*.897
-            b.door(xx,-.557,.068,.891,2.179,'3c302a')
-            b.window(xx,-.633,1.304,.694,.823,FRAME,2,3,False)
-        lantern(b,0,-2.204,2.577)
     for j in range(4):trestle(b,-4.964+2.592*j,-7.558,.022,pi/2,'6a6e5e')
     rail(b,-8.647,-11.317,6.13,0)
     rail(b,-.647,-11.317,7.35,0)
@@ -270,22 +342,31 @@ def exterior(b):
     # Tall freestanding sign. The internal shield is an interpretation.
     with b.at(4.48,-11.03,pi/2):
         for x in [-.666,.666]:
-            b.post(x,0,-.474,.079,5.433,INK,8)
+            b.post(x,0,-.88,.079,5.839,INK,8)
             b.post(x,0,4.959,.102,.132,INK,8,.046)
         b.box(0,0,2.815,1.249,.129,2.194,INK)
         for a in [0,pi]:
             with b.at(0,0,a):
-                b.front(0,-.076,2.908,1.138,2.002,'ccad63')
-                b.front(0,-.083,2.94,1.073,1.939,'293134')
+                b.front(0,-.076,2.908,1.138,2.002,'cdccc1')
+                b.front(0,-.083,2.94,1.073,1.939,'303439')
                 lettering(b,'The George',0,-.114,3.119,.942,.133,WHITE)
-                b.front(0,-.093,3.308,.919,1.183,'45535b')
-                b.face([(-.277,-.111,4.302),(-.267,-.111,3.82),(0,-.111,3.554),
-                        (.279,-.111,3.819),(.296,-.111,4.304)],FRAME)
-                b.front(0,-.126,3.699,.078,.601,COPING)
-                b.front(0,-.126,4.042,.53,.079,COPING)
+                b.front(0,-.093,3.308,.989,1.437,'434852')
+                # Simplified highlights on a suit of armour, shield and lance.
+                b.face([(-.19,-.106,4.223),(-.18,-.106,3.59),(.311,-.106,3.58),
+                        (.18,-.106,4.258),(.046,-.106,4.432)],'c9cdd5')
+                b.face([(-.137,-.115,4.23),(.175,-.115,4.237),(.167,-.115,4.52),
+                        (.05,-.115,4.64),(-.118,-.115,4.497)],'ddddde')
+                b.front(.019,-.119,4.38,.269,.041,'363737')
+                b.beam((-.207,-.132,3.84),(-.34,-.132,4.694),.046,FRAME)
+                b.face([(-.04,-.119,4.014),(-.07,-.119,3.71),(.045,-.119,3.414),
+                        (.42,-.119,3.658),(.456,-.119,3.873)],'e3e2e0')
+                b.front(.181,-.128,3.583,.072,.332,'5d6370')
+                b.front(.18,-.128,3.719,.411,.059,'5d6370')
                 b.front(0,-.107,4.686,.748,.036,FRAME)
-
-
+        b.box(0,0,5.01,1.57,.193,.357,INK)
+        for j in range(-7,8):
+            b.box(.071*j,0,5.351,.072,.178,.24*sqrt(1-(j/7.05)**2),INK)
+        for y in (-.103,.103):b.box(0,y,5.164,.935,.015,.039,FRAME)
 
 def trestle(b,x,y,z,a=0,tint='61483a'):
     with b.at(x,y,a,z):
@@ -303,13 +384,14 @@ def trestle(b,x,y,z,a=0,tint='61483a'):
                 b.post(u,(j-2)*.153,.793,.017,.008,IRON,6)
 
 
-def tables(b):
+def tables(b,later=False):
     # P03 shows a row of trestle tables, then others at an angle. This
     # captures the arrangement, not the original count or flood depth.
     for j in range(6):
         trestle(b,8.81+.071*j,5.94+j*2.144,0,pi*.5)
-    for j in range(3):
-        trestle(b,5.853,8.44+j*3.621,.027,-.21+j*.23)
+    if later:back_garden(b)
+    else:
+        for j in range(3):trestle(b,5.853,8.44+j*3.621,.027,-.21+j*.23)
     for y in [4.37,19.52]:
         b.post(9.28,y,-.372,.057,2.67,INK)
         b.post(9.28,y,-.365,.124,.741,INK)
@@ -342,7 +424,7 @@ def rail(b,x,y,l,a):
 def willow(b):
     # Trunk, descending side branches and long narrow sprays. Compare
     # the canopy hanging down over the water in the flood photograph.
-    from streets import sphere
+    from planting import leafmass as sphere
     rng=Random(3751)
     bark='61523e'
     b.post(0,0,-1.42,.586,4.664,bark,9,.352)
@@ -369,3 +451,181 @@ def willow(b):
                 b.face([(X-t*v,Y+t*u,z),(X+u-t*v,Y+v+t*u,h+.954),
                         (X+u,Y+v,h),(X+t*v,Y-t*u,z+.26)],shade(colour,.831 if t==-1 else .94),LEAF)
     sphere(b,(.121,-.171,8.454),(3.39,3.24,2.47),'869e4b',2,.182)
+
+
+def porch(b):
+    with b.at(-7.61,-.47,-pi/2):
+        b.box(0,-.943,2.407,9.261,2.469,.202,INK,base=True)
+        b.box(0,-1.009,2.599,9.373,2.381,.041,'534e48')
+        b.box(2.916,-.912,-.492,3.236,1.674,2.913,OLD,BRICK)
+        for x in [2.035,3.93]:
+            b.window(x,-1.768,1.051,1.068,.694,FRAME,3,2)
+            hanging_basket(b,x,-1.807,1.041)
+        for x in [-4.235,-1.41,1.33]:
+            b.box(x,-2.042,-.602,.173,.214,3.041,TRIM,TIMBER)
+        b.box(0,-.357,-.57,2.343,.42,2.987,OLD,BRICK)
+        for j in [0,1]:
+            xx=-.457+j*.897
+            b.door(xx,-.557,.068,.891,2.179,'3c302a')
+            b.window(xx,-.633,1.304,.694,.823,FRAME,2,3,False)
+        lantern(b,0,-2.204,2.577)
+
+def inn_board(b):
+    # A light standard and dark board in B16. Its painted subject is not legible.
+    with b.at(3.63,-10.62,pi/2):
+        b.box(-.69,0,-.83,.169,.171,5.59,'e7ddc7',TIMBER)
+        b.box(-.137,0,4.384,1.78,.167,.17,'e7ddc7',TIMBER)
+        b.beam((-.644,0,3.752),(.192,0,4.411),.126,'d6cabb')
+        b.post(-.69,0,4.733,.127,.14,'e3d7b8',8,.036)
+        for u in (-.282,.387):b.box(u,0,4.068,.033,.041,.363,IRON)
+        b.box(.06,0,2.921,1.09,.16,1.19,'ddd1b4')
+        for a in (0,pi):
+            with b.at(.06,0,a):
+                b.front(0,-.087,2.969,.993,1.092,'49473d')
+                lettering(b,'George',0,-.105,3.217,.754,.14,'ddc597')
+                b.front(0,-.099,3.741,.61,.041,'c8b079')
+
+def old_fence(b):
+    # Older river-side enclosure, see the view in snow and K62.
+    for y in (-7.88,2.82):
+        rail(b,6.47,y,6.183,0)
+    for j in range(9):
+        y=-7.9+1.345*j
+        b.box(12.65,y,-1.6,.148,.154,2.51,'8c8470',TIMBER)
+    for h in (.32,.58,.896):
+        b.box(12.65,-2.519,h,.109,10.773,.116,'827c66',TIMBER)
+    b.box(9.76,-2.57,-.91,5.989,10.604,.902,'756856',TIMBER,top='988b77')
+    for j in range(21):
+        b.box(6.567+.304*j,-2.53,.005,.007,10.647,.005,'746657')
+
+def green_sign(b):
+    # The older rectangular board and light fence use K62 and the inset
+    # photograph in K68 as guides. Wording and paint are interpreted.
+    rail(b,-8.647,-11.317,6.13,0)
+    rail(b,-.647,-11.317,7.35,0)
+    with b.at(4.36,-10.991,pi/2):
+        b.box(-.91,0,-.877,.165,.204,6.42,'39483e',TIMBER)
+        b.box(-.058,0,5.23,2.019,.149,.133,'38443c')
+        for k in (-1,1):b.box(k*.42,0,4.77,.037,.042,.517,IRON)
+        b.box(0,0,3.196,1.353,.142,1.696,'31382d')
+        for a in (0,pi):
+            with b.at(0,0,a):
+                b.front(0,-.077,3.265,1.218,1.544,'657951')
+                b.front(0,-.087,3.934,.856,.604,'9e714f')
+                lettering(b,'The George',0,-.104,3.576,1.013,.147,'f6deac')
+    b.box(-.8,-6.293,2.618,2.39,.14,.661,'5b6845')
+    lettering(b,'The George',-.8,-6.388,2.948,2.141,.324,FRAME)
+    with b.at(-7.992,-5.47,-pi/2):
+        b.box(0,-.032,4.12,1.772,.15,1.193,'596641')
+        for txt,z in [('The',4.951),('George',4.541)]:
+            lettering(b,txt,0,-.126,z,1.363 if txt=='George' else .92,.374,FRAME)
+
+def arbour(b):
+    # A timber screen photographed from the bridge in July 2022.
+    # Use the later photographs for vines and the row of hanging lights.
+    for y in (-7.81,-2.39,3.07):
+        for x in (9.38,12.814):b.box(x,y,-.23,.161,.161,2.872,'85694c',TIMBER)
+        b.box(11.12,y,2.533,3.92,.202,.187,'917657',TIMBER)
+        for k in (-1,1):
+            b.beam((11.09+k*1.72,y,1.915),(11.09+k*1.083,y,2.579),.136,'927657')
+    for x in (9.41,12.79):b.box(x,-2.35,2.58,.167,11.581,.167,'80684f',TIMBER)
+    for j in range(8):
+        b.box(11.067,-7.842,.42+j*.262,3.403,.127,.237,'a5845e' if j%3 else '977554',TIMBER)
+    for j in range(21):
+        b.box(11.081,-7.81+j*.543,2.728,3.994,.093,.136,'967758',TIMBER)
+    for y in (3.46,10.39,17.31,24.23):
+        b.post(10.624,y,-.911,.087,3.515,'8e7457')
+        if y>4:
+            for i in range(8):
+                t=i/8
+                z=lambda a:2.509-1.04*a*(1-a)
+                u=y-6.92+i*.865
+                b.beam((10.624,u,z(t)),(10.624,u+.865,z(t+.125)),.019,'434436')
+                b.post(10.624,u,z(t)-.103,.045,.082,'f2e7b6',6,.026)
+
+def parasol(b,x,y,h,r,tint):
+    b.post(x,y,-.267,.036,h+.468,IRON)
+    b.post(x,y,-.066,r*.25,.142,IRON)
+    for j in range(8):
+        def pt(i,z):return (x+r*cos(pi*i/4),y+r*sin(pi*i/4),z)
+        p,q=pt(j,h),pt(j+1,h)
+        b.face([p,q,(x,y,h+.326)],shade(tint,.978+.05*(j%2)))
+        b.face([pt(j,h-.086),pt(j+1,h-.086),q,p],shade(tint,.93))
+        b.beam((x,y,h-.112),p,.024,IRON)
+    b.post(x,y,h+.282,.072,.172,IRON,8,.042)
+
+def back_garden(b):
+    def seat():
+        col='826347'
+        b.box(0,0,.411,.471,.517,.07,col,TIMBER,base=True)
+        for s in (-1,1):
+            for u in (-1,1):
+                b.box(u*.199,s*.2,-.046,.055,.058,.94 if s>0 else .46,col,TIMBER)
+        for i in range(-2,3):b.box(.092*i,.205,.502,.065,.047,.354,col,TIMBER)
+        b.box(0,.209,.829,.53,.061,.086,col,TIMBER)
+    for j in range(4):
+        with b.at(5.569,7.734+j*3.726,(j%2-.5)*.241):
+            for u in (-.576,.576):
+                for v in (-.382,.382):b.box(u,v,-.056,.092,.087,.81,'80694c',TIMBER)
+            for i in range(-3,4):b.box(i*.193,0,.717,.184,.943,.065,'9d8261',TIMBER)
+            b.box(0,0,.771,.189,.189,.142,'b68761')
+            for u in (-.432,.432):
+                for s in (-1,1):
+                    with b.at(u,s*.845,pi if s<0 else 0):seat()
+            parasol(b,.3,.102,2.041,1.437,'706f65' if j%2 else 'd8cfb6')
+
+def front_sunshades(b):
+    for i in (0,2):
+        parasol(b,-4.964+i*2.592,-7.558,2.09,1.348,'325997')
+    for x in (-4.467,2.781):
+        for j in range(9):
+            p=x+(j-4)*.197
+            b.box(p,-6.418,.386,.19,.443,.336,'715440',TIMBER)
+            b.post(p,-6.461,.718,.161,.242,'61733f',7,.052)
+    with b.at(-10.94,-8.04,-.54):
+        for x in (-.466,.466):b.beam((x,-.33,-.433),(x,.06,1.497),.078,'776b5a')
+        b.box(0,0,.049,.964,.089,1.352,'514737')
+        b.front(0,-.052,.139,.856,1.184,'303437')
+        for j,t in enumerate(('Riverside','Courtyard','Beer Garden')):
+            lettering(b,t,0,-.066,1.076-j*.264,.691,.116,FRAME)
+
+
+def punt(b):
+    """A summer punt below the inn, following the account in V23."""
+    plank='966743'
+    b.box(0,0,-.139,5.32,1.147,.176,'79543e',TIMBER,base=True)
+    for j in range(8):b.box(0,(j-3.5)*.136,.037,5.05,.128,.035,shade(plank,1+.021*j),TIMBER)
+    for s in [-1,1]:
+        b.box(0,.556*s,.021,5.53,.072,.328,plank,TIMBER)
+        b.box(0,.556*s,.35,5.62,.09,.066,'c69c71',TIMBER)
+        b.box(0,.595*s,.19,5.495,.018,.029,'e2c995')
+        b.box(s*2.66,0,-.077,.112,1.079,.439,'91644a',TIMBER)
+        for x in [-2,-1.58,-.752,0,.752,1.582,2]:
+            b.box(x,.478*s,.044,.065,.08,.291,'7e4c33')
+            b.box(x,0,.044,.094,1.008,.067,'714634',TIMBER)
+        for j in range(4):
+            b.box(s*(2.114+j*.153),0,.34,.146,1.061,.068,'b3885c',TIMBER)
+        for j in range(3):
+            b.box(s*(.44+j*.151),0,.214,.148,1.034,.04,'ad7952',TIMBER)
+            b.box(s*1.3,0,.112+j*.115,.055,1.012,.089,'ab8659',TIMBER)
+        b.box(s*1.298,0,.439,.065,1.053,.055,'724d38')
+    b.beam((-2.31,-.43,.44),(2.24,-.43,.442),.045,'b89366',.051,TIMBER)
+    for s in [-1,1]:
+        b.beam((-2.31,-.429,.44),(-2.41,-.427+s*.049,.44),.038,IRON)
+
+
+def kingcups(b):
+    # Yellow spring flowers and associated foliage in the wet margin.
+    for j in range(28):
+        with b.at(b.rand.uniform(-.88,.88),b.rand.uniform(-.33,.33),b.rand.random()*6.28):
+            h=b.rand.uniform(.18,.47)
+            col=b.rand.choice(['647d39','79963e','6e8634','678038'])
+            for s in [-1,1]:
+                b.face([(-.034,0,-.185),(.044,0,-.155),(.096,s*.063,h*.8),
+                       (.063,.15*s,h),(-.052,.13*s,h),(-.084,.087*s,h*.84)],col)
+            if j%3==1:
+                b.post(0,0,-.19,.009,h+.26,'627b34',4)
+                for i in range(5):
+                    with b.at(0,0,i*2*pi/5,h+.07):
+                        b.face([(0,0,0),(.034,-.029,.013),(.052,0,.02),(.024,.029,.017)],'ffcf2a')
+                b.post(0,0,h+.074,.015,.016,'e7a612',6)

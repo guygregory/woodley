@@ -158,11 +158,6 @@ def diner(b):
     for j in range(5):
         x=-13.6-.385*j
         b.box(x,-4.754,-1.28,.359,.091,2.064,'a48c69',TIMBER)
-    for j in range(6):
-        y=.61+j*.73
-        b.box(-16.28,y,-1.287,.656,.602,1.229,'9a2630')
-        b.box(-16.28,y,-.073,.715,.651,.08,'aa2534')
-        b.box(-16.613,y,-.387,.025,.237,.187,'dfdacf')
     # Discrete vertical seams and two small downlights under the
     # north canopy. The number of panels is estimated from the photos.
     for x in [-8.86,-5.86,-2.86]:
@@ -270,3 +265,53 @@ def guide(b):
             b.face(octagon(.354,-.041),WHITE)
             b.face(octagon(.319,-.051),RED)
             lettering(b,'STOP',0,-.081,1.302,.477,.13,WHITE)
+
+def barriers(b):
+    """T49. Temporary tube fence, mesh, ballast feet and red pedestrian
+    barriers before the January opening. Extents along the site are estimates.
+    Datum = the finished floor. Each panel steps with the terrain."""
+    metal='adb1b4'
+    def run(x0,y0,z0,x1,y1,z1):
+        length=hypot(x1-x0,y1-y0)
+        n=round(length/3.44)
+        w=length/n
+        with b.at(x0,y0,atan2(y1-y0,x1-x0)):
+            for j in range(n):
+                z=z0+(z1-z0)*(j+.5)/n
+                with b.at(w*(j+.5),0,0,z):
+                    b.box(-w*.5,0,-.126,.243,.643,.274,'4e4f4f')
+                    b.box(0,0,.176,w-.061,.035,.035,metal)
+                    b.box(0,0,1.984,w-.146,.036,.039,metal)
+                    for s in [-1,1]:
+                        b.post((w-.066)*.5*s,0,-.066,.02,1.964,metal,6)
+                        b.beam(((w-.063)*.5*s,0,1.893),((w-.216)*.5*s,0,2),.039,metal)
+                    for k in range(1,12):b.box((k/12-.5)*w,0,.176,.012,.014,1.793,'919799')
+                    for h in [.707,1.337]:
+                        b.box(0,0,h,w-.067,.013,.013,'979d9f')
+                    if j%5==2:
+                        b.box(.476,0,1.043,.571,.052,.331,'e9e5d5')
+                        b.box(.476,0,1.326,.575,.061,.121,'a33132')
+                        for k in range(3):b.box(.476,0,1.158+.042*k,.394,.061,.023,'78767a')
+    run(-20,6.24,-1.067,-19.93,-6.75,-.802)
+    run(-19.93,-6.75,-.802,-13.32,-13.4,-.469)
+    run(-13.32,-13.4,-.469,-3.21,-15.64,-.281)
+    run(-3.21,-15.64,-.281,9.98,-15.64,-.299)
+    run(9.98,-15.64,-.299,19.64,-14.51,-.621)
+    run(19.64,-14.51,-.621,28.33,-11.48,-1)
+    for i in range(3):
+        with b.at(-6.3+i*2.019,-10.227,.032,-.211):
+            for x in [-.751,.751]:b.box(x,0,-.167,.21,.551,.317,'373938')
+            b.box(0,0,.702,2.014,.11,.189,'c33b37')
+            b.box(0,0,.172,2.014,.11,.117,'bd3b34')
+            for k in range(10):
+                b.box(.214*(k-4.5),0,.272,.083,.091,.442,'cb3931')
+                if k%2:b.box(.214*(k-4.5),0,.743,.218,.119,.113,'e9e5da')
+
+
+
+def bins(b):
+    for j in range(6):
+        y=.61+j*.73
+        b.box(-16.28,y,-1.287,.656,.602,1.229,'9a2630')
+        b.box(-16.28,y,-.073,.715,.651,.08,'aa2534')
+        b.box(-16.613,y,-.387,.025,.237,.187,'dfdacf')

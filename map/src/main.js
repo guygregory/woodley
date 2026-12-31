@@ -1,3 +1,4 @@
+import {sceneById,sceneFromHash,addScene} from './closeups.js';
 import {fitSheet,validScan,opacity,clueYear} from './surveys.js';
 import {asset} from './collection.js';
 import {act,esc,$,hooks,icon,bt,put,say,title,toast,control} from './html.js';
@@ -11,14 +12,26 @@ import {places,place,story,cameras,trail,picture,pairCameras,asView,autoWeather,
         choices,event,view,frameFor,extraViews,maxYear,minYear,displayYear} from './collection.js';
 
 hooks();
-const s=read(location.hash);
+// A short #scene= link has no underlying map. Centre it on the landmark.
+// Long links retain any map, layer or activity the teacher came from.
+function readMap(hash){
+  const scene=sceneById.get(sceneFromHash(hash));
+  if(!scene||new URLSearchParams(hash.slice(1)).has('place'))return read(hash);
+  const args=new URLSearchParams(hash.slice(1));
+  const prior=read('#place='+scene.place+'&pair='+scene.pair+'&year='+scene.years[1]+
+    (args.get('mode')==='2d'?'&mode=2d':'')+(args.get('labels')==='off'?'&labels=off':''));
+  prior.v=asView([...scene.map,scene.years[1]]);
+  prior.other=scene.years[0];
+  return prior;
+}
+const s=readMap(location.hash);
 let atlas,sheets,beforeScan='',timer=null,playing=false,lastHash='',tape=null,painted=false;
 const requestedPictures=()=>new URLSearchParams(location.hash.slice(1)).get('pictures')==='on';
-const firstPic=requestedPictures();
+const firstPic=requestedPictures(),firstScene=sceneFromHash(location.hash);
 const touchYear=()=>say(place.get(s.id).name+', '+s.v.year+'. '+story(s.id,s.v.year,s.pair).text);
 
 function write(){
-  const hash=encode(s,sheets?.inActivity);
+  const hash=addScene(encode(s,sheets?.inActivity),sheets?.activeScene);
   if(hash===lastHash&&location.hash===lastHash)return;
   try{window.history.replaceState({},'',location.pathname+location.search+hash);lastHash=hash}catch{}
 }
@@ -59,9 +72,11 @@ function resetSource(fresh){
 }
 function openHash(hash){
   stop();sheets.dismiss(false);
-  const next=read(hash);
+  const next=readMap(hash);
   resetSource(next);refresh();
-  if(new URLSearchParams(hash.slice(1)).get('pictures')==='on')sheets.open('pictures');
+  const scene=sceneFromHash(hash);
+  if(scene)sheets.open('scenes',scene);
+  else if(new URLSearchParams(hash.slice(1)).get('pictures')==='on')sheets.open('pictures');
 }
 function yearFor(year,holdPair=false){
   const next=validYear(year);
@@ -102,7 +117,7 @@ function playback(on){
 function stop(){if(playing)playback(false)}
 function visit(id,camera=cameras[id],options={}){
   s.scan='';s.hunt=s.found=false;beforeScan='';endTape();
-  const {keep=false,pair='',same=false,lesson='',index=0}=options;
+  const {keep=false,pair='',same=false,lesson='',index=0,split=0}=options;
   const year=s.v.year;
   if(!same)s.v=asView(camera);
   if(keep)s.v.year=year;
@@ -110,7 +125,7 @@ function visit(id,camera=cameras[id],options={}){
   s.pair=pair||story(id,s.v.year).pair;
   s.trail=lesson;s.step=index;s.event=undefined;
   s.other=pair&&camera[6]!=null?camera[6]:timePair(id,s.v.year);
-  s.compare=false;s.portion=50;
+  s.compare=split>0&&split<100;s.portion=s.compare?split:50;
   s.weather=autoWeather(id,s.v.year);
   s.hidden=false;s.expanded=false;
   refresh();touchYear();
@@ -227,7 +242,7 @@ function measure(e,x,y){
 
 atlas=new Atlas(s,afterRender);
 sheets=new Sheets(s,atlas,{setYear,draw,refresh,write,stop});
-const sheetPages=new Set(['places','saved','share','class','help','credits','layers','angle','years','basis','proposals',
+const sheetPages=new Set(['scenes','places','saved','share','class','help','credits','layers','angle','years','basis','proposals',
   'pictures','teacher','zoom-panel','asset','trail-detail','clues','all-pairs','surveys','all-surveys','registration','archive','gallery','fact','all-plans']);
 async function copy(){
   const url=$('share-url');
@@ -358,6 +373,14 @@ document.addEventListener('click',e=>{
     case 'back':sheets.back();return;
     case 'answer':case 'hint':reveal(s,b);return;
     case 'copy':copy();return;
+    case 'switch-scene':sheets.open('scenes',tag,true);return;
+    case 'scene-map':{
+      const frame=sceneById.get(tag),split=sheets.live.split;
+      const [earlier,later]=frame.years;
+      sheets.dismiss(false);
+      visit(frame.place,[...frame.map,...(split===100?[earlier,later]:[later,earlier])],{pair:frame.pair,split});
+      return;
+    }
     case 'switch-picture':sheets.open('zoom-panel',tag,true);return;
     case 'clue':goPair(tag,'',0,true);return;
     case 'pair':goPair(tag);return;
@@ -433,6 +456,7 @@ window.addEventListener('resize',()=>{
 pointers(atlas,stop,selectModel,measure);
 rail(s,setYear,stop);
 card(s);
-if(firstPic)sheets.open('pictures');
+if(firstScene)sheets.open('scenes',firstScene);
+else if(firstPic)sheets.open('pictures');
 document.body.setAttribute('aria-busy','true');
 atlas.init();

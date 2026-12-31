@@ -1,13 +1,18 @@
+import {clearTraffic} from './traffic.js';
+import {Reflection,inundation} from './water.js';
+import {Contacts} from './contacts.js';
 import * as T from 'three';
-import {stride,hash,RAD,clamp,terrain} from './geo.js';
+import {stride,hash,atGrid,RAD,clamp,terrain} from './geo.js';
 import {architecture,groundMaterial,modelLibrary} from './materials.js';
 import {paintTile} from './paint.js';
-import {railBed} from './rail.js';
+import {trains} from './trains.js';
+import {margins3D} from './shore.js';
 import {inside} from './planting.js';
+import {frontage,pathsFor,vacant} from './plots.js';
 import {section} from './junctions.js';
 import {infrastructure} from './structures.js';
 
-const vehiclePalette=['#8a3224','#745f45','#caa56e','#c8bfaa','#4d7571','#435555','#a86335','#dee0cd','#52647b','#463c37'];
+const vehiclePalette=['#8a3224','#745f45','#caa56e','#c8bfaa','#466f67','#566b8e','#a86335','#dee0cd','#52647b','#463c37'];
 const kBody=new T.Quaternion(),kMatrix=new T.Matrix4(),kPosition=new T.Vector3(),kScale=new T.Vector3(),Y=new T.Vector3(0,1,0);
 function matrix(x,y,height,a,w,h,d){
   kBody.setFromAxisAngle(Y,a);
@@ -19,18 +24,45 @@ function matrix(x,y,height,a,w,h,d){
 export function layout(scene,map,emit){
   const flood=scene.areas.filter(a=>a.k==='flood');
   const hue=new T.Color();
+  const space=clearTraffic(scene.inventory.dimensions);
   function add(key,x,y,z,a=0,w=1,h=1,d=1,tint=null){
-    if((key==='Car'||key==='Saloon')&&flood.length&&z<8&&flood.some(v=>inside(x,y,v.p)))return;
+    if(key==='Lamp'){
+      if(scene.year>=1849&&x>547&&x<578&&Math.abs(y+341.06+.258*(x-562))<13.45)return;
+      if(scene.year>=1973&&x>787&&x<840&&Math.abs(y+415.63+.344*(x-812))<10)return;
+      if(scene.year>=2016&&(x>795&&x<919&&y> -391&&y< -325||x>=770&&x<826&&y>=-526&&y<=-390))return;
+      if(scene.year>=2007&&x>663&&x<831&&y> -706&&y< -526)return;
+      if(scene.year>=2022&&x>591&&x<672&&y> -566&&y< -490)return;
+    }
+    if(key==='Lamp'&&scene.year>=1974&&x>527&&x<891&&y> -358&&y< -236){
+      // Do not grow ground-level lighting through the overpass.
+      if(x<576||x>809&&Math.abs(y+294-.225*(x-823))<29.1)return;
+    }
+    if(key==='Car'||key==='Saloon'){
+      if(m<.57)return;
+      if(flood.length&&z<8&&flood.some(v=>inside(x,y,v.p)))return;
+      const choice=hash(atGrid(x,y,1932));
+      key=scene.year<1956?'Motor':scene.year<1974?'Saloon':
+        scene.year<1996||scene.year<2007&&choice<.51?'Estate':
+        choice<.33?'Tourer':'Car';
+      if(detail&&m>2.25)key+='Detail';
+    }
+    if(!space(key,x,y,z,a,w,d))return;
     emit(key,x,y,z,a,w,h,d,tint instanceof T.Color?tint:hue.set(tint??0xffffff));
   }
-  const g=scene.ground,m=map.px,v=map.v;
+  // A comparison can reuse a camera for two years. Date cars and lamps
+  // from the loaded scene even when a perspective camera has no date.
+  const g=scene.ground,m=map.px,year=scene.year;
   const detail=m>1.28&&!map.fast;
   const mid=m>.8;
   for(const site of scene.sites){
     const {xy:[x,y],yaw,level,model}=site;
     const [w,d,h]=scene.inventory.dimensions[model];
     const z=level??g(x,y);
-    if(!map.visible(x,y,z+h*.5,Math.max(w,d,h)+19))continue;
+    // Site origins are shared between phases. For example, the stairs
+    // are over 80 m from the platform datum. Cull on the actual mesh.
+    const [dx,dy,lo,hi]=site.bounds||[0,0,0,h],angle=yaw*RAD;
+    if(!map.visible(x+dx*Math.cos(angle)-dy*Math.sin(angle),y+dx*Math.sin(angle)+dy*Math.cos(angle),
+      z+(lo+hi)*.5,Math.hypot(w,d,h)*.5+19))continue;
     add(model,x,y,z,yaw*RAD);
   }
   // Large public and commercial buildings retain their individual polygons.
@@ -46,21 +78,27 @@ export function layout(scene,map,emit){
     add(ty+variant+'_'+lod,x,y,z,a,w/sw,h/sh,d/sd,clr);
     if(ty==='shed'||!mid)continue;
     const u=Math.cos(a),t=Math.sin(a);
-    function near(key,dx,dy,rot,sx,sz,sy,col=null){
-      const e=x+u*dx-t*dy,n=y+t*dx+u*dy;
+    function near(i,key,dx,dy,rot,sx,sz,sy,col=null){
+      const e=x+u*dx-t*dy,n=y+t*dx+u*dy,car=key==='Car';
+      if(!vacant(scene,b,i,e,n,a+rot,car?3.73:sx,car?1.91:sy*.86))return;
       add(key,e,n,g(e,n),a+rot,sx,sz,sy,col);
     }
-    // Front boundaries and side fences are illustrations. They deliberately
-    // stop short of the carriageway instead of implying cadastral boundaries.
+    const doors=frontage(b),s=Math.sign(doors[0]),semi=doors.length===2;
     if(drive>2.5&&drive<16){
-      near('Hedge',-w*.22,-d/2-drive+.69,0,w*.52,.77+hash(seed)*.57,1.07);
-      near('Hedge',-w*.48,-d/2-drive*.5,Math.PI/2,drive,.89,.62);
-      if(scene.year>=1956&&detail&&drive>4.9&&w>5&&hash(seed*1687)<(v.year>1980?.52:.22))
-        near(v.year<1974?'Saloon':'Car',w*.27,-d/2-2.72,-Math.PI/2,1,1,1,vehiclePalette[Math.floor(hash(seed*17)*vehiclePalette.length)]);
+      const reach=pathsFor(b,scene.year);
+      const hedge=semi?w*.75-reach-.27:w*.75-reach*.5-.19;
+      if(hedge>.82)near(0,'Hedge',semi?0:s*(-w*.49+hedge*.5),-d/2-drive+.71,0,hedge,.77+hash(seed)*.57,.81);
+      if(!semi)near(1,'Hedge',-s*w*.475,-d/2-drive*.5,Math.PI/2,drive-.83,.89,.62);
+      if(scene.year>=1956&&detail&&drive>6.2&&reach>=2.22){
+        for(const [k,door] of doors.entries()){
+          if(hash(seed*1687+813*k)<(year>1980?.52:.22))
+            near(2+k,'Car',w*door,-d/2-3.46,-Math.PI/2,1,1,1,vehiclePalette[Math.floor(hash(seed*17+17*k)*vehiclePalette.length)]);
+        }
+      }
     }
     if(detail){
-      near('Fence',w*.49,d/2+3.25,Math.PI/2,6.48,1.12,1.1);
-      near('Hedge',0,d/2+6.78,0,w,1.04,.68);
+      near(4,'Fence',w*.49,d/2+3.45,Math.PI/2,6.11,1.12,1.1);
+      near(5,'Hedge',0,d/2+6.78,0,w,1.04,.68);
     }
   }
   for(const {x,y,r,h,kind,seed} of scene.trees){
@@ -70,6 +108,7 @@ export function layout(scene,map,emit){
     const tint=hue.setRGB(.92+hash(seed)*.21,.95+hash(seed*224)*.15,.91+hash(seed*348)*.19);
     add('Oak'+kind+'_'+lod,x,y,z,hash(seed*23)*6.28,r/3.45,h/10,r/3.6,tint);
   }
+  margins3D(scene,map,add);
   for(const a of scene.hedges){
     const x=(a.x+a.x2)/2,y=(a.y+a.y2)/2,z=g(x,y);
     if(!map.visible(x,y,z,24)||m<.49)continue;
@@ -77,11 +116,18 @@ export function layout(scene,map,emit){
   }
   for(const {model,x,y,a,s,z,color} of scene.props)
     if(map.visible(x,y,z??g(x,y),24))add(model,x,y,z??g(x,y),a,s,s,s,color);
-  if(mid&&v.year>=1932){
-    const old=v.year<1974;
+  if(mid&&year>=1932){
+    const old=year<1974;
+    const recent=new Map();
+    const edge=(u,t,r,colour=null)=>{
+      for(const item of recent.get(Math.floor(u/22)*2048+Math.floor(t/22))||[]){
+        if((colour===null||colour===item.colour)&&(item.x-u)**2+(item.y-t)**2<r*r)return item;
+      }
+      return null;
+    };
     for(const {k,p,width,flag,i} of scene.lines){
       if(!['street','main','lane'].includes(k)||flag===1)continue;
-      const spec=section(i,v.year);
+      const spec=section(i,year);
       let next=11;
       for(let j=2;j<p.length;j+=2){
         const x=p[j-2],y=p[j-1],dx=p[j]-x,dy=p[j+1]-y,l=Math.hypot(dx,dy);
@@ -92,18 +138,29 @@ export function layout(scene,map,emit){
           const mul=hash(idx*527)<.49?-1:1;
           const u=x+c*next,t=y+s*next;
           if(map.visible(u,t,10,45)){
-            const clear=!spec?.fixtures.some(([,k,x,y])=>Math.hypot(x-u,y-t)<(k==='crossing'?5.4:3.21));
-            if(clear&&v.year>=1956&&width>4.4&&hash(idx*13)<.86){
+            const clear=!(year>=2026&&Math.hypot(u-498,t+438)<10.7)&&!spec?.fixtures.some(([,k,x,y])=>Math.hypot(x-u,y-t)<(k==='crossing'?5.4:3.21));
+            if(clear&&!spec?.carriageway&&year>=1956&&width>4.4&&hash(idx*13)<.86){
               let xx=u-s*(width/2+1.23),yy=t+c*(width/2+1.23);
               add('Lamp',xx,yy,g(xx,yy),a,1,1,1);
             }
-            const probability=(k==='main'?.63:k==='lane'?.38:.17)*(v.year<1956?.24:old?.66:1);
+            const probability=(k==='main'?.63:k==='lane'?.38:.17)*(year<1956?.24:old?.66:1);
             if(clear&&hash(idx*171+137)<probability&&width>=4.3){
               const lane=spec?.oneway&&spec.lanes===3?Math.floor(hash(idx*13)*3)-1:mul;
-              const side=lane*width*(spec?.oneway&&spec.lanes===3?1/3:.24);
+              const side=spec?.carriageway?lane*1.941:lane*width*(spec?.oneway&&spec.lanes===3?1/3:.24);
               const xx=u-s*side,yy=t+c*side;
-              add(old?'Saloon':'Car',xx,yy,g(xx,yy)+.08,a+(!spec?.oneway&&mul<0?Math.PI:0),1,1,1,
-                vehiclePalette[Math.floor(hash(idx*3)*vehiclePalette.length)]);
+              if(!edge(xx,yy,5.31)){
+                let k=Math.floor(hash(idx*3)*vehiclePalette.length);
+                for(let s=0;s<5&&edge(xx,yy,19.7,k);s++)k=(k+3)%vehiclePalette.length;
+                const car={x:xx,y:yy,colour:k};
+                const i=Math.floor(xx/22),j=Math.floor(yy/22);
+                for(let e=i-1;e<=i+1;e++)for(let n=j-1;n<=j+1;n++){
+                  const bucket=e*2048+n;
+                  if(!recent.has(bucket))recent.set(bucket,[]);
+                  recent.get(bucket).push(car);
+                }
+                add(old?'Saloon':'Car',xx,yy,g(xx,yy)+.048,a+(!spec?.oneway&&mul<0?Math.PI:0),1,1,1,
+                  vehiclePalette[k]);
+              }
             }
           }
           next+=k==='main'?27:31.5;
@@ -112,17 +169,7 @@ export function layout(scene,map,emit){
       }
     }
   }
-  if(scene.year>=1849){
-    const angle=-Math.atan(.296),steam=v.year<1967;
-    const x=690,y=-369.6-(x-655.3)*.296;
-    if(map.visible(x,y,10,125)){
-      for(let a=0;a<4;a++){
-        const shift=(a*18.46-(steam&&a>0?3.49:0))*Math.cos(angle);
-        const xx=x-shift,yy=y+shift*.296;
-        add(a===0&&steam?'Engine':'Wagon',xx,yy,railBed(xx)+.158,angle,1,1,1);
-      }
-    }
-  }
+  trains(scene.year,map.visible,add);
   return structure;
 }
 
@@ -180,6 +227,7 @@ export class Town {
   }
   constructor(canvas,data,models,options={}){
     this.low=!!options.low;
+    this.contacts=new Contacts(this.low);
     this.canvas=canvas;this.data=data;this.models=models;
     const renderer=this.renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance',alpha:true,logarithmicDepthBuffer:false,preserveDrawingBuffer:true});
     renderer.setClearColor(0xe5e7d9,0);renderer.outputColorSpace=T.SRGBColorSpace;
@@ -189,18 +237,16 @@ export class Town {
     this.camera=new T.OrthographicCamera(-100,100,100,-100,.01,10200);
     this.material=architecture();
     this.visibleMeshes=new Map();
+    this.reflection=new Reflection(this.low);
+    this.camera.layers.enable(1);
     this.objects={group:new T.Group(),temp:[],masonry:new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide})};
     scene.add(this.objects.group);
-    this.hemi=new T.HemisphereLight(0xe3efff,0xe4d6bc,1.34);
-    this.sun=new T.DirectionalLight(0xfff3df,2.87);
+    this.hemi=new T.HemisphereLight(0xe3f0ff,0xe1d3bb,1.27);
+    this.sun=new T.DirectionalLight(0xfff1db,2.98);
     this.sun.castShadow=true;
     const dim=!this.low&&renderer.capabilities.maxTextureSize>=4096&&(globalThis.innerWidth||1100)>780?2048:1024;
     this.sun.shadow.mapSize.set(dim,dim);
-    this.sun.shadow.bias=-.00014;
-    this.sun.shadow.normalBias=.076;
-    this.sun.shadow.camera.near=10;
-    this.sun.shadow.camera.far=5100;
-    this.rim=new T.DirectionalLight(0xd2e6ff,.24);
+    this.rim=new T.DirectionalLight(0xd2e6ff,.34);
     this.rim.position.set(70,39,-100);
     scene.add(this.hemi,this.sun,this.sun.target,this.rim);
     this.basis=null;
@@ -211,6 +257,21 @@ export class Town {
   change(year,weather){
     if(this.basis?.year===year&&this.basis?.weather===weather)return;
     this.basis=terrain(this.data,year,weather);
+    if(this.pool){
+      this.scene.remove(this.pool);
+      this.pool.geometry.dispose();this.pool.material.dispose();
+      this.pool=null;
+    }
+    if(weather==='flood'){
+      const wet=inundation(this.basis.areas);
+      const mesh=new T.BufferGeometry();
+      mesh.setAttribute('position',new T.Float32BufferAttribute(wet,3));
+      mesh.computeVertexNormals();
+      this.pool=new T.Mesh(mesh,groundMaterial(null,this.reflection.uniforms));
+      this.pool.name='Flood water • July 2007';
+      this.pool.receiveShadow=true;this.pool.layers.set(1);
+      this.scene.add(this.pool);
+    }
     this.generation++;
   }
   draw(frame,fast=false){
@@ -248,7 +309,8 @@ export class Town {
         texture.colorSpace=T.SRGBColorSpace;
         texture.anisotropy=this.low?2:4;
         const geo=surface(t,basis.ground,step);
-        const node=new T.Mesh(geo,groundMaterial(texture));
+        const node=new T.Mesh(geo,groundMaterial(texture,this.reflection.uniforms));
+        node.layers.set(1);
         node.name='Tile '+t.id;node.receiveShadow=true;
         scene.add(node);
         info={node,pixels:size,generation:this.generation,step};
@@ -262,12 +324,19 @@ export class Town {
       else t.node.visible=false;
     }
     const dir=sun.shadow.camera;
-    const d=clamp(v.span*1.46,124,1670);
+    const d=clamp(v.span*(1.45+.23/Math.max(.38,Math.sin(v.pitch*RAD))),78,1790);
+    // Bias is relative to a shadow texel, not a fixed fraction of a
+    // several-kilometre frustum. Keep small eaves and wheels in contact.
+    const texel=d/sun.shadow.mapSize.x;
+    dir.near=Math.max(10,1395-d*.68-76);
+    dir.far=1395+d*.68+76;
+    sun.shadow.bias=-.31*texel/(dir.far-dir.near);
+    sun.shadow.normalBias=.57*texel;
     dir.left=dir.bottom=-d*.5;dir.right=dir.top=d*.5;
     dir.updateProjectionMatrix();
     const [ax,ay]=frame.map(W/2,H/2);
     sun.target.position.set(ax-800,v.level,400-ay);
-    sun.position.copy(sun.target.position).add(new T.Vector3(-938,984,121));
+    sun.position.copy(sun.target.position).add(frame.sun||new T.Vector3(-817,999,533));
     sun.castShadow=px>.59;
     renderer.shadowMap.autoUpdate=true;
     const anchor=this.last;
@@ -277,7 +346,9 @@ export class Town {
       this.last={...v,gen:this.generation};
       empty(objects);placement(basis,this.models,this.material,{...frame,fast},objects);
     }
-    renderer.render(scene,camera);
+    this.reflection.render(renderer,scene,camera,frame,active,fast);
+    this.contacts.render(renderer,scene,camera,fast);
+    renderer.shadowMap.autoUpdate=true;
     this.stats={draws:renderer.info.render.calls,faces:renderer.info.render.triangles,tiles:active.length,pixels:res,models:this.models.size};
   }
   drop(id){
@@ -289,6 +360,9 @@ export class Town {
     empty(this.objects);
     for(const key of this.visibleMeshes.keys())this.drop(key);
     this.material.dispose();this.objects.masonry.dispose();
+    this.reflection.dispose();
+    if(this.pool){this.pool.geometry.dispose();this.pool.material.dispose()}
+    this.contacts.dispose();
     this.renderer.dispose();
   }
 }

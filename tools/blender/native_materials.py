@@ -93,16 +93,19 @@ def painted(atlas, procedural=True):
     base = attr.outputs['Color']
     if procedural:
         obj = node('ObjectInfo', 'Instance tint', -1230, 400)
-        base = multiply('Tint variation', -820, 640, base, obj.outputs['Color'])
         uv = node('UVMap', 'Courses in metres', -1500, -160)
         uv.uv_map = 'Course_metres'
         sep = node('SeparateXYZ', 'Packed face type', -1250, -160)
         feed(sep.inputs[0], uv.outputs[0])
         # UV bands encode the face material. The type centres are 256 m apart.
-        band = math('DIVIDE', sep.outputs['X'], 256, -1060, -160)
+        raw = math('DIVIDE', sep.outputs['X'], 256, -1060, -160)
+        tint = math('LESS_THAN', raw, 7.5, -861, 338)
+        base = multiply('Tint variation', -638, 640, base, obj.outputs['Color'], tint)
+        trim = math('GREATER_THAN', raw, 7.5, -1050, -438)
+        band = math('SUBTRACT', raw, math('MULTIPLY', trim, 8, -1030, -641), -840, -261)
         for kind, name, x, y, w, h, tint, mortar in [
-                (1, 'Brick', -752, 110, .254, .106, (.87,.87,.87,1), (1.44,1.38,1.29,1)),
-                (2, 'Roof tile', -402, -340, .214, .298, (.68,.69,.72,1), (.48,.49,.53,1))]:
+                (1, 'Brick', -752, 110, .225, .075, (.87,.87,.87,1), (1.44,1.38,1.29,1)),
+                (2, 'Roof tile', -402, -340, .166, .110, (.68,.69,.72,1), (.48,.49,.53,1))]:
             mask = math('COMPARE', band, kind, x, y-480, .49)
             brick = node('TexBrick', name, x, y)
             brick.offset = .5

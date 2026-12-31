@@ -1,48 +1,110 @@
-// The atrium centre and angle are shared with cinema.py. The drive axes
-// measured on M22 set the spacing of the rows. Individual bays, lamps
-// and parked vehicles are illustrative. T24 dates the public opening.
+// Grid checked at E476700 N171520 on survey T38, PDF p27, 1:200.
+// Its centreline through the doors misses the T26/D61 atrium by <0.1 m.
+// Use one plan for the original rows, then cut back at T39's kerbs.
 const X=696.14,Y=-446.51,A=-17.35*Math.PI/180;
 const c=Math.cos(A),s=Math.sin(A);
 const grid=(x,y)=>[X+x*c-y*s,Y+x*s+y*c];
 export const cinemaWays=new Set([72625058,72625105,72625154,72625187,72625196,72625197,72625222,72625236,
   72625239,72625252,72625259,72625271,72625279,72625306,72625329,72628966,1025629258]);
 export const cinemaParcel=p=>Math.hypot(p[0]-600.1,p[1]+429.5)<.5;
-const banks=[[-68.7,-61.2,-41.2],[-68.7,-31.2,23.8],[-53.4,-66.2,-41.2],[-37.6,-71.2,-41.2],[-22,-76.2,-41.2],
-  [-6.6,-83.7,-41.2],[9.13,-93.7,-41.2],[24.8,-96.2,-41.2],[40.5,-96.2,-41.2],
-  [55.92,-78.7,-41.2],[70.6,-73.7,23.8]];
-
-function rows(year){
-  if(year<2025)return banks;
-  return banks.map(([x,min,max])=>[x,
-    x>64?-68.7:x>49?-73.7:x>8?-83.7:min,max]);
+// x centre, nearest y, depth in 2.4 m divisions, paired lamp y.
+// The west edge and the railway-side bays are less certain.
+const banks=[[-85.53,-29.87,10,null],[-70.15,-39.49,8,null],
+  [-54.19,-39.48,11,null],[-38.99,-39.48,13,-41.83],
+  [-23.27,-39.49,16,-60.94],[-7.85,-39.54,19,-41.85],
+  [7.99,-39.56,23,-42],[23.35,-39.43,23,-41.92],[39.11,-39.4,23,-63.44],
+  [54.57,-39.43,21,-41.78],[68.83,21.75,40,null],[74.945,21.75,35,null]];
+const divisions=(year,i,n)=>year<2025?n:Math.min(n,([,,,,,,16,16,16,11,35,34])[i]??n);
+function extend(i,j,s){
+  // Clipped ends, empty service aisles and the two outside single rows.
+  return i===6&&j===22&&s<0||i===5&&j>=17&&s<0||i===9&&j>=16+(s>0?0:2)||
+    i===10&&s>0||i===11&&s<0;
 }
-export function bays(ctx,year){
+function room(i,j,s,year){
+  return !extend(i,j,s)&&j<divisions(year,i,banks[i][2]);
+}
+const islands=[[-70.24,-58.13,3.26,1.87],[-54.09,-65.31,3.77,2.02],[-38.98,-69.91,3.63,1.763],
+  [-23.29,-76.87,3.4,1.75],[-10.18,-84.87,3.3,3.1],[5.52,-95.04,3.99,2.23],[23.3,-96.23,3.9,2.28],
+  [39.18,-96.13,4,2.24],[56.23,-78.92,2.67,3.53],[68.32,-72.47,3.5,4.38]];
+function rows(year,visit){
+  for(const [i,[x,y,n,light]] of banks.entries()){
+    for(let j=0;j<n;j++)for(const side of [-1,1]){
+      const h=i>9?1.04:2.363;
+      visit(i,j,x+side*h,y-2.4*(j+.5),side,room(i,j,side,year),light);
+    }
+  }
+  for(const s of [-1,1])for(let j=0;j<13;j++)visit(12,j,s*(22.07+j*2.375),-31.45,s,true,null);
+}
+export function bays(ctx,year,detail=true){
   ctx.save();
   ctx.translate(X,Y);ctx.rotate(A);
-  ctx.fillStyle='#d5d1be';
-  for(const [x,min,max] of rows(year)){
-    ctx.fillRect(x-.068,min,.136,max-min);
-    for(let y=min;y<max+.02;y+=2.5)ctx.fillRect(x-4.86,y,9.72,.097);
+  ctx.lineWidth=.09;ctx.strokeStyle='#dedbce';ctx.beginPath();
+  rows(year,(i,j,x,y,side,draw)=>{
+    if(!draw)return;
+    const left=x-2.375,right=x+2.375;
+    if(i===12){
+      const a=side*x-1.188;
+      ctx.moveTo(side*a,-29.038);ctx.lineTo(side*a,-33.796);
+      ctx.lineTo(side*(a+2.375),-33.796);ctx.lineTo(side*(a+2.375),-29.038);
+    }else{
+      ctx.moveTo(x-side*2.37,y-1.2);ctx.lineTo(x-side*2.37,y+1.2);
+      ctx.moveTo(left,y-1.2);ctx.lineTo(right,y-1.2);
+      if(!j){ctx.moveTo(left,y+1.2);ctx.lineTo(right,y+1.2)}
+    }
+  });
+  ctx.stroke();
+  for(const [i,[x,y,w,d]] of islands.entries()){
+    if(i>3&&year>=2025)continue;
+    island(ctx,()=>{
+      ctx.moveTo(x-w/2,y+d/2);ctx.lineTo(x+w/2,y+d/2);ctx.lineTo(x+w/2,y-d/2);
+      ctx.lineTo(x-w/2,y-d*.11);
+    },'#adb08e',.209);
   }
-  // Single rows parallel to the railway, away from the front entrance.
-  for(let x=-67;x<68;x+=2.5)ctx.fillRect(x,41,.104,5);
+  if(detail){
+    for(let i=1;i<10;i++){
+      const x=(banks[i][0]+banks[i-1][0])/2;
+      const y=-48.36-i*1.9;
+      if(year>=2025&&i>=9)continue;
+      arrow(ctx,x-1.43,y,Math.PI/2,.85);arrow(ctx,x+1.43,y,-Math.PI/2,.85);
+    }
+    arrow(ctx,-14.34,-36,0,.843);arrow(ctx,51.53,-36,0,.843);
+    arrow(ctx,62.97,-11.15,Math.PI/2,.83);arrow(ctx,61.29,-22.69,-Math.PI/2,.83);
+    // Dark drainage slots along the low sides of the aisles.
+    for(const [x,y1,y2] of [[-28.06,-51,-72],[-12.77,-51,-79],[3.04,-51,-79],[28.23,-39,-76],[49.8,-45,-63]]){
+      stripe(ctx,x,(y1+y2)/2,.178,y1-y2,'#706e67');
+      for(let y=y2;y<y1;y+=.387)stripe(ctx,x,y,.192,.031,'#b0afa3');
+    }
+  }
+  for(let x=-67;x<68;x+=2.5)stripe(ctx,x,43.5,.095,5,'#d5d1be');
   ctx.restore();
 }
 
-export function parking(prop,random,year,tree){
-  const tints=['#72757a','#c4c6bc','#565557','#8f3e32','#afb4b9','#44535e','#3c5969','#e4e1d7'];
-  const active=rows(year);
-  for(const [index,[x,min,max]] of banks.entries()){
-    const lampY=-48.7,first=active[index][1];
-    if(lampY>min&&lampY<max)prop('Lamp',...grid(x,lampY),A);
-    for(let y=min+1.25;y<max;y+=2.5)for(const side of [-1,1]){
-      if(random()>.32||Math.abs(y-lampY)<1.45)continue;
-      const angle=A+(random()>.5?Math.PI:0),scale=.925+random()*.111,tint=tints[Math.floor(random()*tints.length)];
-      if(y<first||year>=2025&&x===40.5&&side===-1&&y< -71.2)continue;
-      prop('Car',...grid(x+side*2.48,y),angle,scale,null,tint);
-    }
+export function parking(prop,random,year,tree,boundary){
+  const tints=['#67737d','#c4c6bc','#565557','#963d34','#afb4b9','#44535e','#3c5969','#e4e1d7'];
+  const plots=[[8,-49.03],[8,-58.66],[8,-68.18],[-7.7,-77.7]];
+  for(const [x,,,y] of banks)if(y!=null)prop('ParkLight',...grid(x,y),A);
+  // Consume one complete stable sequence including removed bays, so the
+  // same cars stay in place on comparison even when an aisle disappears.
+  rows(year,(i,j,x,y,s,draw,lamp)=>{
+    const skip=random()>.289;
+    const angle=A+(random()>.5?Math.PI:0)+(i===12?Math.PI/2:0);
+    const scale=.914+random()*.117,tint=tints[Math.floor(random()*tints.length)];
+    if(skip||!draw||lamp!=null&&Math.abs(y-lamp)<1.34||
+       plots.some(([a,b])=>Math.abs(x-a)<3.8&&Math.abs(y-b)<1.96))return;
+    prop('Car',...grid(x,y),angle,scale,null,tint);
+  });
+  for(const [i,[x,y]] of plots.entries()){
+    tree(...grid(x,y),3.12+(i%2)*1.418,1.14+i*.085,6303+i,1);
   }
-  if(year<2025)return;
+  // Green strip on the road edge in J18, J19 and J25. Keep gaps at
+  // the two entrances, as in the aerial and the October planting sheet.
+  boundary([[-90,-69.2],[-53,-76.8],[-33,-83.9],[-21,-90],[-14,-96]].flatMap(p=>grid(...p)),1.218,'Hedge',0);
+  boundary([[78.98,-40],[79.31,2],[78.75,18]].flatMap(p=>grid(...p)),1.189,'Hedge',0);
+  for(const [i,[x,y]] of [[80.41,-3.33],[80.16,-16.38],[79.97,-25.77],[79.77,-37.44],[-38.68,-84.31],[-58.63,-78.74],[-66.89,-77.26]].entries()){
+    tree(...grid(x,y),5.36+i%3,1.39+i%3*.335,76012+i,4);
+  }
+  if(year<2026)return;
+  // The opening photos show planted beds. December has bare ground.
   // The planting drawing specifies low borders and groups of trees.
   // Individual surviving shrubs, colours and vehicles are conjectural.
   for(const [x,y,a,n] of [[-21.84,-6.9,Math.PI/2,11],[-14.81,-18.25,-.42,15],
@@ -57,7 +119,6 @@ export function parking(prop,random,year,tree){
       [8.15,-24.4],entry(6.58,-9),entry(6.59,-1.8),entry(6.64,6.4)].entries()){
     tree(...onSite(u,v),2.8+.53*random(),1.027+.354*random(),260921+i,3);
   }
-  if(year<2026)return;
   for(const [u,v,a,t] of [[-2.76,-13.68,Math.PI,7],[-11.04,-13.65,Math.PI,3],
       [8.17,-19.734,Math.PI,2],[4.85,17.71,0,6],[-1.3,8.53,0,5]]){
     prop('Car',...onSite(u,v),B+a,.97,null,tints[t]);
@@ -65,6 +126,27 @@ export function parking(prop,random,year,tree){
   for(const [x,y,t] of [[-2.47,-3.637,6],[2.42,3.869,0],[2.42,10.85,7]]){
     prop('Car',...onSite(...entry(x,y)),B-angle-Math.PI/2,.96,null,tints[t]);
   }
+}
+
+// T38 section through the apron and cross aisle. The 2017 ground
+// rises under the central crossing. Interpolate printed spot levels,
+// blending the outer car park into D61 beyond the front rows.
+const relief=[
+  [-56,2.921,2.931],[-45,3.01,3.05],[-35,3.21,3.08],[-28,3.76,3.185],
+  [-21,4.21,3.51],[-16.73,4.51,3.72],[-11.21,4.67,4.03],[-5.19,4.733,4.258],
+  [0,4.732,4.575],[4.387,4.734,4.523],[9.91,4.7,4.246],[15.434,4.625,4.09],
+  [20.94,4.39,3.81],[28.17,3.944,3.726],[35.46,3.753,3.636],[47,3.627,3.581],[61,3.478,3.485]
+];
+export function cinemaApproach(x,y,z){
+  const u=(x-X)*c+(y-Y)*s,v=(y-Y)*c-(x-X)*s;
+  if(v<=-55||v>=-20||u<=-56||u>=61)return z;
+  let i=1;
+  while(i<relief.length-1&&u>relief[i][0])i++;
+  const [l,m,n]=relief[i-1],[r,p,q]=relief[i],t=(u-l)/(r-l);
+  const h=m+(p-m)*t,k=n+(q-n)*t;
+  const level=h+(k-h)*bound((-33.671-v)/6.07);
+  const weight=bound((v+55)/15)*bound((-20-v)/8)*bound((u+56)/7)*bound((61-u)/9);
+  return z+(level-z)*weight;
 }
 
 // R8 (T39), rotated to the cladding line. Local origin is the middle of
