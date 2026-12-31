@@ -16,7 +16,7 @@ Start with a puzzle. **Which came first, the school or the road with the same na
 
 **Keys.** Use Tab and Enter for controls, the left and right arrows between pictures, R to reveal or hide, and Escape to close an enlarged view or return to the choices. The year filter finds pairs that touch the selected years. Read both picture dates. Nothing records pupil names or answers.
 
-**Printing.** Pages 2–4 are the map, trails and index. Page 5 starts the pairs. Odd pages from 5 to 51 are questions. The following even page has the teacher’s answer and clickable source links. Print the desired two-page ranges in landscape, fit to paper and flip on the short edge. For a wall display print just the question pages and keep the source pages nearby.
+**Printing.** Pages 2–4 are the map, trails and index. Page 5 starts the pairs. Odd pages from 5 to 57 are questions. The following even page has the teacher’s answer and clickable source links. Print the desired two-page ranges in landscape, fit to paper and flip on the short edge. For a wall display print just the question pages and keep the source pages nearby.
 
 ## Find the evidence behind a picture
 
@@ -30,7 +30,7 @@ Choose **Originals**. The first choices lead straight to a historic image or doc
 | Source register · All places | **D/ENS/B68/8** | Look up the auction plan. The catalogue explains what the archive holds. The actual plan still needs to be seen. |
 | Offline pictures · All places | **2007** | Find a table, a bridge, grass or a reflected arrow. Open one picture at a time. Close it to return to the same results. |
 
-In **Timeline**, a year includes any record whose span covers it. Switch the **Find** list to **Source register** to search every item’s title and notes, or to **Offline pictures** for the maps and photos stored in the file. Use **Reset** to remove the place and search words. The register lists 277 references and the timeline has 186 entries. The file contains the notes, 56 map extracts and 19 photographs. Links to full documents and additional photographs open online.
+In **Timeline**, a year includes any record whose span covers it. Switch the **Find** list to **Source register** to search every item’s title and notes, or to **Offline pictures** for the maps and photos stored in the file. Use **Reset** to remove the place and search words. The register lists 310 references and the timeline has 202 entries. The file contains the notes, 56 map extracts and 19 photographs. Links to full documents and additional photographs open online.
 
 ## A first ten minutes with Rivermead
 
@@ -48,7 +48,7 @@ In **Timeline**, a year includes any record whose span covers it. Switch the **F
 
 **Extra minute · one field, two schools.** In pair 08 find the words *Playing Field* above the school on the 1967 map. Ask “How many schools used this field?” Wait for someone to say “We can’t tell!” Read the last lines of [paragraph 30, page 17](https://files.ofsted.gov.uk/v1/file/791233#page=17). By 2003 two schools shared a field. What game could two classes play together? The map and report are 36 years apart. Check the date before putting the children into the picture. [S03](../sources.md#s03) [M13](../sources.md#m13)
 
-## Seven short trails
+## Eight short trails
 
 | Trail | Pairs in order | Final task |
 |---|---|---|
@@ -59,6 +59,9 @@ In **Timeline**, a year includes any record whose span covers it. Switch the **F
 | **Over, under, round** · 10 min | 09 → 15 → 17 → 16 | Hold one strip over the other. Can a train and a car pass the same point without touching? |
 | **A Saturday in town** · 10 min | 12 → 18 → 21 → 19 | Talk to a partner. Name one thing you could do on both Saturdays and one thing that might have changed. |
 | **Did they build it?** · 8 min | 22 → 23 → 24 | Choose an object in the last photo. Say what we can see now and which later picture we would look for to check a change. |
+| [**Circle, triangle, arrow**](https://woodley.guygregory.com/#trail=shapes&step=1&pictures=on) · 8 min | 17 → 26 → 27 | Draw each shape on a card and shuffle them. Put the cards in time order. Which picture helped you decide? |
+
+**For the shape trail.** [Start offline with the downloaded reader](woodley.html#trail=shapes) or print pages 37, 55 and 57. The circle is on a 1974 map. Look for the glass triangle above the cinema doors at the 1996 opening. The arrow on the restaurant sign is in a January 2026 photograph. Without the photograph, let a child draw the arrow to show how a car gets from the red bar to a window. Ask why a car and a person on foot take different paths.
 
 ## Picture index
 
@@ -91,8 +94,14 @@ The third column links straight to the evidence. Age and context matter. A newsp
 | **23 · What else can you do here?**<br>[Woodley Library](../centre.md#woodley-library) · 49–50 | Can a library be for games too? | [C17 · Library photograph](https://wokingham.today/wp-content/uploads/2026/03/Img1761366-750x515.jpg)<br>[C16 · News about the club](https://wokingham.today/love-scrabble-6/)<br>[C30 · What is planned?](https://www.wokingham.gov.uk/news/2026/coming-soon-woodley-community-hub) |
 | **24 · Two signs and a new roof**<br>[The Oakwood Centre](../centre.md#the-oakwood-centre-and-woodford-park) · 51–52 | How many pointed roofs can you find? | [C28 · Show the new cover](https://www.woodley.gov.uk/wp-content/uploads/sites/114/2026/04/Herald-March-2026-with-FSC-WLT-logos.pdf#page=2)<br>[C24 · Who was Alan Cornish?](https://www.woodley.gov.uk/council-services/alan-cornish-theatre/)<br>[C20 · Teacher check · 2002 design](https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=309BC8E81B7111EA9E2F3052CBE3CE05#page=1) |
 | **25 · Tunnels on the grass**<br>[Rivermead Primary School](../rivermead-school.md#play-on-the-grass) · 53–54 | Where could you crawl through a tunnel? | [S44 · School from above](../sources.md#s44)<br>[S46 · School letter](../sources.md#s46)<br>[View the reconstruction](https://woodley.guygregory.com/#pair=playground) |
+| **26 · A circle and a triangle**<br>[Showcase Cinema](../valley.md#a-cinema-beside-the-circle) · 55–56 | Which came first, the big circle or the cinema? | [T24 · Opening advert](https://cinematreasures.org/theaters/25254/photos/415893) · [T28 · Red letters](https://cinematreasures.org/theaters/25254/photos/134953) · [T30 · Purple strip](https://cinematreasures.org/theaters/25254/photos/464946) |
+| **27 · Where did the cars go?**<br>[Five Guys](../valley.md#where-did-the-cars-go) · 57–58 | What took the place of some parking spaces? | [T38 · Survey, p27](https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=6E3D1D4FC47D4240932F7AC5B7E70FB9#page=27) · [T45 · Sign plan, p3](https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=B1CFB7931CED4549B3259C01192A5679#page=3) · [T50 · Photo and opening](https://www.readingchronicle.co.uk/news/25803596.staff-garden-centre-near-reading-used-to-flooding/) |
 
 The right side of pair 25 combines a short extract from a school letter with a **labelled model view**. It is a reconstruction. Open the school's own photographs on the teacher page. Ask the children to find the three tubes, then check the number of tyres. If working offline, use the included model and the letter, and save the photograph check for a connected screen.
+
+In **26**, preview the advert privately and point to its date and the small diagram of the junction. In **27**, both views are 3D reconstructions with words taken from the originals. Ask pupils to trace the route at the new [restaurant](https://woodley.guygregory.com/#pair=five-guys&compare=2017), then look for the white arrow in the January photograph. The date above each card is the source date. The date below is the model year. The 2027 classroom view uses evidence gathered to December 2026.
+
+For a quick warm-up on a connected screen, choose a historic overlay and **Find a clue**. Start with the [school mark](https://woodley.guygregory.com/#sheet=school-1938-additions&clue=on) or [Rivermead Road](https://woodley.guygregory.com/#sheet=road-clue-1965&clue=on). Invite the class to point first. Use the reveal button to check, then compare the same spot in 3D. The answer stays hidden when you share the link.
 
 ## When a clue is hard to see
 

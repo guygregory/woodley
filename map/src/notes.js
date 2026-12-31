@@ -12,7 +12,7 @@ function note(keys,title,body,specimen,record){
 note('SeniorSchool','The school with two courtyards','The 1959 map puts two open spaces inside a long building. Its long side measures about 85 m. The model spans 84.7 m. The opening is recorded on 6 June 1939. The later roof drawing helps with the outline. The brick colour and windows are estimates.','courts-1959','S12');
 note('SouthExtensions','The southern additions','Compare the edge facing the field with the existing roof plan. Several small parts project beyond the old wall. The model groups changes into one later phase.','school-1967','S12');
 note('PlayTunnels','The zigzag tunnels','Three pale tubes bend twice in the school photograph. The September 2026 letter calls these tunnels in the KS1 play area. Their joins and height are estimated. Look for the open field on the older map.','school-1967','S44');
-note('TyreSteps','Count the tyres','The high photograph shows six dark rings in two staggered rows next to the zigzag. We have estimated the sizes and carried the last photographed arrangement into 2026.','school-1967','S44');
+note('TyreSteps','Count the tyres','The high photograph shows six dark rings in two staggered rows next to the zigzag. We have estimated the sizes and carried the last photographed arrangement into the 2027 view.','school-1967','S44');
 note('PlayTower','A little tower','The lower photograph shows a ladder and raised platform. The small roof, slide profile, rungs and colours are interpreted. We cannot date the installation.','school-1967','S44');
 note('ClimbingNet YellowBar','Inside the east fence','Compare the bar and sloping climbing frame in the field-side view from 2019 with the later aerial photograph. The number of rungs and details of the net are estimated.','school-1967','S44');
 note('PlayBoat','A boat on the grass','The school names a boat and a trail play area. A boat shape shows just beyond the play enclosure. We estimate its size, colours and benches. The trail layout is unknown.','school-1967','S46');
@@ -57,6 +57,15 @@ note('BoatHouse RowingBoat','A little boat house','Can you spot the words by the
 note('GoodCompanions','The corner by the pub','Find the big building, then the nearby post office. A planning card records completion in July 1956. We have used a later view to estimate the roof and window pattern.','corner-1959','B23');
 note('Parasols','Tables on the corner','The modern view gives clues to the pub garden. The number and colours of the parasols can change.','road-corner-2014','B25');
 note('RedTelephone','A phone on the map','Find the tiny letters TCB. They stand for telephone call box. We have chosen red for the model. The map does not tell us its colour.','post-1959');
+note('FiveGuys','What changed in the car park?','The bare steel frame was visible in September 2025. In December you could see the sign. The restaurant opened on 26 January 2026. Look for the red walls, steps and ramp. The number of bins, roof equipment and finishes are estimates.','roundabout-1974','T50');
+note('OrderLanes','Two lanes under one roof','Follow two cars towards the curved roof. The plan shows a place to order in each lane. The order screens and supporting ribs are drawn from the design. Cars are examples.','roundabout-1974','T42');
+note('HeightBar','Will it fit?','Look at the red frame above the drive. The plan shows two gaps below a single bar. Its exact shape and installation date are estimated.','roundabout-1974','T45');
+note('RestaurantPole','Above the traffic','The December photograph shows this high sign before the restaurant opened. The drawing gives its height as eight metres. The angle is estimated.','roundabout-1974','T49');
+note('DriveGuide','Which way?','The January photograph shows an arrow in a planted island. Where would you go to order from a car? Where would you walk instead?','roundabout-1974','T50');
+note('Cinema','A roof made of glass','Follow the long bright roof between the brick walls. Look at the little map on the opening advert. Can you find the circle that helps us get here? The walls and high entrance follow measurements and photographs. The ramps and railings are estimates.','roundabout-1974','T24');
+note('UpperScreens','Two more screens','Look at the pale walls over the red bricks at each end. The plan shows where two new screens could go. A cinema history says 2000. Council approval is dated June 2001. We show the extra height from 2002 as an estimate.','roundabout-1974','T27');
+note('OriginalLetters','Red letters on the canopy','In the December 1999 photograph the old name ran across the white band. Look above the doors and trace the triangle at the top. We have guessed some details of the frames.','roundabout-1974','T28');
+note('CinemaLetters SideSigns','What changed above the doors?','Find the purple strip below the word Showcase. Can you still see the triangle over the doors? The proposed signs and the later photograph differ in small details. We use plain lettering.','roundabout-1974','T30');
 note('TriangleStation','The new station','Trains passed here for many years before there was a station. The first year shown follows the reported 1986 opening. The shelters and platform details are estimates.','station-2005','T12');
 note('Chequers','The inn before the shops','Look for The Chequers near the junction. The older survey gives the footprint. Its windows and roof are an interpretation.','chequers-1959','C01');
 note('StJohnBosco OldHall','Across the lane from the inn','The map places the church and hall on the other side of the road. The history of the church helps date their use. We have guessed the appearance of the rear buildings.','chequers-1959','C02');
@@ -116,13 +125,17 @@ export function evidenceClue(s,model){
   const [id,body]=n?[image,n.body]:
     s.id==='school'&&s.pair==='playground'?['school-1967','Find the field on the old map. Open the school photo to count the tunnels and tyres. The 2026 letter names the boat and the tunnels. The photograph gives us their shapes.']:
     s.id==='bridge'&&s.pair==='tables'?[s.v.year===2007?'tables-2007':'george-2016','Find The George beside Loddon Bridge. Where could the water reach?']:
+    s.id==='showcase'&&s.pair==='five-guys'?['roundabout-1974','Find the land beside the circle. Compare the parking rows in the 2017 survey with the two lanes on the later plan. Check the red signs against a photograph.']:
+    s.id==='showcase'&&s.pair==='cinema'?['roundabout-1974','Find the circle that was here before the cinema. Compare the triangular window in two later photographs. Look for the change in the letters below it.']:
     s.id==='showcase'&&s.pair==='arrows'?['flyover-2007','Find the arrows reflected in the flood. This is north of the circle.']:
     s.id==='showcase'&&s.pair==='ramps'?[s.v.year<1974?'new-road-1965':'ramps-1974','Follow the railway north of the roundabout.']:
     local[s.id](s.v.year);
   const a=asset.get(id),source=link.get(a.source);
   const rec=n?.record&&link.get(n.record);
   const play=s.id==='school'&&(s.pair==='playground'||['S44','S46'].includes(n?.record));
-  const title=n?.title||(play?'Look along the grass':'What can we check?');
+  const diner=s.id==='showcase'&&(s.pair==='five-guys'&&!n||['FiveGuys','OrderLanes','HeightBar','RestaurantPole','DriveGuide'].includes(model));
+  const cinema=s.id==='showcase'&&s.pair==='cinema'&&!n;
+  const title=n?.title||(diner?'Two routes through the car park':cinema?'Above the doors':play?'Look along the grass':'What can we check?');
   const date=a.title?a.date.slice(0,4):source.date;
   const caption=(a.title||'Ordnance Survey')+' · '+date;
   const displayTitle=a.kind==='photo'?'Open photograph':'Open survey';
@@ -130,7 +143,13 @@ export function evidenceClue(s,model){
     '<button class="map-choice" '+act('asset',id)+'><img src="research/'+a.file+'" alt="">'+
     '<span>'+label(a.source+' · '+date)+'<b>'+displayTitle+'</b><small>'+esc(a.alt)+'</small></span>'+icon('zoom',18)+'</button>'+
     '<div class="actions">'+overlayLink({asset:id,label:caption})+
-    (play?outbound(link.get('S44').url,'S44 · School from above','arrow-text')+
+    (diner?outbound(link.get('T38').url,'T38 · Car park in 2017','arrow-text')+
+      outbound(link.get('T45').url,'T45 · Lane plan','arrow-text')+
+      outbound(link.get('T49').url,'T49 · Building in December','arrow-text')+
+      outbound(link.get('T50').other_url,'T50 · Find the arrow','arrow-text'):
+      cinema?outbound(link.get('T28').url,'T28 · December 1999','arrow-text')+
+      outbound(link.get('T30').url,'T30 · December 2023','arrow-text'):
+      play?outbound(link.get('S44').url,'S44 · School from above','arrow-text')+
       outbound(link.get('S44').other_url,'Look from the field','arrow-text')+
       outbound(link.get('S46').url+'#page=4','S46 · School letter','arrow-text'):rec?outbound(rec.url,rec.id+' · '+(rec.kind.includes('Catalogue')?'Read catalogue':'Check record'),'arrow-text'):'')+'</div></section>';
 }

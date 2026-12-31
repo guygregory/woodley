@@ -2,6 +2,7 @@ import {strict as assert} from 'node:assert';
 import {readFileSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 import * as R from '../map/src/collection.js';
+import {livePlans} from '../map/src/labels.js';
 import {project,limits} from '../map/src/projection.js';
 import {read,encode,position,fromPosition} from '../map/src/state.js';
 import {support} from '../map/src/panels.js';
@@ -11,23 +12,48 @@ import {terrain,levels} from '../map/src/geo.js';
 import {pictures,projector,teacher,factPage,detail,trailPage} from '../map/src/exhibits.js';
 import {OrthographicCamera,Vector3} from 'three';
 
-for(let i=1820;i<=2026;i++)assert.equal(fromPosition(position(i)),i);
-assert.equal(read('#year=9999').v.year,2026);
+for(let i=1820;i<=2027;i++)assert.equal(fromPosition(position(i)),i);
+assert.equal(read('#year=2026').v.year,2026);
+assert.equal(read('#year=9999').v.year,2027);
 assert.equal(read('#place=__proto__').id,'school');
 assert.equal(read('#event=accident').event,undefined);
 assert.deepEqual([read('#place=george').id,read('#place=george').pair],['bridge','tables']);
 assert.ok(!R.place.has('george')&&!R.place.has('triangle'));
 for(const name of ['triangle','showcase']){
   const {id,v}=read('#place='+name);
-  assert.deepEqual([id,v.x,v.y,v.year],['showcase',765,-619,2026]);
+  assert.deepEqual([id,v.x,v.y,v.year],['showcase',765,-619,2027]);
 }
 assert.equal(read('#place=george&view=476530,171420,56,0,62').v.x,530);
-assert.equal(read('#pair=playground').v.year,2026);
+assert.equal(read('#pair=playground').v.year,2027);
+assert.equal(read('#pair=playground').other,1967);
+assert.equal(read('#pair=cinema').other,2027);
+assert.equal(read('#pair=cinema&year=2027').other,1996);
+assert.equal(read('#pair=cinema').v.year,1996);
+assert.equal(read('#pair=five-guys').v.year,2027);
+assert.equal(read('#pair=five-guys').other,2017);
+assert.equal(read('#pair=five-guys&year=2017').other,2027);
+assert.equal(R.story('showcase',2025,'five-guys').id,'restaurant-shell');
+assert.equal(R.story('showcase',2026,'five-guys').id,'drive-opens');
+assert.equal(R.story('showcase',2027,'five-guys').id,'drive-opens');
+assert.deepEqual(R.picture.get('five-guys').panels.map(R.displayYear),[2017,2027]);
+assert.equal(R.event.get('drive-opens').start_year,2026);
+assert.equal(R.event.get('play-letter').start_year,2026);
+assert.ok(R.history.every(h=>h.start_year<=2026));
+assert.ok(R.evidence.filter(q=>q.years.includes(2026)).every(q=>q.years.includes(2027)));
+for(const key of ['cinema','five-guys','playground']){
+  const html=pictures(read('#pair='+key)).body;
+  for(const p of R.picture.get(key).panels){
+    if(!p.model)continue;
+    assert.ok(html.includes(p.model+'.webp'));
+    assert.ok(R.picture.has(p.model_pair||p.model));
+    assert.equal(readFileSync('map/assets/'+p.model+'.webp').toString('ascii',8,12),'WEBP');
+  }
+}
 for(const p of R.places){
   let year=0;
   const v=R.asView(R.cameras[p.id]);
   for(const [from,pair,id,text] of R.accounts[p.id]){
-    assert.ok(from>year&&from<=2026);year=from;
+    assert.ok(from>year&&from<=2027);year=from;
     assert.equal(R.picture.get(pair).place,p.id);
     assert.ok(R.event.has(id)&&id!=='accident'&&text.length<180);
     assert.equal(R.story(p.id,from).pair,pair);
@@ -61,13 +87,15 @@ for(const item of R.evidence){
     assert.ok(q.body.includes('href='));
   }
 }
+assert.equal(R.trails.length,8);
+assert.deepEqual(R.trails.find(t=>t.id==='shapes').cards,['circle','cinema','five-guys']);
 for(const t of R.trails)for(let j=0;j<t.cards.length;j++){
   const s=read('#trail='+t.id+'&step='+(j+1));
   assert.equal(read(encode(s)).pair,t.cards[j]);
   assert.ok(trailPage(s,t.id).body.includes('Start trail'));
 }
 for(const e of R.history)assert.ok(factPage(read(),e.id).body.includes('Source records'));
-console.log('Camera projection, 207 years, 10 histories, 25 picture pairs, seven trails and source records passed');
+console.log('Camera projection, 208 years, 10 histories, 27 picture pairs, eight trails and source records passed');
 
 const file=n=>readFileSync('map/'+n);
 const inventory=JSON.parse(file('models/inventory.json'));
@@ -81,7 +109,7 @@ const values=new Int16Array(buf.buffer,buf.byteOffset,buf.byteLength/2);
 for(let i=1025*1025;i<values.length;i++)values[i]+=values[i-1025*1025];
 const data={inventory,values};
 for(const k of ['areas','lines','trees','buildings'])data[k]=JSON.parse(unpack(k+'.json'));
-for(const p of R.places)for(const year of Array.from({length:207},(_,i)=>1820+i)){
+for(const p of R.places)for(const year of Array.from({length:R.maxYear-R.minYear+1},(_,i)=>1820+i)){
   const clue=evidenceClue({id:p.id,v:{year}});
   assert.ok(clue.includes('data-do="asset"')&&!clue.includes('undefined'));
 }
@@ -100,14 +128,42 @@ for(const [id,name,pair,camera] of R.extraViews){
   assert.ok([v.x,v.y,v.span,v.heading,v.pitch,v.year].every(Number.isFinite),name);
 }
 console.log('All landmark clues and additional views passed');
-const ground=levels(values,2026);
+const ground=levels(values,2027);
 assert.ok(ground(784,778)>9&&ground(784,778)<16);
-for(const year of [...R.stops,1849,1938,1942,1972,1973,1984,1987,1995,2003,2006,2014,2016,2018,2019,2020,2021,2024,2025]){
+for(const year of [...R.stops,1849,1938,1942,1972,1973,1984,1987,1995,1996,1999,2000,2001,2002,2003,2006,2014,2015,2016,2018,2022,2023,2019,2020,2021,2024,2025,2026]){
   const town=terrain(data,year,year===2007?'flood':'normal');
   assert.equal(town.grid.length,256);
   for(const p of R.places)assert.ok(Number.isFinite(town.ground(p.easting-476000,p.northing-172000)));
   const models=new Set(town.sites.map(i=>i.model));
   assert.equal(models.has('SeniorSchool'),year>=1939);
+  assert.equal(models.has('Cinema'),year>=1996);
+  for(const part of ['FiveGuys','RestaurantPole','HeightBar','OrderLanes','DriveGuide'])
+    assert.equal(models.has(part),year>=2025,part+' at '+year);
+  assert.equal(town.lines.some(l=>l.i===72625271),year>=1996&&year<2025);
+  assert.equal(town.lines.some(l=>l.i===443654374),year>=1997&&year<2025);
+  assert.equal(livePlans({v:{year}}).some(q=>q.id==='restaurant-solar'),year>=2025);
+  if(year>=2025){
+    const unit=town.sites.find(q=>q.model==='FiveGuys');
+    assert.deepEqual(unit.xy,[696.58,-551.79]);
+    assert.equal(unit.level,4.955);
+    assert.ok(Math.abs(town.ground(694.31,-562.44)-4.725)<.012);
+    assert.ok(Math.abs(town.ground(707.47,-546.43)-3.83)<.012);
+    const cars=town.props.filter(p=>p.model==='Car');
+    assert.equal(cars.some(p=>Math.hypot(p.x-691.4,p.y+559.1)<1),year>=2026);
+    for(const car of cars){
+      const theta=unit.yaw*Math.PI/180;
+      const x=car.x-unit.xy[0],y=car.y-unit.xy[1];
+      const u=x*Math.cos(theta)+y*Math.sin(theta),v=y*Math.cos(theta)-x*Math.sin(theta);
+      assert.ok(Math.abs(u)>13.5||Math.abs(v)>6.26,'vehicle inside the restaurant');
+    }
+  }
+  assert.equal(models.has('OriginalLetters'),year>=1996&&year<2015);
+  assert.equal(models.has('UpperScreens'),year>=2002);
+  assert.equal(models.has('CinemaLetters'),year>=2015);
+  assert.equal(models.has('SideSigns'),year>=2023);
+  assert.ok(!town.homes.some(b=>Math.hypot(b.x-694.3,b.y+445.2)<1));
+  assert.equal(town.lines.some(l=>l.i===72625259),year>=1996);
+  assert.equal(town.areas.some(a=>a.k==='parking'&&Math.hypot(a.p[0]-600.1,a.p[1]+429.5)<1),year>=1996);
   assert.ok(!('Goal' in inventory.dimensions)&&!town.props.some(v=>v.model==='Goal'));
   assert.equal(town.props.some(v=>v.model==='PlayFenceEast'),year>=2019);
   assert.equal(town.props.some(v=>v.model==='PlayFenceWest'),year>=2025);
@@ -129,7 +185,7 @@ for(const year of [...R.stops,1849,1938,1942,1972,1973,1984,1987,1995,2003,2006,
   for(const [name,a,b] of [['WestBlock',1959,2014],['WestRange',1967,2014],['TwoCourts',1959,2012],
     ['LanesEast',1898,1950],['LanesWest',1910,1950],['Plot416',1898,1959],
     ['PitTank',1932,1959],['LowerHouse',1932,1959],['Windpump',1932,1959],
-    ['SwimmingPool',1974,1987],['PrintingWorks',1974,1987],['Library',1987,2027],
+    ['SwimmingPool',1974,1987],['PrintingWorks',1974,1987],['Library',1987,2028],
     ['RoadsideCottage',1871,1967],['GardenCourt',1932,1959],['SouthCourt',1939,1959],['Cubicles',1942,1959]]){
     assert.equal(models.has(name),year>=a&&year<b,name+' at '+year);
   }
@@ -160,7 +216,9 @@ assert.ok(pond(terrain(data,1959,'normal'))&&!pond(terrain(data,1959,'dry')));
 console.log('Dated school, street, railway, water and road geometry passed');
 
 import {sheetFrame,fitSheet,registered,byPlace,scanTitle,registration,surveyMenu} from '../map/src/surveys.js';
+const questions=JSON.parse(file('surveys/clues.json'));
 assert.equal(registered.length,56);
+assert.equal(read('#clue=on').hunt,false);
 for(const p of R.places){
   assert.ok(byPlace(p.id).length>0,p.id);
   assert.ok(!surveyMenu(read('#place='+p.id)).body.includes('undefined'));
@@ -168,6 +226,17 @@ for(const p of R.places){
 assert.equal(read('#sheet=__proto__').scan,'');
 for(const img of registered){
   const frame=sheetFrame(img.id);
+  const close=sheetFrame(img.id,true),crop=questions[img.id];
+  const ask=read('#sheet='+img.id+'&clue=on&found=on');
+  assert.ok(ask.hunt&&!ask.found&&ask.fade===100);
+  assert.ok(read(encode({...ask,found:true})).hunt&&!read(encode({...ask,found:true})).found);
+  assert.equal(ask.v.pitch,90);
+  assert.ok(registration(ask).body.includes(crop.download));
+  const [u,v,sw,sh]=img.region_px,[a,b,w,h]=crop.region_px;
+  for(const [r,t] of [[0,0],[.5,.5],[1,1]]){
+    const [x,y]=close.at(r,t),[e,n]=frame.at((a+r*w-u)/sw,(b+t*h-v)/sh);
+    assert.ok(Math.hypot(x-e,y-n)<1e-6);
+  }
   const s=read('#sheet='+img.id+'&fade=11&compare=1898');
   assert.equal(s.scan,img.id);
   assert.equal(s.v.pitch,90);

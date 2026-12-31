@@ -376,7 +376,9 @@ button.object-info:hover{background:#edf0df}
 .model-exhibit{display:grid;grid-template-rows:auto minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;height:100%;padding:13px 8px 9px}
 .model-exhibit strong{font:500 clamp(18px,1.8vw,32px)/1.13 var(--title);text-align:center;text-wrap:balance}
 .model-exhibit small{font-size:13px;text-align:center;line-height:1.15;font-weight:700}
-.specimen:has(.model-exhibit) .look{top:24%;bottom:auto}
+/* Keep the magnifier in the heading, clear of the picture clues. */
+.specimen .model-exhibit strong{padding-inline:32px;min-height:26px;align-content:center}
+.specimen:has(.model-exhibit) .look{top:7px;right:7px;bottom:auto;font-size:0;gap:0;padding:7px}
 .model-exhibit img{min-height:0;min-width:0}
 .specimen img,.zoom-image img{width:100%;height:100%;object-fit:contain}
 .specimen blockquote,.zoom-image blockquote{padding:5% 7%;font-size:clamp(23px,2.65vw,50px);font-family:var(--title);letter-spacing:-.025em;font-weight:470;line-height:1.25;text-align:center;text-wrap:balance}
@@ -773,3 +775,53 @@ body.surveying #tools [data-do=reset]{display:none}
   .sheet-origin{font-size:9px}
   .sheet-origin button{font-size:9px}
 }
+/* An answer follows a feature on the paper map, even after a pan or turn. */
+#field #ink-ring{inset:0 auto auto 0;border-radius:50%;transform-origin:0 0;box-shadow:0 0 0 2px #fffefa,0 0 0 6px #ab3525,0 0 0 8px #fffefa,0 3px 15px #0d211c99}
+.ink-row,.ink-question,.ink-question div{display:flex;gap:8px;align-items:center;max-width:100%}
+.ink-find{background:var(--amber);color:var(--dark);padding:8px 14px;gap:6px;border-radius:10px;box-shadow:0 1px 6px #07271938;white-space:nowrap;font-size:14px}
+.ink-find:hover{background:#ffd78b}
+.ink-question{padding:7px 8px 7px 17px;width:max-content;max-width:min(680px,100%);gap:16px;border-radius:13px}
+.ink-question p{font-weight:650;line-height:1.28;font-size:17px;margin:0;max-width:42ch}
+.ink-question div{flex-shrink:0;gap:6px}
+.ink-question .square{height:34px;width:34px;border-radius:9px}
+.ink-question .square:hover,.ink-again:hover{background:#e1ead8}
+.ink-again{font-size:14px;padding:8px;border-radius:8px}
+.ink-question .ink-find{box-shadow:none}
+.ink-find[data-do=see-ink]{background:var(--pine);color:var(--white)}
+.ink-find[data-do=see-ink]:hover{background:var(--dark)}
+body.surveying #working{top:auto;bottom:calc(var(--base) + 9px)}
+@media(max-width:740px),(max-height:565px){
+  .ink-question{border-radius:12px;gap:6px;padding:6px 7px 6px 10px;max-width:min(525px,100%)}
+  .ink-question p{font-size:14px;line-height:1.26}
+  .ink-question div,.ink-row{gap:5px}
+  .ink-again,.ink-find{font-size:12px;padding:7px 9px;gap:3px}
+  .ink-row .icon{display:none}
+  .ink-question .square{width:30px;height:30px}
+}
+@media(max-width:532px){
+  .ink-question{width:100%;flex-wrap:wrap;justify-content:space-between}
+  .ink-question p{max-width:100%}
+  .ink-question div{justify-content:flex-end;flex:1}
+  .ink-question .ink-find{margin-right:auto}
+  .ink-row .sheet-origin{padding:4px 5px}
+  .ink-row .ink-find{font-size:11px;padding:7px}
+}
+@media(max-width:375px){
+  .ink-row .sheet-origin{letter-spacing:-.18px;padding:4px 3px}
+  .ink-row .ink-find{font-size:10px;padding:7px 4px}
+}
+@media(max-height:520px) and (min-width:533px){
+  #survey-ui{gap:4px}
+  .survey-controls{padding:1px 4px}
+  .which-sheet{min-height:28px;padding:3px 7px}
+  .ink-question{gap:6px;max-width:min(100%,590px);padding:3px 6px 3px 10px}
+  .ink-question p{font-size:13px}
+  .ink-question div{gap:2px}
+}
+@media(max-height:520px) and (min-width:774px){
+  #survey-ui{display:grid;grid-template-columns:max-content auto;max-width:calc(100% - 158px);column-gap:8px;row-gap:5px}
+  .ink-question{grid-column:1/-1}
+  .ink-row{max-width:none}
+}
+#field #ink-mat{background:#17393095;display:none}
+body.surveying #field #ink-mat{display:block}

@@ -2400,11 +2400,13 @@
       "showcase"
     ],
     "finding": "The multiplex and parking received full permission.",
-    "limit": "Seek an opening announcement and dated photograph.",
+    "limit": "Permission preceded the opening by over a year. Compare the November 1996 opening advert.",
     "sources": [
       "T10"
     ],
-    "pairs": []
+    "pairs": [
+      "cinema"
+    ]
   },
   {
     "id": "hardware",
@@ -2421,6 +2423,27 @@
       "C01"
     ],
     "pairs": []
+  },
+  {
+    "id": "gala",
+    "start_year": 1996,
+    "end_year": 1996,
+    "date": "15 Nov 1996",
+    "basis": "record",
+    "places": [
+      "showcase"
+    ],
+    "finding": "An advert announces the Friday gala opening at the Reading Road junction. Ken Roe dates the opening of the twelve-screen cinema to that day.",
+    "limit": "The route diagram helps find the junction. Its lines are schematic and cannot date the road layout.",
+    "sources": [
+      "T24",
+      "T25",
+      "T26",
+      "T10"
+    ],
+    "pairs": [
+      "cinema"
+    ]
   },
   {
     "id": "designation",
@@ -2474,6 +2497,26 @@
     "pairs": []
   },
   {
+    "id": "first-letters",
+    "start_year": 1999,
+    "end_year": 1999,
+    "date": "Dec 1999",
+    "basis": "image",
+    "places": [
+      "showcase"
+    ],
+    "finding": "Two photographs show the red name on the entrance canopy and the glass roof above it. A drawing that year proposed two extra screens.",
+    "limit": "Use the caption date for the views. The proposal alone cannot show when the extra screens opened.",
+    "sources": [
+      "T28",
+      "T26",
+      "T27"
+    ],
+    "pairs": [
+      "cinema"
+    ]
+  },
+  {
     "id": "garden",
     "start_year": 2000,
     "end_year": 2000,
@@ -2507,6 +2550,27 @@
     "pairs": []
   },
   {
+    "id": "two-screens",
+    "start_year": 2000,
+    "end_year": 2000,
+    "date": "2000 account",
+    "basis": "account",
+    "places": [
+      "showcase"
+    ],
+    "finding": "Ken Roe dates two extra cinema screens to 2000. In April that year the council was still considering first-floor extensions.",
+    "limit": "The dated approval is in 2001. The 2000 claim is unresolved and does not set the model date.",
+    "sources": [
+      "T25",
+      "T27",
+      "T53",
+      "T54"
+    ],
+    "pairs": [
+      "cinema"
+    ]
+  },
+  {
     "id": "cloakroom",
     "start_year": 2001,
     "end_year": 2001,
@@ -2522,6 +2586,27 @@
       "S03"
     ],
     "pairs": []
+  },
+  {
+    "id": "two-consent",
+    "start_year": 2001,
+    "end_year": 2001,
+    "date": "6 Jun 2001",
+    "basis": "record",
+    "places": [
+      "showcase"
+    ],
+    "finding": "Permission 99/70438/F allows first-floor extensions at Showcase. The earlier report describes two new screens, one above each side.",
+    "limit": "Permission is not a completion certificate. We use 2002, the first full year afterwards, as an estimated change. Later photographs show the upper stages.",
+    "sources": [
+      "T53",
+      "T54",
+      "T27",
+      "T31"
+    ],
+    "pairs": [
+      "cinema"
+    ]
   },
   {
     "id": "community-building",
@@ -3006,6 +3091,27 @@
     "pairs": []
   },
   {
+    "id": "new-letters",
+    "start_year": 2015,
+    "end_year": 2015,
+    "date": "Sep 2015",
+    "basis": "account",
+    "places": [
+      "showcase"
+    ],
+    "finding": "Ken Roe dates the new name, Showcase Cinema de Lux, to September. A sign proposal earlier in the year shows a second line under Showcase.",
+    "limit": "Use the later photograph to check the result. The exact installation dates of the individual signs remain unknown.",
+    "sources": [
+      "T25",
+      "T29",
+      "T33",
+      "T30"
+    ],
+    "pairs": [
+      "cinema"
+    ]
+  },
+  {
     "id": "theatre",
     "start_year": 2016,
     "end_year": 2016,
@@ -3043,6 +3149,25 @@
     ],
     "pairs": [
       "tables"
+    ]
+  },
+  {
+    "id": "parking-survey",
+    "start_year": 2017,
+    "end_year": 2017,
+    "date": "10 Mar 2017",
+    "basis": "map",
+    "places": [
+      "showcase"
+    ],
+    "finding": "A measured car park plan has paired arrows between rows of bays. The restaurant site was still marked for cars.",
+    "limit": "The plan labels the surface and gives spot heights. The cars in the 3D view are illustrative.",
+    "sources": [
+      "T38",
+      "T39"
+    ],
+    "pairs": [
+      "five-guys"
     ]
   },
   {
@@ -3266,6 +3391,25 @@
     "pairs": []
   },
   {
+    "id": "restaurant-consent",
+    "start_year": 2022,
+    "end_year": 2022,
+    "date": "9 May 2022",
+    "basis": "record",
+    "places": [
+      "showcase"
+    ],
+    "finding": "Wokingham approved a new restaurant on the south side of the Showcase car park.",
+    "limit": "The restaurant and its drive-through have different consent dates. Neither tells us when customers first came.",
+    "sources": [
+      "T35",
+      "T36"
+    ],
+    "pairs": [
+      "five-guys"
+    ]
+  },
+  {
     "id": "connection",
     "start_year": 2023,
     "end_year": 2023,
@@ -3281,6 +3425,48 @@
       "T22"
     ],
     "pairs": []
+  },
+  {
+    "id": "new-canopy",
+    "start_year": 2023,
+    "end_year": 2023,
+    "date": "14 Dec 2023",
+    "basis": "image",
+    "places": [
+      "showcase"
+    ],
+    "finding": "The entrance has two lines of lettering. The photograph shows the side signs, red columns and a tall glazed gable.",
+    "limit": "Latest names and visible forms are separate observations. The sign proposal cannot establish the first year of every sign.",
+    "sources": [
+      "T30",
+      "T28",
+      "T29"
+    ],
+    "pairs": [
+      "cinema"
+    ]
+  },
+  {
+    "id": "drive-consent",
+    "start_year": 2024,
+    "end_year": 2024,
+    "date": "29 Oct 2024",
+    "basis": "record",
+    "places": [
+      "showcase"
+    ],
+    "finding": "Separate decisions approved the drive-through and its canopies. The transport note takes drivers round the building clockwise from the east.",
+    "limit": "Keep the parking area in this year. Revised drawings show the later footprint and lane layout.",
+    "sources": [
+      "T36",
+      "T37",
+      "T41",
+      "T42",
+      "T56"
+    ],
+    "pairs": [
+      "five-guys"
+    ]
   },
   {
     "id": "tiles",
@@ -3398,6 +3584,122 @@
     ]
   },
   {
+    "id": "screen-wall",
+    "start_year": 2025,
+    "end_year": 2025,
+    "date": "Jul–Sep 2025",
+    "basis": "image",
+    "places": [
+      "showcase"
+    ],
+    "finding": "Photographs show a tall band of pale cladding around an upper corner and the lower brick service room.",
+    "limit": "The 2026 operator listing confirms the venue. The later appearance is carried forward from photographs.",
+    "sources": [
+      "T31",
+      "T32",
+      "T34"
+    ],
+    "pairs": [
+      "cinema"
+    ]
+  },
+  {
+    "id": "drive-landscape",
+    "start_year": 2025,
+    "end_year": 2025,
+    "date": "4 Apr 2025",
+    "basis": "record",
+    "places": [
+      "showcase"
+    ],
+    "finding": "The council signed off planting details including low shrubs and small trees round the bend.",
+    "limit": "This dates approval of a plan. Sizes, growth and survival of individual plants are estimates.",
+    "sources": [
+      "T43"
+    ],
+    "pairs": [
+      "five-guys"
+    ]
+  },
+  {
+    "id": "open-frame",
+    "start_year": 2025,
+    "end_year": 2025,
+    "date": "26 Sep 2025",
+    "basis": "image",
+    "places": [
+      "showcase"
+    ],
+    "finding": "Through the steel frame of the new building a photograph shows the cinema entrance across the car park.",
+    "limit": "This is a building site. The annual model uses the later December exterior.",
+    "sources": [
+      "T48",
+      "T49"
+    ],
+    "pairs": [
+      "five-guys"
+    ]
+  },
+  {
+    "id": "restaurant-solar",
+    "start_year": 2025,
+    "end_year": 2025,
+    "date": "18 Nov 2025",
+    "basis": "proposal",
+    "places": [
+      "showcase"
+    ],
+    "finding": "The council said prior approval was unnecessary for 24 proposed solar panels on the restaurant roof. The plan arranges four rows of six.",
+    "limit": "No inspected photograph shows the completed array. Leave panels off the model and compare the plan separately.",
+    "sources": [
+      "T47"
+    ],
+    "pairs": [
+      "five-guys"
+    ]
+  },
+  {
+    "id": "drive-signs",
+    "start_year": 2025,
+    "end_year": 2025,
+    "date": "10 Dec 2025",
+    "basis": "record",
+    "places": [
+      "showcase"
+    ],
+    "finding": "The council agreed signs on all four walls, a high pole, a red height bar, direction signs and order equipment. An officer described the building as substantially complete.",
+    "limit": "The drawings establish design intent. The exact fitting date of each sign and the final position of each order box are unverified.",
+    "sources": [
+      "T44",
+      "T45",
+      "T46"
+    ],
+    "pairs": [
+      "five-guys"
+    ]
+  },
+  {
+    "id": "restaurant-shell",
+    "start_year": 2025,
+    "end_year": 2025,
+    "date": "29 Dec 2025",
+    "basis": "image",
+    "places": [
+      "showcase"
+    ],
+    "finding": "Two photographs show a charcoal and red exterior, white lettering and a tall sign. The restaurant was still described as opening soon.",
+    "limit": "The exterior and pole appear in the late 2025 reconstruction. Serving customers and waiting cars are shown from 2026.",
+    "sources": [
+      "T49",
+      "T39",
+      "T40",
+      "T45"
+    ],
+    "pairs": [
+      "five-guys"
+    ]
+  },
+  {
     "id": "roof",
     "start_year": 2026,
     "end_year": 2026,
@@ -3444,7 +3746,7 @@
       "library"
     ],
     "finding": "Funding was announced for a community hub retaining the library. Later papers envisage implementation in 2027.",
-    "limit": "No finished hub in the 2026 scene on this evidence.",
+    "limit": "The hub stays on the plans layer in the 2027 view. Completion needs independent evidence.",
     "sources": [
       "C30",
       "C31",
@@ -3494,6 +3796,27 @@
     ],
     "pairs": [
       "playground"
+    ]
+  },
+  {
+    "id": "drive-opens",
+    "start_year": 2026,
+    "end_year": 2026,
+    "date": "26 Jan 2026",
+    "basis": "record",
+    "places": [
+      "showcase"
+    ],
+    "finding": "Five Guys opened in the Showcase car park on Monday 26 January. A local report confirmed trading even as water covered parts of the cinema forecourt.",
+    "limit": "The photograph confirms the arrow sign, raised walk, steps and red bins. Water at the cinema does not establish water depth at the restaurant.",
+    "sources": [
+      "T50",
+      "T51",
+      "T52",
+      "T55"
+    ],
+    "pairs": [
+      "five-guys"
     ]
   },
   {

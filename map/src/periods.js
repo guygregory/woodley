@@ -1,5 +1,6 @@
 // Local changes missing from a present-day base map. See models/evidence.md
 // for sheet IDs, interpretation dates and limits. All measurements in metres.
+import {parking} from './forecourt.js';
 import {farmCountry} from './county.js';
 import {valley} from './crossings.js';
 import {RAD,hash,rng} from './geo.js';
@@ -193,11 +194,7 @@ export function interpret({year:Y,weather,ground},{addLine:L,addArea:A,hedge:H,p
     if(Y>=2019)boundary(inn([10,3,11,26,-1,27]),.89,'Fence',0);
     if(Y===2007&&weather==='flood')A('flood',inn([3.8,-10,6,-14,31,-15,32,38,8,32,3.7,26,3.6,20,4.12,9,5.2,4]));
   }
-  if(Y>=1997)part('parking',657,-510,719,-483);
-  if(Y>=1991&&Y<2015){
-    A('parking',[663,-430,707,-422,746,-442,720,-497,640,-477]);
-    L('service',5.3,[763,-553,744,-517,698,-482]);
-  }
+  if(Y>=1996)parking(P,rng(19961115),Y,T);
   if(Y>=1986)L('walk',2.8,[1126,-558,1147,-522,1132,-481,1147,-450]);
   if(Y>=1959&&Y<1967){
     A(weather==='dry'?'earth':'wet',[971,168,971,243,1011,288,1056,300,1078,247,1087,197,1057,152,1025,114,986,122]);

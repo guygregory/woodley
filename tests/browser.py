@@ -19,7 +19,7 @@ from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser()
 parser.add_argument('--url')
-parser.add_argument('--suite', choices=['core','registration','flat','small','direct','failure','classroom','gallery','all'], default='all')
+parser.add_argument('--suite', choices=['core','registration','clues','flat','small','direct','failure','classroom','showcase','gallery','all'], default='all')
 parser.add_argument('--screens', action='store_true')
 args=parser.parse_args()
 SHOTS=ROOT/'.test-output'/'screens'
@@ -143,25 +143,25 @@ def test_core(p,base):
     click(p,'dismiss')
     click(p,'layers')
     click(p,'credits')
-    for name in ['Rivermead-1967','Woodley-1967','School-2026','Loddon-2026']:
+    for name in ['Rivermead-1967','Woodley-1967','School-2027','Loddon-2027']:
         a=p.locator(f'dialog a[href="models/{name}.blend"]')
         assert a.count()==1 and a.is_visible()
     click(p,'dismiss')
-    p.goto(base+'#pair=playground');draw(p,2026)
+    p.goto(base+'#pair=playground');draw(p,2027)
     assert fragment(p)['place']=='school'
     assert p.locator('body').get_attribute('data-ready')=='3d'
     assert 'zigzag' in p.locator('#story').inner_text().lower()
     shot(p,'school-play')
     click(p,'pictures')
     assert p.locator('#answer').is_hidden()
-    assert p.locator('dialog img[src$="playground.webp"]').is_visible()
+    assert p.locator('dialog img[src*="playground.webp"]').is_visible()
     click(p,'answer')
     assert 'tubes' in p.locator('#answer').inner_text()
     click(p,'teacher')
     assert p.locator('dialog a[href$="Rivermead-25_04_24-2.jpg"]').count()>=1
     assert p.locator('dialog a[href$="Rivermead-25_04_24-5.jpg"]').count()>=1
     assert p.locator('dialog a[href$="Round-Up_4_September.pdf#page=4"]').count()>=1
-    click(p,'dismiss');click(p,'compare');draw(p,2026)
+    click(p,'dismiss');click(p,'compare');draw(p,2027)
     assert fragment(p)['compare']=='1967'
     print('Core camera, two dates, private saved view, 3D and evidence passed',flush=True)
 
@@ -231,6 +231,48 @@ def test_registration(p,base):
     print('Map overlays, history callouts and all 56 extracts at 10 places passed',flush=True)
 
 
+def test_clues(p,base):
+    p.goto(base+'#mode=2d&sheet=school-1938-additions');draw(p,1938)
+    click(p,'find-ink');draw(p)
+    assert fragment(p)['clue']=='on' and fragment(p)['fade']=='100'
+    assert 'black shape' in p.locator('#ink-text').inner_text()
+    q=p.url
+    r=p.locator('#ink-ring')
+    assert r.is_hidden()
+    click(p,'reveal-ink');draw(p)
+    assert 'June 1939' in p.locator('#ink-text').inner_text()
+    assert r.is_visible() and p.url==q
+    shot(p,'find-school')
+    click(p,'see-ink');draw(p,1939)
+    assert fragment(p)['fade']=='0' and r.is_visible()
+    shot(p,'match-school')
+    click(p,'see-ink');draw(p,1939)
+    assert fragment(p)['fade']=='100'
+    click(p,'reveal-ink');draw(p)
+    assert r.is_hidden()
+    click(p,'close-ink');draw(p)
+    assert 'clue' not in fragment(p) and fragment(p)['year']=='1939'
+    for w,h,id in [(320,635,'roundabout-1974'),(390,844,'road-clue-1965'),
+                  (740,390,'pool-1974'),(844,390,'school-1967'),(1024,768,'courts-1967')]:
+        p.set_viewport_size({'width':w,'height':h})
+        p.goto(base+'#mode=2d&sheet='+id+'&clue=on')
+        draw(p)
+        assert r.is_hidden()
+        click(p,'reveal-ink');draw(p)
+        check(p,'document.querySelector("#sheet-scan").naturalWidth>0')
+        assert p.locator('#sheet-scan').get_attribute('src').endswith('/clues/'+id+'.jpg')
+        b=r.bounding_box()
+        assert b['x']>=0 and b['x']+b['width']<=w and b['width']>10,(id,b)
+        assert b['y']+b['height']<=p.locator('#timeline').bounding_box()['y'],(id,b)
+        ui=p.locator('#survey-ui').bounding_box()
+        assert b['y']>ui['y']+ui['height']-1,(id,b,ui)
+        assert p.locator('#survey-ui').evaluate('e=>e.scrollWidth-e.clientWidth')<=3,(id,ui)
+        shot(p,'find-'+id)
+    click(p,'fit-scan');draw(p)
+    assert r.is_hidden() and 'clue' not in fragment(p)
+    print('Hidden answers, original ink, date switches and portrait and landscape question layouts passed',flush=True)
+
+
 def test_flat(p,base):
     p.goto(base+'#mode=2d');draw(p,1967)
     for key in ['road','bridge','companions','fields','showcase','precinct','crockhamwell','library','oakwood','school']:
@@ -276,7 +318,7 @@ def test_flat(p,base):
     assert 'One last question'.lower() in p.locator('dialog').inner_text().lower()
     click(p,'end-trail');assert 'trail' not in fragment(p)
     click(p,'class');click(p,'archive','all')
-    assert p.locator('#resultsCount').inner_text()=='186 results'
+    assert p.locator('#resultsCount').inner_text()=='202 results'
     p.locator('#area').select_option('school')
     p.fill('#query','1939')
     assert 'five classes' in p.locator('#results').inner_text()
@@ -298,12 +340,12 @@ def test_flat(p,base):
     click(p,'play');assert p.locator('#play').get_attribute('aria-pressed')=='false'
     click(p,'places');p.locator('#keep').check();click(p,'place','school');draw(p,1959)
     assert fragment(p)['year']=='1959'
-    click(p,'year','2026');click(p,'layers');p.locator('label.switch').nth(2).click()
-    click(p,'dismiss');draw(p,2026)
+    click(p,'year','2027');click(p,'layers');p.locator('label.switch').nth(2).click()
+    click(p,'dismiss');draw(p,2027)
     assert p.locator('#traces ellipse').count()>=2
     assert 'plans=on' in p.url
     copy=p.url
-    p.reload();draw(p,2026)
+    p.reload();draw(p,2027)
     assert p.url==copy
     print('All locations, years, trails, search, measurement and input checks passed',flush=True)
 
@@ -342,7 +384,7 @@ def test_small(p,base):
 
 def test_direct(p,base):
     p.add_init_script('Object.defineProperty(window,"Worker",{value:undefined});')
-    p.goto(base+'#place=oakwood');draw(p,2026)
+    p.goto(base+'#place=oakwood');draw(p,2027)
     report(p,'Direct WebGL')
     assert p.locator('#map').get_attribute('data-backend')=='direct'
     shot(p,'direct')
@@ -363,7 +405,7 @@ def test_classroom(p,base):
     assert 'crawl' in p.locator('#question').inner_text()
     assert p.locator('#tell').get_attribute('aria-pressed')=='false'
     assert p.locator('#pair .reconstruction img').evaluate('img=>img.naturalWidth>300 && img.src.startsWith("data:")')
-    assert p.locator('#jump option').count()==25
+    assert p.locator('#jump option').count()==27
     shot(p,'classroom-play')
     p.locator('#tell').click()
     assert 'six' not in p.locator('#clue').inner_text()
@@ -383,8 +425,92 @@ def test_classroom(p,base):
     p.goto(url+'#records&pictures')
     p.wait_for_selector('[data-project]')
     assert p.locator('#recordResults [data-project]').count()==75
+    p.goto(url+'#pair=five-guys')
+    assert p.locator('#pair .reconstruction img').count()==2
+    assert '2027' in p.locator('#pair').inner_text() and '2017' in p.locator('#pair').inner_text()
+    assert p.locator('#pair .reconstruction img').evaluate_all("pics=>pics.every(p=>p.src.startsWith('data:')&&p.naturalWidth>1000)")
+    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    assert p.locator('a[href*="#pair=five-guys&year=2017"]').count()>=1
+    assert p.locator('a[href*="#pair=five-guys&year=2027"]').count()>=1
+    shot(p,'classroom-restaurant')
+    p.locator('#notes').click()
+    assert p.locator('#contents a[href*="20473998"]').count()>=1
+    p.locator('#close').click()
+    p.goto(url+'#trail=shapes')
+    p.locator('#begin').click()
+    for title in ['Which way round?', 'A circle and a triangle', 'Where did the cars go?']:
+        assert title in p.locator('body').inner_text()
+        p.locator('#next').click()
+    assert 'time order' in p.locator('#contents').inner_text()
+    shot(p,'classroom-shapes')
     print('Classroom download, reconstruction, teacher links and mobile width passed',flush=True)
 
+
+def test_showcase(p,base):
+    p.goto(base+'#place=showcase')
+    draw(p,2027)
+    assert p.locator('#year').get_attribute('max')=='2027'
+    assert 'Five Guys' in p.locator('#pins').inner_text()
+    click(p,'five-view')
+    draw(p,2027)
+    assert fragment(p)['pair']=='five-guys' and '2026' in p.locator('#status').text_content()
+    assert p.locator('#traces polygon[stroke="#a957a3"]').count()==0
+    assert p.locator('#pins [data-do="five-view"]').count()==0
+    shot(p,'five-guys')
+    click(p,'pictures')
+    assert p.locator('#answer').is_hidden()
+    check(p,"document.querySelectorAll('dialog .model-exhibit img').length===2 && [...document.querySelectorAll('dialog .model-exhibit img')].every(i=>i.naturalWidth>1000)")
+    assert '2017 and 2027' in p.locator('dialog').inner_text()
+    assert p.locator('.model-exhibit').evaluate_all('panels=>panels.every(p=>p.nextElementSibling.getBoundingClientRect().bottom<=p.querySelector("img").getBoundingClientRect().top+1)')
+    shot(p,'parking-clue')
+    click(p,'teacher')
+    for part in ['#page=27','#page=3','25803596','25726718','25497029','responsive-gallery-fullscreen']:
+        assert p.locator('dialog a[href*="'+part+'"]').count()>=1,part
+    click(p,'pictures')
+    click(p,'match')
+    draw(p,2027)
+    assert fragment(p)['compare']=='2017'
+    shot(p,'restaurant-comparison')
+    click(p,'compare',parent='#comparison')
+    draw(p,2027)
+    for year in [2025,2026,2027]:
+        click(p,'years')
+        p.locator('#year-num').fill(str(year))
+        p.locator('#pick-year button').click()
+        draw(p,year)
+        assert fragment(p)['pair']=='five-guys'
+        assert ('in January 2026' in p.locator('#story').inner_text())==(year>=2026)
+    p.goto(base+'#pair=five-guys&plans=on')
+    draw(p,2027)
+    for mode in ['3d','2d']:
+        if mode=='2d':
+            click(p,'flat');draw(p,2027)
+        assert p.locator('#traces polygon[stroke="#a957a3"]').count()==24
+        shot(p,'restaurant-plans-'+mode)
+    click(p,'proposals')
+    assert '24 proposed solar panels' in p.locator('dialog').inner_text()
+    click(p,'dismiss');click(p,'flat');draw(p,2027)
+    p.goto(base+'#pair=cinema')
+    draw(p,1996)
+    click(p,'compare')
+    draw(p,1996)
+    assert fragment(p)['compare']=='2027'
+    shot(p,'cinema-comparison')
+    p.goto(base+'#trail=shapes&step=1&pictures=on')
+    for n,(pair,year) in enumerate([('circle',1974),('cinema',1996),('five-guys',2027)],1):
+        draw(p,year)
+        assert fragment(p)['pair']==pair and fragment(p)['step']==str(n)
+        assert p.locator('#answer').is_hidden()
+        click(p,'lesson-step',1)
+    assert 'time order' in p.locator('dialog').inner_text()
+    click(p,'end-trail')
+    p.set_viewport_size({'width':390,'height':844})
+    p.goto(base+'#pair=five-guys&pictures=on')
+    draw(p,2027)
+    assert p.locator('dialog .model-exhibit img').count()==2
+    assert p.locator('dialog').evaluate('d=>d.scrollWidth<=d.clientWidth+1')
+    shot(p,'restaurant-small')
+    print('2027 Showcase, cinema and drive-through dates, evidence links and comparisons passed',flush=True)
 
 def test_gallery(p,base):
     p.goto(base);draw(p)
@@ -401,7 +527,7 @@ def test_gallery(p,base):
 with address() as base,sync_playwright() as api:
     browser=api.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH') or shutil.which('chromium'),
                                 args=['--enable-unsafe-swiftshader','--disable-dev-shm-usage'])
-    for suite in ['core','registration','flat','small','direct','failure','classroom','gallery']:
+    for suite in ['core','registration','clues','flat','small','direct','failure','classroom','showcase','gallery']:
         if args.suite not in ('all',suite):continue
         w,h=(390,844) if suite=='small' else (1144,751)
         errors=[]

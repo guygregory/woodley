@@ -4,17 +4,19 @@
 
 ## Download a landscape
 
-For 2026, start at [the school](https://woodley.guygregory.com/#pair=playground). The second camera covers both play areas. The model has no football markings or goals. [The school research](../research/rivermead-school.md#play-on-the-grass) sets out what could be seen in 2019 and 2025 and what the school described in 2026. On the Loddon, use cameras 2, 3 and 4 to move from [Loddon Bridge](https://woodley.guygregory.com/#place=bridge) to either side of The George. Continue to [Showcase Roundabout](https://woodley.guygregory.com/#place=showcase).
+For 2027, start at [the school](https://woodley.guygregory.com/#pair=playground). The second camera covers both play areas. The model has no football markings or goals. [The school research](../research/rivermead-school.md#play-on-the-grass) sets out what could be seen in 2019 and 2025 and what the school described in 2026. On the Loddon, use cameras 2, 3 and 4 to move from [Loddon Bridge](https://woodley.guygregory.com/#place=bridge) to either side of The George. Continue to [Showcase Roundabout](https://woodley.guygregory.com/#place=showcase).
 
 We chose 1967 because the mapped school has two open courtyards and the new street can be traced from end to end. Both 1967 downloads start at the school. The roof finishes, door colours and planting are interpretations. See [the school on the 1967 sheet](https://woodley.guygregory.com/#sheet=courts-1967) to check what the map actually records.
 
 | Blender file | Coverage | Cameras | Download |
 |---|---|---:|---:|
-| [School, 2026](https://woodley.guygregory.com/models/School-2026.blend) | Rivermead Primary, the grounds and nearby streets, high detail | 7 | 12 MiB |
-| [Loddon, 2026](https://woodley.guygregory.com/models/Loddon-2026.blend) | Loddon Bridge, The George and Showcase Roundabout, high detail | 10 | 37 MiB |
+| [School, 2027](https://woodley.guygregory.com/models/School-2027.blend) | Rivermead Primary, the grounds and nearby streets, high detail | 7 | 12 MiB |
+| [Loddon, 2027](https://woodley.guygregory.com/models/Loddon-2027.blend) | Loddon Bridge, The George, Showcase Roundabout, cinema and Five Guys, high detail | 17 | 38 MiB |
 | [Rivermead, 1967](https://woodley.guygregory.com/models/Rivermead-1967.blend) | School, street and pub at high detail | 8 | 16 MiB |
 | [Woodley, 1967](https://woodley.guygregory.com/models/Woodley-1967.blend) | The full 3.2 km square, medium detail | 16 | 48 MiB |
-| [Model library](https://woodley.guygregory.com/models/Woodley.blend) | Individual models across all dates | — | 2 MiB |
+| [Model library](https://woodley.guygregory.com/models/Woodley.blend) | Individual models across all dates | — | 2.6 MiB |
+
+In **Loddon 2027**, choose camera 6 to see how the cinema, restaurant and junction fit together. Cameras 7–10 show [Five Guys](https://woodley.guygregory.com/#pair=five-guys), the entrance steps, two order lanes and serving windows. Use 13 and 14 for the cinema. The two 2027 files use evidence gathered up to December 2026. Choose 2026 on the web timeline or pass `--year 2026` to the exporter to revisit that year.
 
 ## Working with a dated scene
 
@@ -25,11 +27,11 @@ The assembled landscapes are ordinary Blender files. Open one in Blender 4.3.2 o
 - **F12** renders the current camera with Cycles. The solid viewport uses a packed palette and studio lighting. Cycles uses the original vertex colours and procedural materials. The web renderer has its own lighting, shadowing and surface detail.
 - **Object Properties → Custom Properties** gives the record IDs, coordinates and display range for a landmark. Use the [source index](../research/sources.md) to look it up. A date in the model can be a survey or a decision date. It is never sufficient by itself to establish an opening.
 - A house, tree or fence is a separate object. Meshes are shared to keep the file manageable. Choose **Object → Relations → Make Single User → Object & Data** before altering the shape of a single instance. Shadows and paths in the baked ground texture stay in place when objects move.
-- For just the editable building types, [Woodley.blend](Woodley.blend) contains all 82 landmark models including historical alternatives, plus 139 reusable models. This is the source library. Its Outliner contains older hidden versions. Unhide only the layers you want to inspect together.
+- For just the editable building types, [Woodley.blend](Woodley.blend) contains all 92 landmark models including historical alternatives, plus 139 reusable models. This is the source library. Its Outliner contains older hidden versions. Unhide only the layers you want to inspect together.
 
 One unit is one metre. The Blender origin is at British National Grid **E 476800, N 172400**, 35 m above Ordnance Datum Newlyn. Add Blender X to the easting, Y to the northing and Z to 35 m. Camera widths are in metres.
 
-## Build any year from 1820 to 2026
+## Build any year from 1820 to 2027
 
 Use the supplied landscape database and the checked-in library. Install Node.js 22.12 or newer, Python with Playwright, Chromium and Blender. Run these commands from the repository root. The first two Python install commands can go in a virtual environment.
 
@@ -40,7 +42,7 @@ python3 -m playwright install chromium
 python3 tools/blender/make_scene.py --area rivermead --year 1967
 python3 tools/blender/make_scene.py --area centre --year 1974
 python3 tools/blender/make_scene.py --area valley --year 2007 --weather flood
-python3 tools/blender/make_scene.py --area woodley --year 2026
+python3 tools/blender/make_scene.py --area woodley --year 2027
 ```
 
 Files go to `.test-output` unless you supply `--output path/to/file.blend`. Use `--replace` only for a generated file you intend to overwrite. The builder never writes over the source library. Set `BLENDER` or `CHROMIUM_PATH` if a binary is outside the path. The build runs on the local computer, including a temporary local server. It does not call any map service.

@@ -7,6 +7,8 @@ The absolute grid can be recovered even for objects without an OSM counterpart.
 import rivermead as R
 import playground as Q
 import inn as I
+import cinema as V
+import fiveguys as F
 import roadside as D
 from math import radians, cos, sin
 import landmarks as L
@@ -95,6 +97,33 @@ def collection(create):
     entry('companions','GoodCompanions',L.companions,575,458,78,1956,None,'M09 M12 B23 B25',(1959,1967))
     entry('companions','Parasols',L.garden,575,458,78,2014,None,'B25',())
     entry('companions','RedTelephone',L.phone,585.4,431.9,78,1959,1987,'M09 M12',(1959,1967))
+    # X along the glass frontage, Y towards the railway. T26's floor
+    # label is 40000 mm, 5 m above the shared datum. Keep a common origin
+    # for both sign sets so the two photographic views line up.
+    def cinema(name,fn,x,y,start,end,refs,seen):
+        c,s=cos(radians(-17.35)),sin(radians(-17.35))
+        entry('showcase',name,fn,696.14+c*x-s*y,-446.51+s*x+c*y,-17.35,
+              start,end,refs,seen,5)
+    cinema('Cinema',V.cinema,0,0,1996,None,'T24 T25 T26 T28 T30 T31 T32 T33 M22',(1996,1999,2015,2023,2025,2026))
+    cinema('UpperScreens',V.upper,0,0,2002,None,'T25 T26 T27 T30 T31 T33 T53 T54',(2015,2023,2025))
+    cinema('OriginalLetters',V.old_name,0,-30.665,1996,2015,'T24 T26 T28 T33',(1999,))
+    cinema('CinemaLetters',V.new_name,0,-30.665,2015,None,'T25 T29 T30 T32',(2023,2026))
+    def names(b):
+        with b.at(-10.43,22.74):V.side_names(b)
+    cinema('SideSigns',names,10.43,-22.74,2023,None,'T29 T30 T31 T32',(2023,2025))
+    # Survey STA001 on T38 (PDF p27) underlies R8 (T39). Local origins
+    # for the service lanes are in map/src/forecourt.js too. Elevation
+    # T40 fixes the floor at 39.955 m AOD despite the lower value in T38.
+    entry('showcase','FiveGuys',F.diner,696.58,-551.79,-17.314,2025,None,
+          'T35 T36 T38 T39 T40 T45 T46 T48 T49 T50 T51 T52',(2025,2026),4.955)
+    entry('showcase','OrderLanes',F.order,724.70,-555.68,-52.86,2025,None,
+          'T36 T37 T39 T41 T42 T45 T49 T50',(2025,2026),4.02)
+    entry('showcase','HeightBar',F.limit,738.09,-545.30,-52.86,2025,None,
+          'T39 T44 T45 T46',(),3.815)
+    entry('showcase','RestaurantPole',F.pole,673.99,-554.01,-47,2025,None,
+          'T44 T45 T49',(2025,))
+    entry('showcase','DriveGuide',F.guide,677.79,-539.49,162.686,2025,None,
+          'T44 T45 T50',(2026,))
     entry('showcase','TriangleStation',T.station,1089,-537,-27.2,1986,None,'T12 T13 P18 M22',(2005,),8.51)
     entry('precinct','Chequers',L.farm,151,1266,-76,1871,1965,'M01 M19 M20',(1871,1872,1932,1959))
     entry('precinct','StJohnBosco',C.old_church,65,1280,-75,1948,1967,'C02 M19 M20',(1959,1966))

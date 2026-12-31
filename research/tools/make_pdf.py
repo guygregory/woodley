@@ -172,9 +172,9 @@ def display(p,x,y,w,h,large):
         text(x+w/2,y+41,p['text'],17,'Serif',ink,'center',w-12)
         view = ROOT.parent / 'map' / 'assets' / (p['model'] + '.webp')
         image(view,x,y+47,w,h-68)
-        text(x+w/2,y+h-6,'2026   /   3D reconstruction · estimated details',11,'Bold',pine,'center')
-        link(x,y,w,46,sources[p['source']]['url']+'#page='+str(p['page']))
-        link(x,y+47,w,h-47,'https://woodley.guygregory.com/#pair='+p['model'])
+        text(x+w/2,y+h-6,str(p['model_year'])+'   /   3D reconstruction · estimated details',11,'Bold',pine,'center')
+        link(x,y,w,46,sources[p['source']]['url']+('#page='+str(p['page']) if p.get('page') else ''))
+        link(x,y+47,w,h-47,'https://woodley.guygregory.com/#pair='+p.get('model_pair',p['model'])+'&year='+str(p['model_year']))
         return
     if p['kind']!='text':
         box(x,y,w,h,'#f2eddf' if p['kind']=='map' else '#1c3939',7)
@@ -207,7 +207,7 @@ def cover():
     tab(40,462,157,'Start at the map','map',yellow,ink,40)
     tab(208,462,110,'Pick a trail','trails',pine,white,40)
     tab(329,462,110,'Index','index',pine,white,40)
-    text(40,558,'BERKSHIRE     /     TEACHER-LED LOCAL HISTORY     /     DEC 2026',10,'Bold',white)
+    text(40,558,'BERKSHIRE     /     TEACHER-LED LOCAL HISTORY     /     2027 EDITION',10,'Bold',white)
     for i,(item,label) in enumerate([('road-clue-1965','A new road  ·  1965'),('tables-2007','A garden in July  ·  2007')]):
         m=assets[item]
         y=28+i*268
@@ -252,12 +252,12 @@ def map_page():
 
 def trails_page():
     start('trails','Short trails and teaching guide')
-    header('Seven short trails','02   /   FOR THE TEACHER')
+    header('Eight short trails','02   /   FOR THE TEACHER')
     text(30,84,'Look first. Then turn the page.',26,'Serif')
     body(30,98,900,'Read the question aloud. Give everyone ten quiet seconds to look, then compare clues in pairs. Turn over for a possible answer and the original sources. Select any pair number below to go straight there.',14,20)
     for i,t in enumerate(trails):
-        y=151+47*i
-        box(28,y,904,42,white,7)
+        y=139+44*i
+        box(28,y,904,41,white,7)
         text(43,y+18,t['name'],13,'Bold',ink,maxwidth=245)
         text(43,y+34,t['time'],10,'Bold',pine)
         body(275,y+4,469,t['finish'],11,15,'Reg',muted,2)
@@ -305,7 +305,10 @@ def question(c):
         credit(p,x+4,473,443)
     text(W/2,510,c['help'],17,'Bold',ink,'center',918)
     if any(p.get('model') for p in c['panels']):
-        text(W/2,527,'Ordnance Survey extract reproduced with the permission of the National Library of Scotland. Select the map, words or 3D view to open each one.',10,'Reg',muted,'center')
+        note = ('Ordnance Survey extract reproduced with the permission of the National Library of Scotland. Select the map, words or 3D view to open each one.'
+                if any(p['kind']=='map' for p in c['panels']) else
+                'Read the original words above each model. Select the words for the source or the picture to visit the same spot on the map.')
+        text(W/2,527,note,10,'Reg',muted,'center')
         text(W/2,541,'Model terrain and context · © OpenStreetMap contributors · ODbL · © Environment Agency copyright and/or database right 2025. All rights reserved.',9,'Reg',muted,'center')
         link(128,531,700,14,'https://github.com/guygregory/woodley/blob/main/map/NOTICE.md')
     elif any(p['kind']=='map' for p in c['panels']):

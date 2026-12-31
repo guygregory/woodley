@@ -12,6 +12,10 @@ This static teaching site includes separately licensed data, pictures, software 
 - © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), via Geofabrik. The [derived geographic database and method](data/README.md) are provided under the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
 - © Environment Agency copyright and/or database right 2025. All rights reserved. LIDAR Composite products under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). The [data notes](data/README.md) link the three products and describe the changes.
 
+The extra [Find a clue details](surveys/clues.json) are closer crops of the same historic Ordnance Survey sheets. Reproduced with the permission of the [National Library of Scotland](https://maps.nls.uk/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The circles, questions, dates of comparison and model alignment were added for this project. The stored regions and hashes identify the images used.
+
+The cinema, restaurant and order lanes are original Blender geometry with simple type, based on measurements, documentary observations and estimates. [Cinema and car park sources](../research/valley.md#a-cinema-beside-the-circle) include the council files, Cinema Treasures and Reading Chronicle photographs. Those documents and photographs remain with their publishers. The classroom files include short attributed extracts and distinct labelled reconstructions. No external news photograph, advert or council drawing is bundled as a texture or slide.
+
 ## Software and fonts
 
 - [Three.js](https://threejs.org/) r180, including GLTFLoader, [MIT licence](THREE-LICENSE.txt).

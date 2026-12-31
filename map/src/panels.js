@@ -1,3 +1,4 @@
+import {fresh} from './files.js';
 import {esc,icon,act,bt,control,$,put,outbound,option,label,toggle,title} from './html.js';
 import {place,places,picture,cameras,shortPlaces,pad,plans,extraViews,repo,event,footnotes,
         story,host,asset,choices,stops,link,timePair,trail,pairCameras} from './collection.js';
@@ -9,7 +10,7 @@ import {livePlans} from './labels.js';
 const topics={
   road:'A farm, a pit and a new street',school:'From older pupils to younger ones',
   bridge:'The George, the river and the railway',companions:'A call from the corner',
-  fields:'Water on the meadow',showcase:'A circle on Reading Road',precinct:'From an inn to shops',
+  fields:'Water on the meadow',showcase:'The circle, cinema and Five Guys',precinct:'From an inn to shops',
   crockhamwell:'A lane for carts and cattle',library:'A building for books and games',oakwood:'Two halls in Woodford Park'
 };
 export function directory(s,keep){
@@ -19,7 +20,7 @@ export function directory(s,keep){
     '<div class="places">'+places.map(p=>{
       const year=cameras[p.id][5];
       return '<button class="place-link" '+act('place',p.id)+' aria-pressed="'+(s.id===p.id)+'">'+
-        '<div class="place-photo"><img src="map/assets/'+p.id+'.webp" alt="Model in '+year+'" loading="lazy"><span class="number">'+pad(p.number)+'</span>'+
+        '<div class="place-photo"><img src="'+fresh('map/assets/'+p.id+'.webp')+'" alt="Model in '+year+'" loading="lazy"><span class="number">'+pad(p.number)+'</span>'+
         '<span class="choice-year">'+year+'</span></div><div class="place-copy"><b>'+esc(p.name)+'</b><small>'+esc(topics[p.id])+'</small></div></button>';
     }).join('')+'</div><p class="muted">Each picture shows the suggested starting year. Select a place to explore, or use the arrows on its story card to move without changing the year.</p>'};
 }
@@ -60,13 +61,14 @@ export function yearList(s,side){
   const left=side==='left',year=left?s.other:s.v.year;
   const unique=new Map();
   for(const e of footnotes){
-    if(e.start_year<1820||!e.places.includes(s.id)||e.start_year>2026)continue;
+    if(e.start_year<1820||!e.places.includes(s.id)||e.start_year>2027)continue;
     if(!unique.has(e.start_year))unique.set(e.start_year,e);
   }
-  return {title:left?'Left year':s.compare?'Right year':'Choose a year',over:'1820 to 2026',body:
+  return {title:left?'Left year':s.compare?'Right year':'Choose a year',over:'1820 to 2027',body:
     '<form id="pick-year" data-side="'+(left?'left':'right')+'"><label for="year-num">Type any year</label><div class="row">'+
-    '<input type="number" required min="1820" max="2026" id="year-num" value="'+year+'"><button type="submit" class="primary">Go to year '+icon('go',18)+'</button></div></form>'+
+    '<input type="number" required min="1820" max="2027" id="year-num" value="'+year+'"><button type="submit" class="primary">Go to year '+icon('go',18)+'</button></div></form>'+
     '<div class="years">'+stops.map(y=>yearButton(y,left?'left':'right')).join('')+'</div>'+
+    '<p class="muted">The 2027 classroom view carries forward the latest evidence available in December 2026.</p>'+
     '<h3>'+esc(place.get(s.id).name)+'</h3>'+
     '<p class="muted">Choose a record to set the year. A date on a plan, map or photo can be different from the day a building opened.</p>'+
     [...unique].map(([year,e])=>'<button class="fact-row" '+act('choose-'+(left?'left':'right'),year)+'><span>'+year+'</span><span>'+esc(e.finding)+'</span>'+icon('right',17)+'</button>').join('')+
@@ -77,7 +79,7 @@ export function mapOptions(s){
     '<div class="actions">'+bt('surveys','Lay an old map over the model','layers','','primary')+'</div>'+
     toggle('toggle-labels','Place labels','Select a label to open its clues.',s.labels)+
     toggle('toggle-traces','Evidence outlines','Compare records for this year with estimates.',s.traces)+
-    toggle('toggle-proposals','Plans and proposals','Dotted rings identify the general area only.',s.proposals)+
+    toggle('toggle-proposals','Plans and proposals','Purple rings mark a general area. Purple boxes show the solar panel plan.',s.proposals)+
     '<p class="muted">Outlines and labels are hidden while comparing so you can see both dates clearly.</p>'+
     '<div class="actions">'+bt('basis','Read the key','info')+bt('proposals','Plans for '+s.v.year,'file')+'</div>'+
     '<h3>Map tools</h3><div class="actions">'+bt('measure','Measure distance','measure')+
@@ -100,7 +102,7 @@ export function angles(s){
 export function planPage(s){
   const list=livePlans(s);
   return {title:'Plans in '+s.v.year,over:'A proposal is a clue',body:
-    '<p>The dotted purple ring points to the general area, not the exact site of any work. A plan can be approved without ever being built. Proposals in this layer have no solid 3D model.</p>'+
+    '<p>A purple ring marks the general area of a proposal. On the Five Guys roof, purple rectangles show the proposed solar panels. A drawing alone cannot tell us what was built.</p>'+
     (list.length?list.map(e=>'<h3>'+esc(e.places.map(k=>place.get(k).name).join(' · '))+'</h3>'+factSummary(e)).join(''):
     '<div class="intro">No dated proposal is indexed for this year. Try 1961, 1970, 1984 or 2026.</div>')+
     '<div class="actions">'+bt('all-plans','Browse plans for all years','file')+bt('layers','Map layers','layers')+'</div>'};
@@ -137,15 +139,15 @@ export function support(s,scene,model){
 }
 export function credits(){
   return {title:'Credits & data',over:'Woodley through time',body:
-    '<p>A local history map for teachers and families in Woodley, Berkshire. The reconstruction covers 1820 to 2026. The archive also includes earlier history.</p>'+
+    '<p>A local history map for teachers and families in Woodley, Berkshire. The reconstruction covers 1820 to 2027. The 2027 view uses evidence gathered by 31 December 2026. The archive also includes earlier history.</p>'+
     '<h3>Maps, photographs and words</h3><p>Ordnance Survey. Reproduced with the permission of the '+openLink('https://maps.nls.uk/','National Library of Scotland')+
     '. Crops and measurements under '+openLink('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')+'.</p>'+
     '<p>Richard Kelly’s two 2025 photographs use CC BY 4.0. The Geograph photographs are shared via Wikimedia Commons under '+openLink('https://creativecommons.org/licenses/by-sa/2.0/','CC BY-SA 2.0')+'. Open any picture to see its creator, original page and licence. Short text extracts and retellings are labelled in the viewer.</p>'+
     '<h3>Geography</h3><p>Map data © '+openLink('https://www.openstreetmap.org/copyright','OpenStreetMap contributors')+' via '+openLink('https://download.geofabrik.de/europe/united-kingdom/england/berkshire.html','Geofabrik')+
     ' under the '+openLink('https://opendatacommons.org/licenses/odbl/1-0/','Open Database Licence 1.0')+'. Local extract and interpretation available in the '+openLink(repo+'map/data/README.md','downloadable data and methods')+'.</p>'+
     '<p>© Environment Agency copyright and/or database right 2025. All rights reserved. LIDAR Composite 1 m terrain and surface models used under the '+openLink('https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/','Open Government Licence v3.0')+'.</p>'+
-    '<h3>Download a Blender scene</h3><p>Explore 2026 at '+openLink('models/School-2026.blend','Rivermead Primary (12 MiB)')+
-    ' or '+openLink('models/Loddon-2026.blend','Loddon Bridge and Showcase Roundabout (37 MiB)')+
+    '<h3>Download a Blender scene</h3><p>Explore 2027 at '+openLink('models/School-2027.blend','Rivermead Primary (12 MiB)')+
+    ' or '+openLink('models/Loddon-2027.blend','Loddon Bridge and Showcase Roundabout (38 MiB)')+
     '.</p><p>Explore 1967 in '+openLink('models/Rivermead-1967.blend','Rivermead (16 MiB)')+
     ' or the '+openLink('models/Woodley-1967.blend','whole map (48 MiB)')+
     '. Each file includes the terrain, buildings and cameras. Use the left and right arrow keys to change views. '+openLink(repo+'models/README.md','Blender guide and model library')+'.</p>'+
@@ -160,7 +162,7 @@ export function guide(){
     '<div class="actions">'+bt('home-compare','Try the comparison','compare','','primary')+bt('class','Teach a lesson','book')+'</div>'+
     '<h3>On the map</h3><p>Drag to move. Pinch or scroll to zoom. Twist with two fingers to turn. Use the turn control to change your angle. Select the compass to put north at the top.</p>'+
     '<p>Choose Places for an area, or select a number on the map. The small map button shows all ten places. Tap a building for evidence where available.</p>'+
-    '<h3>Lay the survey over the model</h3><p>Choose Overlay beneath a map or use Layers. The camera looks down. Move the slider to show the original ink, modern ground or a blend. The timeline changes the model year only. The cross closes the overlay and restores your earlier view.</p><h3>Travel through time</h3><p>Choose a date, drag the timeline, or select the large year to type any year. The stops are spaced for teaching, with more in the middle decades. Play shows one still view at a time.</p>'+
+    '<h3>Lay the survey over the model</h3><p>Choose Overlay beneath a map or use Layers. The camera looks down. Choose Find a clue to inspect a detail. Read the question, then Reveal the ring. Use See and the year to compare the same spot on the model. Move the slider to show the original ink, modern ground or a blend. The timeline changes the model year only. The cross closes the overlay and restores your earlier view.</p><h3>Travel through time</h3><p>Choose a date, drag the timeline, or select the large year to type any year. The stops are spaced for teaching, with more in the middle decades. Play shows one still view at a time.</p>'+
     '<p>Compare years keeps the camera still. Change either year at the top. Slide to an edge to see one date alone. Use the central button to swap sides.</p>'+
     '<h3>Keyboard</h3><p>Focus the map to use these controls. Tab moves between buttons. Escape returns from the current panel.</p>'+
     '<dl class="keys">'+[

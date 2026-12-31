@@ -1,3 +1,4 @@
+import {fresh} from './files.js';
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
@@ -6,7 +7,8 @@ export async function modelLibrary(inventory,base){
   const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   const result=new Map();
   await Promise.all(['landmarks','streets'].map(async id=>{
-    const {scene}=await loader.loadAsync(base?new URL('map/models/'+id+'.glb',base).href:'map/models/'+id+'.glb');
+    const path=fresh('map/models/'+id+'.glb');
+    const {scene}=await loader.loadAsync(base?new URL(path,base).href:path);
     scene.updateMatrixWorld(true);
     scene.traverse(node=>{
       if(!node.isMesh)return;

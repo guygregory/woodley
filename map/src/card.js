@@ -1,3 +1,4 @@
+import {fresh} from './files.js';
 import {surveyBar,overlayLink} from './surveys.js';
 import {places,place,picture,trail,story,asset,prefix,nearestPanel,stops,pad,shortPlaces,choices,autoWeather} from './collection.js';
 import {esc,icon,bt,control,act,$,put,title,buttonFocus} from './html.js';
@@ -5,10 +6,10 @@ import {position,fromPosition,validYear} from './state.js';
 import {phone,slab} from './renderer.js';
 import {livePlans} from './labels.js';
 
-export const typeName=p=>p.kind==='map'?'OS map':p.kind==='photo'?'Photograph':p.style.split(' · ')[0];
+export const typeName=p=>p.kind==='map'?'OS map':p.kind==='photo'?'Photograph':p.source==='T50'?'Sign in photo':p.style.split(' · ')[0];
 export function specimen(p,showModel=true){
-  if(p.model&&showModel)return '<span class="model-exhibit"><strong>'+esc(p.text)+'</strong><img src="map/assets/'+esc(p.model)+
-    '.webp" width="1230" height="594" alt="'+esc(p.model_alt)+'"><small>2026 · 3D reconstruction with estimated details</small></span>';
+  if(p.model&&showModel)return '<span class="model-exhibit"><strong>'+esc(p.text)+'</strong><img src="'+esc(fresh('map/assets/'+p.model+'.webp'))+
+    '" width="1230" height="594" alt="'+esc(p.model_alt)+'"><small>'+esc(p.model_year)+' · 3D reconstruction with estimated details</small></span>';
   const a=asset.get(p.asset);
   if(!a)return '<blockquote>'+esc(p.text).replaceAll('\n','<br>')+'</blockquote>';
   return '<img width="'+(a.width_px||512)+'" height="'+(a.height_px||384)+'" src="'+prefix+a.file+'" alt="'+esc(p.alt)+'">';
@@ -62,7 +63,8 @@ export function card(s,display=true){
   }
   title($('flat'),s.flat?'Return to the 3D map':'Switch to a flat map');
   $('flat').textContent=s.flat?'3D':'2D';
-  const status=s.compare?'Same view · estimated details':s.traces?'Reading the outlines':'Reconstruction · estimated details';
+  const latest=s.v.year===2027||(s.compare&&s.other===2027);
+  const status=latest?'Model · evidence to Dec 2026':s.compare?'Same view · estimated details':s.traces?'Reading the outlines':'Reconstruction · estimated details';
   put('status',icon('info',15)+'<span>'+status+'</span>');
   $('layers').setAttribute('aria-pressed',String(s.traces||s.proposals||!s.labels));
   $('angle').hidden=!!s.basic;
@@ -83,7 +85,7 @@ export function card(s,display=true){
 export function timeline(year,changing=false){
   $('yearText').textContent=year;
   $('year').value=year;
-  $('year').setAttribute('aria-valuetext',year+' in Woodley');
+  $('year').setAttribute('aria-valuetext',year+' in Woodley'+(year===2027?', based on evidence to December 2026':''));
   $('choose-year').setAttribute('aria-label','Choose a year. Current year '+year);
   $('track').style.setProperty('--position',position(year)*100+'%');
   $('timeline').classList.toggle('scrubbing',changing);

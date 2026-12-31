@@ -378,5 +378,34 @@
         "page": 2
       }
     ]
+  },
+  {
+    "place": "showcase",
+    "pair": "five-guys",
+    "title": "From a steel frame to a doorway",
+    "cue": "Look for the cinema through the gaps in the frame. What was added before opening day?",
+    "originals": [
+      {
+        "source": "T48",
+        "label": "September 2025 · steel frame",
+        "cue": "Can you see the cinema through the gaps in the new building?",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "T49",
+        "label": "December 2025 · letters on the wall",
+        "cue": "Find the thin red line over the grey wall. Can you see a high red sign too?",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "T50",
+        "label": "January 2026 · opening week",
+        "cue": "Find the open restaurant and the flooded cinema in the same report. Preview the news page first.",
+        "page": null,
+        "target": "url"
+      }
+    ]
   }
 ]

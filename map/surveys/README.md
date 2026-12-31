@@ -8,6 +8,12 @@ All **56 map extracts** have overlays. The 36 later extracts are from 17 Nationa
 
 Each extract opens with the camera pointing straight down. Changing the model year leaves the original ink in place. Where a survey spans years, we start at the last year of the range and label the range separately. For the map with 1938 additions the base survey dates from 1932. A date of survey, a date of revision, a publication date and the date an event took place can all be different.
 
+## Find a clue
+
+Try [the school](https://woodley.guygregory.com/#sheet=school-1938-additions&clue=on), [Rivermead Road](https://woodley.guygregory.com/#sheet=road-clue-1965&clue=on) or [the roundabout](https://woodley.guygregory.com/#sheet=roundabout-1974&clue=on). Each of the 56 overlays offers a question, a closer scan, a reveal ring and a comparison year. The link retains the question and hides the solution. The edition date is distinct from the comparison year.
+
+[clues.json](clues.json) is keyed by original picture ID. Each entry identifies the source, question, answer, comparison year and a second IIIF crop from the same scan. The four target values are horizontal centre, vertical centre, horizontal radius and vertical radius in 300ths of the parent crop width or height, measured from the upper left. The separate region is an absolute pixel box in the full source scan. Changing the reading window leaves the registration of the parent image unchanged. [Checks](../../tests/check.py) verify the parent region, containment of the ring, source ID and file hash. The [credits](../NOTICE.md) apply to both sizes.
+
 ## What can a grid check tell us?
 
 **The checks below describe the fit to printed grid lines.** A road edge, tree or wall can be several metres from its apparent position. Differences can result from line thickness, scan distortion, different survey conventions, roof overhangs and estimated shapes. The checks use other parts of the same scan. They do not measure ground accuracy or verify a reconstruction built from that survey. For example the 1967 school is modelled using M13 itself. The 1959 map, contemporary written sources and later plans provide other ways to check the interpretation. Do not use the overlays for boundaries, construction or navigation.

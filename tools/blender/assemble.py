@@ -107,7 +107,7 @@ for key, x, y, z, a, w, d, h, r, g, b in data['instances']:
         ob['Record IDs'] = ' '.join(record['refs'])
         ob['BNG'] = [x+476800, y+172400]
         ob['From (display)'] = record['start']
-        ob['Last year (display)'] = (record['end'] or 2027)-1
+        ob['Last year (display)'] = (record['end'] or 2028)-1
         ob['Evidence'] = 'Recorded feature' if year in record['seen'] else 'Estimated'
         ob['Location page'] = f"https://woodley.guygregory.com/#place={record['place']}&year={year}"
 print(f"Assembled {len(data['instances']):,} objects sharing {len(meshes)} meshes", flush=True)

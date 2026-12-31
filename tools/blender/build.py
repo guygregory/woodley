@@ -48,7 +48,7 @@ def site(place,key,fn,x,y,a,start,end,refs,seen,fixed):
     o=model(place,key,fn,(x-800,y-400,z),2)
     o.rotation_euler.z=math.radians(a)
     o['From (display)']=start
-    o['Last year (display)']=(end or 2027)-1
+    o['Last year (display)']=(end or 2028)-1
     o['Record IDs']=' '.join(refs)
     o['BNG']=[float(x+476000),float(y+172000)]
     layout.append(dict(model=key,place=place,xy=[x,y],yaw=a,start=start,end=end,refs=refs,seen=seen,level=fixed))

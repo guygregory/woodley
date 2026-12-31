@@ -26,7 +26,7 @@ def build():
     # A labelled model view can accompany a short extract. It stays
     # separate from the catalogue of originals and their permissions.
     models = {}
-    for key in {p['model'] for c in cards for p in c['panels'] if 'model' in p}:
+    for key in sorted({p['model'] for c in cards for p in c['panels'] if 'model' in p}):
         raw = (ROOT.parent / 'map' / 'assets' / (key + '.webp')).read_bytes()
         models[key] = dict(src='data:image/webp;base64,' + base64.b64encode(raw).decode())
     used = {p['asset'] for c in cards for p in c['panels'] if 'asset' in p}

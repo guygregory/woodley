@@ -350,7 +350,8 @@
     "years": [
       1959,
       1967,
-      2026
+      2026,
+      2027
     ],
     "panels": [
       {
@@ -1355,7 +1356,8 @@
     "years": [
       1984,
       2025,
-      2026
+      2026,
+      2027
     ],
     "panels": [
       {
@@ -1420,7 +1422,8 @@
       2002,
       2016,
       2025,
-      2026
+      2026,
+      2027
     ],
     "panels": [
       {
@@ -1484,7 +1487,8 @@
     "name": "Tunnels on the grass",
     "years": [
       1967,
-      2026
+      2026,
+      2027
     ],
     "panels": [
       {
@@ -1503,14 +1507,15 @@
         "alt": "School letter. The tunnels in the KS1 play area.",
         "page": 4,
         "model": "playground",
-        "model_alt": "A 3D reconstruction of two fenced play areas, the zigzag of tunnels, a tower and a long white roof beside the school."
+        "model_alt": "A 3D reconstruction of two fenced play areas, the zigzag of tunnels, a tower and a long white roof beside the school.",
+        "model_year": 2027
       }
     ],
     "question": "Where could you crawl through a tunnel?",
     "help": "Find the school on the old map. Run a finger along the edge of the field. Now listen to the letter.",
     "reveal": "The letter tells us about tunnels. In the school photo, three silver tubes make a zigzag on the grass.",
     "follow_up": "Make the zigzag with three pencils. How many black tyres can you count beside it?",
-    "teacher_note": "Open the high view. Look left of the white roof and count six tyres. The school published the photographs by July 2025. Its 2026 letter names the tunnels. The 1967 map cannot tell us all the games children played.",
+    "teacher_note": "Open the high view. Look left of the white roof and count six tyres. The school published the photographs by July 2025. Its 2026 letter names the tunnels. The 2027 model uses these clues. The 1967 map cannot tell us all the games children played.",
     "originals": [
       {
         "source": "S44",
@@ -1544,6 +1549,177 @@
       "S47",
       "S48",
       "S49"
+    ]
+  },
+  {
+    "id": "cinema",
+    "number": 26,
+    "place": "showcase",
+    "name": "A circle and a triangle",
+    "years": [
+      1974,
+      1996,
+      1999,
+      2015,
+      2023,
+      2026,
+      2027
+    ],
+    "panels": [
+      {
+        "kind": "map",
+        "asset": "roundabout-1974",
+        "source": "M17",
+        "label": "1974",
+        "alt": "The line of Reading Road bends round a large circle. A new divided road heads off the top of the sheet."
+      },
+      {
+        "kind": "text",
+        "source": "T24",
+        "label": "November 1996",
+        "style": "Cinema advert · short extract",
+        "text": "“Gala Opening Friday 15 November”",
+        "alt": "The advert says Gala Opening, Friday 15 November.",
+        "page": null,
+        "model": "cinema",
+        "model_year": 1996,
+        "model_alt": "Reconstruction of the red words Showcase Cinemas above the entrance and a glass triangle over the doors."
+      }
+    ],
+    "question": "Which came first, the big circle or the cinema?",
+    "help": "Find the circle on the map. Then listen for a day of the week in the advert.",
+    "reveal": "The circle was on a map in 1974. The cinema opened on a Friday in 1996, much later.",
+    "follow_up": "Make a triangle with your fingers. Look for that shape above the cinema doors.",
+    "teacher_note": "Read the short extract aloud. Preview the advert privately. It includes films for older audiences. Focus on the little map at the bottom right. Compare the entrance photos. The big triangle stayed, but the letters changed.",
+    "originals": [
+      {
+        "source": "T24",
+        "label": "Opening advert",
+        "cue": "Teacher preview. Find the day at the top right and the simple map at the bottom right.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "T28",
+        "label": "Entrance in 1999",
+        "cue": "Follow the red letters above the doors. Count the points of the glass triangle.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "T30",
+        "label": "Entrance in 2023",
+        "cue": "Look for a purple strip and two lines of words. Can you see the triangle?",
+        "page": null,
+        "target": "url"
+      }
+    ],
+    "sources": [
+      "M17",
+      "T24",
+      "T25",
+      "T26",
+      "T27",
+      "T28",
+      "T29",
+      "T30",
+      "T31",
+      "T32",
+      "T33",
+      "T34",
+      "T10",
+      "T53",
+      "T54"
+    ]
+  },
+  {
+    "id": "five-guys",
+    "number": 27,
+    "place": "showcase",
+    "name": "Where did the cars go?",
+    "years": [
+      2017,
+      2024,
+      2025,
+      2026,
+      2027
+    ],
+    "panels": [
+      {
+        "kind": "text",
+        "source": "T38",
+        "label": "March 2017",
+        "style": "Car park survey · word",
+        "text": "“ASPHALT”",
+        "alt": "The survey labels the hard surface between the parking bays ASPHALT.",
+        "page": null,
+        "model": "cinema-parking",
+        "model_pair": "five-guys",
+        "model_year": 2017,
+        "model_alt": "A reconstruction of long rows of parked cars above a bend in the road."
+      },
+      {
+        "kind": "text",
+        "source": "T50",
+        "label": "January 2026",
+        "style": "Photograph · words on a sign",
+        "text": "“DRIVE THRU AHEAD”",
+        "alt": "A sign in the photograph reads DRIVE THRU AHEAD with a white arrow pointing up.",
+        "page": null,
+        "model": "five-guys",
+        "model_year": 2027,
+        "model_alt": "The same view with a red and grey restaurant, a striped crossing, a red bar and a double lane curving past two windows."
+      }
+    ],
+    "question": "What took the place of some parking spaces?",
+    "help": "Start at the red bar. Trace a way round the new building with your finger.",
+    "reveal": "A restaurant! Some cars park. Others go under a roof to order and round to a window to collect food.",
+    "follow_up": "Can you spot a striped place to cross on foot? What is it for?",
+    "teacher_note": "A surveyor marked the hard surface “asphalt”. Follow two rows to the bend. The January photo shows the arrow. The signs went up before opening day. Both pictures are models. The later view uses evidence to December 2026.",
+    "originals": [
+      {
+        "source": "T38",
+        "label": "Survey · PDF page 27",
+        "cue": "Find the long rows and pairs of black arrows. The word near the arrows tells us what the road was made of.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "T45",
+        "label": "Council drawing · PDF page 3",
+        "cue": "Start at the red bar numbered 04. Sweep left below the building. Find the striped crossing above it.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "T50",
+        "label": "Find the arrow in a real photograph",
+        "cue": "Look beside the red bins. Find the white arrow, the steps and the long railing. Which parts can we see in our model?",
+        "page": null,
+        "target": "other_url"
+      }
+    ],
+    "sources": [
+      "T38",
+      "T39",
+      "T40",
+      "T45",
+      "T48",
+      "T49",
+      "T50",
+      "T51",
+      "T52",
+      "T35",
+      "T36",
+      "T37",
+      "T41",
+      "T42",
+      "T43",
+      "T44",
+      "T46",
+      "T47",
+      "T55",
+      "T56"
     ]
   }
 ]

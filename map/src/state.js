@@ -14,6 +14,7 @@ export const validYear=(year,def=1967)=>Math.round(numeric(year,def,minYear,maxY
 export function read(url=''){
   const args=new URLSearchParams(url.replace(/^#/,''));
   const scan=validScan(args.get('sheet'))?args.get('sheet'):'';
+  const hunt=!!scan&&args.get('clue')==='on';
   const lesson=trail.get(args.get('trail'));
   const step=lesson?Math.round(numeric(args.get('step'),1,1,lesson.cards.length))-1:0;
   // Keep old links and saved cameras usable after combining the inn with
@@ -22,7 +23,7 @@ export function read(url=''){
   const formerInn=name==='george';
   const set=picture.get(lesson?.cards[step]||args.get('pair')||(formerInn?'tables':''));
   const id=set?.place||place.get(name==='triangle'?'showcase':name)?.id||asset.get(scan)?.places[0]||'school';
-  const v=asView(scan?fitSheet(scan):formerInn&&!lesson?pairCameras.tables:
+  const v=asView(scan?fitSheet(scan,hunt):formerInn&&!lesson?pairCameras.tables:
     set&&!(place.has(name)||name==='triangle')?pairCameras[set.id]:cameras[id]);
   v.year=validYear(args.get('year'),v.year);
   const nums=(args.get('view')||'').split(',').map(Number);
@@ -41,8 +42,8 @@ export function read(url=''){
     traces:args.get('evidence')==='on',
     proposals:args.get('plans')==='on',
     hidden:args.get('card')==='off',
-    scan,fade:Math.round(numeric(args.get('fade'),60,0,100)),
-    compare:!scan&&args.has('compare'),other:validYear(args.get('compare'),timePair(id,v.year)),
+    scan,hunt,found:false,fade:Math.round(numeric(args.get('fade'),hunt?100:60,0,100)),
+    compare:!scan&&args.has('compare'),other:validYear(args.get('compare'),timePair(id,v.year,set?.id)),
     portion:Math.round(numeric(args.get('split'),50,0,100)),
     event:event.get(args.get('event'))?.id,
     basic:false
@@ -65,6 +66,7 @@ export function encode(state,showLesson=false){
   if(hidden)args.set('card','off');
   if(compare){args.set('compare',other);args.set('split',portion)}
   if(state.scan){args.set('sheet',state.scan);args.set('fade',state.fade)}
+  if(state.scan&&state.hunt)args.set('clue','on'); // Never encode the answer.
   if(showLesson)args.set('pictures','on');
   if(state.event)args.set('event',state.event);
   return '#'+args.toString().replaceAll('%2C',',');

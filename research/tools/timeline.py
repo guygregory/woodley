@@ -15,7 +15,7 @@ def build():
     sections = re.split(r'(?=<a name="years-\d+">)', PATH.read_text(encoding='utf-8'))
     dates = [int(s.split('"')[1][6:]) for s in sections[1:]]
     text = [sections[0].strip()]
-    for start, end, section in zip(dates, dates[1:]+[2027], sections[1:]):
+    for start, end, section in zip(dates, dates[1:]+[2028], sections[1:]):
         heading = section.split('|---|---|---|')[0]
         rows = [heading+'|---|---|---|']
         for e in events:

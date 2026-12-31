@@ -30,7 +30,7 @@ function inland(tile,x,y){
   return !tile.areas.some(a=>(a.k==='lake'||a.k==='wet')&&inside(x,y,a.p)&&!a.holes.some(h=>inside(x,y,h)));
 }
 const clearance={
-  GardenCourt:[9.7,18],SouthCourt:[9.7,18],TeaRooms:[8.2,10],DanceHall:[11,4.7],Cubicles:[23.8,3.2],
+  FiveGuys:[20,12],OrderLanes:[7,8],HeightBar:[5,2],Cinema:[54,35],GardenCourt:[9.7,18],SouthCourt:[9.7,18],TeaRooms:[8.2,10],DanceHall:[11,4.7],Cubicles:[23.8,3.2],
   SeniorSchool:[42,21],Library:[14,14],AdviceBuilding:[6,4.6],SmallWorkshop:[6,3.5],
   MarketStore:[25,12],LibraryParade:[14.6,6.6],PrintingWorks:[12,6],SwimmingPool:[14.5,6],
   WestBlock:[5.1,3.5],WestStore:[5.7,3.7],WestRange:[15.8,4.1],WestEnd:[14.5,4.1],

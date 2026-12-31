@@ -181,7 +181,7 @@ Woodley through time</button>
 <p>Look at two clues. Tell a partner what you see. What makes you think that?</p>
 <nav class="filter" aria-label="Find a picture pair"><button data-mode="places" aria-pressed="true">Places</button><button data-mode="years" aria-pressed="false">Years</button><button data-mode="trails" aria-pressed="false">Short trails</button></nav>
 <div id="picks"></div>
-<p class="help" id="homehint">Choose a numbered place on the map or in the list. All 25 picture pairs work offline.</p>
+<p class="help" id="homehint">Choose a numbered place on the map or in the list. All 27 picture pairs work offline.</p>
 </div>
 </section>
 <section class="stage" id="stage" aria-labelledby="question" hidden>
@@ -238,7 +238,7 @@ function mode(name) {
   if(name==='places') {
     places.forEach(p=>btn('<span class="num">'+p.number+'</span><span>'+esc(p.name)+'</span>',()=>pick(p.id)));
     btn('All '+cards.length+' pairs &nbsp; ›',()=>start(cards),'primary');
-    byId('homehint').textContent='Choose a numbered place on the map or in the list. All 25 picture pairs work offline.';
+    byId('homehint').textContent='Choose a numbered place on the map or in the list. All 27 picture pairs work offline.';
   } else if(name==='years') {
     const cuts=[[1820,1918],[1919,1945],[1946,1959],[1960,1969],[1970,1989],[1990,2006],[2007,2015],[2016,2026]];
     for (const [lo,hi] of cuts) {
@@ -282,7 +282,7 @@ function start(items,t=null,pos=0){
 function paper(p) {
   if(p.model)return '<span class="paper reconstruction"><span class="typed">'+esc(p.text)+
     '</span><img draggable="false" alt="'+esc(p.model_alt)+'" src="'+models[p.model].src+
-    '"><span class="cap">2026 · 3D reconstruction with estimated details</span></span>';
+    '"><span class="cap">'+esc(p.model_year)+' · 3D reconstruction with estimated details</span></span>';
   if (p.kind==='text')return '<span class="paper text"><span class="cap">'+esc(p.style)+'</span><span class="typed">'+esc(p.text)+'</span></span>';
   return '<span class="paper '+p.kind+'"><img draggable="false" alt="'+esc(p.alt)+'" src="'+media[p.asset].src+'"></span>';
 }
@@ -290,7 +290,7 @@ function credit(p,detailed=false){
   const s=sources[p.source];
   const link=external(s.url+(p.page?'#page='+p.page:''),p.source+(detailed?' · '+s.title:''));
   if(p.kind==='text')return link+' · '+esc(s.by)+(detailed?' · '+esc(s.date):'')+' · '+esc(p.style)+
-    (p.model?' · '+external('https://woodley.guygregory.com/#pair='+p.model,'3D view')+' · '+external('https://github.com/guygregory/woodley/blob/main/map/NOTICE.md','© OpenStreetMap contributors · © Environment Agency 2025'):'');
+    (p.model?' · '+external('https://woodley.guygregory.com/#pair='+(p.model_pair||p.model)+'&year='+p.model_year,'3D view')+' · '+external('https://github.com/guygregory/woodley/blob/main/map/NOTICE.md','© OpenStreetMap contributors · © Environment Agency 2025'):'');
   const m=media[p.asset];
   let text=link+' · '+esc(m.credit)+' · '+external(m.license_url,m.license);
   if(p.kind==='map')text+=' · crop';
@@ -412,7 +412,7 @@ byId('projection').onclose=()=>byId('project-body').replaceChildren();
 function researchIndex(startPlace='',initialQuery='',view='dates') {
   const options=places.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('');
   showBox('Search the records',
-    '<p class="cap">Teacher preparation · 30 December 2026</p>'+
+    '<p class="cap">2027 classroom edition · Evidence to 31 December 2026</p>'+
     '<p>Preview before projecting. The timeline includes adult historical context. Expand a reference to see where to look. A catalogue describes a record that may be held elsewhere.</p>'+
     '<div id="libraryFilters"><label>Find<select id="record-kind"><option value="dates">Timeline</option><option value="sources">Source register</option><option value="pictures">Offline pictures</option></select></label>'+
     '<label>Place<select id="record-place"><option value="">All places</option>'+options+'</select></label>'+

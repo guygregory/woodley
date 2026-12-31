@@ -1,6 +1,7 @@
 // Licensed NLS extracts in their own grid frame. Each historic image remains
 // intact. Applying this affine transform to CSS pixels leaves the original file
 // untouched. A tilted camera would introduce parallax, so hold the view vertical.
+import questions from '../surveys/clues.json' with {type:'json'};
 import county from '../surveys/county.json' with {type:'json'};
 import grids from '../surveys/sheets.json' with {type:'json'};
 import {asset,places,place,link,prefix,pad,repo} from './collection.js';
@@ -42,10 +43,10 @@ export const validScan=id=>!!sheets[asset.get(id)?.source];
 export const dateLabel=source=>({'M01':'1871–72','M07':'1938*','M14':'1967–68','M18':'1959–65'}[source]||String(sheets[source]?.year||''));
 export const scanTitle=id=>names[id]||asset.get(id)?.alt||'';
 export const byPlace=id=>registered.filter(a=>a.places.includes(id));
-export function sheetFrame(id){
+export function sheetFrame(id,hunt=false){
   const img=asset.get(id),s=sheets[img.source];
   const [a,b,c]=s.x,[d,e,f]=s.y;
-  const [x,y,w,h]=img.region_px;
+  const [x,y,w,h]=hunt?questions[id].region_px:img.region_px;
   function at(u,v){
     const i=x+u*w,j=y+v*h;
     return [s.origin[0]-476000+100*(i-b*j-c)/a,
@@ -54,9 +55,17 @@ export function sheetFrame(id){
   const [cx,cy]=at(.5,.5);
   return {s,img,at,x:cx,y:cy,w:w*100/a,h:h*100/d};
 }
-export function fitSheet(id){
-  const f=sheetFrame(id);
-  return [f.x,f.y,Math.max(f.w*1.13,f.h*1.89),0,90,f.s.year];
+// Each clue refers to a feature drawn in the scan. It stays aligned
+// with the historical ink even if the model year or camera changes.
+export const clueYear=id=>questions[id].year;
+export function extent(id,hunt){
+  const f=sheetFrame(id,hunt);
+  return hunt?[f.w*1.045,f.h*1.06]:[f.w*1.13,f.h*1.17];
+}
+export function fitSheet(id,hunt=false){
+  const f=sheetFrame(id,hunt);
+  const [w,h]=extent(id,hunt);
+  return [f.x,f.y,Math.max(w,h*1.62),0,90,f.s.year];
 }
 export function overlayLink(panel,small=false){
   const id=panel.asset;
@@ -102,50 +111,82 @@ export function registration(s){
     detail+'<h3>'+esc(scanTitle(a.id))+'</h3><p>'+esc(a.alt)+'</p>'+
     '<p>'+esc(a.source)+' · '+esc(src.title)+' · '+esc(src.date)+'.</p>'+
     (a.source==='M07'?'<p><b>* This is a 1932 map with later additions.</b> The school symbol is a clue to what map makers knew. A visit on 5 June and opening on 6 June 1939 are recorded in the '+outbound(link.get('S01').url,'school log','inline')+'.</p>':'')+
+    (s.hunt?'<p>This question uses a closer extract from the same sheet. The ring is a teaching aid. It follows a mark in the original survey and is separate from the reconstruction.</p><p>'+
+      outbound(questions[s.scan].download,'Original detail · NLS','inline')+'</p>':'')+
     check+'<p>The original map keeps its own date even when you move the timeline.</p>'+
     '<div class="actions">'+outbound(a.original,'Full OS sheet','primary')+outbound(repo+'map/surveys/README.md','Method and checks','quiet')+
      bt('asset','Inspect the crop','zoom',a.id)+'</div>'+
     '<p class="muted">Ordnance Survey. Reproduced with the permission of the National Library of Scotland. '+
     outbound(a.license_url,a.license,'inline')+' · selected region, reduced and aligned to the model.</p>'};
 }
+function prompt(s){
+  if(!s.hunt)return bt('find-ink','Find a clue','zoom','','ink-find');
+  const {year,question,answer}=questions[s.scan];
+  return '<div class="ink-question paper" role="group" aria-label="Map detective">'+
+     '<p id="ink-text">'+esc(s.found?answer:question)+'</p><div>'+
+     (s.found?bt('see-ink',s.fade===0?'See map':'See '+year,'','','ink-find')+
+       bt('reveal-ink','Hide','','','ink-again','aria-label="Hide answer"'):
+       bt('reveal-ink','Reveal','','','ink-find','aria-describedby="ink-text"'))+
+     control('close-ink','End this question','close')+'</div></div>';
+}
+
 export function surveyBar(s){
   document.body.classList.toggle('surveying',!!s.scan);
   const wrap=$('survey-ui');
   wrap.hidden=!s.scan;
   const node=$('sheet-scan');
+  $('ink-ring').hidden=!s.scan||!s.hunt||!s.found;
   if(!s.scan){node.hidden=true;wrap.replaceChildren();return}
   const {img}=sheetFrame(s.scan);
-  if(node.dataset.id!==s.scan){
+  const mode=s.hunt?'clue':'full';
+  if(node.dataset.id!==s.scan||node.dataset.crop!==mode){
     node.onerror=()=>{if(s.scan===node.dataset.id){
       node.hidden=true;
       $('survey-ui').querySelector('.sheet-origin').textContent='This extract could not load. Close to return to the map.';
     }};
-    node.src=prefix+img.file;node.dataset.id=s.scan;
-    node.alt=img.alt;
+    node.dataset.id=s.scan;node.dataset.crop=mode;
+    node.src=s.hunt?'map/surveys/clues/'+s.scan+'.jpg':prefix+img.file;
+    node.alt=s.hunt?'Detail from the Ordnance Survey map. '+questions[s.scan].question:img.alt;
   }
   put('survey-ui','<div class="survey-controls paper">'+
       '<button class="which-sheet" aria-label="Choose an old map. Showing '+esc(scanTitle(s.scan))+' from '+dateLabel(img.source)+'" '+act('surveys')+' title="'+esc(scanTitle(s.scan))+'"><span>OS '+dateLabel(img.source)+'</span>'+icon('down',15)+'</button>'+
       '<div class="blend"><button '+act('blend',0)+'>Model</button><input id="opacity" type="range" min="0" max="100" step="1" value="'+s.fade+'" aria-label="Opacity of historic map">'+
       '<button '+act('blend',100)+'>Map</button></div>'+
       control('fit-scan','Fit this sheet','max')+control('end-overlay','Return to previous view','close')+'</div>'+
-      '<div class="sheet-origin"><button '+act('registration')+'>'+icon('info',14)+(img.source==='M07'?' *1932 + additions':county[img.source]?' Landmark fit':' Approximate fit')+'</button> · '+
-      outbound(img.original,'OS / NLS '+img.source,'inline')+' · '+outbound(img.license_url,'CC BY 4.0','inline')+'</div>');
+      '<div class="ink-row"><div class="sheet-origin"><button '+act('registration')+'>'+icon('info',14)+(img.source==='M07'?' *1932 + additions':county[img.source]?' Landmark fit':' Approximate fit')+'</button> · '+
+      outbound(img.original,'OS / NLS '+img.source,'inline')+' · '+outbound(img.license_url,'CC BY 4.0','inline')+'</div>'+
+      (s.hunt?'':prompt(s))+'</div>'+(s.hunt?prompt(s):''));
   $('opacity').oninput=e=>{s.fade=+e.target.value;opacity(s)};
   opacity(s);
 }
 export function opacity(s){
   $('sheet-scan').style.opacity=s.fade/100;
+  $('ink-mat').style.opacity=Math.max(0,(s.fade-63)/37);
+  const jump=$('survey-ui').querySelector('[data-do=see-ink]');
+  if(jump)jump.textContent=s.fade===0?'See map':'See '+clueYear(s.scan);
   $('opacity').value=s.fade;
   $('opacity').setAttribute('aria-valuetext',s.fade+'% map, '+(100-s.fade)+'% model');
 }
 export function layOver(s,f){
   const node=$('sheet-scan');
+  const ring=$('ink-ring');
+  ring.hidden=!s.scan||s.basic||!s.hunt||!s.found;
   if(!s.scan||s.basic){node.hidden=true;return}
-  const {at}=sheetFrame(s.scan);
+  const {at}=sheetFrame(s.scan,s.hunt);
   const corner=(u,v)=>f.screen(...at(u,v));
   const [x,y]=corner(0,0),[u,v]=corner(1,0),[a,b]=corner(0,1);
   // A square CSS box with image coordinates in [0,1] is mapped by two
   // independent vectors. This avoids rounding the original crop to a ratio.
   node.style.transform='matrix('+[(u-x)/1000,(v-y)/1000,(a-x)/1000,(b-y)/1000,x,y].join(',')+')';
   node.hidden=node.complete&&node.naturalWidth===0;
+  if(node.hidden){ring.hidden=true;return}
+  if(ring.hidden)return;
+  // Normalised axes give an affine ellipse with a constant screen stroke.
+  const [cx,cy,rx,ry]=questions[s.scan].target;
+  const source=sheetFrame(s.scan);
+  const [tx,ty]=f.screen(...source.at(cx/300,cy/300));
+  const w=Math.hypot(u-x,v-y),h=Math.hypot(a-x,b-y);
+  ring.style.width=2*rx*source.w*f.px/300+'px';
+  ring.style.height=2*ry*source.h*f.px/300+'px';
+  ring.style.transform='matrix('+[(u-x)/w,(v-y)/w,(a-x)/h,(b-y)/h,tx,ty].join(',')+') translate(-50%,-50%)';
 }

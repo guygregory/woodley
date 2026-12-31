@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#fcfaf2">
-  <meta name="description" content="Travel from 1820 to 2026 across Woodley in Berkshire. Find the two Rivermeads, explore a 3D map and check the clues in old maps, photographs and school records.">
+  <meta name="description" content="Travel from 1820 to 2027 across Woodley in Berkshire. Find the two Rivermeads, explore a 3D map and check the clues in old maps, photographs and school records.">
   <title>Woodley through time · A 3D history of Woodley, Berkshire</title>
   <script>if(location.protocol==='http:'&&location.hostname==='woodley.guygregory.com')location.replace('https://woodley.guygregory.com'+location.pathname+location.search+location.hash)</script>
   <link rel="canonical" href="https://woodley.guygregory.com/">
@@ -17,9 +17,9 @@
   <link rel="icon" type="image/svg+xml" href="./map/assets/woodley.svg">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="./map/fonts/dm-sans.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="./map/fonts/fraunces.woff2">
-  <link rel="preload" as="image" href="./map/assets/opening.webp">
-  <link rel="stylesheet" href="./map/style.css">
-  <script type="module" src="./map/woodley.js"></script>
+  <link rel="preload" as="image" href="./map/assets/opening.webp?v=f9189e17e145">
+  <link rel="stylesheet" href="./map/style.css?v=c1d9289e486c">
+  <script type="module" src="./map/woodley.js?v=89f88d8dc837"></script>
 </head>
 <body>
 <a class="skip" href="#map">Skip to map</a>
@@ -41,11 +41,13 @@
   <div id="map" role="application" tabindex="0" aria-label="Explore Woodley" aria-describedby="instructions">
     <p id="instructions" class="sr">Use the arrow keys to move, plus or minus to zoom, Q and E to turn, W and S to tilt. Press Home to return to your place, comma or full stop to step through time and question mark for help. All places are also in the Places list.</p>
     <div id="field">
-      <img id="poster" alt="Reconstruction of the school on Loddon Bridge Road in 1967" src="./map/assets/opening.webp">
+      <img id="poster" alt="Reconstruction of the school on Loddon Bridge Road in 1967" src="./map/assets/opening.webp?v=f9189e17e145">
       <canvas id="world" aria-hidden="true" hidden></canvas>
       <canvas id="plan" aria-hidden="true" hidden></canvas>
       <canvas id="earlier" aria-hidden="true" hidden></canvas>
+      <i id="ink-mat" aria-hidden="true"></i>
       <img id="sheet-scan" hidden alt="">
+      <i id="ink-ring" aria-hidden="true" hidden></i>
       <svg id="traces" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
     </div>
   </div>
@@ -98,14 +100,14 @@
     <div class="now">
       <button id="play" class="round" data-do="play" aria-label="Play timeline" title="Play timeline"><i data-icon="play"></i></button>
       <button class="year-step" data-do="step" data-val="-1" title="Previous stop" aria-label="Previous stop"><i data-icon="left"></i></button>
-      <button id="choose-year" data-do="years" title="Choose any year from 1820 to 2026" aria-label="Choose year"><span id="yearText">1967</span><i data-icon="down"></i></button>
+      <button id="choose-year" data-do="years" title="Choose any year from 1820 to 2027" aria-label="Choose year"><span id="yearText">1967</span><i data-icon="down"></i></button>
       <button class="year-step" data-do="step" data-val="1" title="Next stop" aria-label="Next stop"><i data-icon="right"></i></button>
     </div>
     <div id="track">
       <div class="rail"></div>
       <div id="ticks"></div>
       <div id="indicator"></div>
-      <input type="range" id="year" aria-label="Year on model" min="1820" max="2026" value="1967" step="1">
+      <input type="range" id="year" aria-label="Year on model" min="1820" max="2027" value="1967" step="1">
     </div>
   </section>
 </main>

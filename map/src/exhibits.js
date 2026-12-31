@@ -141,7 +141,7 @@ export function bindEnlarge(){
   area.onpointercancel=()=>{grab=null};
 }
 export function teacher(s){
-  const q=picture.get(s.pair),line=story(s.id,s.v.year),note=event.get(line.id);
+  const q=picture.get(s.pair),line=story(s.id,s.v.year,s.pair),note=event.get(line.id);
   const selected=gallery.filter(g=>g.pair===q.id);
   return {title:q.name,over:'Teacher & originals · '+place.get(s.id).name,body:
     '<div class="intro"><h3>'+esc(q.question)+'</h3><p>'+esc(q.reveal)+'</p></div><p>'+esc(q.teacher_note)+'</p>'+

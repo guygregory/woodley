@@ -196,7 +196,18 @@
       "pair": "circle",
       "events": [
         "roads",
+        "cinema",
+        "gala",
+        "first-letters",
+        "two-screens",
+        "two-consent",
+        "new-letters",
+        "parking-survey",
         "junctions",
+        "new-canopy",
+        "screen-wall",
+        "restaurant-shell",
+        "drive-opens",
         "locator"
       ],
       "focus": "Follow the A329 here in 1959. Look for the new circle on the 1974 survey, then compare the lane through the middle today."
@@ -325,6 +336,29 @@
         "shelter-open"
       ],
       "focus": "Frame both the western centre and the older eastern hall. Zoom in on the change above the outdoor tables."
+    },
+    {
+      "id": "cinema-parking",
+      "place": "showcase",
+      "name": "The changing car park",
+      "target_en_m": [
+        476705,
+        171449
+      ],
+      "width_m": 82,
+      "pair": "five-guys",
+      "events": [
+        "parking-survey",
+        "restaurant-consent",
+        "drive-consent",
+        "drive-landscape",
+        "open-frame",
+        "restaurant-solar",
+        "drive-signs",
+        "restaurant-shell",
+        "drive-opens"
+      ],
+      "focus": "Trace the old bay lines, the pair of order lanes and the crossing between the restaurant and the cinema."
     }
   ]
 }

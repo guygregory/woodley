@@ -6,7 +6,7 @@ const colloquial={
   school:y=>y<1938?'Future school site':y<1939?'School site':y<1944?'Woodley Senior School':y<1970?'Secondary school':y<1973?'School site':'Rivermead Primary',
   companions:y=>y<1956?'Future pub site':'Good Companions',
   fields:()=> 'Triangle Fields',bridge:()=> 'Loddon Bridge',
-  showcase:y=>y<1974?'Reading Road':y<1997?'Reading Road roundabout':'Showcase Roundabout',
+  showcase:y=>y<1974?'Reading Road':y<1996?'Reading Road roundabout':'Showcase Roundabout',
   road:y=>y<1932?'Future road site':y<1959?'Gravel pit':y<1965?'Rivermead Farm':'Rivermead Road',
   precinct:y=>y<1965?'Future precinct':'Shopping precinct',
   crockhamwell:()=> 'Crockhamwell Road',
@@ -129,14 +129,21 @@ export function labels(state,scene,f){
     }
     html+=mark;
   }
-  // The inn is a landmark within stop 03. Give its own close view
-  // priority over the smaller labels, without another place number.
+  // Landmarks have close views within their own numbered places.
   if(!wide){
-    const [u,v]=f.screen(539,-442,g(539,-442)+9);
-    for(const lead of [21,51,81,109]){
-      if(!canPlace(u,v-lead-16,108,32))continue;
-      html+='<button class="pin minor" style="left:'+u+'px;top:'+v+'px;--leader:'+lead+'px" '+act('inn-view')+' title="Look closer at The George">The George</button>';
-      break;
+    for(const [name,x,y0,z,action,w] of [
+      ['The George',539,-442,9,'inn-view',108],
+      ['Five Guys',696.58,-551.79,7.4,'five-view',98],
+      ['Showcase Cinema',689,-469,17,'cinema-view',154]
+    ]){
+      if(action==='five-view'&&(y<2025||state.v.span<71||(state.pair==='five-guys'&&state.v.span<115)))continue;
+      if(action==='cinema-view'&&(y<1996||state.v.span<80))continue;
+      const [u,v]=f.screen(x,y0,g(x,y0)+z);
+      for(const lead of [21,51,81,109]){
+        if(!canPlace(u,v-lead-16,w,32))continue;
+        html+='<button class="pin minor" style="left:'+u+'px;top:'+v+'px;--leader:'+lead+'px" '+act(action)+' title="Look closer at '+name+'">'+name+'</button>';
+        break;
+      }
     }
     for(const [name,e,n,z,from,to,id] of stops){
       if(from>y||(to&&y>=to))continue;
@@ -161,7 +168,11 @@ export function labels(state,scene,f){
 }
 
 export function livePlans(state){
-  return footnotes.filter(a=>(a.basis==='proposal'||a.id==='hub'||a.id==='cover')&&a.start_year<=state.v.year&&a.end_year>=state.v.year);
+  // Keep the final documented plans available in the 2027 classroom view.
+  // The dated records and their associated 3D buildings remain separate.
+  const year=Math.min(state.v.year,2026);
+  return footnotes.filter(a=>a.basis==='proposal'&&a.start_year<=year&&
+    (a.end_year>=year||a.id==='restaurant-solar'));
 }
 
 function polygon(f,g,x,y,w,d,yaw,z=0){
@@ -198,6 +209,18 @@ export function traces(state,scene,f){
     }
   }
   if(state.proposals)for(const a of livePlans(state)){
+    if(a.id==='restaurant-solar'){
+      // Only the plan layer shows this proposed four-by-six array. Its
+      // lower edge is on the restaurant roof, not at the roundabout pin.
+      const h=state.flat?0:10.08;
+      if(!f.visible(696.58,-551.79,h,24))continue;
+      for(let r=0;r<4;r++)for(let j=0;j<6;j++){
+        const u=7.8-j*1.786,v=2.73-r*1.716;
+        const e=696.58+.9547*u+.2976*v,n=-551.79-.2976*u+.9547*v;
+        outline(polygon(f,()=>h,e,n,1.713,1.221,-17.314),'#a957a3','#71377488','',1.6);
+      }
+      continue;
+    }
     for(const id of a.places){
       const [x,y]=anchor(id,state.v.year);
       const [cx,cy]=f.screen(x,y,g(x,y));

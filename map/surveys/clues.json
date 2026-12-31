@@ -1,0 +1,1122 @@
+{
+  "lanes-1871-72": {
+    "source": "M01",
+    "target": [
+      214,
+      136,
+      35,
+      14
+    ],
+    "year": 1932,
+    "question": "Read the name beside the farm. Which word comes before Farm?",
+    "answer": "New Farm. Look for Lane’s Farm on a later map.",
+    "region_px": [
+      2760,
+      2086,
+      842,
+      612
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/10233%2F102339995/2760,2086,842,612/!512,512/0/default.jpg",
+    "sha256": "d7e9119018acf15031fb622a76181687a46b45d74a3c298e5b53c1c0aa73a8ad"
+  },
+  "land-1898": {
+    "source": "M02",
+    "target": [
+      163,
+      162,
+      16,
+      13
+    ],
+    "year": 1932,
+    "question": "Can you find field number 393?",
+    "answer": "Look in the big open space between the two roads.",
+    "region_px": [
+      9886,
+      1316,
+      2516,
+      2572
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/10419%2F104198023/9886,1316,2516,2572/!512,512/0/default.jpg",
+    "sha256": "c518e39dece6df5ff523a17cea7fd8846ddcd0d13361f5d4387ca50c143533a6"
+  },
+  "land-1910": {
+    "source": "M03",
+    "target": [
+      129,
+      231,
+      16,
+      14
+    ],
+    "year": 1932,
+    "question": "Can you find tiny roofs by the bend?",
+    "answer": "Look beside the road, on plot 416.",
+    "region_px": [
+      10085,
+      2964,
+      1221,
+      1110
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/10419%2F104198020/10085,2964,1221,1110/!512,512/0/default.jpg",
+    "sha256": "e146edd3e07ac542cb5e1f4e4d8de723fac0d288c37de640c4f3905af146844d"
+  },
+  "school-fields-1910": {
+    "source": "M04",
+    "target": [
+      125,
+      161,
+      20,
+      20
+    ],
+    "year": 1939,
+    "question": "Where do the farm buildings stand?",
+    "answer": "The group of roofs is just to the left of the road.",
+    "region_px": [
+      9505,
+      7751,
+      1552,
+      1411
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/10419%2F104197993/9505,7751,1552,1411/!512,512/0/default.jpg",
+    "sha256": "9766be795a7fc3f727770a1b5c7ca6712d7707231e1ee2917e312b96222942c5"
+  },
+  "gravel-1932": {
+    "source": "M05",
+    "target": [
+      109,
+      169,
+      25,
+      16
+    ],
+    "year": 1932,
+    "question": "Can you spot the word Windpump?",
+    "answer": "Look beside the buildings. A windpump uses the wind to lift water.",
+    "region_px": [
+      10153,
+      3202,
+      1192,
+      811
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/10419%2F104198017/10153,3202,1192,811/!512,512/0/default.jpg",
+    "sha256": "e16aee51c5471cb512b0f5ac9099aa44b55fb27fef8ad680235db2aa381bced4"
+  },
+  "school-fields-1932": {
+    "source": "M06",
+    "target": [
+      212,
+      198,
+      16,
+      12
+    ],
+    "year": 1939,
+    "question": "Look for 349. Can you see a school there?",
+    "answer": "It is a field. Look here again when the school opens.",
+    "region_px": [
+      9742,
+      7842,
+      2201,
+      1910
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/10419%2F104197990/9742,7842,2201,1910/!512,512/0/default.jpg",
+    "sha256": "c4353c376a819b71173ed0bc1c182ed3b4f5bc840f044ccf2ff75a485e9fd626"
+  },
+  "school-1938-additions": {
+    "source": "M07",
+    "target": [
+      160,
+      161,
+      35,
+      16
+    ],
+    "year": 1939,
+    "question": "Can you find a black shape like a T?",
+    "answer": "It says School. The first pupils came in June 1939.",
+    "region_px": [
+      3065,
+      2252,
+      749,
+      548
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/9779%2F97792282/3065,2252,749,548/!512,512/0/default.jpg",
+    "sha256": "9930f589231b93089de02104c15ae8ddeac204fe6d0adae8a910ec2c403c4323"
+  },
+  "road-1938-additions": {
+    "source": "M07",
+    "target": [
+      174,
+      172,
+      30,
+      21
+    ],
+    "year": 1967,
+    "question": "What did people dig out of this pit?",
+    "answer": "Gravel. Look for a new road near the pit in 1967.",
+    "region_px": [
+      3073,
+      3187,
+      672,
+      611
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/9779%2F97792282/3073,3187,672,611/!512,512/0/default.jpg",
+    "sha256": "eceefbba91b24a44b1a224bef40281099bbc8355505477c7295f60939e0600c1"
+  },
+  "farm-1959": {
+    "source": "M08",
+    "target": [
+      89,
+      108,
+      19,
+      18
+    ],
+    "year": 1965,
+    "question": "Which shape sits just above the farm name?",
+    "answer": "A dark building with little corners.",
+    "region_px": [
+      3249,
+      855,
+      895,
+      610
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796856/3249,855,895,610/!512,512/0/default.jpg",
+    "sha256": "f75caf59cd5c15c57d24bc4905796e0f0de2f4821dd521f7d695a02c0e70f0a4"
+  },
+  "junction-1965": {
+    "source": "M11",
+    "target": [
+      157,
+      131,
+      53,
+      48
+    ],
+    "year": 1959,
+    "question": "Trace the new road. Where does it turn?",
+    "answer": "It meets Colemans Moor Road at a bend.",
+    "region_px": [
+      3502,
+      651,
+      1703,
+      1158
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796859/3502,651,1703,1158/!512,512/0/default.jpg",
+    "sha256": "d97d39a655e7a5a5edd27556cbbf15e5562125323a995183806bf9553437f271"
+  },
+  "yard-1959": {
+    "source": "M09",
+    "target": [
+      117,
+      96,
+      15,
+      22
+    ],
+    "year": 1967,
+    "question": "Can you see a shape like an egg?",
+    "answer": "An oval. This map does not tell us what it was for.",
+    "region_px": [
+      2941,
+      3860,
+      1531,
+      1392
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796901/2941,3860,1531,1392/!512,512/0/default.jpg",
+    "sha256": "e8300cf3c4a22ecef422dc941d858fdb81ea3ccda767873f203ca91cd32a4095"
+  },
+  "street-1967": {
+    "source": "M12",
+    "target": [
+      127,
+      194,
+      44,
+      43
+    ],
+    "year": 1974,
+    "question": "Which side of the new road has a big gap?",
+    "answer": "The left side has a gap. Look for roofs on the right.",
+    "region_px": [
+      2902,
+      4585,
+      2976,
+      2705
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796904/2902,4585,2976,2705/!512,512/0/default.jpg",
+    "sha256": "ec4563bc3ec099aad91de32e2e6e4d41af522e73711670b2255b3f6632cc1795"
+  },
+  "school-1959": {
+    "source": "M10",
+    "target": [
+      107,
+      109,
+      36,
+      35
+    ],
+    "year": 1959,
+    "question": "How many white spaces are inside the school?",
+    "answer": "Two. These are the school courtyards.",
+    "region_px": [
+      3225,
+      2962,
+      2174,
+      1572
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796886/3225,2962,2174,1572/!512,512/0/default.jpg",
+    "sha256": "3025ddac3752cfd5d50f288a875b2f2fd77459b2caaf91d51f847059c75031a4"
+  },
+  "school-1967": {
+    "source": "M13",
+    "target": [
+      55,
+      199,
+      15,
+      51
+    ],
+    "year": 1959,
+    "question": "Spot the long, thin buildings beside the gardens.",
+    "answer": "They are on the left. Were they all there in 1959?",
+    "region_px": [
+      3054,
+      3336,
+      2522,
+      2293
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796889/3054,3336,2522,2293/!512,512/0/default.jpg",
+    "sha256": "492b4b226e9fd9dd1bd6fb1b0b18de6348afddf5af5ac6ee09a3d7933a84154b"
+  },
+  "bridges-1871-72": {
+    "source": "M01",
+    "target": [
+      135,
+      220,
+      34,
+      44
+    ],
+    "year": 1974,
+    "question": "How many bridges can you find near The George?",
+    "answer": "Two. One carried trains. The other carried people along the road.",
+    "region_px": [
+      2533,
+      3816,
+      904,
+      822
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/10233%2F102339995/2533,3816,904,822/!512,512/0/default.jpg",
+    "sha256": "42eb01514b4128997a631939d5d7dfee999a427e3b4496fab1960524fffd8ab6"
+  },
+  "tea-gardens-1932": {
+    "source": "M05",
+    "target": [
+      89,
+      192,
+      32,
+      25
+    ],
+    "year": 1942,
+    "question": "Where could you stop for tea?",
+    "answer": "Look for Loddon Tea Gardens beside the water.",
+    "region_px": [
+      9192,
+      6955,
+      1946,
+      1332
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/10419%2F104198017/9192,6955,1946,1332/!512,512/0/default.jpg",
+    "sha256": "54c5773caec55840c3889a7cc1eeae7cfa453f8c1fe37d486b81227562bdbd7f"
+  },
+  "crossings-1959": {
+    "source": "M08",
+    "target": [
+      70,
+      193,
+      42,
+      69
+    ],
+    "year": 1974,
+    "question": "Trace the river from the road to the railway.",
+    "answer": "The river goes under both bridges.",
+    "region_px": [
+      525,
+      4504,
+      1548,
+      2632
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796856/525,4504,1548,2632/!512,512/0/default.jpg",
+    "sha256": "14fc28f1cea6ffe6ef1cf5aedbe6ed8fd41f48b3815c95b4eb066053f9653a1b"
+  },
+  "crossings-1974": {
+    "source": "M15",
+    "target": [
+      119,
+      107,
+      59,
+      34
+    ],
+    "year": 1959,
+    "question": "Which is wider, the road or the railway?",
+    "answer": "The wide road. Find the narrow tracks below it on the map.",
+    "region_px": [
+      739,
+      3554,
+      2310,
+      2668
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796862/739,3554,2310,2668/!512,512/0/default.jpg",
+    "sha256": "d0744c903d4e876028fc0dc2b7bb9c9e07598790602bc6030f666e91f1573872"
+  },
+  "corner-1959": {
+    "source": "M09",
+    "target": [
+      120,
+      76,
+      25,
+      29
+    ],
+    "year": 1959,
+    "question": "Which building sits in the corner?",
+    "answer": "The Good Companions. Roads go past two sides.",
+    "region_px": [
+      1119,
+      1000,
+      1192,
+      1083
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796901/1119,1000,1192,1083/!512,512/0/default.jpg",
+    "sha256": "608d5dccd6fc149c7424e0e3c4514e4ef6e288e4085c896177c669b84bb8aac6"
+  },
+  "corner-1967": {
+    "source": "M12",
+    "target": [
+      55,
+      216,
+      43,
+      26
+    ],
+    "year": 1959,
+    "question": "Can you find a street with a round end?",
+    "answer": "The Close. Follow the street with your finger.",
+    "region_px": [
+      870,
+      2087,
+      1524,
+      1146
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796904/870,2087,1524,1146/!512,512/0/default.jpg",
+    "sha256": "3d983af6e93b54fdcae38c0f09619a031226683c26a317dcf9cbb3c6ea93f351"
+  },
+  "trees-1967": {
+    "source": "M12",
+    "target": [
+      135,
+      148,
+      22,
+      23
+    ],
+    "year": 1967,
+    "question": "How many little tree signs can you find?",
+    "answer": "Two. We do not know how old the trees were.",
+    "region_px": [
+      4197,
+      5611,
+      696,
+      633
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796904/4197,5611,696,633/!512,512/0/default.jpg",
+    "sha256": "e0d7ca5b0c1dca6853918904accf5628b2bf1ce3ea55ab6097db1da09e2d10e5"
+  },
+  "road-overview-1967-68": {
+    "source": "M14",
+    "target": [
+      144,
+      119,
+      14,
+      15
+    ],
+    "year": 1974,
+    "question": "Can you find an oval just below the road?",
+    "answer": "Look for the egg shape by Norton Road. What might it be?",
+    "region_px": [
+      4827,
+      5469,
+      1155,
+      1050
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/18872%2F188724384/4827,5469,1155,1050/!512,512/0/default.jpg",
+    "sha256": "e20d5079057570b42c0fe132547ba455298ebeaf0db1014eb698768abfd87011"
+  },
+  "railway-1959": {
+    "source": "M08",
+    "target": [
+      59,
+      181,
+      23,
+      23
+    ],
+    "year": 1974,
+    "question": "Where do the rails cross the curving water?",
+    "answer": "Look for the bridge and trace the tracks along the raised bank.",
+    "region_px": [
+      1175,
+      4305,
+      2872,
+      1954
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796856/1175,4305,2872,1954/!512,512/0/default.jpg",
+    "sha256": "451444ad4391fdaecc5c2d727370c6fa2099092f09a24c8e57f6770d051b7713"
+  },
+  "ramps-1974": {
+    "source": "M15",
+    "target": [
+      177,
+      213,
+      29,
+      27
+    ],
+    "year": 1959,
+    "question": "Where do the railway and the sloping road cross?",
+    "answer": "Trace the tracks from left to right. The road crosses them at an angle.",
+    "region_px": [
+      2647,
+      4246,
+      4433,
+      3015
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796862/2647,4246,4433,3015/!512,512/0/default.jpg",
+    "sha256": "d3a2e357b27ed1c505abac6cd0f3ede836148ca096da9714982ca02d2991567e"
+  },
+  "reading-road-1959": {
+    "source": "M16",
+    "target": [
+      254,
+      183,
+      25,
+      19
+    ],
+    "year": 1974,
+    "question": "Find two little ponds next to Reading Road.",
+    "answer": "They look like two eggs just below the road.",
+    "region_px": [
+      3700,
+      1690,
+      2434,
+      1656
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796874/3700,1690,2434,1656/!512,512/0/default.jpg",
+    "sha256": "ac0dd9b2cb55b7fbee5caa512e67e2e869340851c8fc8a8d5a91609c3d779cbb"
+  },
+  "roundabout-1974": {
+    "source": "M17",
+    "target": [
+      191,
+      162,
+      51,
+      75
+    ],
+    "year": 2027,
+    "question": "Can you drive straight through the circle?",
+    "answer": "Here the road goes round the edge. Look at the middle today.",
+    "region_px": [
+      1149,
+      580,
+      4882,
+      3172
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796877/1149,580,4882,3172/!512,512/0/default.jpg",
+    "sha256": "6a9649c7a388d04f4edd73f9eba487fc01f755bf4e2cd676f3fd6d012535f4b0"
+  },
+  "stud-1959-65": {
+    "source": "M18",
+    "target": [
+      146,
+      167,
+      28,
+      41
+    ],
+    "year": 2027,
+    "question": "Which roofs are close together by the bend in the river?",
+    "answer": "The farm had several buildings with fields all around.",
+    "region_px": [
+      6601,
+      2120,
+      3372,
+      2294
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/18872%2F188724381/6601,2120,3372,2294/!512,512/0/default.jpg",
+    "sha256": "cb3739249350a7028a12359c9c7ec8ce186f39f91cd0b0b845936356e60d908a"
+  },
+  "moor-1967-68": {
+    "source": "M14",
+    "target": [
+      128,
+      137,
+      25,
+      31
+    ],
+    "year": 2027,
+    "question": "Follow the rows of houses. Where do they stop?",
+    "answer": "Look where the streets reach open land by The Moor.",
+    "region_px": [
+      7196,
+      3731,
+      2849,
+      2415
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/18872%2F188724384/7196,3731,2849,2415/!512,512/0/default.jpg",
+    "sha256": "b03803e16ccacaef940dc50a516b012a71544172b16cdd227054dc9e6498e5c4"
+  },
+  "chequers-1959": {
+    "source": "M19",
+    "target": [
+      172,
+      159,
+      33,
+      16
+    ],
+    "year": 1974,
+    "question": "Can you find a pub called The Chequers?",
+    "answer": "It stood across the road from the school. Look for the letters P H.",
+    "region_px": [
+      1642,
+      3059,
+      1843,
+      1530
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796943/1642,3059,1843,1530/!512,512/0/default.jpg",
+    "sha256": "bb4b9a98c5bdd19a2640dd1ba4003c217795708fd0602c115d9f708570b8a0e3"
+  },
+  "shops-1966": {
+    "source": "M20",
+    "target": [
+      188,
+      168,
+      23,
+      35
+    ],
+    "year": 1959,
+    "question": "Can you trace a row of shops by the pub?",
+    "answer": "Look down the page from The Chequers. The shops stand side by side.",
+    "region_px": [
+      1669,
+      3063,
+      1948,
+      1771
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796946/1669,3063,1948,1771/!512,512/0/default.jpg",
+    "sha256": "fc8719d13c4d59df1803bd9243d651796e574cb30f7e68070de6c99bbc120608"
+  },
+  "shops-1974": {
+    "source": "M21",
+    "target": [
+      99,
+      144,
+      19,
+      39
+    ],
+    "year": 1966,
+    "question": "Where is the second row of shops?",
+    "answer": "There are shops on the left too. Look back for the school that stood here.",
+    "region_px": [
+      1460,
+      2628,
+      2168,
+      1971
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796949/1460,2628,2168,1971/!512,512/0/default.jpg",
+    "sha256": "a7d1af4bdd36ba1a8d712dc1aa6af08afb6e952fd2f266daa973356a66813f91"
+  },
+  "posts-1974": {
+    "source": "M21",
+    "target": [
+      116,
+      67,
+      25,
+      10
+    ],
+    "year": 1959,
+    "question": "What word is written beside the tiny dots in the road?",
+    "answer": "Posts. Can you put your fingers in a row like the posts?",
+    "region_px": [
+      2021,
+      2796,
+      1126,
+      929
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796949/2021,2796,1126,929/!512,512/0/default.jpg",
+    "sha256": "7062cd5884448a48c5f65111977089244f3eca5e81f7215d6a42b696a5d65812"
+  },
+  "well-1871-72": {
+    "source": "M01",
+    "target": [
+      200,
+      266,
+      35,
+      14
+    ],
+    "year": 1932,
+    "question": "Can you find the two words Crockham Well?",
+    "answer": "Look near the bend. The words give a name to this area.",
+    "region_px": [
+      1988,
+      1836,
+      938,
+      638
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/10233%2F102339995/1988,1836,938,638/!512,512/0/default.jpg",
+    "sha256": "8e45041cec81b561c7eb41bf8edae57eab71551dcb44b5706f046f8903ccea6c"
+  },
+  "tennis-1932": {
+    "source": "M06",
+    "target": [
+      194,
+      61,
+      24,
+      12
+    ],
+    "year": 1974,
+    "question": "Where could people play tennis near the pub?",
+    "answer": "Tennis Courts. Look in the top left corner of the recreation ground.",
+    "region_px": [
+      6614,
+      3802,
+      2447,
+      2225
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/10419%2F104197990/6614,3802,2447,2225/!512,512/0/default.jpg",
+    "sha256": "3de1c4216d12439d3f8359b05794eb8265a507ab8b5b26e5a50805d70710e5cd"
+  },
+  "memorial-1938": {
+    "source": "M07",
+    "target": [
+      148,
+      227,
+      61,
+      22
+    ],
+    "year": 1932,
+    "question": "Can you find two street names that begin with Wood?",
+    "answer": "Wood Way and Woodland Avenue. Look along the two new rows of houses.",
+    "region_px": [
+      1431,
+      1547,
+      1207,
+      654
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/9779%2F97792282/1431,1547,1207,654/!512,512/0/default.jpg",
+    "sha256": "e0a7786f14b8466151313d074accdc674f7e6c82aefb6f7709d30f4eb1358e6d"
+  },
+  "memorial-1959": {
+    "source": "M19",
+    "target": [
+      191,
+      92,
+      36,
+      15
+    ],
+    "year": 1974,
+    "question": "Find the open space with a long name above the road.",
+    "answer": "Memorial Recreation Ground. A line of trees runs beside the road.",
+    "region_px": [
+      2703,
+      1559,
+      2641,
+      1868
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796943/2703,1559,2641,1868/!512,512/0/default.jpg",
+    "sha256": "9d2e6cbb045a21de4991af9871c29c59ada7c8cc5ddd4e1b361bc439d5d69b82"
+  },
+  "hall-1966": {
+    "source": "M20",
+    "target": [
+      260,
+      106,
+      31,
+      21
+    ],
+    "year": 2027,
+    "question": "Can you find the hall on the edge of the grass?",
+    "answer": "Coronation Hall is on the right. See where the road curves round it.",
+    "region_px": [
+      3387,
+      1739,
+      2046,
+      1392
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796946/3387,1739,2046,1392/!512,512/0/default.jpg",
+    "sha256": "f74bbededfbc08be98d302b2f08347e50121dfb5dd96ece8f62219ee624e2721"
+  },
+  "park-1974": {
+    "source": "M21",
+    "target": [
+      173,
+      57,
+      30,
+      13
+    ],
+    "year": 1959,
+    "question": "Which park is above the Memorial Recreation Ground?",
+    "answer": "Woodford Park. The two open spaces sit side by side.",
+    "region_px": [
+      3216,
+      1088,
+      2059,
+      1401
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796949/3216,1088,2059,1401/!512,512/0/default.jpg",
+    "sha256": "2d32da9f44600fc3795c524f58b9bca0c7eac546a14f292168bb01de60025292"
+  },
+  "gardens-1959": {
+    "source": "M19",
+    "target": [
+      180,
+      128,
+      25,
+      67
+    ],
+    "year": 1974,
+    "question": "Which houses have very long back gardens?",
+    "answer": "Look behind the houses on Headley Road. Trace a garden to the end.",
+    "region_px": [
+      3094,
+      2726,
+      2326,
+      2417
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796943/3094,2726,2326,2417/!512,512/0/default.jpg",
+    "sha256": "45cc4c6e32914a6fc7417389c5d0044af86e9bd2caf7c7c9e8a826d94ace9b19"
+  },
+  "pool-1974": {
+    "source": "M21",
+    "target": [
+      152,
+      218,
+      20,
+      12
+    ],
+    "year": 2027,
+    "question": "Spot a small rectangle where you could swim.",
+    "answer": "The swimming pool. Can you see a library near here today?",
+    "region_px": [
+      3868,
+      3618,
+      1211,
+      1476
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796949/3868,3618,1211,1476/!512,512/0/default.jpg",
+    "sha256": "811a466b2fdbb77da920a8ad1e1bb4054cdff4cef3a1d71aea300eebd67cb29f"
+  },
+  "route-1974": {
+    "source": "M21",
+    "target": [
+      47,
+      94,
+      29,
+      20
+    ],
+    "year": 1959,
+    "question": "Which road has a round end with three tiny trees?",
+    "answer": "Woodwaye. Can you count the houses facing the little circle?",
+    "region_px": [
+      938,
+      4159,
+      1089,
+      990
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796949/938,4159,1089,990/!512,512/0/default.jpg",
+    "sha256": "7013aa77db000f575e31a734bb81d1400127f788ebbd41331105295a103e9e17"
+  },
+  "farm-clue-1959": {
+    "source": "M08",
+    "target": [
+      50,
+      76,
+      36,
+      14
+    ],
+    "year": 1965,
+    "question": "Read the word after Rivermead.",
+    "answer": "Farm. Look for the same name on the new road.",
+    "region_px": [
+      3360,
+      983,
+      995,
+      677
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796856/3360,983,995,677/!512,512/0/default.jpg",
+    "sha256": "4acfc0b8e0111bdba87438c4b321833195081e0d5488c4fd02d65d5b07835260"
+  },
+  "road-clue-1965": {
+    "source": "M11",
+    "target": [
+      175,
+      57,
+      45,
+      49
+    ],
+    "year": 1959,
+    "question": "What word comes after Rivermead here?",
+    "answer": "Road. Can you follow Rivermead Road round the corner?",
+    "region_px": [
+      3474,
+      982,
+      1364,
+      1035
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796859/3474,982,1364,1035/!512,512/0/default.jpg",
+    "sha256": "35c5e0d360e51c0f8232777f7a37240e0b550f67eb3fa2a934c11085a513674e"
+  },
+  "courts-1959": {
+    "source": "M10",
+    "target": [
+      100,
+      140,
+      44,
+      52
+    ],
+    "year": 1939,
+    "question": "Count the white spaces inside the school.",
+    "answer": "Two. These are open courtyards surrounded by buildings.",
+    "region_px": [
+      3545,
+      3175,
+      1713,
+      1165
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796886/3545,3175,1713,1165/!512,512/0/default.jpg",
+    "sha256": "6f48eb7033ab2b93e1fecf13d59367337fa234ca3379c9ad67064298e7b2690b"
+  },
+  "courts-1967": {
+    "source": "M13",
+    "target": [
+      268,
+      94,
+      28,
+      32
+    ],
+    "year": 2027,
+    "question": "Find a place to play a game with a ball and a racket.",
+    "answer": "Look for Tennis Courts on the right of the school.",
+    "region_px": [
+      4641,
+      3151,
+      1211,
+      1077
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796889/4641,3151,1211,1077/!512,512/0/default.jpg",
+    "sha256": "439f71f669f3abd3a841c3b5472092ead013ec4857c3a49f4d72452806f15789"
+  },
+  "tennis-1932-river": {
+    "source": "M05",
+    "target": [
+      129,
+      248,
+      24,
+      37
+    ],
+    "year": 1942,
+    "question": "Where could people hit a ball after tea?",
+    "answer": "There is a tennis court right by the river at Loddon Tea Gardens.",
+    "region_px": [
+      9139,
+      6885,
+      1689,
+      1536
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/10419%2F104198017/9139,6885,1689,1536/!512,512/0/default.jpg",
+    "sha256": "1257b69992bbaefb088a2b4e4df685bde92a2ce38abb9eb799dd1eeb468dc7e5"
+  },
+  "post-1959": {
+    "source": "M09",
+    "target": [
+      173,
+      250,
+      25,
+      13
+    ],
+    "year": 2027,
+    "question": "Which three letters mark the telephone box?",
+    "answer": "T C B. Look for P O at the post office close by.",
+    "region_px": [
+      1575,
+      1679,
+      515,
+      365
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796901/1575,1679,515,365/!512,512/0/default.jpg",
+    "sha256": "ff89264d387960850678f382d09c901801e02b5fc6f19e4c554f832c3784a455"
+  },
+  "new-road-1959": {
+    "source": "M23",
+    "target": [
+      94,
+      124,
+      62,
+      35
+    ],
+    "year": 1974,
+    "question": "Where could people see a train from their windows?",
+    "answer": "The row of houses is right beside the railway.",
+    "region_px": [
+      2659,
+      2887,
+      4395,
+      2625
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796865/2659,2887,4395,2625/!512,512/0/default.jpg",
+    "sha256": "91e08f885cd7472890efdddc6b4f4738bd997bc06a8a49c247099bd17fc777e0"
+  },
+  "new-road-1965": {
+    "source": "M24",
+    "target": [
+      235,
+      151,
+      43,
+      28
+    ],
+    "year": 1974,
+    "question": "Can you trace the street with two round ends?",
+    "answer": "It looks a bit like a bone. Watch for it when the wide road arrives.",
+    "region_px": [
+      3860,
+      3098,
+      3260,
+      2218
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796868/3860,3098,3260,2218/!512,512/0/default.jpg",
+    "sha256": "854c01cdaf25486b1b5ed53998c8c43bf7556ab1eeb0192c4219a4b79e393402"
+  },
+  "new-road-1974": {
+    "source": "M25",
+    "target": [
+      106,
+      126,
+      62,
+      30
+    ],
+    "year": 1965,
+    "question": "Can you spot the wide road running beside the railway?",
+    "answer": "Trace the road. Look back to see the houses that stood here.",
+    "region_px": [
+      2749,
+      3297,
+      4123,
+      1469
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/14479%2F144796871/2749,3297,4123,1469/!512,512/0/default.jpg",
+    "sha256": "84bb5fe10c07855690a8b7407a72562c7ddd9eccaa57ad98d3dde7a7cd17abc9"
+  },
+  "school-1898": {
+    "source": "M26",
+    "target": [
+      129,
+      143,
+      54,
+      23
+    ],
+    "year": 1939,
+    "question": "Which farm is near the little chapel?",
+    "answer": "Lane’s Farm. Look across the road for fields.",
+    "region_px": [
+      2771,
+      2050,
+      913,
+      621
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/9779%2F97792237/2771,2050,913,621/!512,512/0/default.jpg",
+    "sha256": "5389419b241df381c6ce7065393e3b66bae727df97e34e18eec7ba4a5e76cad0"
+  },
+  "road-1898": {
+    "source": "M26",
+    "target": [
+      75,
+      115,
+      25,
+      14
+    ],
+    "year": 1932,
+    "question": "Find the word for a place where water comes out of the ground.",
+    "answer": "Spring. Look below the words Wheeler’s Green.",
+    "region_px": [
+      2706,
+      2888,
+      515,
+      401
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/9779%2F97792237/2706,2888,515,401/!512,512/0/default.jpg",
+    "sha256": "847b5b4481670747a16add92dffaacb3b9a6328584d71a8f089ad71ddf9054ed"
+  },
+  "town-1898": {
+    "source": "M26",
+    "target": [
+      164,
+      187,
+      16,
+      12
+    ],
+    "year": 1974,
+    "question": "Find a little building by the entrance to The Larches.",
+    "answer": "Look for Lodge beside the long drive opposite The Chequers.",
+    "region_px": [
+      1904,
+      1449,
+      802,
+      546
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/9779%2F97792237/1904,1449,802,546/!512,512/0/default.jpg",
+    "sha256": "311bd127c0f5db69fce1d54019474a31c4bf03bc52fbc9ededea62534aaeca55"
+  },
+  "school-1932": {
+    "source": "M27",
+    "target": [
+      136,
+      131,
+      36,
+      19
+    ],
+    "year": 1939,
+    "question": "Look across the road from the farm. Can you see a school?",
+    "answer": "There is a field here. Look again in 1939.",
+    "region_px": [
+      2998,
+      2141,
+      756,
+      514
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/9779%2F97792267/2998,2141,756,514/!512,512/0/default.jpg",
+    "sha256": "89c84835375c48aadc31b970463ba535b1ddc575ce1af318bd616262be08967f"
+  },
+  "road-1932": {
+    "source": "M27",
+    "target": [
+      164,
+      195,
+      16,
+      10
+    ],
+    "year": 1967,
+    "question": "Find the word Tank near the bottom of a gravel pit.",
+    "answer": "Tank. Look just below the words Gravel Pit.",
+    "region_px": [
+      3167,
+      3403,
+      515,
+      417
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/9779%2F97792267/3167,3403,515,417/!512,512/0/default.jpg",
+    "sha256": "c0c9f856edcda27d8af4bf2bab5abea88c5b40492edb0d638c0b22ab3d15760e"
+  },
+  "town-1932": {
+    "source": "M27",
+    "target": [
+      103,
+      198,
+      45,
+      22
+    ],
+    "year": 1974,
+    "question": "What name can you see among the little tree signs?",
+    "answer": "The Larches. A larch is a kind of tree.",
+    "region_px": [
+      1226,
+      1345,
+      1494,
+      1016
+    ],
+    "download": "https://map-view.nls.uk/iiif/2/9779%2F97792267/1226,1345,1494,1016/!512,512/0/default.jpg",
+    "sha256": "17f9dc3346e6321efabb6eb3b111038c4e8159d9d334896a56c534ed03f60654"
+  }
+}

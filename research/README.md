@@ -2,7 +2,7 @@
 
 **From the Loddon crossing to Rivermead and Woodford Park, Berkshire**
 
-Research edition · 31 December 2026
+2027 classroom edition · Research to 31 December 2026
 
 [Classroom pack](classroom/README.md) · [Evidence timeline](timeline.md) · [Maps and photographs](media.md) · [Source register](sources.md) · [3D project plan](plan.md)
 
@@ -36,7 +36,7 @@ The numbers on this present-day map are **places**. The numbers in the last colu
 | [3 · Loddon Bridge](places.md#loddon-bridge) | Three crossings, thirty changing cubicles and the flooded garden at [The George](places.md#the-george). | 09–11 |
 | [4 · The Good Companions](places.md#the-good-companions) | A line beneath a planning card dates completion to July 1956. | 12 |
 | [5 · Triangle Fields](valley.md#triangle-fields) | A pair of grebes, a drained pit and a later country park. | 13–14 |
-| [6 · Showcase Roundabout](valley.md#showcase-roundabout) | A circle on Reading Road. Follow the road north to a loop over a railway and a reflection below a flyover. | 15–17 |
+| [6 · Showcase Roundabout](valley.md#showcase-roundabout) | Trace the circle, follow the flyover and find [the cinema](valley.md#a-cinema-beside-the-circle). Which spaces made way for [Five Guys](valley.md#where-did-the-cars-go)? | 15–17, 26–27 |
 | [7 · Shopping precinct](centre.md#woodley-shopping-precinct) | One row of shops, then two. Find the parked cars before the market stalls. | 18–19 |
 | [8 · Crockhamwell Road](centre.md#crockhamwell-road) | A road for carts, a well by a bend and two cottages sharing water. | 20–21 |
 | [9 · Woodley Library](centre.md#woodley-library) | A library before the present building and a window colour a drawing cannot tell us. | 22–23 |

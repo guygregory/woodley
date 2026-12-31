@@ -88,5 +88,17 @@
       "oak"
     ],
     "finish": "Choose an object in the last photo. Say what we can see now and which later picture we would look for to check a change."
+  },
+  {
+    "id": "shapes",
+    "name": "Circle, triangle, arrow",
+    "time": "8 min",
+    "aim": "Draw three shapes on separate cards and mix them up. Trace the roundabout, spot the glass above the cinema doors and follow the way into the drive-through. Look for a white arrow in the January photograph if you are online.",
+    "cards": [
+      "circle",
+      "cinema",
+      "five-guys"
+    ],
+    "finish": "Put the three cards in time order. Which shape came first? Tell a partner which picture helped you decide."
   }
 ]

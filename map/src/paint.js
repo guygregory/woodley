@@ -1,5 +1,6 @@
 // Vector-paint each portion of ground at its current display resolution.
 // The same painter drives the overhead option for non-WebGL browsers.
+import {bays,cinemaParcel,drive} from './forecourt.js';
 import {section,markings} from './junctions.js';
 import {stride,hash,rng,clamp,bbox,RAD} from './geo.js';
 const inks={
@@ -38,7 +39,7 @@ function patch(c,p,k,holes=[]){
   for(const h of holes)path(c,h,true);
   c.fillStyle=inks[k]||k;c.fill('evenodd');
 }
-function area(c,a,detail){
+function area(c,a,detail,year){
   const {k,p,holes}=a;
   if(k==='lake'||k==='wet'){
     outline(c,p,4.5,'#82904f');outline(c,p,2.65,'#afa97c');outline(c,p,1.55,'#6c9485');
@@ -53,7 +54,9 @@ function area(c,a,detail){
   if(['school','pitch','turf','park','parking','play','yard','sport','garden','gravel','hay','pave','lake','retail'].includes(k)){
     c.save();c.clip('evenodd');
     const [l,b,r,t]=bbox(p),cx=(l+r)*.5,cy=(b+t)*.5,w=r-l,d=t-b;
-    if(k==='parking'){
+    if(k==='parking'&&cinemaParcel(p)){
+      bays(c,year);
+    }else if(k==='parking'){
       local(c,cx,cy,.23);
       const z=Math.max(w,d);
       for(let y=-z;y<=z;y+=16){
@@ -293,6 +296,19 @@ function building(c,site,dimensions,plan){
   }else if(v==='GardenWillow'){
     disk(c,0,0,5.42,'#23331a71');
     if(plan){disk(c,0,0,5,'#637a39');disk(c,-.57,1,3.38,'#899548');}
+  }else if(v==='FiveGuys'){
+    stamp(c,.6,.6,26.3,14.1,.46);
+    if(plan){
+      rect(c,-13.53,2.39,4.88,5.19,'#af343e');rect(c,0,0,23.76,10.7,'#42474c');
+      rect(c,0,0,23.37,10.34,'#93989b');rect(c,5.55,5.28,4.66,1.29,'#b63842');
+      for(const x of [-2.85,9.94])rect(c,x,-5.88,4.12,1.89,'#b83943');
+    }
+  }else if(v==='OrderLanes'){
+    if(plan)for(const x of [-2.25,2.25]){
+      rect(c,x,0,4.49,12,'#ae3541');rect(c,x,0,4.25,11.56,'#596065');
+    }
+  }else if(['HeightBar','DriveGuide','RestaurantPole'].includes(v)){
+    if(plan)rect(c,0,0,w,Math.max(d,.56),'#b3273c');
   }else if(v==='PlayTunnels'){
     const line=[-4,-1.35,-1.38,1.33,1.32,-1.31,3.94,1.26];
     outline(c,line,1.36,'#46432f7a');
@@ -332,7 +348,7 @@ export function paint(c,tile,scene,detail,plan=false){
   c.lineCap='round';c.lineJoin='round';
   plots(c,tile,scene.year,detail);
   const areas=tile.areas.slice().sort((a,b)=>priorities.indexOf(a.k)-priorities.indexOf(b.k));
-  for(const a of areas)if(a.k!=='flood')area(c,a,detail);
+  for(const a of areas)if(a.k!=='flood')area(c,a,detail,scene.year);
   for(const a of tile.homes)lawn(c,a,detail);
   if(tile.e<951&&tile.e+stride>659&&tile.n>598&&tile.n-stride<900)school(c,scene.year);
   for(const {x,y,x2,y2,h,type} of tile.hedges){
@@ -341,7 +357,8 @@ export function paint(c,tile,scene,detail,plan=false){
   const lines=tile.lines.filter(v=>v.flag!==1&&(plan||v.k!=='rail'));
   for(const k of ['stream','river'])for(const line of lines)if(line.k===k)road(c,line,scene.year,0,detail);
   for(let pass=0;pass<3;pass++)for(const line of lines)if(line.k!=='river'&&line.k!=='stream')road(c,line,scene.year,pass,detail);
-  for(const a of areas)if(a.k==='flood')area(c,a,detail);
+  if(scene.year>=2025&&tile.e<754&&tile.e+stride>658&&tile.n> -592&&tile.n-stride< -516)drive(c,detail);
+  for(const a of areas)if(a.k==='flood')area(c,a,detail,scene.year);
   if(plan)for(const line of tile.lines)if(line.flag===1){
     outline(c,line.p,line.width+.79,'#625849');outline(c,line.p,line.width,line.k==='rail'?'#6e5043':'#99928a');
     road(c,line,scene.year,2,true);

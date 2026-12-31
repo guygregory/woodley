@@ -1,4 +1,4 @@
-import {fitSheet,validScan,opacity} from './surveys.js';
+import {fitSheet,validScan,opacity,clueYear} from './surveys.js';
 import {asset} from './collection.js';
 import {act,esc,$,hooks,icon,bt,put,say,title,toast,control} from './html.js';
 import {validYear,read,encode,bookmarks,writeBookmarks,prevNext} from './state.js';
@@ -68,7 +68,7 @@ function yearFor(year,holdPair=false){
   if(next!==s.v.year){
     s.v.year=next;
     s.weather=autoWeather(s.id,next);
-    if(!holdPair&&!s.trail)s.pair=story(s.id,next).pair;
+    if(!holdPair&&!s.trail&&!(['cinema','five-guys'].includes(s.pair)&&next>=1996))s.pair=story(s.id,next).pair;
     s.event=undefined;
   }
 }
@@ -101,7 +101,7 @@ function playback(on){
 }
 function stop(){if(playing)playback(false)}
 function visit(id,camera=cameras[id],options={}){
-  s.scan='';beforeScan='';endTape();
+  s.scan='';s.hunt=s.found=false;beforeScan='';endTape();
   const {keep=false,pair='',same=false,lesson='',index=0}=options;
   const year=s.v.year;
   if(!same)s.v=asView(camera);
@@ -138,7 +138,7 @@ function selectModel(model){
 }
 function compare(){
   if(!s.compare){
-    if(s.v.year===s.other)s.other=timePair(s.id,s.v.year);
+    if(s.v.year===s.other)s.other=timePair(s.id,s.v.year,s.pair);
     if(s.other===s.v.year)s.other=s.v.year===1932?1967:1932;
     s.portion=50;
     s.expanded=false;endTape();
@@ -161,7 +161,7 @@ function startOverlay(id,area,returnToClue){
   const a=asset.get(id);
   endTape();
   s.id=area||(a.places.includes(s.id)?s.id:a.places[0]);
-  s.scan=id;s.fade=60;s.compare=false;s.expanded=false;s.event=undefined;
+  s.scan=id;s.hunt=false;s.found=false;s.fade=60;s.compare=false;s.expanded=false;s.event=undefined;
   s.v=asView(fitSheet(id));
   if(picture.get(s.pair)?.place!==s.id||s.trail){
     s.pair=story(s.id,s.v.year).pair;s.trail='';s.step=0;
@@ -246,7 +246,28 @@ function changeView(action,tag){
   const v=s.v;
   switch(action){
     case 'end-overlay':finishScan();return;
-    case 'fit-scan':s.v={...asView(fitSheet(s.scan)),year:v.year};break;
+    case 'fit-scan':case 'close-ink':
+      if(s.hunt)s.fade=60;
+      s.hunt=s.found=false;
+      s.v={...asView(fitSheet(s.scan)),year:v.year};
+      refresh();$('survey-ui').querySelector('[data-do=find-ink]').focus({preventScroll:true});return;
+    case 'find-ink':case 'reveal-ink':case 'see-ink':{
+      if(action==='find-ink'){
+        s.hunt=true;s.found=false;s.fade=100;
+        s.v={...asView(fitSheet(s.scan,true)),year:v.year};
+      }else if(action==='see-ink'){
+        s.fade=s.fade===0?100:0;
+        if(!s.fade)yearFor(clueYear(s.scan),true);
+      }else {
+        s.found=!s.found;s.fade=100;
+        if(s.found)s.v={...asView(fitSheet(s.scan,true)),year:v.year};
+      }
+      refresh();
+      const focus=s.found&&action!=='reveal-ink'?'see-ink':'reveal-ink';
+      $('survey-ui').querySelector('[data-do='+focus+']').focus({preventScroll:true});
+      say(action==='see-ink'?(s.fade?'Historic map':'Model in '+s.v.year):$('ink-text').innerText);
+      return;
+    }
     case 'blend':s.fade=Number(tag);opacity(s);write();return;
     case 'home':home();return;
     case 'home-compare':home(true);return;
@@ -257,6 +278,10 @@ function changeView(action,tag){
       if(tag===s.id){s.expanded=phone();s.hidden=false}
       else {visit(tag,undefined,{keep:true});return}
       break;
+    case 'five-view':
+      visit('showcase',[...pairCameras['five-guys'].slice(0,5),v.year,2017],{pair:'five-guys'});return;
+    case 'cinema-view':
+      visit('showcase',[...pairCameras.cinema.slice(0,5),v.year,v.year>=2015?1996:2027],{pair:'cinema'});return;
     case 'inn-view':
       visit('bridge',[537,-446,36,282,18,v.year,v.year===2007?2016:2007],{pair:'tables'});return;
     case 'place':visit(tag,undefined,{keep:sheets.keep});return;

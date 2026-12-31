@@ -45,7 +45,10 @@ with ThreadingHTTPServer(('127.0.0.1',0), partial(Quiet,directory=str(root))) as
         file.write_bytes(base64.b64decode(raw.split(',')[1]))
         print(name,file.stat().st_size,flush=True)
     render('opening','school',1440,834,335,106)
-    render('playground','school',1230,594,0,0,[781.5,740,65,356,53,2026])
+    render('playground','school',1230,594,0,0,[781.5,740,65,356,53,2027])
+    render('cinema-parking','showcase',1230,594,0,0,[705,-551,73,326,47,2017])
+    render('five-guys','showcase',1230,594,0,0,[705,-551,73,326,47,2027])
+    render('cinema','showcase',1230,594,0,0,[695,-449,47,343,17,1996])
     for name in page.evaluate('window.presetNames'):
         render(name,name)
     browser.close()

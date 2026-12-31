@@ -28,8 +28,8 @@ export const prefix='research/';
 export const pack=prefix+'classroom/woodley.html';
 export const pdf=prefix+'classroom/woodley.pdf';
 
-export const minYear=1820,maxYear=2026;
-export const stops=[1820,1872,1898,1932,1939,1956,1959,1965,1967,1974,1986,2007,2026];
+export const minYear=1820,maxYear=2027;
+export const stops=[1820,1872,1898,1932,1939,1956,1959,1965,1967,1974,1986,2007,2027];
 export const shortPlaces={
   road:'Rivermead Road',school:'Rivermead School',bridge:'Loddon Bridge',
   companions:'Good Companions',fields:'Triangle Fields',
@@ -45,11 +45,11 @@ export const cameras={
   bridge:[554,-455,180,315,36,1959,1974],
   companions:[575,469,119,26,34,1959,2014],
   fields:[1226,247,966,-26,51,2007,1959],
-  showcase:[765,-619,327,344,52,2026,1974],
+  showcase:[765,-619,327,344,52,2027,1974],
   precinct:[139,1198,266,11,46,2025,1959],
   crockhamwell:[116,869,544,20,53,1932,1974],
   library:[253,1218,148,24,41,2019,1974],
-  oakwood:[274,1358,251,-19,35,2026,1974]
+  oakwood:[274,1358,251,-19,35,2027,1974]
 };
 export const pairCameras={
   name:[797,-30,222,12,48,1965,1959],
@@ -59,7 +59,7 @@ export const pairCameras={
   appears:[725,783,382,19,55,1939,1932],
   'first-day':[782,776,163,-18,32,1939,1932],
   courts:cameras.school,
-  playground:[782,740,66,352,49,2026,1967],
+  playground:[782,740,66,352,49,2027,1967],
   older:[784,779,270,18,42,2003,1967],
   crossings:[611,-383,477,23,43,1974,1959],
   tea:[619,-603,373,26,48,1939,1974],
@@ -67,6 +67,8 @@ export const pairCameras={
   'pit-or-pond':[1041,221,401,9,51,1959,1967],
   ramps:[907,-342,806,21,52,1974,1959],
   arrows:[787,-318,311,24,25,2007,2015],
+  'five-guys':[705,-551,86,326,51,2027,2017],
+  cinema:[695,-449,47,343,17,1996,2027],
   circle:[765,-619,342,344,52,1974,1959],
   shops:[139,1189,345,19,53,1974,1959],
   clock:[137,1174,106,21,33,2022,1966],
@@ -79,8 +81,8 @@ export const extraViews=[
  ['school','The yard at Lane’s Farm','appears',[632,878,126,50,37,1932,1959]],['road','Two trees on the plan','trees'],
  ['school','Opening morning','first-day'],['school','The changing campus','older'],
  ['school','Rivermead at play','playground'],
- ['school','Six tyres and a zigzag','playground',[769,735,29,11,26,2026,1967]],
- ['school','Look up from the field','playground',[785,750,78,2,19,2026,1967]],
+ ['school','Six tyres and a zigzag','playground',[769,735,29,11,26,2027,1967]],
+ ['school','Look up from the field','playground',[785,750,78,2,19,2027,1967]],
  ['bridge','The George from the road','tables',[537,-446,36,282,18,2016,1959]],
  ['bridge','The George from the river','tables',[543,-437,50,73,34,2019,1959]],
  ['bridge','The flooded garden at The George','tables',[552,-434,28,23,34,2007,2019]],
@@ -90,13 +92,25 @@ export const extraViews=[
  ['showcase','The lost row on New Road','ramps',[320,-250,410,14,49,1965,1974]],
  ['showcase','The railway station','ramps',[1089,-525,247,16,34,1986,1974]],
  ['showcase','Showcase site in 1974','circle'],
- ['showcase','Across the circle','circle',[764,-619,175,9,54,2026,1974]],
- ['showcase','The staggered crossings','circle',[699,-596,77,322,29,2026,1974]],
+ ['showcase','From the cinema to the circle','circle',[720,-552,377,343,67,2027,1974]],
+ ['showcase','Five Guys and the drive-through','five-guys'],
+ ['showcase','At the entrance steps','five-guys',[698,-551,46,149,22,2027,2017]],
+ ['showcase','The two order lanes','five-guys',[713,-555,61,94,26,2027,2017]],
+ ['showcase','The red pole and the windows','five-guys',[695,-556,50,322,21,2027,2017]],
+ ['showcase','The car park before Five Guys','five-guys',[705,-551,86,326,51,2017,2027]],
+ ['showcase','Across the circle','circle',[764,-619,175,9,54,2027,1974]],
+ ['showcase','The staggered crossings','circle',[699,-596,77,322,29,2027,1974]],
+ ['showcase','Opening night','cinema'],
+ ['showcase','Above the cinema doors','cinema',[695,-449,47,343,17,2027,1996]],
+ ['showcase','The long glass roof','cinema',[696,-442,117,8,24,2027,1999]],
  ['showcase','Under the flyover','arrows'],['precinct','The market clock','clock']
 ];
 export const asView=([x,y,span,heading,pitch,year])=>({x,y,span,heading,pitch,year});
 export const frameFor=p=>[p.target_en_m[0]-476000,p.target_en_m[1]-172000,p.width_m,0,90,...pairCameras[p.pair].slice(5)];
-export const timePair=(id,year)=>year===cameras[id][5]?cameras[id][6]:cameras[id][5];
+export function timePair(id,year,pair){
+  const view=pairCameras[pair]||cameras[id];
+  return year===view[5]?view[6]:view[5];
+}
 
 // Short prompts are spoken by a teacher. The closest supporting event follows
 // each sentence so that the source can always be checked. Thresholds select
@@ -182,9 +196,11 @@ const accounts={
   [1986,'circle','station','A station opened to the north-east. Look for the railway beyond the roundabout.'],
   [1990,'circle','cinema-outline','There was a plan for a cinema near the circle. Where could people park?'],
   [1995,'circle','cinema','The cinema plan had permission. What other clue could show when people saw their first film here?'],
+  [1996,'circle','gala','The cinema opened near the roundabout. Can you follow the road to its front doors?'],
   [1997,'circle','designation','Follow the road north. The road towards Reading had a new number.'],
   [2021,'circle','junctions','There is a road through the middle. How was this different in 1974?'],
-  [2026,'circle','locator','This is Showcase Roundabout. Can you go round the edge and through the middle? Try both ways with your finger.']
+  [2025,'circle','restaurant-shell','Look for red walls beyond the roundabout. A new building stood in the cinema car park. Was it open yet?'],
+  [2026,'circle','drive-opens','Find Five Guys beside the circle. It opened in January 2026. Look for the red bar where cars enter.']
  ],
  precinct:[
   [1820,'shops','cart-route','Imagine carts following a narrow lane. Where might the shops go one day?'],
@@ -235,6 +251,19 @@ export function story(placeId,year,pair){
     since:1820,pair,id:year>=2019?'inn-drawings':year>=2016?'george-view':year>=1967?'listed':year>=1896?'sale':'inn',
     text:year>=2016?'Find the tall chimney and the sign at The George. Which side of the inn faces the bridge?':
       'Here is The George. Can you see how close the inn stands to the water?'};
+  if(placeId==='showcase'&&pair==='five-guys'&&year>=1996)return {
+    since:1996,pair,id:year>=2026?'drive-opens':year===2025?'restaurant-shell':year===2024?'drive-consent':
+      year>=2022?'restaurant-consent':year>=2017?'parking-survey':'gala',
+    text:year>=2026?'Five Guys opened here in January 2026. Can you follow a car from the red bar to the window?':
+      year===2025?'Look at the red signs. They were in place in December. The first customers still had to wait.':
+      year>=2022?'There was a plan for a restaurant. Look for a space big enough to fit it.':
+      'Find the long rows of spaces for cars. What could you put here instead?'};
+  if(placeId==='showcase'&&pair==='cinema'&&year>=1996)return {
+    since:1996,pair,id:year>=2025?'screen-wall':year>=2023?'new-canopy':year>=2015?'new-letters':
+      year>=2002?'two-consent':year>=1999?'first-letters':'gala',
+    text:year>=2015?'Find the purple strip above the doors. Look up. Can you see a triangle made of glass?':
+      year>=2002?'The cinema grew. Follow the long glass roof. Look for the high walls on both sides.':
+      'The cinema opened on a Friday. Look for red letters above the doors. Which shape can you see higher up?'};
   if(placeId==='showcase'&&pair==='ramps')return {since:1849,pair,id:year>=1974?'roads':year>=1965?'new-road-survives':'new-road',
     text:year>=1974?'Follow the railway. Where does the new road go over it?':'Look for the row of houses beside the railway. Could you see them from the train?'};
   if(placeId==='school'&&pair==='courts'&&year>=2026)return {since:2026,pair,id:'roof',text:'Today, younger children learn here. Look for parts of the school that have stayed the same.'};
@@ -249,7 +278,7 @@ export function nearestPanel(item,year){
   const gap=p=>Math.abs(year-(Number(p.label.match(/\d{4}/)?.[0])||year));
   return gap(a)<=gap(b)?a:b;
 }
-export const displayYear=p=>Number(p.label.match(/\d{4}/)?.[0]);
+export const displayYear=p=>p.model_year??Number(p.label.match(/\d{4}/)?.[0]);
 export const pad=n=>(''+n).padStart(2,'0');
 export const choices=placeId=>evidence.filter(item=>item.place===placeId);
 export const interpolate=year=>year===1959||year===2007;

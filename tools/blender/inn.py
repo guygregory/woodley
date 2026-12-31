@@ -1,4 +1,4 @@
-"""The George, part of Loddon Bridge. Exterior evidence B01, B05, B27–29.
+"""The George, part of Loddon Bridge. Exterior evidence B01, B05, B27–28.
 
 Local x points along the frontage towards the river. The front wall is at
 y = -6.1. The measured elevations give the sizes of the main bays, not a

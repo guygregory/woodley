@@ -1,4 +1,5 @@
-import {layOver} from './surveys.js';
+import {fresh} from './files.js';
+import {layOver,extent} from './surveys.js';
 import {Town} from './town.js';
 import {Plan} from './flat.js';
 import {dataFiles,levels,clamp,terrain,inPeriod} from './geo.js';
@@ -32,7 +33,7 @@ export class Atlas{
   async init(){
     try{
       const data=this.data=await dataFiles();
-      this.levels=levels(data.values,2026);
+      this.levels=levels(data.values,2027);
       this.planMode=new Plan(this.plan,data);
       this.workerViews=new Map();
       this.started=true;
@@ -147,7 +148,7 @@ export class Atlas{
   fallback(){
     $('working').hidden=true;
     this.s.basic=true;this.s.scan='';
-    $('survey-ui').hidden=true;$('sheet-scan').hidden=true;
+    $('survey-ui').hidden=true;$('sheet-scan').hidden=true;$('ink-ring').hidden=true;
     document.body.classList.remove('surveying');
     this.started=true;
     this.s.compare=false;
@@ -157,7 +158,7 @@ export class Atlas{
   }
   displayBasic(){
     const id=this.s.id;
-    $('poster').src='map/assets/'+id+'.webp';
+    $('poster').src=fresh('map/assets/'+id+'.webp');
     $('poster').alt='Reconstruction of '+place.get(id).name+' in '+cameras[id][5];
     $('poster').hidden=false;
     this.plan.hidden=true;this.v3.hidden=true;this.prior.hidden=true;
@@ -182,9 +183,13 @@ export class Atlas{
     bottom=clamp(bottom,0,H*.56);
     if(s.scan){
       left=W>600?0:-38;
-      const top=103,base=H-($('timeline').getBoundingClientRect().top-this.map.getBoundingClientRect().top)+46;
-      bottom=Math.max(-18,base-top);
-      const available=Math.min(Math.max(164,W-(W>600?153:86)),Math.max(87,H-base-top)*1.62);
+      const top=$('survey-ui').getBoundingClientRect().bottom-this.map.getBoundingClientRect().top+9;
+      const base=H-($('timeline').getBoundingClientRect().top-this.map.getBoundingClientRect().top)+44;
+      bottom=base-top;
+      // Derive scale from the actual work area, including portrait tablets.
+      const [w,h]=extent(s.scan,s.hunt);
+      const areaW=Math.max(164,W-(W>600?153:86)),areaH=Math.max(80,H-base-top);
+      const available=Math.min(areaW/w,areaH/h)*Math.max(w,h*1.62);
       v.span*=Math.min(W-left,(H-bottom)*1.62)/available;
       v.pitch=90;
     }

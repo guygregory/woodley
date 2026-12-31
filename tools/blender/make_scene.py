@@ -39,8 +39,8 @@ def args():
     parser.add_argument('--replace', action='store_true', help='Allow overwriting the named output')
     parser.add_argument('--cache-only', action='store_true', help='Save the intermediate files for inspection')
     p = parser.parse_args()
-    if not 1820 <= p.year <= 2026:
-        parser.error('Choose a model year in 1820–2026')
+    if not 1820 <= p.year <= 2027:
+        parser.error('Choose a model year in 1820–2027')
     if (p.weather == 'dry' and p.year != 1959) or (p.weather == 'flood' and p.year != 2007):
         parser.error('Use dry with 1959, or flood with 2007')
     p.output = (p.output or ROOT / '.test-output' / f'{p.area.capitalize()}-{p.year}.blend').resolve()

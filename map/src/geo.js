@@ -1,7 +1,9 @@
+import {fresh} from './files.js';
 // Local coordinates in all the flattened arrays are E − 476000 and N − 172000.
 import {roadFurniture,section,pavedWidth} from './junctions.js';
 import {earlierWay,earlierHome,observedStock} from './surveyed.js';
 import {gradeTerrain} from './rail.js';
+import {cinemaWays,cinemaParcel,laterParking,forecourtHeight} from './forecourt.js';
 import {gardens} from './planting.js';
 // In the viewer x=e-800, y=m above the 35 m datum, z=400-n.
 import {gunzipSync} from 'three/addons/libs/fflate.module.js';
@@ -22,7 +24,7 @@ export const angleDiff=(dest,src)=>((dest-src)%360+540)%360-180;
 export const inPeriod=(x,year)=>x.start<=year&&(!x.end||year<x.end);
 const asJSON=new TextDecoder();
 async function fetchFile(url){
-  const r=await fetch(url);
+  const r=await fetch(fresh(url));
   if(!r.ok)throw new Error(`${r.status} for ${url}`);
   const raw=new Uint8Array(await r.arrayBuffer());
   return raw[0]===31&&raw[1]===139?gunzipSync(raw):raw;
@@ -92,6 +94,7 @@ export function levels(values,year,weather='normal'){
         z=mix(z,Math.max(3.89,z),wet);
       }
     }
+    if(year>=2025&&e>660&&e<754&&n> -592&&n< -516)z=forecourtHeight(e,n,z);
     if(year>=1939&&e>704&&e<868&&n>737&&n<817){
       z=mix(z,12.18,clamp((63-Math.abs(e-784))*.12)*clamp((31-Math.abs(n-777))*.21)*.87);
     }
@@ -156,6 +159,12 @@ export function terrain(data,year,weather){
   }
   for(const [k,from,p,...holes] of data.areas){
     if(year<1987&&k==='parking'&&p[0]>180&&p[0]<370&&p[1]>1200&&p[1]<1330)continue;
+    // The T24 opening advert fixes the cinema season. Do not put a
+    // modern developed parcel here on the date of outline permission.
+    if((k==='parking'||k==='retail')&&cinemaParcel(p)){
+      if(year>=1996)addArea(k,p,...holes);
+      continue;
+    }
     if(from<=year)addArea(k,p,...holes);
   }
   for(const [k,from,flag,w,i,p] of data.lines){
@@ -164,17 +173,22 @@ export function terrain(data,year,weather){
       if(year>=1995)addLine('service',4.68,[729,-330.7,810,-324.1],1,153237959);
       continue;
     }
-    if(from>year)continue;
+    const cinemaDrive=cinemaWays.has(i);
+    if(from>year&&!(cinemaDrive&&from===1997&&year===1996))continue;
     if(i===153237959){addLine(k,w,p,1,i);continue}
     if(earlierWay(year,i,p,k,w,addLine))continue;
     if(i===31680111&&year<1974){addLine('lane',6,p);continue}
     if(k==='rail'&&flag===1&&p[0]>718&&year<1973){addLine(k,w,p,0,i);continue}
-    if(k==='service'&&p[0]>560&&p[0]<790&&p[1]<-367&&p[1]>-577&&year<1997)continue;
+    if(cinemaDrive&&year<1996)continue;
+    if(year>=2025&&laterParking(i,p,addLine))continue;
     addLine(k,pavedWidth(section(i,year),w),p,flag,i);
   }
   for(const [i,row] of data.buildings.entries()){
     if(row[6]>year&&!observedStock(row,year))continue;
     if(!earlierHome(row[0],row[1],year))continue;
+    // OSM way 56419133 is the cinema. Replace the generic building
+    // envelope with the separately dated atrium, screens and signs.
+    if(row[7]==='block'&&Math.hypot(row[0]-694.3,row[1]+445.2)<.4)continue;
     // Addington Gardens, OSM way 892742201. The 47 m outline has a
     // pitched ridge in the elevation returns. The number of bays is an
     // estimate. Keep the heights and length instead of a flat office roof.

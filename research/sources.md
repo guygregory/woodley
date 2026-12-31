@@ -2,7 +2,7 @@
 
 [Research guide](README.md) · [Selected maps and photographs](media.md) · [Machine-readable register](data/sources.json)
 
-All links were researched on 30 December 2026. Dates below refer to the item or observation. A catalogue entry tells us what an archive holds. It is not a transcription of the papers inside. In the research notes, links in square brackets lead here. The title of each entry opens the source.
+Research and link checks took place on 30 and 31 December 2026. Dates below refer to the item or observation. A catalogue entry tells us what an archive holds. It is not a transcription of the papers inside. In the research notes, links in square brackets lead here. The title of each entry opens the source.
 
 For **Discovery** entries use the second link for the public catalogue data if the main page asks for a browser check. For **Wokingham** enter the application number in [the planning register](https://planning.wokingham.gov.uk/FastWebPL/) if a saved result expires. The date of a decision is separate from construction. For the **Ordnance Survey** maps use the survey or revision date and inspect the margins for partial updates.
 
@@ -1261,6 +1261,204 @@ Opening paragraphs locate the road between Winnersh and the airfield estate.
 **[High Chimneys Farm from the air](https://lavells.org.uk/wp-content/uploads/2015/08/History-dp-farm-19731.jpg)** · [Related record](https://lavells.org.uk/about-lwt/history/)<br>
 Lavell’s Wetland Trust · c. 1973–74 · Aerial photograph viewed<br>
 Find the red roofs and silos in the middle, and the blue patch by the divided road. This view is in the wider Dinton area. Date conflict discussed at T20. Link only.
+
+### T24
+
+**[Showcase Cinemas Reading · gala opening advert](https://cinematreasures.org/theaters/25254/photos/415893)**<br>
+Advert uploaded by rivest266 · Cinema Treasures · Captioned 14 November 1996 · Advert viewed<br>
+Top right announces Friday 15 November. The title block places it at the Reading Road and Winnersh Triangle intersection. Bottom right is a little route map. The page supplies a date but no newspaper title. Preview privately and focus on the date and diagram. Some film adverts are for older audiences.
+
+### T25
+
+**[Showcase Cinema de Lux Reading · cinema history](https://cinematreasures.org/theaters/25254)**<br>
+Ken Roe · Cinema Treasures · Undated, covers 1996–2015 · Secondary account<br>
+Opening paragraphs. Dates the twelve-screen opening to 15 November 1996, the two extra screens to 2000 and the change of name to September 2015. His account and the dated advert agree on the opening. The stated atrium height is approximate.
+
+### T26
+
+**[Wokingham Cinema · 991755 · as-built elevations, S94.162 / 118 C4](https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=3907A4EC86C911E880CF000D3AB5D1F1#page=2)**<br>
+Abbey Hanson Rowe via Wokingham Borough Council · Drawing dated September 1995, filed with later application · Planning record<br>
+PDF page 2 of 7. Look for AS BUILT in the title column. The entrance faces the car park in elevation A. Note the 40000 ground-floor label, red glazing members, glazed ridge and lower ends of the building. Other pages show proposals. [Application](https://planning.wokingham.gov.uk/FastWebPL/detail.asp?AltRef=991755)
+
+### T27
+
+**[Wokingham Cinema · 991755 · two screen extension, S99.139 / 118 P1](https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=3907A4ED86C911E880CF000D3AB5D1F1#page=8)**<br>
+Abbey Hanson Rowe via Wokingham Borough Council · August 1999 · Planning record<br>
+PDF page 8 of 11 marks a proposed extension over each end of elevation A. Page 5 hatches the two new roof areas, separate from the existing raised sections beside the glazed spine. Compare T26 and T31 before interpreting what was built. [Application](https://planning.wokingham.gov.uk/FastWebPL/detail.asp?AltRef=991755)
+
+### T28
+
+**[Showcase Cinemas · above the doors and across the car park](https://cinematreasures.org/theaters/25254/photos/134953)**<br>
+DavidSimpson · Cinema Treasures · Captioned December 1999, uploaded 4 September 2015 · Photograph viewed<br>
+Look for red letters against the white band, the red columns and the glazed gable. The wider second view includes the approach, billboard and stepped roofline before the later extension. The dates under the two views are distinct from the upload dates. [Across the car park](https://cinematreasures.org/theaters/25254/photos/134954)
+
+### T29
+
+**[Showcase · 150088 · proposed new signs, front elevation 11-17-28 B](https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=2334FBC885AE11E880CF000D3AB5D1F1)**<br>
+Academy Signs via Wokingham Borough Council · Revised 28 May 2015 · Planning record<br>
+Rotate the sheet to read the upper drawing. The specification gives 17990 mm for the large word above the canopy and a 771 mm deep lower band. Compare the proposed side-wall lettering in the second drawing with T30 and T31. [Side elevation](https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=2334FBC785AE11E880CF000D3AB5D1F1)
+
+### T30
+
+**[Showcase Cinema de Lux · the entrance from the car park](https://cinematreasures.org/theaters/25254/photos/464946)**<br>
+CineMatt · Cinema Treasures · 14 December 2023 · Photograph viewed<br>
+Daylight view. The glazing, canopy and red columns can be compared with T28. Find the two lines of entrance lettering, the sign on the left, and the sign on the right that repeats on the end wall. Compare the night view dated 19 December 2024. [Night view](https://cinematreasures.org/theaters/25254/photos/470837)
+
+### T31
+
+**[Showcase Cinema de Lux · the rear and a side wall](https://cinematreasures.org/theaters/25254/photos/490693)**<br>
+CineMatt · Cinema Treasures · 28 July and 29 September 2025 · Photograph viewed<br>
+In the rear view, follow the join between the pale cladding and brickwork to the corner. Find the lower room behind the railings. The other photograph gives a close view of the end wall with its door, sign and lamp. [Close view of the wall](https://cinematreasures.org/theaters/25254/photos/497819)
+
+### T32
+
+**[Reading · Showcase Cinema de Lux](https://www.showcasecinemas.co.uk/cinemas/x06)**<br>
+Showcase Cinemas · Live page checked 31 December 2026 · Operator information<br>
+Venue header gives Loddon Bridge, Reading Road, Winnersh. See the facilities and travel directions. Current use and name are stronger evidence than this page for the appearance of any one wall.
+
+### T33
+
+**[Showcase Reading · 151663 · existing elevations](https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=FC475EB785B011E880CF000D3AB5D1F1)**<br>
+PEP Project Management via Wokingham Borough Council · 17 October 2014 · Planning record<br>
+Sheet marked EXISTING Elevations, lodged with the coffee shop plans. Follow the older name across the white canopy. Eight entrance doors, glazed gable and red uprights. Compare with the later sign proposal and photograph. [Application](https://planning.wokingham.gov.uk/FastWebPL/detail.asp?AltRef=151663)
+
+### T34
+
+**[Showcase Reading · 150088 · site plan](https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=2334FBC685AE11E880CF000D3AB5D1F1)**<br>
+Julian via Wokingham Borough Council · 2015 application · Planning record<br>
+North arrow at top left, railway at the top and parking area to the south. The central projections, angled returns and corner service enclosure help orient the elevations. Does not locate individual bays. [Application](https://planning.wokingham.gov.uk/FastWebPL/detail.asp?AltRef=150088)
+
+### T35
+
+**[220312 · restaurant beside Showcase Cinema](https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=0A6E4EBBCF9711EC8104000D3AB9F7A3)**<br>
+Wokingham Borough Council · 9 May 2022 · Planning record<br>
+Decision notice, description and condition 2. Initial consent for a new restaurant in the southern car park. Do not infer an opening or a drive-through from the restaurant decision. [Planning file](https://planning.wokingham.gov.uk/FastWebPL/detail.asp?AltRef=220312)
+
+### T36
+
+**[240795 · drive-through at the proposed restaurant](https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=991406A5A26C4D1A9F8A5B3D639A5B6B)**<br>
+Wokingham Borough Council · 29 October 2024 · Planning record<br>
+Page 1 and condition 2. Adding vehicle lanes, access and landscaping is a separate application. Check the R5 site plan against the later construction drawing T39. [Planning file](https://planning.wokingham.gov.uk/FastWebPL/detail.asp?AltRef=240795)
+
+### T37
+
+**[Five Guys Winnersh · transport note 2021-4258](https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=6E3D1D4FC47D4240932F7AC5B7E70FC7)**<br>
+TTP Consulting via Wokingham Borough Council · 27 March 2024 · Planning record<br>
+Paragraphs 4–6. Cars enter on the east and turn clockwise round the south and west. The proposal removes the southern pedestrian approach and retains access on the eastern side. Appendix A shows the layout. [Planning file](https://planning.wokingham.gov.uk/FastWebPL/detail.asp?AltRef=240795)
+
+### T38
+
+**[Showcase car park · topographical survey S517/0542/P/001](https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=6E3D1D4FC47D4240932F7AC5B7E70FB9#page=27)**<br>
+Warner Surveys via Wokingham Borough Council · 10 March 2017 survey in March 2024 report · Survey viewed<br>
+Lanmor Consulting flood risk assessment 201276/FRA/MK/RS/03 Rev A, PDF page 27, Appendix A. Turn the sheet until the railway is at the top. Find the rows, paired arrows and ASPHALT. STA001 is tabulated on the right. Compare the floor figure in §4.2.6 on printed page 10 with the differing value on T40. This report predates the restaurant opening. [Full report](https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=6E3D1D4FC47D4240932F7AC5B7E70FB9)
+
+### T39
+
+**[Site plan · HDG 0233 A 002 R8](https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=1D4ABFF545CD444C82D5B6A54FC4D592)**<br>
+Hurstwood Design Group via Wokingham Borough Council · Construction issue in application 252453, 2025 · Planning record<br>
+One sheet at 1:200 on A1. Start by the wheelchair symbols and striped pedestrian crossing. Follow the two lanes past the red canopy outline. North points up. STN001 lies to the west. The sheet retains older title-block dates. This is a design, not a measured completion survey. [Planning file](https://planning.wokingham.gov.uk/FastWebPL/detail.asp?AltRef=252453)
+
+### T40
+
+**[Existing building elevations · HDG 0233 A 202 R1](https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=D4B5F98B4D4D483A97DA1FF9B07D92B5)**<br>
+Hurstwood Design Group via Wokingham Borough Council · Filed 2025, title block dated 4 April 2022 · Planning record<br>
+Read the finished floor level (39.955), window sill (40.700), drive surface (39.725), front approach (38.830) and two parapets (44.955 and 45.955). The labels specify signal red, anthracite, black window frames, silver canopies and a brick plinth. The drawing predates the opening. [Planning file](https://planning.wokingham.gov.uk/FastWebPL/detail.asp?AltRef=252012)
+
+### T41
+
+**[240794 · canopies for the order lanes](https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=991406A5A26C4D1A9F8A5B3D639A5B61)**<br>
+Wokingham Borough Council · 29 October 2024 · Planning record<br>
+Decision and condition 2 refer to the reduced canopy, drawing 0233 A 203 R1, and layout R7. Read alongside the separate permission for the lanes. [Planning file](https://planning.wokingham.gov.uk/FastWebPL/detail.asp?AltRef=240794)
+
+### T42
+
+**[Order canopy · HDG 0233 A 203 R1](https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=9A78F2F657A34B5995E0DD58E501DA80)**<br>
+Hurstwood Design Group via Wokingham Borough Council · 17 October 2024 revision · Planning record<br>
+Plan and typical elevation. The double curved roof covers both lanes, with supports along the centre. Dimensions give 12 m by 9 m, 4.5 m to either side of the centre line and a 5 m high point. [Planning file](https://planning.wokingham.gov.uk/FastWebPL/detail.asp?AltRef=240794)
+
+### T43
+
+**[Planting plan · L20407-401A](https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=10F6B743C89540D3AC8B29C4B5EC9D67)**<br>
+Landscape drawing in Wokingham Borough Council file 250296 · 8 November 2024, details signed off 4 April 2025 · Planning record<br>
+Turn the landscape sheet anticlockwise. Follow small trees round the outside of the bend and shrubs by the traffic islands. The condition letter carries a February heading and an April authorisation. Planting shown here is a proposal. [Condition 4 letter](https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=51079349428C4205B97A8EE8E5163F21)
+
+### T44
+
+**[252012 · advertisement consent at Five Guys](https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=DF9E81F14E0F43498930629AD2FFEE4D)**<br>
+Wokingham Borough Council · 10 December 2025 · Planning record<br>
+Condition 6 identifies drawing 188662 Rev L. Permission for high-level signs, a pole, clearance bar, order equipment, direction signs and movement of an existing Costa sign. Some earlier submissions show different positions. [Planning file](https://planning.wokingham.gov.uk/FastWebPL/detail.asp?AltRef=252012)
+
+### T45
+
+**[Five Guys Drive Thru Reading · 188662 Rev L](https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=B1CFB7931CED4549B3259C01192A5679#page=3)**<br>
+Ashleigh via Wokingham Borough Council · 24 November 2025 revision · Planning record<br>
+PDF p3 has the north arrow and layout. Page 5 shows the colours, entrance ramp and two windows. The two top drawings repeat the label NORTH so use the plan and photographs for the returns. Pages 7–11 give the red portal, its 9.5 m width, the 8 m pole sign and order equipment. [Building elevations](https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=B1CFB7931CED4549B3259C01192A5679#page=5)
+
+### T46
+
+**[252012 · delegated officer report](https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=6CFB0D0D594D4326B9AF227AA5B89B57)**<br>
+Wokingham Borough Council · 2025, before consent on 10 December · Planning record<br>
+Pages 1–3. Related decisions, sign list and observation that the building was substantially complete. Internal dates are inconsistent, so use the signed notice for the decision date and the December photographs for appearance. [Planning file](https://planning.wokingham.gov.uk/FastWebPL/detail.asp?AltRef=252012)
+
+### T47
+
+**[252453 · proposed rooftop solar array](https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=EF4F596E09BA4ED0A00F07CA56FB457C)**<br>
+Wokingham Borough Council · 18 November 2025 · Planning record<br>
+The council found prior approval was not required for 24 panels. Plan PV-20171-S01 Rev E shows four rows of six, 10.44 kW. This establishes a proposal. No inspected image confirms installation. Keep it out of the ordinary reconstruction. [Solar layout](https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=1D4ABFF545CD444C82D5B6A54FC4D590)
+
+### T48
+
+**[Five Guys at Winnersh Showcase Cinema · progress on site](https://www.readingchronicle.co.uk/news/25497029.five-guys-winnersh-showcase-cinema-progress-made/)**<br>
+James Aldridge · Reading Chronicle · 26 September 2025 · Photograph viewed<br>
+Look through the open steel frame towards the red brick cinema and its triangular entrance. There are two places to look for triangles, in the cinema and in the restaurant supports. The temporary fence belongs to construction.
+
+### T49
+
+**[Five Guys Reading Showcase restaurant opening soon](https://www.readingchronicle.co.uk/news/25726718.five-guys-reading-showcase-restaurant-opening-soon/)**<br>
+James Aldridge · Reading Chronicle · 29 December 2025 · Photograph viewed<br>
+Two exterior views show the red projecting bays, grey panels, white letters, red roof edge, pole sign and a separate low canopy frame. Temporary barriers are still visible. The report looks forward to opening in January.
+
+### T50
+
+**[Flood update · the garden centre and Showcase car park](https://www.readingchronicle.co.uk/news/25803596.staff-garden-centre-near-reading-used-to-flooding/)**<br>
+James Aldridge · Reading Chronicle · 29 January 2026 · Photograph viewed<br>
+Read the sentence giving Monday 26 January as opening day. Find the exterior photo with the DRIVE THRU AHEAD arrow, planted island, red bins, raised deck and steps. Compare the water in front of the cinema. Do not assign the same depth to the whole site. [Exterior photo on publisher’s site](https://www.readingchronicle.co.uk/resources/images/20473998/?type=responsive-gallery-fullscreen)
+
+### T51
+
+**[Five Guys Winnersh Showcase · first week](https://www.readingchronicle.co.uk/news/25812270.five-guys-winnersh-showcase-exceptional-first-week/)**<br>
+Isabella Perrin · Reading Chronicle · 2 February 2026 · News report<br>
+The report quotes the restaurant manager after the first week of trading. Confirms operation and double-checks the sequence. The opening date comes from T50, not the date of this article.
+
+### T52
+
+**[Reading Winnersh · restaurant information](https://restaurants.fiveguys.co.uk/south-east/reading-road)**<br>
+Five Guys · Consulted 31 December 2026 · Operator listing<br>
+Reading Road, Winnersh RG41 5HG. Live hours and address distinguish this branch from Reading town centre. A directory pin is not the measured centre of the building.
+
+### T53
+
+**[99/70438/F · Showcase Cinema first floor extensions](https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=3907A4EA86C911E880CF000D3AB5D1F1#page=9)**<br>
+Wokingham District Council, Development Control Sub-Committee via Wokingham Borough Council · 5 April 2000 · Planning record<br>
+PDF pp9–11. The committee report describes the two extra auditoria as a proposal, one over each side of the existing building. The case is indexed as 991755. [Planning file](https://planning.wokingham.gov.uk/FastWebPL/detail.asp?AltRef=991755)
+
+### T54
+
+**[99/70438/F · permission for first floor extensions and parking](https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=3907A4EB86C911E880CF000D3AB5D1F1#page=2)**<br>
+Wokingham District Council via Wokingham Borough Council · 6 June 2001 · Planning record<br>
+PDF pp2–4. Condition 1 concerns the time to start work. The date by the signature is 6 June 2001. It conflicts with the 2000 date in T25. Neither record gives a verified opening day for the new screens. [Planning file](https://planning.wokingham.gov.uk/FastWebPL/detail.asp?AltRef=991755)
+
+### T55
+
+**[Five Guys reveals opening date for Winnersh Showcase restaurant](https://rdg.today/five-guys-reveals-opening-date-for-winnersh-showcase-restaurant/)**<br>
+Andrew Batt · Reading Today · 21 January 2026 · News report<br>
+An announcement five days before the advertised opening. Compare with T50 and T51 to check whether the plan was carried out.
+
+### T56
+
+**[Proposed site plan · HDG 0233 A 002 R5](https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=6E3D1D4FC47D4240932F7AC5B7E70FB7)**<br>
+Hurstwood Design Group via Wokingham Borough Council · Approved 29 October 2024 · Planning record<br>
+Compare the earlier access and island drawing with R8 (T39). Look for the upper road level of 39.725 m and the 2017 survey reference point. Do not treat overlapping revisions as different buildings. [Planning file](https://planning.wokingham.gov.uk/FastWebPL/detail.asp?AltRef=240795)
 
 <a name="set-c"></a>
 

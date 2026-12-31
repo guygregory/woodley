@@ -300,6 +300,56 @@
       1.118,
       2.922
     ],
+    "Cinema": [
+      105.54,
+      72.476,
+      17.973
+    ],
+    "UpperScreens": [
+      100.39,
+      24.39,
+      3.586
+    ],
+    "OriginalLetters": [
+      16.98,
+      0.034,
+      0.739
+    ],
+    "CinemaLetters": [
+      18.34,
+      0.485,
+      1.921
+    ],
+    "SideSigns": [
+      61.216,
+      4.29,
+      1.95
+    ],
+    "FiveGuys": [
+      33.113,
+      15.855,
+      8.107
+    ],
+    "OrderLanes": [
+      9.448,
+      12.224,
+      5.561
+    ],
+    "HeightBar": [
+      9.522,
+      0.62,
+      3.79
+    ],
+    "RestaurantPole": [
+      1.8,
+      0.48,
+      8.5
+    ],
+    "DriveGuide": [
+      4.904,
+      1.237,
+      2.089
+    ],
     "TriangleStation": [
       154.0,
       21.37,
@@ -2324,6 +2374,244 @@
       "seen": [
         1959,
         1967
+      ],
+      "level": null
+    },
+    {
+      "model": "Cinema",
+      "place": "showcase",
+      "xy": [
+        696.14,
+        -446.51
+      ],
+      "yaw": -17.35,
+      "start": 1996,
+      "end": null,
+      "refs": [
+        "T24",
+        "T25",
+        "T26",
+        "T28",
+        "T30",
+        "T31",
+        "T32",
+        "T33",
+        "M22"
+      ],
+      "seen": [
+        1996,
+        1999,
+        2015,
+        2023,
+        2025,
+        2026
+      ],
+      "level": 5
+    },
+    {
+      "model": "UpperScreens",
+      "place": "showcase",
+      "xy": [
+        696.14,
+        -446.51
+      ],
+      "yaw": -17.35,
+      "start": 2002,
+      "end": null,
+      "refs": [
+        "T25",
+        "T26",
+        "T27",
+        "T30",
+        "T31",
+        "T33",
+        "T53",
+        "T54"
+      ],
+      "seen": [
+        2015,
+        2023,
+        2025
+      ],
+      "level": 5
+    },
+    {
+      "model": "OriginalLetters",
+      "place": "showcase",
+      "xy": [
+        686.9954533139509,
+        -475.77977094045434
+      ],
+      "yaw": -17.35,
+      "start": 1996,
+      "end": 2015,
+      "refs": [
+        "T24",
+        "T26",
+        "T28",
+        "T33"
+      ],
+      "seen": [
+        1999
+      ],
+      "level": 5
+    },
+    {
+      "model": "CinemaLetters",
+      "place": "showcase",
+      "xy": [
+        686.9954533139509,
+        -475.77977094045434
+      ],
+      "yaw": -17.35,
+      "start": 2015,
+      "end": null,
+      "refs": [
+        "T25",
+        "T29",
+        "T30",
+        "T32"
+      ],
+      "seen": [
+        2023,
+        2026
+      ],
+      "level": 5
+    },
+    {
+      "model": "SideSigns",
+      "place": "showcase",
+      "xy": [
+        699.3141959650475,
+        -471.3256599746103
+      ],
+      "yaw": -17.35,
+      "start": 2023,
+      "end": null,
+      "refs": [
+        "T29",
+        "T30",
+        "T31",
+        "T32"
+      ],
+      "seen": [
+        2023,
+        2025
+      ],
+      "level": 5
+    },
+    {
+      "model": "FiveGuys",
+      "place": "showcase",
+      "xy": [
+        696.58,
+        -551.79
+      ],
+      "yaw": -17.314,
+      "start": 2025,
+      "end": null,
+      "refs": [
+        "T35",
+        "T36",
+        "T38",
+        "T39",
+        "T40",
+        "T45",
+        "T46",
+        "T48",
+        "T49",
+        "T50",
+        "T51",
+        "T52"
+      ],
+      "seen": [
+        2025,
+        2026
+      ],
+      "level": 4.955
+    },
+    {
+      "model": "OrderLanes",
+      "place": "showcase",
+      "xy": [
+        724.7,
+        -555.68
+      ],
+      "yaw": -52.86,
+      "start": 2025,
+      "end": null,
+      "refs": [
+        "T36",
+        "T37",
+        "T39",
+        "T41",
+        "T42",
+        "T45",
+        "T49",
+        "T50"
+      ],
+      "seen": [
+        2025,
+        2026
+      ],
+      "level": 4.02
+    },
+    {
+      "model": "HeightBar",
+      "place": "showcase",
+      "xy": [
+        738.09,
+        -545.3
+      ],
+      "yaw": -52.86,
+      "start": 2025,
+      "end": null,
+      "refs": [
+        "T39",
+        "T44",
+        "T45",
+        "T46"
+      ],
+      "seen": [],
+      "level": 3.815
+    },
+    {
+      "model": "RestaurantPole",
+      "place": "showcase",
+      "xy": [
+        673.99,
+        -554.01
+      ],
+      "yaw": -47,
+      "start": 2025,
+      "end": null,
+      "refs": [
+        "T44",
+        "T45",
+        "T49"
+      ],
+      "seen": [
+        2025
+      ],
+      "level": null
+    },
+    {
+      "model": "DriveGuide",
+      "place": "showcase",
+      "xy": [
+        677.79,
+        -539.49
+      ],
+      "yaw": 162.686,
+      "start": 2025,
+      "end": null,
+      "refs": [
+        "T44",
+        "T45",
+        "T50"
+      ],
+      "seen": [
+        2026
       ],
       "level": null
     },

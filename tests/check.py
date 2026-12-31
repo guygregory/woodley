@@ -1,4 +1,5 @@
 """Static atlas checks. Python standard library and built-in Node modules only."""
+import hashlib
 import gzip
 import json
 from pathlib import Path
@@ -35,6 +36,21 @@ def check():
     assert set(older).isdisjoint(sheets)
     assert set(older)|set(sheets)=={a['source'] for a in data('research/data/maps.json')}
     print('Verified landmark calibration of',len(older),'County Series sheets')
+    clues=data('map/surveys/clues.json')
+    scans={m['id']:m for m in data('research/data/maps.json')}
+    assert set(clues)==set(scans)=={p.stem for p in (ROOT/'map/surveys/clues').glob('*.jpg')}
+    for key,c in clues.items():
+        raw=(ROOT/'map/surveys/clues'/(key+'.jpg')).read_bytes()
+        assert raw[:2]==b'\xff\xd8' and hashlib.sha256(raw).hexdigest()==c['sha256']
+        scan=scans[key]
+        old,new=scan['region_px'],c['region_px']
+        assert c['download']==scan['download'].replace(','.join(map(str,old)),','.join(map(str,new)))
+        assert c['source']==scan['source'] and 1820<=c['year']<=2027
+        assert c['question'] and c['answer'] and len(c['answer'])<=105
+        for start,length,a,b,u,r in zip(old[:2],old[2:],new[:2],new[2:],c['target'][:2],c['target'][2:]):
+            assert start<=a and a+b<=start+length
+            assert 0<r<100 and a<=start+length*(u-r)/300<start+length*(u+r)/300<=a+b,key
+    print('Verified the 56 questions, answer rings and closer NLS extracts')
     details=data('map/surveys/details.json')['regions']
     assert len(details)>=6
     for r in details.values():
@@ -55,7 +71,10 @@ def check():
     assert 'location.protocol' in index
     for path in re.findall('(?:src|href)="([^"]+)"',index):
         if path.startswith('#') or urlsplit(path).scheme:continue
-        assert (ROOT/path).is_file(),path
+        local=ROOT/urlsplit(path).path
+        assert local.is_file(),path
+        if local.name in ('style.css','woodley.js','opening.webp'):
+            assert urlsplit(path).query=='v='+hashlib.sha256(local.read_bytes()).hexdigest()[:12], 'Run npm run build'
     for path in re.findall('src:url\\("([^"]+)"\\)',(ROOT/'map/style.css').read_text()):
         assert (ROOT/'map'/path).is_file()
     for p in data('research/data/places.json')['places']:
@@ -85,14 +104,14 @@ def check():
     for m in lib['sites']:
         assert m['refs'] and not set(m['refs'])-refs,m
         assert m['place'] in addresses and (not m['end'] or m['end']>m['start'])
-        assert all(m['start']<=yr<(m['end'] or 2027) for yr in m['seen']),m
+        assert all(m['start']<=yr<(m['end'] or 2028) for yr in m['seen']),m
         assert m['model'] in lib['dimensions']
     sites,props=models('landmarks'),models('streets')
     assert sites=={m['model'] for m in lib['sites']},sites.symmetric_difference(m['model'] for m in lib['sites'])
     assert not sites.intersection(props)
     assert set(lib['dimensions'])==sites|props
     for name, minimum in [('Woodley',800000), ('Rivermead-1967',14_000_000), ('Woodley-1967',40_000_000),
-                          ('School-2026',11_000_000), ('Loddon-2026',32_000_000)]:
+                          ('School-2027',11_000_000), ('Loddon-2027',32_000_000)]:
         scene = ROOT/'models'/(name+'.blend')
         with scene.open('rb') as f:
             assert f.read(4) == bytes.fromhex('28 b5 2f fd')  # Blender with Zstandard

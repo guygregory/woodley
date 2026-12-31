@@ -26,7 +26,7 @@ named = bpy.data.collections['02  Named places']
 expected = set()
 for site in inventory['sites']:
     e,n = site['xy']
-    if site['start']<=year<(site['end'] or 2027) and west<=e+476000<east and south<=n+172000<north:
+    if site['start']<=year<(site['end'] or 2028) and west<=e+476000<east and south<=n+172000<north:
         expected.add(site['model'])
 assert set(named.objects.keys()) == expected
 for ob in named.objects:
