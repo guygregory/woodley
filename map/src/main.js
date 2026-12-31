@@ -379,7 +379,7 @@ document.addEventListener('click',e=>{
     case 'copy':copy();return;
     case 'switch-scene':sheets.open('scenes',tag,true);return;
     case 'scene-map':{
-      const frame=sceneById.get(tag),split=sheets.live.split;
+      const frame=sceneById.get(tag),split=Math.round(sheets.live.split);
       const [earlier,later]=frame.years;
       sheets.dismiss(false);
       visit(frame.place,[...frame.map,...(split===100?[earlier,later]:[later,earlier])],{pair:frame.pair,split});

@@ -407,6 +407,30 @@ def test_small(p,base):
     assert p.locator('#story .clue-thumb blockquote').is_visible()
     assert p.locator('#story .clue-thumb').evaluate('e=>e.scrollHeight<=e.clientHeight+1')
     p.locator('#story [data-do="minimise"]').tap()
+    p.set_viewport_size({'width':390,'height':704})
+    p.goto(base+'#scene=chapel&mode=2d');draw(p)
+    p.locator('#scene-frame').wait_for()
+    frame=p.locator('#scene-frame').bounding_box()
+    grip=p.locator('.scene-wipe svg').bounding_box()
+    x=grip['x']+grip['width']/2
+    y=grip['y']+grip['height']/2
+    # Reverse direction without lifting the finger. Check the actual wipe
+    # during the drag, including a start on the line above the round grip.
+    for start in (y,frame['y']+frame['height']*.3):
+        touch('touchStart',[(x,start)])
+        for pct in (78,22,50):
+            touch('touchMove',[(frame['x']+frame['width']*pct/100,start)])
+            check(p,f'Math.round(parseFloat(document.querySelector("#scene-frame").style.getPropertyValue("--split")))==={pct}')
+        touch('touchEnd',[])
+    # Scrolling towards the evidence must not move the split to the finger.
+    right=frame['x']+frame['width']*.8
+    touch('touchStart',[(right,y)])
+    for dy in (30,65,100):
+        touch('touchMove',[(right,y-dy)])
+    touch('touchEnd',[])
+    check(p,'document.querySelector("#sheetBody").scrollTop>0')
+    assert p.input_value('#scene-split')=='50'
+    click(p,'dismiss')
     for w,h in [(320,640),(390,844),(740,790),(768,1024),(820,510),(1024,768),(1200,700),(1920,1080)]:
         p.set_viewport_size({'width':w,'height':h});p.wait_for_timeout(210);draw(p)
         for key in ['#masthead','#timeline','#mapnote','#story','#mini','#tools']:
@@ -629,6 +653,20 @@ def test_scenes(p,base):
     click(p,'back')
     p.click('#big-scene')
     assert not p.locator('.scene-notes').is_visible()
+    frame=p.locator('#scene-frame').bounding_box()
+    grip=p.locator('.scene-wipe svg').bounding_box()
+    p.mouse.move(grip['x']+grip['width']/2,grip['y']+grip['height']/2)
+    p.mouse.down()
+    # On the projector a single pixel is much less than a keyboard step.
+    p.mouse.move(grip['x']+grip['width']/2+1,grip['y']+grip['height']/2)
+    moved=p.locator('.scene-wipe svg').bounding_box()
+    assert abs(moved['x']-grip['x']-1)<.5
+    for pct in (25,75,105,-5,51):
+        p.mouse.move(frame['x']+frame['width']*pct/100,frame['y']+frame['height']/2,steps=3)
+        value=max(0,min(100,pct))
+        assert int(p.input_value('#scene-split'))==value
+        assert p.locator('[data-show="50"]').get_attribute('aria-pressed')==str(0<value<100).lower()
+    p.mouse.up()
     p.click('#big-scene')
     click(p,'scene-map')
     draw(p,2027)

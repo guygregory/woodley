@@ -79,14 +79,63 @@ export function comparison(id){
     bt('scene-map','Find on map','map',id,'primary')+'</div></div>'};
 }
 
+// The visible grip is near the bottom of the picture, away from the
+// browser's native range thumb. Use the picture itself for pointer input.
+function bindSplitDrag(frame,field,change){
+  let drag=null;
+  function position(x){
+    const percent=100*(x-drag.origin)/drag.width;
+    change(Math.max(0,Math.min(100,percent)));
+  }
+  frame.onpointerdown=e=>{
+    if(drag||!e.isPrimary||e.button!==0)return;
+    const grip=e.target.closest('.scene-wipe')?.getBoundingClientRect();
+    const {left,width}=frame.getBoundingClientRect();
+    // Keep the original grab point, even on the edge of the round handle.
+    const offset=grip?e.clientX-(grip.left+grip.width/2):0;
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,origin:left+offset,width,
+      active:!!grip||e.pointerType!=='touch'};
+    frame.setPointerCapture(e.pointerId);
+    if(e.pointerType!=='touch'){
+      e.preventDefault();
+      field.focus({preventScroll:true});
+    }
+    if(drag.active&&!grip)position(e.clientX);
+  };
+  frame.onpointermove=e=>{
+    if(e.pointerId!==drag?.id)return;
+    // Away from the grip, leave vertical swipes to the scrolling notes.
+    if(!drag.active){
+      const dx=Math.abs(e.clientX-drag.x);
+      if(dx<5||dx<Math.abs(e.clientY-drag.y))return;
+      drag.active=true;
+    }
+    position(e.clientX);
+  };
+  frame.onpointerup=e=>{
+    if(e.pointerId!==drag?.id)return;
+    if(drag.active||Math.abs(e.clientY-drag.y)<5)position(e.clientX);
+    drag=null;
+  };
+  frame.onpointercancel=frame.onlostpointercapture=e=>{
+    if(e.pointerId===drag?.id)drag=null;
+  };
+}
+
 export function bindComparison(page,swap){
   const f=sceneById.get(page.value),[a,b]=f.years;
   const field=$('scene-split'),frame=$('scene-frame'),big=$('big-scene');
   const years=frame.querySelectorAll('.scene-year');
   const choices=$('sheetBody').querySelectorAll('[data-show]');
-  function change(n){
-    page.split=+n;field.value=n;
-    frame.style.setProperty('--split',n+'%');
+  let shown;
+  function change(percent){
+    // Draw at pointer precision. Keyboard steps and spoken values use whole percentages.
+    const n=Math.round(percent);
+    page.split=n===0||n===100?n:percent;
+    frame.style.setProperty('--split',page.split+'%');
+    if(shown===n)return;
+    shown=n;
+    field.value=n;
     frame.classList.toggle('scene-full',n===0||n===100);
     years[0].hidden=n<21;years[1].hidden=n>79;
     field.setAttribute('aria-valuetext',n+' percent '+a+', '+(100-n)+' percent '+b);
@@ -104,6 +153,7 @@ export function bindComparison(page,swap){
   }
   change(page.split??50);
   field.oninput=()=>change(+field.value);
+  bindSplitDrag(frame,field,change);
   for(const button of choices)button.onclick=()=>change(+button.dataset.show);
   $('pick-scene').onchange=e=>swap(e.target.value);
   for(const key of ['scene-answer','scene-docs']){
