@@ -181,6 +181,11 @@ def main():
     # The bundled ReportLab edition has uncompressed page dictionaries.
     pages = len(re.findall(rb'/Type\s*/Page\b', pdf))
     require(pages == 4 + len(card)*2, 'Rebuild the printable edition')
+    sheet = (ROOT / 'classroom/shapes.pdf').read_bytes()
+    require(len(re.findall(rb'/Type\s*/Page\b', sheet)) == 2, 'Check the shape card handout')
+    for code in ['M16','M17','T24','T28','T39','T50']:
+        url=source[code]['other_url' if code=='T50' else 'url']
+        require(url.encode('ascii') in sheet, 'Rebuild the shape card links for '+code)
     print(f'OK · {len(place)} places · {len(views)} views · {len(event)} dates · {len(source)} references')
     print(f'{count} local links · {len(assets)} image hashes · {len(card)} pairs · {len(trail)} trails · {pages} pages')
 

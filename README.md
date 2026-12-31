@@ -12,7 +12,7 @@ Which came first, Rivermead Road or the school that now shares its name? Read th
 
 [Compare the field in 1967 with a 2026 school letter](https://woodley.guygregory.com/#pair=playground&pictures=on). Children can trace the zigzag with three pencils and count the tyres. The [school investigation](research/rivermead-school.md#play-on-the-grass) links both aerial photographs and explains which details are estimates.
 
-[Circle, triangle, arrow](https://woodley.guygregory.com/#trail=shapes&step=1&pictures=on) is an eight-minute history puzzle. Draw the three shapes on cards. Which came first, the roundabout, the cinema or the drive-through?
+[Circle, triangle, arrow](https://woodley.guygregory.com/#trail=shapes&step=1&pictures=on) is an eight-minute history puzzle. [Print four sets of shape cards](https://woodley.guygregory.com/research/classroom/shapes.pdf) or draw your own. Which came first, the roundabout, the cinema or the drive-through?
 
 [Where did the cars go?](https://woodley.guygregory.com/#pair=five-guys&compare=2017) Sweep across the cinema car park from 2017 to 2027. [Open the picture pair](https://woodley.guygregory.com/#pair=five-guys&pictures=on) to compare a survey word with an arrow on a sign. The [research notes](research/valley.md#where-did-the-cars-go) link the plans, the steel frame and the opening-week photographs. [Above the cinema doors](https://woodley.guygregory.com/#pair=cinema), compare the letters on the November 1996 building with the view today.
 

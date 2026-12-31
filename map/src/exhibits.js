@@ -4,6 +4,8 @@ import {places,place,picture,trail,asset,link,event,story,pad,choices,displayYea
         evidence,trails,history,footnotes,gallery,catalogue,repo,pack,pdf} from './collection.js';
 import {specimen,typeName} from './card.js';
 
+const shapeSheet='research/classroom/shapes.pdf';
+const shapeLink=()=>outbound(shapeSheet,'Print the shape cards','quiet','download');
 const openExternal=(url,text)=>outbound(url,text,'source-link','link');
 const original=(o)=>{
   const s=link.get(o.source);
@@ -145,6 +147,7 @@ export function teacher(s){
   const selected=gallery.filter(g=>g.pair===q.id);
   return {title:q.name,over:'Teacher & originals · '+place.get(s.id).name,body:
     '<div class="intro"><h3>'+esc(q.question)+'</h3><p>'+esc(q.reveal)+'</p></div><p>'+esc(q.teacher_note)+'</p>'+
+    (trail.get('shapes').cards.includes(q.id)?'<div class="actions">'+shapeLink()+'</div>':'')+
     '<h3>Open the originals</h3><p class="muted">Check each external page privately before sharing it. A catalogue tells you where a document is kept.</p>'+
     q.panels.map((p,j)=>{
       const a=asset.get(p.asset),src=link.get(p.source);
@@ -170,7 +173,7 @@ export function classroom(s){
     '<div class="actions">'+bt('gallery','Originals for the projector','picture','all')+bt('basis','How certain are we?','info')+'</div>'+
     '<h3>Away from the internet</h3><p>Save the picture pack on the classroom computer. It includes the local pictures, extracts, questions and source notes. Full archive links and the live map need a connection.</p>'+
     '<div class="actions"><a href="'+pack+'" download="woodley-pictures.html" class="primary">'+icon('download',18)+' Offline pack</a>'+
-    outbound(pdf,'Printable PDF · '+(4+2*evidence.length)+' pages','quiet')+outbound(pack,'Open picture pack','quiet')+'</div>'+
+    outbound(pdf,'Printable PDF · '+(4+2*evidence.length)+' pages','quiet')+outbound(pack,'Open picture pack','quiet')+shapeLink()+'</div>'+
     '<p class="muted">No pupil profiles, names or answers are collected. Saved views stay on this device. The public link contains only map settings and clue IDs.</p>'};
 }
 export function trailPage(s,id,finish=false){
@@ -178,6 +181,7 @@ export function trailPage(s,id,finish=false){
   return {title:t.name,over:'Class trail · '+t.time,body:
     '<div class="intro"><div><h3>'+(finish?'One last question':'For the teacher')+'</h3><p>'+esc(finish?t.finish:t.aim)+'</p></div></div>'+
     '<div class="actions">'+bt('start-trail',finish?'Try again':'Start trail','play',id,'primary')+
+    (id==='shapes'?shapeLink():'')+
     (s.trail?bt('end-trail','Leave trail','close'):'')+bt('class','All trails','trail')+'</div>'+
     '<h3>'+t.cards.length+' clues</h3>'+t.cards.map((k,j)=>pairList([picture.get(k)],'trail-'+id)).join('')};
 }

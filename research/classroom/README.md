@@ -61,7 +61,7 @@ In **Timeline**, a year includes any record whose span covers it. Switch the **F
 | **Did they build it?** · 8 min | 22 → 23 → 24 | Choose an object in the last photo. Say what we can see now and which later picture we would look for to check a change. |
 | [**Circle, triangle, arrow**](https://woodley.guygregory.com/#trail=shapes&step=1&pictures=on) · 8 min | 17 → 26 → 27 | Draw each shape on a card and shuffle them. Put the cards in time order. Which picture helped you decide? |
 
-**For the shape trail.** [Start offline with the downloaded reader](woodley.html#trail=shapes) or print pages 37, 55 and 57. The circle is on a 1974 map. Look for the glass triangle above the cinema doors at the 1996 opening. The arrow on the restaurant sign is in a January 2026 photograph. Without the photograph, let a child draw the arrow to show how a car gets from the red bar to a window. Ask why a car and a person on foot take different paths.
+**For the shape trail.** [Print the A4 guide and cut-out cards](shapes.pdf) on separate sheets. Page 1 is the teacher key. Each copy of page 2 gives four groups a set of three cards. Cut along the dotted lines and give each group a row. In the downloaded reader, choose **Short trails → Circle, triangle, arrow** or use pages 37, 55 and 57 of the main PDF. The circle is on a 1974 map. Look for the glass triangle above the cinema doors at the 1996 opening. The arrow on the restaurant sign is in a January 2026 photograph. Without the photograph, let a child draw the arrow to show how a car gets from the red bar to a window. Ask why a car and a person on foot take different paths.
 
 ## Picture index
 

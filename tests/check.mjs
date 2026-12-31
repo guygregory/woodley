@@ -89,6 +89,7 @@ for(const item of R.evidence){
 }
 assert.equal(R.trails.length,8);
 assert.deepEqual(R.trails.find(t=>t.id==='shapes').cards,['circle','cinema','five-guys']);
+assert.ok(trailPage(read('#trail=shapes'),'shapes').body.includes('classroom/shapes.pdf'));
 for(const t of R.trails)for(let j=0;j<t.cards.length;j++){
   const s=read('#trail='+t.id+'&step='+(j+1));
   assert.equal(read(encode(s)).pair,t.cards[j]);

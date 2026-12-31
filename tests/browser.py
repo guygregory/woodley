@@ -437,6 +437,7 @@ def test_classroom(p,base):
     assert p.locator('#contents a[href*="20473998"]').count()>=1
     p.locator('#close').click()
     p.goto(url+'#trail=shapes')
+    assert p.locator('#contents a[href$="classroom/shapes.pdf"]').count()==1
     p.locator('#begin').click()
     for title in ['Which way round?', 'A circle and a triangle', 'Where did the cars go?']:
         assert title in p.locator('body').inner_text()
@@ -464,7 +465,7 @@ def test_showcase(p,base):
     assert p.locator('.model-exhibit').evaluate_all('panels=>panels.every(p=>p.nextElementSibling.getBoundingClientRect().bottom<=p.querySelector("img").getBoundingClientRect().top+1)')
     shot(p,'parking-clue')
     click(p,'teacher')
-    for part in ['#page=27','#page=3','25803596','25726718','25497029','responsive-gallery-fullscreen']:
+    for part in ['classroom/shapes.pdf','#page=27','#page=3','25803596','25726718','25497029','responsive-gallery-fullscreen']:
         assert p.locator('dialog a[href*="'+part+'"]').count()>=1,part
     click(p,'pictures')
     click(p,'match')
@@ -503,6 +504,7 @@ def test_showcase(p,base):
         assert p.locator('#answer').is_hidden()
         click(p,'lesson-step',1)
     assert 'time order' in p.locator('dialog').inner_text()
+    assert p.locator('dialog a[href$="classroom/shapes.pdf"]').is_visible()
     click(p,'end-trail')
     p.set_viewport_size({'width':390,'height':844})
     p.goto(base+'#pair=five-guys&pictures=on')

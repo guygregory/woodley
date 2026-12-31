@@ -256,7 +256,8 @@ function trail(t){
   focusBack=document.activeElement;
   showBox(t.name,'<p class="cap">'+esc(t.time)+' · '+t.cards.length+' picture pairs</p><p class="lead">'+esc(t.aim)+'</p><ol>'+
     t.cards.map(id=>'<li>'+esc(match(id).name)+' · '+esc(place(match(id).place).name)+'</li>').join('')+
-    '</ol><button id="begin" class="primary">Begin trail ›</button>');
+    '</ol>'+(t.id==='shapes'?'<p>'+external('https://woodley.guygregory.com/research/classroom/shapes.pdf','Teacher sheet and cut-out cards (online PDF)')+'</p>':'')+
+    '<button id="begin" class="primary">Begin trail ›</button>');
   byId('begin').onclick=()=>{modal.close();start(t.cards.map(match),t)};
 }
 function home(focus=true) {

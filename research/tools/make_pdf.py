@@ -357,6 +357,110 @@ def answer(c):
     finish()
 
 
+def shape_cards():
+    """A4 teacher key and a separate low-ink sheet to cut up in groups."""
+    from reportlab.lib.pagesizes import A4
+    global W, H, pdf
+    W, H = A4
+    pdf = canvas.Canvas(str(ROOT/'classroom'/'shapes.pdf'), pagesize=A4, pageCompression=1, invariant=1)
+    t = next(t for t in trails if t['id']=='shapes')
+    pdf.setTitle('Woodley through time | '+t['name'])
+    pdf.setAuthor('Woodley history map')
+    pdf.setSubject('A local history trail for ages 5 to 7 and four sets of sequencing cards')
+    pdf.setCreator('Woodley history map | research/tools/make_pdf.py')
+    web = 'https://woodley.guygregory.com/'
+    base = web+'#trail=shapes&step='
+
+    start('shapes','Teacher guide',bg=white)
+    text(30,39,'WOODLEY THROUGH TIME     /     SHOWCASE ROUNDABOUT',9,'Black',pine)
+    text(W-30,39,'AGES 5–7    /    8 MIN',9,'Black',pine,'right')
+    text(30,81,t['name'],29,'Serif')
+    body(30,96,W-60,'Cut up page 2. Give each group a row of three mixed cards. Ask the children to hold up a shape when they spot its clue. Keep the dates on this sheet for the adult.',11,16,limit=3)
+    tab(30,147,166,'Start the map trail',base+'1&pictures=on',pine)
+    tab(205,147,158,'Go to the cut-outs','cut',ink)
+    tab(372,147,W-402,'Open picture 17',web+'research/classroom/woodley.pdf#page=37',fog,ink)
+    views = ROOT.parent/'map'/'assets'
+    rows = [
+        ('Circle', 'By 1974', assets['roundabout-1974']['file'], '1974 revision · OS map extract',
+         'Can you trace the big circle?',
+         'The road bends round a roundabout. The 1974 map shows it. What else is there before the cinema arrives?',
+         [('M17','1974 map'),('M16','Earlier map')]),
+        ('Triangle', '1996', views/'cinema.webp', '1996 model · estimated details',
+         'Can you find a point above the doors?',
+         'Look up from the cinema sign. Follow the glass roof to the tip. The opening advert names Friday 15 November 1996.',
+         [('T24','Advert'),('T28','Entrance photo')]),
+        ('Arrow', '2026', views/'five-guys.webp', '2027 model · evidence to Dec 2026',
+         'Which way would you send the cars?',
+         'Point your arrow from the red bar to the windows. A January photo shows an arrow on a sign. Five Guys opened on 26 January 2026.',
+         [('T39','Site plan'),('T50','January photo')])]
+    for i,(shape,year,pic,caption,prompt,answer,docs) in enumerate(rows):
+        top=201+143*i
+        box(30,top-9,W-60,1,'#c4d1ca')
+        image(pic,30,top+1,191,107)
+        text(30,top+122,caption,9,'Bold',muted,maxwidth=194)
+        link(30,top,191,126,base+str(i+1)+'&pictures=on')
+        text(238,top+15,shape+'    /    '+year,13,'Black',pine)
+        text(238,top+39,prompt,12,'Bold',ink,maxwidth=W-268)
+        body(238,top+46,W-268,answer,10.5,14.2,limit=4)
+        for j,(code,title) in enumerate(docs):
+            x=238+144*j
+            label=code+'  '+title
+            n=text(x,top+121,label,10,'Bold',teal,maxwidth=138)
+            box(x,top+123,n,.65,teal)
+            link(x,top+106,n+2,22,sources[code]['other_url' if code=='T50' else 'url'])
+    box(30,632,W-60,77,fog,9)
+    text(44,657,'Which came first? Which picture helped you decide?',14,'Serif',maxwidth=W-88)
+    body(44,666,W-88,'Mix up the cards, then place them in time order. Ask one child to tell the story while another points to a clue. Finish by swapping the jobs.',10.5,14,limit=2)
+    body(30,721,W-60,'Check outside links before showing them, especially the cinema advert. For a lesson without internet, use the downloaded picture pack on pages 37, 55 and 57.',10,14,'Bold',muted,2)
+    text(30,770,'Ordnance Survey. Reproduced with the permission of the National Library of Scotland. Crop · CC BY 4.0',9,'Reg',muted,maxwidth=W-60)
+    link(30,759,W-120,15,sources['M17']['url'])
+    link(W-90,759,60,15,ccby)
+    text(30,785,'3D views © OpenStreetMap contributors · © Environment Agency 2025 · Model notes and licences',9,'Reg',muted,maxwidth=W-60)
+    link(30,774,W-60,15,repo.replace('research/','map/NOTICE.md'))
+    text(30,808,'woodley.guygregory.com',10,'Bold',pine)
+    link(30,793,156,20,base+'1&pictures=on')
+    text(W-30,808,'TEACHER SHEET     /     1',9,'Black',pine,'right')
+    finish()
+
+    start('cut','Four sets of shape cards',bg=white)
+    text(30,38,'WOODLEY THROUGH TIME     /     SHAPE CARDS',9,'Black',ink)
+    text(W-30,38,'CUT-OUTS     /     2',9,'Black',ink,'right')
+    text(30,66,'Cut along the dotted lines. Give each group one row.',12,'Bold',ink)
+    width, height=(W-60)/3, (H-117)/4
+    pdf.setStrokeColor(HexColor('#687a75'))
+    pdf.setLineWidth(.8)
+    pdf.setDash([3,3])
+    for n in range(4):
+        x=30+n*width
+        pdf.line(x,32,x,H-85)
+    for n in range(5):
+        y=H-85-n*height
+        pdf.line(30,y,W-30,y)
+    pdf.setDash([])
+    pdf.setLineJoin(1)
+    pdf.setLineWidth(5)
+    pdf.setStrokeColor(HexColor('#182828'))
+    for r,order in enumerate(['ACT','TAC','ATC','TCA']):
+        for j,k in enumerate(order):
+            x=30+width*(j+.5)
+            y=H-85-height*(r+.5)+13
+            if k=='C':
+                pdf.circle(x,y,41,stroke=1,fill=0)
+            else:
+                pts=([(-48,-35),(0,44),(48,-35)] if k=='T' else
+                     [(-16,-42),(16,-42),(16,4),(42,4),(0,46),(-42,4),(-16,4)])
+                path=pdf.beginPath()
+                path.moveTo(x+pts[0][0],y+pts[0][1])
+                for dx,dy in pts[1:]:
+                    path.lineTo(x+dx,y+dy)
+                path.close()
+                pdf.drawPath(path,stroke=1,fill=0)
+            text(x,H-y+72,{'A':'arrow','C':'circle','T':'triangle'}[k],15,'Bold',ink,'center')
+    finish()
+    pdf.save()
+
+
+
 if __name__=='__main__':
     cover()
     map_page()
@@ -366,3 +470,4 @@ if __name__=='__main__':
         question(card)
         answer(card)
     pdf.save()
+    shape_cards()
