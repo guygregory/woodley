@@ -6,7 +6,7 @@ date for all the features. Earlier and later groups are scheduled separately.
 """
 from masonry import *
 from rivermead import block
-from detail import rain, panel_door
+from detail import rain, panel_door, reveal, ridge
 
 WALL='a86548'
 OLD='935a43'
@@ -57,8 +57,13 @@ def sash(b,x,y,z,w=1.78,h=1.62,three=True):
     divisions=[(-.378,.213),(.0,.486),(.378,.213)] if three else [(0,.98)]
     for cx,sw in divisions:
         b.window(x+cx*w,y-.081,z,w*sw,h,FRAME,2 if three and cx==0 else 1 if three else 3,4,False,DARKGLASS)
+        reveal(b,x+cx*w,y-.133,z,w*sw,h,FRAME,.036)
+        b.front(x+cx*w,y-.174,z+h*.497-.018,w*sw-.06,.016,'473f38')
     b.box(x,y-.149,z+h*.497,w,.077,.052,'eddeca')
     b.box(x,y-.145,z-.101,w+.21,.218,.088,DRESSED)
+    b.front(x,y-.256,z-.089,w+.16,.017,'74614a')
+    for s in [-1,1]:
+        b.box(x+s*w*.468,y-.141,z-.18,.131,.181,.088,shade(DRESSED,.872))
     b.box(x,y-.079,z+h+.071,w+.157,.16,.153,OLD,BRICK)
     for j in range(1,10):
         u=x-w*.5+j*w/10
@@ -72,11 +77,16 @@ def stack(b,x,y,width,depth,base,top,count=1):
     b.box(x,y,top-.27,width+.069,depth+.072,.16,'714132',BRICK)
     b.box(x,y,top-.093,width+.133,depth+.154,.096,COPING)
     b.box(x,y,top,width+.088,depth+.11,.053,STONE)
+    b.box(x,y,top-.381,width+.034,depth+.037,.065,shade(OLD,.83),BRICK)
     for i in range(count):
         xx=x+(i-.5*(count-1))*width/count
-        b.post(xx,y,top+.039,.158,.471,'be6a42',10,.136)
-        b.post(xx,y,top+.469,.16,.076,'6a4030',10)
-        b.post(xx,y,top+.54,.116,.01,'312c27',10)
+        b.post(xx,y,top+.046,.197,.052,'847263',12,.166)
+        b.post(xx,y,top+.091,.158,.386,'b46341',14,.136)
+        for height in [.115,.404]:
+            b.post(xx,y,top+height,.157,.029,'9a5234',14)
+        b.post(xx,y,top+.466,.163,.077,'7e4833',14)
+        b.post(xx,y,top+.542,.157,.009,'a75d3d',14)
+        b.post(xx,y,top+.549,.119,.008,'261f1b',14)
 
 
 def lantern(b,x,y,z):
@@ -106,9 +116,8 @@ def frontage(b):
     b.face([v[2],v[3],p,q],'9a5038',TILE)
     b.face([v[3],v[0],p],WALL,BRICK)
     b.box(mx,my,z-.12,13.57,5.81,.13,TRIM,top=False,base=True)
-    b.beam(p,q,.178,COPING)
-    for j in range(34):
-        b.beam((p[0]+.322*j,my,8.26),(p[0]+.322*j+.307,my,8.26),.193,shade('93503b',1.045-.032*(j%4)),.183)
+    b.beam(p,q,.154,COPING)
+    ridge(b,(p[0]+q[0])*.5,my,8.23,q[0]-p[0],'914932')
     for j in range(16):
         x=5.625-.159*j
         for k in (-1,1):
@@ -151,10 +160,17 @@ def frontage(b):
     for x in [-7.41,5.24]:
         b.post(x,y0-.16,-.51,.055,5.66,INK,7)
         b.beam((x,y0-.15,4.53),(x,y0-.351,5.056),.114,INK)
+        for h in [.39,2.14,3.73,4.46]:
+            b.post(x,y0-.16,h,.073,.056,'4b4942',10)
+            b.box(x,y0-.082,h,.224,.099,.047,INK)
+        b.beam((x,y0-.16,.231),(x,y0-.313,.127),.109,INK)
+    for i in range(16):
+        b.box(-7.48+i*.852,y0-.416,4.909,.047,.142,.103,'48453f')
     b.beam((-7.762,y0-.332,4.97),(5.58,y0-.332,4.97),.099,INK)
     # Lead at the junction of the tall stack and the old plain tiles.
     b.beam((-7.55,-4.69,7.146),(-7.55,-3.517,8.275),.99,'88847d',.133)
     with b.at(x1,my,pi/2):
+        rain(b,0,-.257,5.057,5.751,(),INK)
         sash(b,0,0,3.36,1.095,1.552,False)
 
 
@@ -177,6 +193,7 @@ def return_wing(b):
     # A second parallel hip, then a lower return into the yard. The maps
     # constrain the envelope more reliably than they date individual bays.
     block(b,-1.19,1.38,13.16,5.51,5.057,2.775,THATCH,WALL)
+    ridge(b,-1.19,1.38,7.832,7.65,shade(THATCH,1.09))
     block(b,-4.39,5.48,6.61,7.51,4.472,2.04,'774531',OLD)
     with b.at(5.397,0,pi/2):
         sash(b,1.38,0,3.33,1.09,1.55,False)

@@ -153,14 +153,14 @@ export function credits(){
     '<p>© Environment Agency copyright and/or database right 2025. All rights reserved. LIDAR Composite 1 m terrain and surface models used under the '+openLink('https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/','Open Government Licence v3.0')+'.</p>'+
     '<h3>Download a Blender scene</h3><p>Every file includes terrain, buildings and cameras. Use the left and right arrow keys to change views.</p>'+
     '<ul class="model-downloads">'+[
-      ['models/School-2027.blend','Rivermead Primary · 2027',12.6],
-      ['models/Loddon-2027.blend','Loddon Bridge and Showcase · 2027',40.9],
+      ['models/School-2027.blend','Rivermead Primary · 2027',14.3],
+      ['models/Loddon-2027.blend','Loddon Bridge and Showcase · 2027',42.6],
       ['models/Centre-2027.blend','Town centre and park · 2027',19.5],
-      ['models/Rivermead-1939.blend','Rivermead · 1939',10.9],
-      ['models/Rivermead-1967.blend','Rivermead · 1967',15],
-      ['models/Woodley-1967.blend','The whole map · 1967',45.6],
-      ['models/Fields-1974.blend','Triangle Fields · 1974',30.5],
-      ['models/Loddon-2007.blend','Loddon flood · 2007',37.1]
+      ['models/Rivermead-1939.blend','Rivermead · 1939',11.4],
+      ['models/Rivermead-1967.blend','Rivermead · 1967',15.9],
+      ['models/Woodley-1967.blend','The whole map · 1967',47.2],
+      ['models/Fields-1974.blend','Triangle Fields · 1974',32.4],
+      ['models/Loddon-2007.blend','Loddon flood · 2007',38.7]
     ].map(([url,title,size])=>'<li>'+openLink(url,title)+' <small>'+size+' MiB</small></li>').join('')+'</ul>'+
     '<p>'+openLink(repo+'models/README.md','Blender guide and model library')+' · '+openLink(repo+'research/up-close.md','All the comparisons and evidence')+'</p>'+
     '<h3>Built for the web</h3><p>Exterior models built in Blender. Three.js renders the landscape with the Meshopt decoder and fflate. Type set in Fraunces and DM Sans.</p>'+
@@ -174,7 +174,7 @@ export function guide(){
     '<div class="actions">'+bt('home-compare','Try the comparison','compare','','primary')+bt('class','Teach a lesson','book')+'</div>'+
     '<h3>On the map</h3><p>Drag to move. Pinch or scroll to zoom. Twist with two fingers to turn. Use the turn control to change your angle. Select the compass to put north at the top.</p>'+
     '<p>Choose Places for an area, or select a number on the map. The small map button shows all ten places. Tap a building for evidence where available.</p>'+
-    '<h3>Lay the survey over the model</h3><p>Choose Overlay beneath a map or use Layers. The camera looks down. Choose Find a clue to inspect a detail. Read the question, then Reveal the ring. Use See and the year to compare the same spot on the model. Move the slider to show the original ink, modern ground or a blend. The timeline changes the model year only. The cross closes the overlay and restores your earlier view.</p><h3>Up close</h3><p>Use the camera button to see the same spot twice. Drag the line or choose a year. These are views of the models. Open the original map or picture underneath to test a guess. Find on map takes you to the same place and dates.</p><h3>Travel through time</h3><p>Choose a date, drag the timeline, or select the large year to type any year. The stops are spaced for teaching, with more in the middle decades. Play shows one still view at a time.</p>'+
+    '<h3>Lay the survey over the model</h3><p>Choose Overlay beneath a map or use Layers. The camera looks down. Choose Find a clue to inspect a detail. Read the question, then Reveal the ring. Use See and the year to compare the same spot on the model. Move the slider to show the original ink, modern ground or a blend. The timeline changes the model year only. The cross closes the overlay and restores your earlier view.</p><h3>Up close</h3><p>Use the camera button to see the same spot twice. Drag the line or choose a year. These are views of the models. Choose Evidence to see numbered pins. Choose a name to uncover a hidden feature. The label tells you what the record shows and what we guessed. Open a map, photo or document to check. Use Back to keep your place. Find on map takes you to the same place and dates.</p><h3>Travel through time</h3><p>Choose a date, drag the timeline, or select the large year to type any year. The stops are spaced for teaching, with more in the middle decades. Play shows one still view at a time.</p>'+
     '<p>Compare years keeps the camera still. Change either year at the top. Slide to an edge to see one date alone. Use the central button to swap sides.</p>'+
     '<h3>Keyboard</h3><p>Focus the map to use these controls. Tab moves between buttons. Escape returns from the current panel.</p>'+
     '<dl class="keys">'+[

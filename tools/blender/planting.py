@@ -128,6 +128,7 @@ def tree(b,n):
     # The same stems and principal boughs are visible at both resolutions.
     # Use a distinct random sequence for terminal leaves and twigs.
     sprays=Random(777+n*773)
+    tips=Random(397+n*57)
     for i in range(9):
         tier=i/8
         theta=2.39996*i+.135*n
@@ -156,6 +157,18 @@ def tree(b,n):
             light=shade(colour,sprays.uniform(.919,1.15))
             scale=sprays.uniform(.218,.327)
             leafmass(b,(px,py,pz),(a*scale,a*scale*.948,h*scale*1.18),light,1,.326,.17*c)
+            # Fine, drooping tips outside the main crown. Preserve the
+            # distribution of the existing woody scaffold and big clusters.
+            for k in range(3):
+                f=phi+k*2.1
+                r=a*scale*tips.uniform(.64,.93)
+                xx,yy=px+r*cos(f),py+r*sin(f)
+                zz=pz-h*scale*tips.uniform(.22,.79)
+                for side in [-1,1]:
+                    dx,dy=.21*a*scale*cos(f+side*1.12),.21*a*scale*sin(f+side*1.12)
+                    b.face([(xx,yy,zz+.162),(xx+dx,yy+dy,zz+.076),
+                            (xx+.19*cos(f),yy+.19*sin(f),zz-.132),
+                            (xx-dx,yy-dy,zz-.033)],shade(light,.97+.066*side),LEAF)
             if j==2:continue
             # A few exposed clusters above or at the sides break the rim.
             dx,dy=cos(phi),sin(phi)
@@ -188,6 +201,23 @@ def bush(b):
     for i in range(9):
         leafmass(b,(i*.1123-.448,rng.uniform(-.236,.236),rng.uniform(.855,.984)),
                  (.091,.213,.162),'768a4d',1,.281)
+
+
+def border(b):
+    # A small patch of garden planting, instanced at the mapped frontages.
+    rng=Random(32678)
+    for i in range(9):
+        a=i*2.4
+        x,y=(.34*cos(a),.262*sin(a)) if i else (0,0)
+        z=rng.uniform(.19,.41) if i else .436
+        branch(b,(0,0,-.157),(x,y,z),.036,.018,'675139',4)
+        leafmass(b,(x,y,z),(.27,.253,.256),rng.choice(['61773a','759244','476839']),2,.26)
+        for j in range(3):
+            f=j*2.1+a
+            u,v=x+.176*cos(f),y+.172*sin(f)
+            leafmass(b,(u,v,z+.132),(.127,.136,.137),'80954c',1,.34)
+            if rng.random()<.43:
+                leafmass(b,(u,v,z+.237),(.076,.083,.054),rng.choice(['e0c47d','ab5660','f3e7d3']),1,.26)
 
 
 def marginal(b,kind):

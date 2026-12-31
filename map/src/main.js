@@ -25,14 +25,17 @@ function readMap(hash){
   return prior;
 }
 const s=readMap(location.hash);
-let atlas,sheets,beforeScan='',timer=null,playing=false,lastHash='',tape=null,painted=false;
+let atlas,sheets,beforeScan='',timer=null,playing=false,lastHash=location.hash,tape=null,painted=false;
 const requestedPictures=()=>new URLSearchParams(location.hash.slice(1)).get('pictures')==='on';
 const firstPic=requestedPictures(),firstScene=sceneFromHash(location.hash);
 const touchYear=()=>say(place.get(s.id).name+', '+s.v.year+'. '+story(s.id,s.v.year,s.pair).text);
 
 function write(){
+  // A new link changes the address before the browser delivers hashchange.
+  // A resize or a late render of the previous view must not overwrite it.
+  if(location.hash!==lastHash)return;
   const hash=addScene(encode(s,sheets?.inActivity),sheets?.activeScene);
-  if(hash===lastHash&&location.hash===lastHash)return;
+  if(hash===lastHash)return;
   try{window.history.replaceState({},'',location.pathname+location.search+hash);lastHash=hash}catch{}
 }
 
@@ -416,7 +419,11 @@ document.addEventListener('fullscreenchange',()=>{
   title($('fullscreen'),yes?'Exit full screen':'Full screen');
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
-window.addEventListener('hashchange',()=>{if(location.hash!==lastHash)openHash(location.hash)});
+window.addEventListener('hashchange',()=>{
+  if(location.hash===lastHash)return;
+  lastHash=location.hash;
+  openHash(lastHash);
+});
 window.addEventListener('keydown',e=>{
   if(e.ctrlKey||e.metaKey||e.altKey||sheets.live)return;
   if(e.key!=='Escape'&&/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;

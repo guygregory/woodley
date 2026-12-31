@@ -92,8 +92,13 @@ function glass(town,dome,recipe,W,H){
     bound.center.set(ex-800,rise,400-ny);bound.radius=r+18;
     return frustum.intersectsSphere(bound);
   }
-  town.scene.fog=new T.Fog(0xdce5ea,survey?length*.854:31,far*.893);
-  return {W,H,px,v,water,sun,frame:()=>{},map:()=>[x,y],visible};
+  // Match the horizon colour. A short, dense white fog made the far
+  // tree crowns look detached from their trunks in the valley.
+  town.scene.fog=new T.Fog(0xdee6ec,survey?length*.854:Math.min(62,far*.27),far*.967);
+  // Wait for passing traffic to clear the foreground in a street picture.
+  // Parked vehicles, trains and the live atlas remain in their own positions.
+  const nearLens=(u,t)=>!survey&&(e-u)**2+(n-t)**2<10**2;
+  return {W,H,px,v,water,sun,frame:()=>{},map:()=>[x,y],visible,nearLens};
 }
 async function start(){
   const data=await dataFiles();

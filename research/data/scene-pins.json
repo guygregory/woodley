@@ -1,0 +1,151 @@
+{
+  "field-gate": [
+    {"year": 1967, "x": 29, "y": 77, "kind": "record", "title": "The field", "text": "Follow the school wall on the map. Can you find the big playing field below it?", "source": "M13", "image": "school-1967"},
+    {"year": 2027, "x": 65.7, "y": 68, "kind": "estimate", "title": "Climbing frame", "text": "The school photo shows a frame by the white roof. We had to guess how tall it is.", "source": "S44"},
+    {"year": 2027, "x": 25, "y": 74, "kind": "record", "title": "Zigzag tunnels", "text": "Trace the bends with a finger. The school calls these the KS1 tunnels. Look on page 4 of the letter.", "source": "S46"},
+    {"year": 2027, "x": 25, "y": 85, "kind": "record", "title": "Six tyres", "text": "Count the dark rings. Can you find the same six in the school picture?", "source": "S44"}
+  ],
+  "first": [
+    {"year": 1932, "x": 32, "y": 60, "kind": "record", "title": "Open fields", "text": "Find the field across the lane from Lane’s Farm. What is missing from the map?", "source": "M27", "image": "school-1932"},
+    {"year": 1939, "x": 65, "y": 52, "kind": "record", "title": "A new school", "text": "Look for the black shape marked School. The map shows a school here before the first class came in.", "source": "M07", "image": "school-1938-additions"},
+    {"year": 1939, "x": 27, "y": 62, "kind": "record", "title": "Opening day", "text": "Find the second date in the school log. The school opened on 6 June 1939. Can you spot the writing by hand?", "source": "S01"}
+  ],
+  "courts": [
+    {"year": 1967, "x": 27, "y": 64, "kind": "record", "title": "Tennis courts", "text": "Find the box marked Tennis Courts. How many nets can you count in the model?", "source": "M13", "image": "courts-1967"},
+    {"year": 2006, "x": 28, "y": 62, "kind": "record", "title": "Classrooms", "text": "The later plan shows school buildings near the old courts. Which shapes have gone?", "source": "D85", "image": "courts-1967"}
+  ],
+  "back-windows": [
+    {"year": 2000, "x": 28, "y": 53, "kind": "record", "title": "Long wall", "text": "Follow the row of windows in the lower drawing on page 1. Which way does the wall turn?", "source": "D80", "image": "school-1967"},
+    {"year": 2025, "x": 36, "y": 58, "kind": "record", "title": "New rooms", "text": "Look on page 5. Two rooms stick out towards the field. The plan shows them by 2005.", "source": "D82"},
+    {"year": 2025, "x": 65, "y": 52, "kind": "artist", "title": "Window blinds", "text": "The drawing helps us count windows. We chose how far down to pull the blinds.", "source": "D81"}
+  ],
+  "chapel": [
+    {"year": 1820, "x": 32, "y": 67, "kind": "artist", "title": "Field colours", "text": "The map is much younger than this field. We chose yellow grass. What colour might you choose?", "source": "M01", "image": "lanes-1871-72"},
+    {"year": 1959, "x": 47, "y": 31, "kind": "estimate", "title": "The spire", "text": "Find the pointed roof in the later photo. We used it to imagine the chapel in 1959.", "source": "P15", "image": "chapel-2004"}
+  ],
+  "wind": [
+    {"year": 1898, "x": 21, "y": 48, "kind": "estimate", "title": "Farm buildings", "text": "Look for a little group of buildings on the map. Their shapes help us draw the farm. We guessed the roof colours.", "source": "M02", "image": "land-1898"},
+    {"year": 1932, "x": 45.5, "y": 29, "kind": "record", "title": "Windpump", "text": "Can you find the windpump on the map? Wind could turn the wheel to pump water.", "source": "M05", "image": "gravel-1932"},
+    {"year": 1932, "x": 74, "y": 54, "kind": "artist", "title": "Open shed", "text": "The plan gives us shapes. We imagined what you might see inside the shed.", "source": "M05", "image": "gravel-1932"}
+  ],
+  "new-neighbours": [
+    {"year": 1959, "x": 64, "y": 50, "kind": "record", "title": "Rivermead Farm", "text": "Find the name Rivermead Farm. Trace the shape with a step in it. Is it still there in the next map?", "source": "M08", "image": "bend-1959"},
+    {"year": 1965, "x": 38, "y": 48, "kind": "record", "title": "New neighbours", "text": "Find the name Rivermead Road. Look at the pairs of homes beside it. Can two homes share one long roof?", "source": "M11", "image": "road-clue-1965"},
+    {"year": 1965, "x": 69, "y": 42, "kind": "estimate", "title": "Old house", "text": "The stepped shape still looks much the same. That is a clue that the old house may still be there.", "source": "M11", "image": "bend-1965"},
+    {"year": 1965, "x": 12, "y": 70, "kind": "artist", "title": "Parked car", "text": "We put a car on this drive. The map cannot tell us who parked here or what colour their car was.", "source": "M11", "image": "bend-1965"}
+  ],
+  "road-gap": [
+    {"year": 1967, "x": 23, "y": 60, "kind": "record", "title": "A gap", "text": "Follow the road up the map. Which side still has a big empty space?", "source": "M12", "image": "street-1967"},
+    {"year": 1974, "x": 21, "y": 48, "kind": "estimate", "title": "Later houses", "text": "A later plan shows homes on this side. We are unsure when each one was built. Can you spot them?", "source": "D74", "image": "street-1967"},
+    {"year": 1974, "x": 77, "y": 66, "kind": "artist", "title": "Double doors", "text": "The map gives us shapes on the ground. We chose dark green for these doors.", "source": "M15", "image": "bend-1974"}
+  ],
+  "yard": [
+    {"year": 1967, "x": 29, "y": 59, "kind": "artist", "title": "Timber stacks", "text": "Look for the words Builder’s Yard. We imagined where the wood might be piled up.", "source": "M12", "image": "yard-detail-1967"},
+    {"year": 2027, "x": 67, "y": 56, "kind": "record", "title": "New front doors", "text": "Look at page 13 of the plans. Find the houses with little roofs over the doors. What stood here before?", "source": "D72", "image": "yard-detail-1967"}
+  ],
+  "bend": [
+    {"year": 1959, "x": 34, "y": 64, "kind": "record", "title": "Winding track", "text": "Find the track leading towards the yard. Trace its bends with your finger.", "source": "M09", "image": "yard-1959"},
+    {"year": 2027, "x": 78, "y": 49, "kind": "record", "title": "The street", "text": "Page 4 shows homes along the road. Compare the old map. Where would you put the new houses?", "source": "D74", "image": "street-1967"}
+  ],
+  "arches": [
+    {"year": 1872, "x": 31, "y": 55, "kind": "estimate", "title": "Small arches", "text": "A postcard shows a bumpy bridge with arches. Look for the gaps. We had to guess how many to draw.", "source": "B16", "image": "bridges-1871-72"},
+    {"year": 2015, "x": 62, "y": 49, "kind": "record", "title": "Railings", "text": "Follow the line of railings in the photo. Can you spot another bridge behind them?", "source": "P02", "image": "bridge-arch-2015"}
+  ],
+  "inn": [
+    {"year": 1932, "x": 40.5, "y": 69.6, "kind": "record", "title": "Boat house", "text": "Look just below George on the map. Can you find the words Boat House by the river?", "source": "M05", "image": "boat-house-1932"},
+    {"year": 1932, "x": 37.6, "y": 34, "kind": "estimate", "title": "Tall chimney", "text": "Find the chimney in the later photo. We think it looked much like this in 1932. What has stayed the same?", "source": "P04", "image": "george-2016"},
+    {"year": 1932, "x": 68, "y": 62, "kind": "artist", "title": "Roof shape", "text": "The map marks a boat house. We chose a pointed roof. What other shape could it have been?", "source": "M05", "image": "boat-house-1932"},
+    {"year": 2027, "x": 72, "y": 83, "kind": "record", "title": "Wider road", "text": "The road was wider by 1959. Look for the river. Can you still see the boat house on that map?", "source": "M08", "image": "bridge-phone-1959"}
+  ],
+  "low": [
+    {"year": 1959, "x": 43, "y": 62, "kind": "record", "title": "Road under rail", "text": "Start at New Road. Can you follow the road that goes under the tracks?", "source": "M08", "image": "arch-1959"},
+    {"year": 2027, "x": 58, "y": 41, "kind": "record", "title": "Warning stripes", "text": "Find the yellow and black blocks. Why might a driver in a tall lorry need a warning?", "source": "J30", "image": "arch-1974"}
+  ],
+  "rail-bridge": [
+    {"year": 1959, "x": 30, "y": 34, "kind": "artist", "title": "Steam engine", "text": "The steam photo was taken in Reading. We imagined a train just like it crossing the bridge here.", "source": "V53", "image": "redhill-1962"},
+    {"year": 2027, "x": 76, "y": 55, "kind": "record", "title": "Little arch", "text": "Follow the snowy path in the photo. Can you see a little opening beside the big river arch?", "source": "K59", "image": "rail-walk-2000"}
+  ],
+  "corner": [
+    {"year": 1959, "x": 27, "y": 48, "kind": "record", "title": "The pub", "text": "Look for The Good Companions on the corner. Which way does the road bend?", "source": "M09", "image": "post-1959"},
+    {"year": 2027, "x": 71, "y": 56, "kind": "record", "title": "Front windows", "text": "Look at the front of the pub in the photos on page 1. How many upstairs windows can you find?", "source": "D02", "image": "road-corner-2014"}
+  ],
+  "moor": [
+    {"year": 1959, "x": 39, "y": 49, "kind": "estimate", "title": "Farmhouse", "text": "Follow the farm buildings on the older map. We used those shapes to help us draw the roofs.", "source": "M05", "image": "farmyard-1932"},
+    {"year": 1974, "x": 68, "y": 70, "kind": "record", "title": "Farm gone", "text": "The local history says the farm went in 1970. Can you find sand and gravel works beside it on the older map?", "source": "L01", "image": "conveyors-1968"}
+  ],
+  "concrete": [
+    {"year": 1986, "x": 38, "y": 69, "kind": "estimate", "title": "River bend", "text": "Look down the river. The photo shows this bend much later. We are unsure when the road first crossed it.", "source": "J40", "image": "high-water"},
+    {"year": 2014, "x": 65, "y": 46, "kind": "record", "title": "Road bridge", "text": "Look above the water in the photo. Can you spot the road between the trees?", "source": "J40", "image": "high-water"},
+    {"year": 2014, "x": 48, "y": 38, "kind": "artist", "title": "A lorry", "text": "A pale cab peeps out in the photo. We chose the rest of the lorry. Which way is it going?", "source": "J40", "image": "high-water"}
+  ],
+  "timber": [
+    {"year": 1959, "x": 21, "y": 44, "kind": "artist", "title": "Trees", "text": "The photo is from much later. We chose where the old trees might have grown.", "source": "V01", "image": "timber-2009"},
+    {"year": 2009, "x": 69, "y": 47, "kind": "record", "title": "Rising rails", "text": "Trace the top of the wooden rail with your finger. Where is the highest part?", "source": "V01", "image": "timber-2009"}
+  ],
+  "circle": [
+    {"year": 1974, "x": 36, "y": 66, "kind": "record", "title": "One big circle", "text": "Follow Reading Road with a finger. Can you go straight through the middle on this map?", "source": "M17", "image": "roundabout-1974"},
+    {"year": 2027, "x": 54, "y": 61, "kind": "estimate", "title": "A way through", "text": "The old map shows one big island. See how a road cuts through it now. We guessed the painted lines.", "source": "M17", "image": "roundabout-1974"}
+  ],
+  "loop": [
+    {"year": 1959, "x": 29, "y": 74, "kind": "record", "title": "Railway line", "text": "Trace the dark line across the water. Can you find the same line on the map?", "source": "M08", "image": "railway-1959"},
+    {"year": 1974, "x": 74, "y": 26, "kind": "record", "title": "A loop", "text": "Start at the wide road. Follow the curve. Can you draw that loop in the air?", "source": "M15", "image": "ramps-1974"}
+  ],
+  "light": [
+    {"year": 2007, "x": 40, "y": 57, "kind": "record", "title": "Arrows of light", "text": "Follow the bright line down to the water. Where does the reflection make the other half of an arrow?", "source": "P05", "image": "flyover-2007"},
+    {"year": 2012, "x": 58, "y": 62, "kind": "estimate", "title": "Parked cars", "text": "People could leave a car and catch a bus. We guessed which spaces the cars might use on a dry day.", "source": "V98", "image": "piers-2007"}
+  ],
+  "platform": [
+    {"year": 1987, "x": 41, "y": 52, "kind": "record", "title": "Yellow cab", "text": "Count the front windows in the photo. Look for the little white lights below them.", "source": "V38", "image": "train-1987"},
+    {"year": 2024, "x": 42, "y": 55, "kind": "record", "title": "End door", "text": "Find the yellow door at the end of the train in the photo. What is different about the windows?", "source": "V51", "image": "electric-2024"},
+    {"year": 2024, "x": 60, "y": 76, "kind": "estimate", "title": "Platform", "text": "The line on the platform helps people stand back. We used an older picture to place it here.", "source": "V40", "image": "electric-2024"}
+  ],
+  "nursery": [
+    {"year": 2007, "x": 29, "y": 72, "kind": "estimate", "title": "Flood water", "text": "The photo shows water by the garden centre. We cannot tell quite how deep it was here.", "source": "K80", "image": "garden-flood-2007"},
+    {"year": 2009, "x": 76, "y": 54, "kind": "record", "title": "Play area", "text": "Find the small fence. A photo from 2008 shows a play area. Look for the long shop roof behind it.", "source": "K81", "image": "garden-cars-2009"}
+  ],
+  "flood": [
+    {"year": 2007, "x": 40, "y": 79, "kind": "record", "title": "Upside down", "text": "Find the glass triangle above the doors. Where is its upside-down twin in the photo?", "source": "J17", "image": "cinema-flood"},
+    {"year": 2022, "x": 61, "y": 51, "kind": "record", "title": "New sign", "text": "Compare the letters above the doors. What has changed since the flood?", "source": "J18", "image": "cinema-dry"}
+  ],
+  "shutters": [
+    {"year": 2025, "x": 30, "y": 60, "kind": "record", "title": "A barrier", "text": "The December photo shows a fence in front. Was the restaurant open just because its sign was up?", "source": "T49"},
+    {"year": 2025, "x": 12, "y": 25, "kind": "record", "title": "Tall sign", "text": "See the sign on its tall pole. Look in the drawings for its red square. Where would a driver see it?", "source": "T45"},
+    {"year": 2027, "x": 56, "y": 43, "kind": "record", "title": "Open for food", "text": "Five Guys opened on 26 January 2026. Look for the red bins and new plants in the photo.", "source": "T50"},
+    {"year": 2027, "x": 69, "y": 59, "kind": "estimate", "title": "Order lanes", "text": "Trace the two lanes on the plan. We know where a car could go. We guessed where cars might stop.", "source": "T39"}
+  ],
+  "stage": [
+    {"year": 1966, "x": 15, "y": 63, "kind": "record", "title": "A road", "text": "Look for the line of shops on the map. Where could a car go past them?", "source": "M20", "image": "shops-1966"},
+    {"year": 2027, "x": 48, "y": 49, "kind": "record", "title": "A sail", "text": "Find the high corners on the drawing. Follow the curved edge of the cover above the stage.", "source": "D35", "image": "square-2020"}
+  ],
+  "time": [
+    {"year": 1974, "x": 40, "y": 24, "kind": "estimate", "title": "The clock", "text": "A clock was given to Woodley in 1971. We used later pictures to imagine its face here.", "source": "C01", "image": "clock-2025"},
+    {"year": 2025, "x": 48, "y": 56, "kind": "record", "title": "Market stalls", "text": "Count the striped roofs in the market photo. Can you find the clock behind them?", "source": "P11", "image": "stalls-2022"},
+    {"year": 2025, "x": 61.5, "y": 65, "kind": "record", "title": "Postbox", "text": "Look for a small red box near the shops. What could you put inside?", "source": "P12", "image": "clock-2025"}
+  ],
+  "refill": [
+    {"year": 2024, "x": 30, "y": 62, "kind": "estimate", "title": "Low wall", "text": "Look along the edge of the shops. We used an older plan to help place the wall. What might grow behind it?", "source": "D32", "image": "square-2020"},
+    {"year": 2025, "x": 35, "y": 67, "kind": "record", "title": "Water refill", "text": "Find the blue post in the opening photo. Look for a bottle shape. Where would you put your bottle?", "source": "J43"}
+  ],
+  "cottages": [
+    {"year": 1959, "x": 36, "y": 50, "kind": "record", "title": "Two homes", "text": "Can you find two names inside one long shape on the map? How many roofs can you see?", "source": "M28", "image": "rose-1959"},
+    {"year": 2027, "x": 54, "y": 37, "kind": "record", "title": "Roof window", "text": "A little window sticks out of the roof. Can you find it in the later picture? This is called a dormer.", "source": "K14", "image": "rose-1967"}
+  ],
+  "church": [
+    {"year": 1967, "x": 69, "y": 51, "kind": "record", "title": "First hall", "text": "Trace the hall on the map. Does it look like the letter T?", "source": "M29", "image": "methodist-1967"},
+    {"year": 2027, "x": 24, "y": 51, "kind": "record", "title": "Five windows", "text": "Count the tall windows under the cross. Are there as many in the photo?", "source": "K25", "image": "church-2005"},
+    {"year": 2027, "x": 63, "y": 52, "kind": "record", "title": "Older building", "text": "The new church went up beside the hall in 1982. Can you find the hall in both pictures?", "source": "K28", "image": "church-2005"}
+  ],
+  "books": [
+    {"year": 1974, "x": 38, "y": 74, "kind": "record", "title": "Parking spaces", "text": "Find the car park near the swimming pool. What will appear beyond the cars?", "source": "M21", "image": "pool-1974"},
+    {"year": 2027, "x": 58, "y": 53, "kind": "record", "title": "Glass entrance", "text": "Look at the top drawing on the first page. Follow the glass up to the peak. Where are the library doors?", "source": "D10", "image": "pool-1974"}
+  ],
+  "cafe": [
+    {"year": 1995, "x": 34, "y": 62, "kind": "estimate", "title": "Open space", "text": "The map shows open ground long ago. We used it to imagine the grass before the centre was built.", "source": "M21", "image": "park-1974"},
+    {"year": 2027, "x": 70, "y": 34, "kind": "record", "title": "Pointed roofs", "text": "Find the two points in the photo. Can you trace them in the sky with a finger?", "source": "P14", "image": "oakwood-2025"},
+    {"year": 2027, "x": 55, "y": 50, "kind": "record", "title": "Café shelter", "text": "Look on page 2 for the new cover. Compare the older photo. What could keep the rain off now?", "source": "C28", "image": "oakwood-2025"}
+  ],
+  "poppies": [
+    {"year": 2007, "x": 48, "y": 71, "kind": "estimate", "title": "Park path", "text": "The memorial came in 2014. We imagined this earlier path. What would you see if you walked here?", "source": "K46", "image": "memorial-2022"},
+    {"year": 2018, "x": 60, "y": 56, "kind": "record", "title": "Red poppies", "text": "Find the flowers on the gates. Look through the bars. Can you see the pale stone beyond?", "source": "K48", "image": "memorial-2022"}
+  ]
+}

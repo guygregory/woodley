@@ -4,6 +4,36 @@ from masonry import *
 LEAD='525c61'
 GLINT='81989d'
 
+
+def reveal(b,x,y,z,w,h,paint,depth=.044):
+    """Raised stop beads, dark glazing rebate and a sloping sill nose."""
+    for s in [-1,1]:
+        b.box(x+s*(w*.5-.025),y-depth*.5,z,.05,depth,h,paint)
+        b.front(x+s*(w*.5-.057),y-depth-.001,z+.047,.014,h-.094,shade(paint,.465))
+    b.box(x,y-depth*.5,z+h-.041,w-.086,depth,.041,shade(paint,.921),base=True)
+    b.box(x,y-depth*.55,z,w-.069,depth*1.17,.049,shade(paint,1.019))
+    b.front(x,y-depth-.002,z+h-.057,w-.11,.017,shade(paint,.524))
+
+
+def ridge(b,x,y,z,length,col):
+    """Capped half-round ridges. Keep existing ridge lines and pitches."""
+    if length<.5:return
+    count=max(2,round(length/.334))
+    pitch=length/count
+    for i in range(count):
+        l=x-length*.5+pitch*i
+        r=l+pitch-.009
+        tint=shade(col,.96+.035*((i*3)%5))
+        # The existing rectangular ridge under the caps forms the bed.
+        def point(t,j):
+            a=pi*j/5
+            return (t,y+.119*cos(a),z+.016+.119*sin(a))
+        for j in range(5):
+            b.face([point(l,j),point(l,j+1),point(r,j+1),point(r,j)],tint)
+        for t in [l,r]:
+            cap=[point(t,j) for j in range(6)]
+            b.face(cap if t==r else cap[::-1],shade(col,.77))
+
 def rain(b,x,y,z,w,pipes=(),paint='454540',fall=0):
     """Fascia, round-bellied gutter, shoe and wall clips on selected verticals."""
     b.box(x,y-.017,z-.18,w,.083,.18,shade(paint,1.24),base=True)

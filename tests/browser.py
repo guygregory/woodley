@@ -262,6 +262,15 @@ def test_clues(p,base):
     assert r.is_hidden()
     click(p,'close-ink');draw(p)
     assert 'clue' not in fragment(p) and fragment(p)['year']=='1939'
+    # Simulate an old control updating after navigation but before the
+    # hashchange event, as can happen while turning a phone sideways.
+    p.evaluate("""()=>{
+        location.hash='mode=2d&sheet=road-clue-1965&clue=on';
+        document.querySelector('[data-do="blend"][data-val="0"]').click();
+    }""")
+    check(p,'location.hash.includes("sheet=road-clue-1965") && document.querySelector("#ink-text")?.offsetHeight')
+    draw(p,1965)
+    assert fragment(p)['clue']=='on'
     for w,h,id in [(320,635,'roundabout-1974'),(390,844,'road-clue-1965'),(393,703,'boat-house-1932'),
                   (740,390,'pool-1974'),(844,390,'school-1967'),(1024,768,'courts-1967')]:
         p.set_viewport_size({'width':w,'height':h})
@@ -617,6 +626,8 @@ def test_gallery(p,base):
 def test_scenes(p,base):
     # A projected model comparison must also work on devices in 2D mode.
     frames=get_data('scenes')
+    pins=get_data('scene-pins')
+    sources={s['id']:s['url'] for s in get_data('sources')}
     media={x['id']:x for n in ['photos','maps'] for x in get_data(n)}
     loaded=set()
     p.on('response',lambda r:loaded.add(Path(urlparse(r.url).path).name) if '/map/views/' in r.url else None)
@@ -631,6 +642,8 @@ def test_scenes(p,base):
         assert not p.locator('.missing-scene').count()
     visible()
     assert len(loaded)==2,loaded
+    assert not p.is_visible('#pin-guide')
+    p.click('#pin-toggle')
     # Check every original and every image URL without opening a third party.
     for f in frames:
         slug=f['id']
@@ -644,9 +657,36 @@ def test_scenes(p,base):
             b=p.locator('.scene-source').nth(item)
             assert b.get_attribute('data-val')==k and b.locator('img').get_attribute('src')=='research/'+media[k]['file']
         assert p.locator('.scene-frame img').evaluate_all('els=>els.every(i=>i.src.includes("?v="))')
+        assert p.is_visible('#pin-guide')
+        # Check both sides of every picture without requesting external
+        # content. Label buttons must reach even a point behind the split.
+        actual=p.locator('#pin-guide').evaluate("""guide=>{
+          const frame=document.querySelector('#scene-frame');
+          const out=[];
+          for(const choice of guide.querySelectorAll('button[data-pin]')){
+            choice.click();
+            const dot=frame.querySelector('[aria-pressed="true"]');
+            const selected=guide.querySelector('.pin-reading');
+            const local=selected.querySelector('.pin-source');
+            out.push([!!dot&&!dot.hidden,selected.querySelector('p').textContent,
+                      selected.querySelector('a').getAttribute('href'),local?.dataset.val??null]);
+          }
+          return out;
+        }""")
+        assert actual==[[True,v['text'],sources[v['source']],v.get('image')] for v in pins[slug]],(slug,actual)
     assert len(loaded)==2*len(frames),loaded
     p.select_option('#pick-scene',value='field-gate')
     visible()
+    p.locator('.scene-pin').first.focus()
+    p.keyboard.press('Enter')
+    assert p.input_value('#scene-split')=='50'
+    p.click('.pin-source')
+    assert p.is_visible('#zoom-area')
+    click(p,'back')
+    assert p.is_visible('.pin-reading') and p.input_value('#scene-split')=='50'
+    assert p.locator('.pin-source').evaluate('e=>document.activeElement===e')
+    p.click('#pin-toggle')
+    assert not p.is_visible('#pin-guide')
     shot(p,'up-close')
     p.locator('#scene-split').focus()
     p.keyboard.press('ArrowRight')
@@ -695,6 +735,30 @@ def test_scenes(p,base):
     assert p.input_value('#scene-split')=='0'
     p.click('[data-show="50"]')
     shot(p,'up-close-mobile')
+    p.click('#pin-toggle')
+    p.locator('.scene-pin').first.click()
+    assert p.input_value('#scene-split')=='50'
+    assert p.locator('.pin-source').get_attribute('data-val')=='boat-house-1932'
+    for w,h,guide in [(667,360,'.scene-notes'),(320,568,'.scene-pair'),(390,844,'.scene-pair')]:
+        p.set_viewport_size({'width':w,'height':h})
+        p.locator(guide+' #pin-guide').wait_for(state='visible')
+        assert p.is_visible('.pin-reading') and p.input_value('#scene-split')=='50'
+        assert p.locator('#sheetBody').evaluate('b=>b.scrollWidth<=b.clientWidth+1')
+        if w==667:
+            p.locator('.pin-choices button').nth(1).click()
+            assert 'Tall chimney' in p.locator('.pin-reading').inner_text()
+            assert p.locator('#scene-frame').evaluate("""f=>{
+                const b=document.querySelector('#sheetBody').getBoundingClientRect(), r=f.getBoundingClientRect();
+                return r.top>=b.top-1 && r.bottom<=b.bottom+1;
+            }""")
+            shot(p,'up-close-landscape')
+    p.click('#big-scene')
+    assert p.is_visible('.pin-reading')
+    p.click('[data-show="0"]')
+    assert not p.is_visible('.pin-reading')
+    assert not p.locator('.scene-pin').first.is_visible()
+    p.click('#big-scene')
+    p.click('#pin-toggle')
     click(p,'switch-scene')
     assert fragment(p)['scene']!='inn'
     p.select_option('#pick-scene',value='shutters')

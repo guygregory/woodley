@@ -27,6 +27,23 @@ export function terrace(e,n,z){
   return mix(z,9.02,clamp((21.2-Math.abs(x))*.28)*clamp((18-Math.abs(y))*.24));
 }
 
+// Make a level threshold at the fronts of the mapped 1960s semis.
+// The old relief band predates the terracing of this site, and can leave
+// a step of over half a metre into the garage. Retain the road gradient.
+const fronts=['BendPairs','StreetPairs'].flatMap((key,i)=>
+  groups[key].plots.filter(p=>p[4]==='semi').map(([x,y,a,z,,w,d])=>({
+    x,y,c:Math.cos(a*Math.PI/180),s:Math.sin(a*Math.PI/180),z,w,d,start:i?1967:1965
+  })));
+export function thresholds(e,n,z,year){
+  for(const p of fronts){
+    if(year<p.start||Math.abs(e-p.x)>16||Math.abs(n-p.y)>16)continue;
+    const u=(e-p.x)*p.c+(n-p.y)*p.s,v=(n-p.y)*p.c-(e-p.x)*p.s;
+    const weight=clamp((p.w*.5+2.3-Math.abs(u))/2.6)*clamp((p.d*.5+7.1+v)/5.8)*clamp((p.d*.5+2.6-v)/3);
+    if(weight>0)z=mix(z,p.z-.04,weight);
+  }
+  return z;
+}
+
 export function street(Y,{area:A,line:L,boundary,tree:T,prop:P,row,oval,sites}){
   if(Y<1959)return;
   if(Y<1997){
@@ -131,6 +148,24 @@ export function gardens(Y,{area:A,line:L,boundary,tree:T,prop:P,sites,lines}){
     const side=d*.5,front=-side-drive;
     if(ty==='garages'||ty==='sub')continue;
     const count=ty==='row'?v:ty==='end'?1:ty==='gables'&&v===3?3:2,step=w/count;
+    // Illustrative low planting on the window side. Derive it from
+    // the same plot as the openings and keep drives and doors clear.
+    function border(u,i){
+      const k=seed+i*129;
+      if(hash(k+112)<.19)return;
+      P('GardenBorder',...pt(u,-side-.93),a+hash(k)*.48,.68+.35*hash(k+32),null,
+        hash(k+73)<.43?'#eee5cd':'#e5f5f0');
+    }
+    if(ty==='semi')for(const sign of [-1,1]){
+      for(let i=0;i<3;i++)border(sign*(1.06+i*.948),sign*(i+1));
+    }
+    if(ty==='block')for(const sign of [-1,1]){
+      for(let i=0;i<5;i++)border(sign*(2.79+i*.997),sign*(i+1));
+    }
+    if(ty==='row'||ty==='end')for(let i=0;i<count;i++){
+      const u=step*(i+.5-count/2)-step*.183*(i%2?-1:1);
+      for(const j of [-1,1])border(u+j*.487,i*3+j);
+    }
     if(ty!=='gables'){
       A('turf',quad(-w*.5,front,w,d+drive+3.31));
       if(ty==='block'){
@@ -140,7 +175,8 @@ export function gardens(Y,{area:A,line:L,boundary,tree:T,prop:P,sites,lines}){
       if(ty==='semi'||ty==='short'){
         for(const sign of [-1,1]){
           const u=sign*w*(ty==='semi'?.37:.273);
-          const outer=pt(u,-side-Math.min(5.36,drive-.83)),edge=pavement(outer,a,lines);
+          // Keep the full width clear of the hedge before turning out.
+          const outer=pt(u,front-.04),edge=pavement(outer,a,lines);
           const tip=pt(u,-side+.23),dx=1.27*c,dy=1.27*s;
           A('pave',[tip[0]-dx,tip[1]-dy,tip[0]+dx,tip[1]+dy,
             outer[0]+dx,outer[1]+dy,edge[0]+dx,edge[1]+dy,edge[0]-dx,edge[1]-dy,
@@ -149,7 +185,7 @@ export function gardens(Y,{area:A,line:L,boundary,tree:T,prop:P,sites,lines}){
             const k=Y<1974?'Saloon':Y<1996?'Estate':hash(seed)>.41?'Car':'Tourer';
             P(k,...pt(u,-side-3.21),a+sign*Math.PI*.5,.943,null,['#444b54','#963e3a','#a7afab','#567876','#b5a077'][Math.floor(hash(seed+sign)*5)]);
           }
-          boundary([...pt(.37*sign,front+.36),...pt(sign*(Math.abs(u)-1.45),front+.36)],.81,'Hedge',0);
+          boundary([...pt(.37*sign,front+.36),...pt(sign*(Math.abs(u)-1.59),front+.36)],.81,'Hedge',0);
         }
         boundary([...pt(0,front+.33),...pt(0,-side-.084)],.71,'Hedge',0);
       }

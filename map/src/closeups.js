@@ -5,6 +5,7 @@ import scenes from '../../research/data/scenes.json' with {type:'json'};
 import {place,places,asset,prefix,link,host,pad} from './collection.js';
 import {$,act,esc,bt,control,icon,option,outbound} from './html.js';
 import {fresh} from './files.js';
+import {bindPins,pinLayer,pinControl,pinGuide} from './scene-pins.js';
 
 export const sceneById=new Map(scenes.map(s=>[s.id,s]));
 const forPair=(f,pair)=>f.pair===pair||f.related?.includes(pair);
@@ -50,7 +51,7 @@ function controls(f){
   return '<div class="scene-tools">'+
     '<div role="group" aria-label="Show a whole year or split the picture">'+label(a,100)+
     '<button type="button" data-show="50" aria-pressed="true">'+icon('compare',16)+'Split</button>'+label(b,0)+'</div>'+
-    '<span class="scene-hint">Drag the line or pick a year</span>'+
+    pinControl()+'<span class="scene-hint">Drag to compare</span>'+
     '<button id="big-scene" class="square" aria-label="Larger picture" title="Larger picture" aria-pressed="false">'+icon('max')+'</button></div>';
 }
 function photo(f){
@@ -61,7 +62,7 @@ function photo(f){
       '<span class="scene-year" aria-hidden="true">'+f.years[0]+'</span><span class="scene-year" aria-hidden="true">'+f.years[1]+'</span>'+
       '<i aria-hidden="true" class="scene-wipe">'+icon('grip',23)+'</i>'+
       '<input type="range" min="0" max="100" step="1" id="scene-split" aria-label="How much of '+f.years[0]+' to show" value="50">'+
-    '</div>'+controls(f)+
+    pinLayer(f)+'</div>'+controls(f)+pinGuide(f)+
     '<figcaption>3D reconstruction · estimated details'+(f.years[1]===2027?' · 2027 uses evidence to Dec 2026':'')+
       '<span>© OpenStreetMap contributors · © Environment Agency · <button '+act('credits')+'>Credits</button></span></figcaption></figure>';
 }
@@ -88,7 +89,7 @@ function bindSplitDrag(frame,field,change){
     change(Math.max(0,Math.min(100,percent)));
   }
   frame.onpointerdown=e=>{
-    if(drag||!e.isPrimary||e.button!==0)return;
+    if(drag||!e.isPrimary||e.button!==0||e.target.closest('[data-pin]'))return;
     const grip=e.target.closest('.scene-wipe')?.getBoundingClientRect();
     const {left,width}=frame.getBoundingClientRect();
     // Keep the original grab point, even on the edge of the round handle.
@@ -127,17 +128,18 @@ export function bindComparison(page,swap){
   const field=$('scene-split'),frame=$('scene-frame'),big=$('big-scene');
   const years=frame.querySelectorAll('.scene-year');
   const choices=$('sheetBody').querySelectorAll('[data-show]');
-  let shown;
+  let shown,pins;
   function change(percent){
     // Draw at pointer precision. Keyboard steps and spoken values use whole percentages.
     const n=Math.round(percent);
     page.split=n===0||n===100?n:percent;
     frame.style.setProperty('--split',page.split+'%');
-    if(shown===n)return;
+    if(shown===n){pins?.update();return}
     shown=n;
     field.value=n;
     frame.classList.toggle('scene-full',n===0||n===100);
     years[0].hidden=n<21;years[1].hidden=n>79;
+    pins?.update();
     field.setAttribute('aria-valuetext',n+' percent '+a+', '+(100-n)+' percent '+b);
     for(const choice of choices){
       const percent=+choice.dataset.show;
@@ -147,11 +149,13 @@ export function bindComparison(page,swap){
   function enlarge(on){
     page.big=on;
     $('sheet').classList.toggle('project-scene',on);
+    pins?.layout();
     big.innerHTML=icon(on?'min':'max');
     big.setAttribute('aria-pressed',String(on));
     big.setAttribute('aria-label',big.title=on?'Back to notes':'Larger picture');
   }
   change(page.split??50);
+  pins=bindPins(f,page,frame,change);
   field.oninput=()=>change(+field.value);
   bindSplitDrag(frame,field,change);
   for(const button of choices)button.onclick=()=>change(+button.dataset.show);
@@ -170,6 +174,9 @@ export function bindComparison(page,swap){
     img.onerror=missing;
     if(img.complete&&!img.naturalWidth)missing();
   }
+  const resize=new ResizeObserver(pins.layout);
+  resize.observe(frame);
+  return resize;
 }
 
 export function shareScene(scene,hash){

@@ -22,6 +22,10 @@ Start with a puzzle. **Which came first, the school or the road with the same na
 
 Every answer page has a green **3D** link. The offline file has the same links under **Teacher & originals**. These open the [online comparisons](../up-close.md). The questions, picture pairs and teacher notes still work without a connection. Open a comparison in advance if the classroom connection is unreliable.
 
+Give pupils time to spot a change first. Choose **Evidence** in **Up close** to reveal the numbers. Tap one on the picture, or pick its name to uncover a hidden year. Read the question aloud. Try asking “Can we check that?” **In the evidence** means there is a record to look at. **Our best guess** marks something we worked out. **An artist’s choice** marks something we chose to draw. You can hide the numbers again before trying the next picture.
+
+**Enlarge** shows a detail from the cited source. **Compare** offers another picture, sometimes from a different year. Use the source link to check the original. Preview external links privately before a lesson, especially the newspaper item marked **Teacher link**.
+
 For pair 25, [look across the playing field](https://woodley.guygregory.com/#scene=field-gate). Keep a finger on one roof. Slide between the years. Ask “What appeared in the grass?” Point to the three tubes, six tyres and the separate climbing area. Then look at the school's aerial view. Which features can pupils check? Which colours or heights are harder to tell? The camera stays still in the two models. The photograph was taken from elsewhere.
 
 ## Find the evidence behind a picture

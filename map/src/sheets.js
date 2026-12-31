@@ -27,6 +27,7 @@ export class Sheets{
   get activeScene(){return sceneById.get(this.stack.find(p=>p.name==='scenes')?.value)}
   get inActivity(){return this.stack.some(p=>['pictures','zoom-panel'].includes(p.name))}
   dismiss(reset=true){
+    this.pins?.disconnect();
     this.stack.length=0;
     this.el.close();
     $('sheetBody').replaceChildren();
@@ -44,9 +45,10 @@ export class Sheets{
       const el=document.activeElement;
       this.live.returnFocus=el?.dataset.do?[el.dataset.do,el.dataset.val]:null;
     }
+    const keepPins=replace&&name==='scenes'&&this.live?.name==='scenes'&&this.live.pins;
     if(replace&&this.live)this.stack.pop();
     if(name==='scenes'&&!sceneById.has(value))value=sceneFor(this.state);
-    this.stack.push({name,value});
+    this.stack.push(keepPins?{name,value,pins:true}:{name,value});
     if(this.stack.length>12)this.stack.shift();
     this.show();
   }
@@ -90,7 +92,8 @@ export class Sheets{
     put('sheetBody',page.body);
     if(!this.el.open)this.el.showModal();
     if(name==='zoom-panel'||name==='asset')R.bindEnlarge();
-    if(name==='scenes')bindComparison(p,id=>this.open('scenes',id,true));
+    this.pins?.disconnect();
+    this.pins=name==='scenes'?bindComparison(p,id=>this.open('scenes',id,true)):null;
     if(name==='archive'||name==='all-plans')R.bindSearch(query=>{p.query=query});
     if(name==='places')$('keep').onchange=e=>{this.keep=!!e.target.checked};
     if(name==='years'){

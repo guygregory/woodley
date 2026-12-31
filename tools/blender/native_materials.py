@@ -103,9 +103,11 @@ def painted(atlas, procedural=True):
         base = multiply('Tint variation', -638, 640, base, obj.outputs['Color'], tint)
         trim = math('GREATER_THAN', raw, 7.5, -1050, -438)
         band = math('SUBTRACT', raw, math('MULTIPLY', trim, 8, -1030, -641), -840, -261)
+        joints = []
         for kind, name, x, y, w, h, tint, mortar in [
                 (1, 'Brick', -752, 110, .225, .075, (.87,.87,.87,1), (1.44,1.38,1.29,1)),
-                (2, 'Roof tile', -402, -340, .166, .110, (.68,.69,.72,1), (.48,.49,.53,1))]:
+                (2, 'Roof tile', -402, -340, .166, .110, (.68,.69,.72,1), (.48,.49,.53,1)),
+                (4, 'Slate', -45, -940, .251, .178, (.82,.84,.86,1), (.42,.46,.51,1))]:
             mask = math('COMPARE', band, kind, x, y-480, .49)
             brick = node('TexBrick', name, x, y)
             brick.offset = .5
@@ -116,6 +118,16 @@ def painted(atlas, procedural=True):
                                 ('Row Height', h), ('Mortar Size', .005), ('Mortar Smooth', .002)]:
                 feed(brick.inputs[socket], val)
             base = multiply(name + ' detail', x+374, y+455, base, brick.outputs['Color'], mask)
+            joints.append(math('MULTIPLY', brick.outputs['Fac'], mask, x+199, y-197))
+        # Keep the millimetre-scale relief out of glass, railings and leaves.
+        seams = math('ADD', joints[0], joints[1], 375, -754)
+        grooves = math('ADD', seams, joints[2], 566, -924)
+        bump = node('Bump', 'Recessed joints', 791, -646)
+        bump.invert = True
+        feed(bump.inputs['Height'], grooves)
+        feed(bump.inputs['Distance'], .006)
+        feed(bump.inputs['Strength'], .56)
+        feed(bsdf.inputs['Normal'], bump.outputs['Normal'])
         glass = math('COMPARE', band, 3, -100, -586, .49)
         roughness = math('MULTIPLY_ADD', glass, -.58, 183, -421, .8)
         feed(bsdf.inputs['Roughness'], roughness)

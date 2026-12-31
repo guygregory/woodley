@@ -33,6 +33,7 @@ import trains
 import loddon as LD
 from vehicles import vehicle,route500,goldline,flatbed
 import streets as H
+from planting import border
 import rural as U
 import wetland as W
 import stud as Stud
@@ -483,6 +484,7 @@ def kit(create):
         ('Trees','RiverSedge',partial(H.marginal,kind='sedge')),
         ('Trees','RiverRush',partial(H.marginal,kind='rush')),
         ('Trees','RiverShingle',partial(H.marginal,kind='shingle')),
+        ('Trees','GardenBorder',border),
         ('Furniture','LakeReeds',W.reeds),('Furniture','Cart',U.cart),
         ('Furniture','Hedge',H.bush),('Furniture','Fence',H.rail),
         ('Furniture','ParkLight',H.park_light),('Furniture','Lamp',H.lamp),('Furniture','Signal',T.signal),

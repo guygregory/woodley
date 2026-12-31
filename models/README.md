@@ -1,6 +1,6 @@
 # Woodley in Blender
 
-[Explore the website](https://woodley.guygregory.com/) · [Evidence behind the buildings](evidence.md) · [Survey checks](../map/surveys/README.md) · [Data and licences](../map/NOTICE.md)
+[Explore the website](https://woodley.guygregory.com/) · [Evidence behind the buildings](evidence.md) · [Survey checks](../map/surveys/README.md) · [Review of 33 scenes](scene-review.md) · [Data and licences](../map/NOTICE.md)
 
 ## Download a landscape
 
@@ -10,15 +10,15 @@ We chose 1967 because the mapped school has two open courtyards and the new stre
 
 | Blender file | Coverage | Cameras | Download |
 |---|---|---:|---:|
-| [School, 2027](https://woodley.guygregory.com/models/School-2027.blend) | Rivermead Primary, play areas and neighbours | 15 | 12.6 MiB |
-| [Loddon, 2027](https://woodley.guygregory.com/models/Loddon-2027.blend) | The George, Loddon Bridge, Showcase Roundabout, Five Guys, cinema and station | 32 | 40.9 MiB |
+| [School, 2027](https://woodley.guygregory.com/models/School-2027.blend) | Rivermead Primary, play areas and neighbours | 15 | 14.3 MiB |
+| [Loddon, 2027](https://woodley.guygregory.com/models/Loddon-2027.blend) | The George, Loddon Bridge, Showcase Roundabout, Five Guys, cinema and station | 32 | 42.6 MiB |
 | [Centre, 2027](https://woodley.guygregory.com/models/Centre-2027.blend) | Precinct, Crockhamwell Road, library, Oakwood Centre and Woodford Park | 19 | 19.5 MiB |
-| [Rivermead, 1939](https://woodley.guygregory.com/models/Rivermead-1939.blend) | Opening year, with fields by the school | 9 | 10.9 MiB |
-| [Rivermead, 1967](https://woodley.guygregory.com/models/Rivermead-1967.blend) | School, street and The Good Companions | 14 | 15.0 MiB |
-| [Woodley, 1967](https://woodley.guygregory.com/models/Woodley-1967.blend) | Full 3.2 km square, medium detail | 26 | 45.6 MiB |
-| [Fields, 1974](https://woodley.guygregory.com/models/Fields-1974.blend) | Triangle Fields, gravel workings, new roads and the railway | 16 | 30.5 MiB |
-| [Loddon, 2007](https://woodley.guygregory.com/models/Loddon-2007.blend) | July flood at the crossing, garden centre, flyover and cinema | 18 | 37.1 MiB |
-| [Model library](https://woodley.guygregory.com/models/Woodley.blend) | Individual models across all dates | — | 20.8 MiB |
+| [Rivermead, 1939](https://woodley.guygregory.com/models/Rivermead-1939.blend) | Opening year, with fields by the school | 9 | 11.4 MiB |
+| [Rivermead, 1967](https://woodley.guygregory.com/models/Rivermead-1967.blend) | School, street and The Good Companions | 14 | 15.9 MiB |
+| [Woodley, 1967](https://woodley.guygregory.com/models/Woodley-1967.blend) | Full 3.2 km square, medium detail | 26 | 47.2 MiB |
+| [Fields, 1974](https://woodley.guygregory.com/models/Fields-1974.blend) | Triangle Fields, gravel workings, new roads and the railway | 16 | 32.4 MiB |
+| [Loddon, 2007](https://woodley.guygregory.com/models/Loddon-2007.blend) | July flood at the crossing, garden centre, flyover and cinema | 18 | 38.7 MiB |
+| [Model library](https://woodley.guygregory.com/models/Woodley.blend) | Individual models across all dates | — | 23.2 MiB |
 
 ### A few cameras to try
 

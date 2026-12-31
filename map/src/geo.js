@@ -6,7 +6,7 @@ import {fresh} from './files.js';
 // Local coordinates in all the flattened arrays are E − 476000 and N − 172000.
 import {roadFurniture,section,pavedWidth} from './junctions.js';
 import {earlierWay,earlierHome,observedStock} from './surveyed.js';
-import {terrace} from './estate.js';
+import {terrace,thresholds} from './estate.js';
 import {valleyGrade} from './meadow.js';
 import {lakeGrade} from './northlake.js';
 import {changeAtStation,parkingGrade,plazaGrade} from './wharfedale.js';
@@ -127,6 +127,7 @@ export function levels(values,year,weather='normal',lines){
       }
     }
     if(year>=1959&&e>743&&e<819&&n>135&&n<206)z=terrace(e,n,z);
+    if(year>=1965&&e>733&&e<806&&n> -44&&n<41)z=thresholds(e,n,z,year);
     if(year>=1932&&Math.abs(e-734)<17&&Math.abs(n+12.65)<17){
       const x=(e-734.1)*.77051+(n+12.65)*.63742,y=-(e-734.1)*.63742+(n+12.65)*.77051;
       z=mix(z,8.46,clamp((10-Math.abs(x))*.3)*clamp((10.5-Math.abs(y))*.29));
@@ -197,13 +198,15 @@ export function levels(values,year,weather='normal',lines){
       z=mix(z,12.18,clamp((63-Math.abs(e-784))*.12)*clamp((31-Math.abs(n-777))*.21)*.87);
     }
     z=underpass(e,n,z,year);
-    if(year>=1849&&e>538&&e<586&&n> -360&&n< -322){
+    if(year>=1849&&e>538&&e<586&&n> -364&&n< -318){
       const v=(n+341.064)*.96825+(e-562.464)*.25002;
       const u=Math.abs((e-562.464)*.96825-(n+341.064)*.25002);
       const road=6.314+.011*v+.008*u;
       const bank=Math.max(0,5.156-Math.max(0,Math.abs(v)-3.72)*.44);
       const h=road+bank*clamp((u-4.19-Math.max(0,Math.abs(v)-4.36)*.579)/3.01);
-      const w=clamp((18.65-u)/4.65)*clamp((15.58-Math.abs(v))/4.81);
+      // Only blend back to the sampled bank beyond the ends of the
+      // splayed masonry. The 2027 surface rises sharply to the flyover.
+      const w=clamp((18.65-u)/4.65)*clamp((16.4-Math.abs(v))/3.76);
       z=mix(z,h,w);
     }
     return year>=1849?gradeTerrain(e,n,z):z;

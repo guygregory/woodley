@@ -7,6 +7,8 @@ BASE = 'https://woodley.guygregory.com/'
 def build():
     places = data('places')['places']
     scenes = data('scenes')
+    pins = data('scene-pins')
+    kinds = {'record': 'In the evidence', 'estimate': 'Our best guess', 'artist': 'An artist’s choice'}
     activities = {row['id']: row for row in data('evidence')}
     media = {row['id']: row for row in data('maps') + data('photos')}
     first = [
@@ -25,7 +27,12 @@ def build():
         '[the printable pack](classroom/woodley.pdf). Preview external documents before sharing them with a class. '
         'Some of the original sheets open at full size. Use the local crop first.',
         '',
-        '**A first investigation.** At Rivermead Primary, find the same roof on both sides of '
+        'Choose **Evidence** to reveal numbered pins. A pin belongs to one year. If it is behind the divider, '
+        'choose its name to show that year. Open a local map or photograph, then go back to the same point. '
+        'A **Compare** picture gives context and may be from another date. The reference beside each clue below '
+        'identifies the record to check. The newspaper source J30 is for a teacher to review privately.',
+        '',
+        'For a first investigation at Rivermead Primary, find the same roof on both sides of '
         '[the field comparison](' + BASE + '#scene=field-gate). Trace the grass with a finger. '
         'Find the two small fences in the later view. What could a photograph tell us that a plan could miss? '
         'Compare the view with the letter from school and the aerial photographs in [the school history](rivermead-school.md#play-on-the-grass).',
@@ -50,10 +57,16 @@ def build():
             pictures = ' · '.join(f"[{label}]({media[k]['file']})" for k, label in view['assets'])
             title = f"[{view['title']}]({BASE}#scene={view['id']})"
             activity = f"[Picture pair {number:02d}]({BASE}#pair={card['id']}&pictures=on)"
+            clues = []
+            for i, pin in enumerate(pins[view['id']], 1):
+                doc = pin['source']
+                clues.append(f"{i}. **{pin['year']} · {pin['title']}** · {kinds[pin['kind']]} · "
+                             f"[{doc}](sources.md#{doc.lower()})<br>\n   {pin['text']}")
             details.extend([
                 f"### {title} · {a} and {b}", '',
                 f"**{view['question']}** {view['answer']}", '',
                 f"**For the teacher.** {view['detail']}", '',
+                '\n'.join(clues), '',
                 f"{pictures} · {activity} · Pages {number*2+3}–{number*2+4}", '',
                 f"Records · {refs}", '',
             ])

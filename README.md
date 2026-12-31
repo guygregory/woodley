@@ -22,6 +22,8 @@ Each of the 98 historic map overlays has a **Find a clue** activity. Start with 
 
 [Choose a comparison](research/up-close.md) or open a scene below. Pull the divider across the picture, or select one date to see it on its own. First look for something that stayed. Reveal a clue, check the original records and locate the scene on the map. The same 3D camera is used on both dates. The comparison pictures are reconstructions.
 
+Choose **Evidence** to reveal numbered pins. Each of the 83 clues links to a record. A pin can show something in the evidence, our best guess or an artist’s choice. Try [the boat house](https://woodley.guygregory.com/#scene=inn). Can the class find its name on the 1932 map? Could that map tell us the shape of its roof? Select a clue by name to see a feature hidden behind the divider. The [scene review](models/scene-review.md) records what to check in every pair.
+
 - [Rivermead Road in 1967 and 2027](https://woodley.guygregory.com/#scene=yard) · What replaced the piles of wood and bricks?
 - [Rivermead Primary in 1967 and 2027](https://woodley.guygregory.com/#scene=field-gate) · Where could you crawl through a tunnel?
 - [The George in 1932 and 2027](https://woodley.guygregory.com/#scene=inn) · Find the pub at Loddon Bridge.
@@ -33,7 +35,7 @@ Each of the 98 historic map overlays has a **Find a clue** activity. Start with 
 1. Open [From a farm to a school](https://woodley.guygregory.com/#trail=walk&step=1&pictures=on). Read the question. Ask children to point to the same name on two maps. Use **Look closer**, **Help** and **Reveal** in that order if needed.
 2. Move to the next clue. Follow the first visit and opening day in [Two days in June](https://woodley.guygregory.com/#pair=first-day&pictures=on). A teacher can open the original handwritten page from **Teacher & originals**. Check external records privately before projecting them.
 3. Slide between [the fields and the school](https://woodley.guygregory.com/#place=school&year=1967&compare=1932). Choose [Rivermead Road in two stages](https://woodley.guygregory.com/#place=road&year=1967&compare=1959) and ask which view has a gap in the houses.
-4. Use **Classroom** for all eight trails and 33 activities. Search 355 dated findings, 657 source records and 165 included pictures. The [teacher’s guide](research/classroom/README.md) also covers the printable edition.
+4. Use **Classroom** for all eight trails and 33 activities. Search 355 dated findings, 657 source records and 166 included pictures. The [teacher’s guide](research/classroom/README.md) also covers the printable edition.
 
 [Open the offline-capable picture pack](https://woodley.guygregory.com/research/classroom/woodley.html) · [Download it for a classroom computer](https://github.com/guygregory/woodley/raw/refs/heads/main/research/classroom/woodley.html) · [Printable PDF, 70 pages](https://woodley.guygregory.com/research/classroom/woodley.pdf)
 

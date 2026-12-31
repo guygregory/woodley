@@ -19,6 +19,8 @@ def range_roof(b,x,y,w,d,z,top,roof=TILE_RED,hip=1,over=.19,wall=WALL):
     b.box(x,y,-.39,w+.064,d+.064,.81,shade(wall,.72),BRICK,top=False)
     b.box(x,y,z-.33,w+.099,d+.099,.103,shade(wall,1.07))
     b.hip(x,y,z,w,d,top-z,roof,hip,over=over,trim=CAST)
+    with b.at(x,y,pi/2 if d>w else 0):
+        ridge(b,0,0,top,max(w,d)+2*over-hip*(min(w,d)+2*over),shade(roof,1.21))
 
 def low(b,x,y,w,d,z=2.95):
     b.box(x,y,-.83,w,d,z+.76,WALL,BRICK,top=False)
@@ -42,19 +44,26 @@ def bay(b,x,w=1.54,h=2.19,sill=.842,n=4,m=1,door=False,blinds=False):
     b.box(x,-.049,z,w,.087,h,FRAME)
     glass=shade('536e78',b.rand.uniform(.81,1.09))
     b.front(x,-.101,z+.067,w-.134,h-.134,glass,GLASS)
+    reveal(b,x,-.107,z,w,h,FRAME,.038)
     if blinds:
-        b.front(x,-.104,z+.066+h*.51,w-.15,h*.49-.131,b.rand.choice(['aec1ba','9eaaa7','aeb5b6']))
-        b.front(x,-.106,z+.05+h*.51,w-.13,.048,'dbdace')
+        # Vary the fall of the existing blinds by bay, held between dates.
+        y0=z+h*(.49+.092*cos(x*4.16))
+        b.front(x,-.104,y0,w-.15,lintel-y0-.071,b.rand.choice(['aec1ba','9eaaa7','aeb5b6']))
+        b.front(x,-.106,y0-.019,w-.13,.042,'dbdace')
+        b.front(x,-.109,y0-.039,w-.15,.019,'454a49')
     for j in range(1,m):
         b.box(x+(j/m-.5)*w,-.116,z+.043,.061,.031,h-.086,FRAME)
     for j in range(1,n):
         b.box(x,-.115,z+j/n*h,w-.06,.036,.052,FRAME)
+        b.front(x,-.135,z+j/n*h-.018,w-.12,.017,'424b45')
     if door:
         for sign in (-1,1):
             b.box(x+sign*.101,-.166,1.01,.036,.068,.279,'d6c49e')
         b.box(x,-.215,-.3,w+.33,.62,.38,STONE)
     else:
         b.box(x,-.108,z-.073,w+.147,.255,.084,'cabea7',base=True)
+        b.front(x,-.238,z-.062,w+.121,.021,'826c56')
+        b.box(x,-.148,lintel-h/n-.036,.155,.046,.032,'7a796f')
     # Dark lintel and a soldier course between the opening and the soffit.
     b.box(x,-.035,lintel+.012,w+.14,.083,.16,'854833',BRICK)
     b.box(x,-.065,lintel+.017,w+.16,.118,.042,'b99875')
@@ -248,6 +257,9 @@ def extensions(b):
     # Field-side landing, return stair and yellow rails, S02/S44.
     b.box(15.45,-22.216,-.39,7.77,1.497,.898,'807267',BRICK,top='a0967d')
     for i in range(3):b.box(18.4,-22.95-i*.36,-.36,1.88,.63,.81-i*.16,STONE)
+    for i in range(3):
+        b.flat(18.4,-23.21-i*.36,.453-i*.16,1.86,.065,'c9c0a7')
+        b.front(18.4,-23.27-i*.36,.412-i*.16,1.86,.03,'63594e')
     for x in [13.72,15.57,17.43,19.36]:
         for y in [-21.58,-22.946]:b.post(x,y,0,.048,1.52,'ebaf28')
     for z in [1,1.49]:
@@ -298,6 +310,10 @@ def solar(b):
                 b.box(X,Y,z-.001,w-.087,d-.064,.037,'354661')
                 b.flat(X,Y,z+.04,.024,d-.06,'8b979e')
                 b.flat(X,Y,z+.04,w-.086,.024,'6d7887')
+                for s in [-1,1]:
+                    b.flat(X+s*(w*.5-.038),Y,z+.041,.022,d-.04,'bfcbd0')
+                    for u in [.117,.237,.354]:
+                        b.flat(X+s*w*u,Y,z+.041,.009,d-.077,'647792')
         for a in [-.33,.33]:
             b.box(x+(w+.066)*(n-1)*.5,y+a*d,z-.201,(w+.066)*n-.03,.063,.079,'525357')
     array(-17.26,5.59,7,8,4.812)

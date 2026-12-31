@@ -102,7 +102,7 @@ if data.get('water'):
 def which(key):
     if key in data['sources']:
         return landmarks
-    if key.startswith('Oak') and key[3:4].isdigit():
+    if (key.startswith('Oak') and key[3:4].isdigit()) or key=='GardenBorder':
         return greenery
     if key in ('Hedge', 'Fence'):
         return edges
@@ -113,10 +113,10 @@ def which(key):
     return homes
 
 
-for key, x, y, z, a, w, d, h, r, g, b in data['instances']:
+for key, x, y, z, a, w, d, h, r, g, b, pitch, roll in data['instances']:
     ob = bpy.data.objects.new(key, meshes[key])
     ob.location = (x,y,z)
-    ob.rotation_euler.z = a
+    ob.rotation_euler = (roll,-pitch,a)
     ob.scale = (w,d,h)
     ob.color = (r,g,b,1.)
     coll = which(key)
@@ -136,11 +136,15 @@ def tile(i):
     steps = t['steps']
     label = 'BNG ' + str(t['east']+476800) + ' E ' + str(t['north']+172400) + ' N'
     size = steps+1
-    grid = np.arange(size*size)
-    u,v = (grid % size)/steps, (grid // size)/steps
+    if t.get('patch'):
+        u,v = np.array(t['patch']['positions']).reshape((-1,2)).T
+        faces = np.array(t['patch']['indices']).reshape((-1,3))
+    else:
+        grid = np.arange(size*size)
+        u,v = (grid % size)/steps, (grid // size)/steps
+        ids = np.arange(size*size).reshape((size,size))[:-1,:-1].ravel()
+        faces = np.stack([ids, ids+size, ids+1, ids+1, ids+size, ids+size+1], axis=1).reshape((-1,3))
     vertices = np.column_stack((u*200, -v*200, t['heights'])).astype('f')
-    ids = np.arange(size*size).reshape((size,size))[:-1,:-1].ravel()
-    faces = np.stack([ids, ids+size, ids+1, ids+1, ids+size, ids+size+1], axis=1).reshape((-1,3))
     uv = np.column_stack((u, 1.-v)).astype('f')
     mesh = bpy.data.meshes.new(label)
     mesh.from_pydata(vertices.tolist(), [], faces.tolist())

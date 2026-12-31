@@ -1,4 +1,5 @@
-import {clearTraffic} from './traffic.js';
+import {clearTraffic,suspension} from './traffic.js';
+import {archGrid} from './arch-grid.js';
 import {Reflection,inundation} from './water.js';
 import {Contacts} from './contacts.js';
 import * as T from 'three';
@@ -13,9 +14,9 @@ import {section} from './junctions.js';
 import {infrastructure} from './structures.js';
 
 const vehiclePalette=['#8a3224','#745f45','#caa56e','#c8bfaa','#466f67','#566b8e','#a86335','#dee0cd','#52647b','#463c37'];
-const kBody=new T.Quaternion(),kMatrix=new T.Matrix4(),kPosition=new T.Vector3(),kScale=new T.Vector3(),Y=new T.Vector3(0,1,0);
-function matrix(x,y,height,a,w,h,d){
-  kBody.setFromAxisAngle(Y,a);
+const kBody=new T.Quaternion(),kMatrix=new T.Matrix4(),kPosition=new T.Vector3(),kScale=new T.Vector3(),kEuler=new T.Euler();
+function matrix(x,y,height,a,w,h,d,pitch,roll){
+  kBody.setFromEuler(kEuler.set(roll,a,pitch,'YZX'));
   kPosition.set(x-800,height,400-y);kScale.set(w,h,d);
   return kMatrix.compose(kPosition,kBody,kScale);
 }
@@ -25,7 +26,7 @@ export function layout(scene,map,emit){
   const flood=scene.areas.filter(a=>a.k==='flood');
   const hue=new T.Color();
   const space=clearTraffic(scene.inventory.dimensions);
-  function add(key,x,y,z,a=0,w=1,h=1,d=1,tint=null){
+  function add(key,x,y,z,a=0,w=1,h=1,d=1,tint=null,followRoad=false){
     if(key==='Lamp'){
       if(scene.year>=1849&&x>547&&x<578&&Math.abs(y+341.06+.258*(x-562))<13.45)return;
       if(scene.year>=1973&&x>787&&x<840&&Math.abs(y+415.63+.344*(x-812))<10)return;
@@ -44,10 +45,18 @@ export function layout(scene,map,emit){
       key=scene.year<1956?'Motor':scene.year<1974?'Saloon':
         scene.year<1996||scene.year<2007&&choice<.51?'Estate':
         choice<.33?'Tourer':'Car';
-      if(detail&&m>2.25)key+='Detail';
+    }
+    let pitch=0,roll=0;
+    if(/^(Car|Saloon|Estate|Tourer|Motor)(Detail)?$/.test(key)){
+      if(detail&&m>2.25&&!key.endsWith('Detail'))key+='Detail';
+      if(followRoad){
+        const fit=suspension(key,x,y,a,w,d,g);
+        if(!fit)return;
+        ({z,pitch,roll}=fit);
+      }
     }
     if(!space(key,x,y,z,a,w,d))return;
-    emit(key,x,y,z,a,w,h,d,tint instanceof T.Color?tint:hue.set(tint??0xffffff));
+    emit(key,x,y,z,a,w,h,d,tint instanceof T.Color?tint:hue.set(tint??0xffffff),pitch,roll);
   }
   // A comparison can reuse a camera for two years. Date cars and lamps
   // from the loaded scene even when a perspective camera has no date.
@@ -81,7 +90,7 @@ export function layout(scene,map,emit){
     function near(i,key,dx,dy,rot,sx,sz,sy,col=null){
       const e=x+u*dx-t*dy,n=y+t*dx+u*dy,car=key==='Car';
       if(!vacant(scene,b,i,e,n,a+rot,car?3.73:sx,car?1.91:sy*.86))return;
-      add(key,e,n,g(e,n),a+rot,sx,sz,sy,col);
+      add(key,e,n,g(e,n),a+rot,sx,sz,sy,col,car);
     }
     const doors=frontage(b),s=Math.sign(doors[0]),semi=doors.length===2;
     if(drive>2.5&&drive<16){
@@ -115,7 +124,7 @@ export function layout(scene,map,emit){
     add(a.type,x,y,z,Math.atan2(a.y2-a.y,a.x2-a.x),Math.hypot(a.x2-a.x,a.y2-a.y)+.04,a.h/1.11,1.19);
   }
   for(const {model,x,y,a,s,z,color} of scene.props)
-    if(map.visible(x,y,z??g(x,y),24))add(model,x,y,z??g(x,y),a,s,s,s,color);
+    if(map.visible(x,y,z??g(x,y),24))add(model,x,y,z??g(x,y),a,s,s,s,color,z==null);
   if(mid&&year>=1932){
     const old=year<1974;
     const recent=new Map();
@@ -148,7 +157,7 @@ export function layout(scene,map,emit){
               const lane=spec?.oneway&&spec.lanes===3?Math.floor(hash(idx*13)*3)-1:mul;
               const side=spec?.carriageway?lane*1.941:lane*width*(spec?.oneway&&spec.lanes===3?1/3:.24);
               const xx=u-s*side,yy=t+c*side;
-              if(!edge(xx,yy,5.31)){
+              if(!edge(xx,yy,5.31)&&!map.nearLens?.(xx,yy)){
                 let k=Math.floor(hash(idx*3)*vehiclePalette.length);
                 for(let s=0;s<5&&edge(xx,yy,19.7,k);s++)k=(k+3)%vehiclePalette.length;
                 const car={x:xx,y:yy,colour:k};
@@ -159,7 +168,7 @@ export function layout(scene,map,emit){
                   recent.get(bucket).push(car);
                 }
                 add(old?'Saloon':'Car',xx,yy,g(xx,yy)+.048,a+(!spec?.oneway&&mul<0?Math.PI:0),1,1,1,
-                  vehiclePalette[k]);
+                  vehiclePalette[k],true);
               }
             }
           }
@@ -175,10 +184,10 @@ export function layout(scene,map,emit){
 
 function placement(scene,resource,material,map,objects){
   const piles=new Map();
-  const structure=layout(scene,map,(key,x,y,z,a,w,h,d,color)=>{
+  const structure=layout(scene,map,(key,x,y,z,a,w,h,d,color,pitch,roll)=>{
     let pile=piles.get(key);
     if(!pile){pile={matrices:[],tints:[]};piles.set(key,pile)}
-    pile.matrices.push(...matrix(x,y,z,a,w,h,d).elements);
+    pile.matrices.push(...matrix(x,y,z,a,w,h,d,pitch,roll).elements);
     pile.tints.push(color.r,color.g,color.b);
   });
   const stone=new T.Mesh(structure,objects.masonry);
@@ -196,16 +205,23 @@ function placement(scene,resource,material,map,objects){
   }
 }
 
-function surface(tile,g,step){
-  const rows=Math.round(64/step),vertices=[],uv=[],idx=[],normals=[];
-  for(let j=0;j<=rows;j++)for(let i=0;i<=rows;i++){
-    const u=i/rows,v=j/rows;
+function surface(tile,g,step,year){
+  const rows=Math.round(64/step),vertices=[],uv=[],normals=[];
+  const patch=archGrid(tile,rows,year),idx=patch?.indices||[];
+  function sample(u,v){
     const x=tile.e+u*stride,y=tile.n-v*stride;
-    const p=vertices.length/3;
     vertices.push(x-800,g(x,y),400-y);
     uv.push(u,1-v);
-    const a=g(x-2,y)-g(x+2,y),b=g(x,y+2)-g(x,y-2),len=Math.hypot(a,b,4);
-    normals.push(a/len,4/len,b/len);
+    const r=patch&&Math.abs(x-562)<14&&Math.abs(y+341)<17?.3:2;
+    const a=g(x-r,y)-g(x+r,y),b=g(x,y+r)-g(x,y-r),len=Math.hypot(a,b,r*2);
+    normals.push(a/len,r*2/len,b/len);
+  }
+  if(patch){
+    const q=patch.positions;
+    for(let i=0;i<q.length;i+=2)sample(q[i],q[i+1]);
+  }else for(let j=0;j<=rows;j++)for(let i=0;i<=rows;i++){
+    const p=vertices.length/3;
+    sample(i/rows,j/rows);
     if(i<rows&&j<rows)idx.push(p,p+rows+1,p+1,p+1,p+rows+1,p+rows+2);
   }
   const geo=new T.BufferGeometry();
@@ -308,7 +324,7 @@ export class Town {
         const texture=new T.CanvasTexture(paintTile(t,basis,size));
         texture.colorSpace=T.SRGBColorSpace;
         texture.anisotropy=this.low?2:4;
-        const geo=surface(t,basis.ground,step);
+        const geo=surface(t,basis.ground,step,basis.year);
         const node=new T.Mesh(geo,groundMaterial(texture,this.reflection.uniforms));
         node.layers.set(1);
         node.name='Tile '+t.id;node.receiveShadow=true;

@@ -25,6 +25,20 @@ def casement(b,x,y,z,w,h,hand=1,bars=False):
     if bars:
         b.box(x-hand*w*.151,y-.068,z+.028,.053,.039,h-.044,FASCIA)
     b.box(x,y-.066,z-.079,w+.109,.181,.068,'cbbca3')
+    reveal(b,x,y-.056,z,w,h,FASCIA)
+    # Sealed opening light, hinges and a projecting drip below the sill.
+    dx=hand*w*.327
+    b.front(x+dx,y-.096,z+h*.718-.023,w*.277,.014,'736e65')
+    for t in [.12,.583,.869]:
+        b.box(x+hand*(w*.5-.023),y-.098,z+t*h,.025,.031,.081,'89867c')
+    b.front(x,y-.158,z-.072,w+.082,.022,'766859')
+    if w>1.42:
+        # A dimmer strip at the room edge behind the fixed pane.
+        # Use the same seed at all dates without re-rolling the palette.
+        tone=['858580','798080','8d877e'][int(abs(x*7+z*13))%3]
+        for j in range(3):
+            u=x-hand*(w*.5-.09-.046*j)
+            b.front(u,y-.054,z+.077,.046,h-.16,shade(tone,1-j%2*.19),GLASS)
 
 
 def garage_door(b,x,y,w,colour):
@@ -34,6 +48,14 @@ def garage_door(b,x,y,w,colour):
         b.front(x,y-.114,.109+j*.203,w-.04,.038,shade(colour,.78))
     b.box(x,y-.139,.59,.266,.057,.061,'c4c1b6')
     b.box(x,y-.12,2.186,w+.22,.176,.113,'d9cfba')
+    b.box(x,y-.119,-.213,w+.162,.412,.324,'91887a')
+    b.box(x,y-.157,.572,.14,.031,.077,'514f4b')
+    b.box(x,y-.188,.59,.155,.036,.032,'b8b2a2')
+    for s in [-1,1]:
+        b.box(x+s*(w*.5+.038),y-.082,.065,.07,.107,2.081,'e3ddcd')
+        b.front(x+s*(w*.5-.005),y-.114,.132,.027,1.972,'403d37')
+    for j in range(1,10):
+        b.front(x,y-.116,.147+j*.203,w-.069,.013,shade(colour,1.27))
 
 
 def roofs(b,w,d,h,rise,brick,tile,gable=True,hang=False):
@@ -41,6 +63,7 @@ def roofs(b,w,d,h,rise,brick,tile,gable=True,hang=False):
     b.box(0,0,-1.12,w,d,e+1.12,brick,BRICK)
     b.box(0,0,-.71,w+.045,d+.037,1.04,shade(brick,.68),BRICK)
     b.hip(0,0,e,w,d,rise,tile,0 if gable else .75,brick,FASCIA,over=.136,along_x=True)
+    if gable:ridge(b,0,0,h,w+.26,shade(tile,1.147))
     for i in [-1,1]:
         with b.at(0,-i*.5*d,0 if i>0 else pi):
             rain(b,0,-.155,e,w+.24,[-w*.5+.34],'5f5650')
@@ -54,6 +77,11 @@ def roofs(b,w,d,h,rise,brick,tile,gable=True,hang=False):
             with b.at(i*.5*w,0,i*pi*.5):
                 b.front(0,-.155,h-.823,.29,.215,'774936')
                 for j in range(3):b.front(0,-.175,h-.814+.071*j,.23,.041,'473d36')
+                # Air bricks at the foot and recessed joint below the eaves.
+                for u in [-d*.34,d*.34]:
+                    b.front(u,-.038,.166,.22,.104,'613e30')
+                    for j in range(6):b.front(u-.082+j*.033,-.041,.185,.018,.064,'362d27')
+                b.front(0,-.029,e-.208,d,.046,shade(brick,.66))
     return e
 
 
@@ -75,6 +103,9 @@ def pair(b,w,d,h,v):
                 b.box(-.31*s,-.341,2.246,w*.398,1.133,.275,'f1e6d3',base=True)
                 b.box(-.31*s,-.343,2.521,w*.401,1.168,.082,'5a524c')
                 b.box(s*.218,-.126,.007,.279,.28,2.24,brick,BRICK)
+                b.box(-.31*s,-.899,2.232,w*.397,.059,.077,'b6a994',base=True)
+                b.box(-.31*s,-.935,2.482,w*.398,.042,.053,'62594b')
+                porch_light(b,-s*.108,-.047,1.877)
             else:
                 panel_door(b,s*1.92,0,.033,1.042,2.027,FRONTS[(v+s)%6])
                 b.box(s*1.54,-.37,2.241,2.78,1.33,.27,'ede1cc',base=True)

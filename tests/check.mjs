@@ -3,11 +3,16 @@ import {readFileSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 import * as R from '../map/src/collection.js';
 import {forActivity,sceneFor} from '../map/src/closeups.js';
+import {scenePins,reading,arrange} from '../map/src/scene-pins.js';
+import pins from '../research/data/scene-pins.json' with {type:'json'};
 import {livePlans} from '../map/src/labels.js';
 import {project,limits} from '../map/src/projection.js';
 import {read,encode,position,fromPosition} from '../map/src/state.js';
 import {support} from '../map/src/panels.js';
 import {railBed,gradeTerrain} from '../map/src/rail.js';
+import {archGrid} from '../map/src/arch-grid.js';
+import {suspension,roadLevel} from '../map/src/traffic.js';
+import scenes from '../research/data/scenes.json' with {type:'json'};
 import {landmarks,evidenceClue} from '../map/src/notes.js';
 import {terrain,levels} from '../map/src/geo.js';
 import {pictures,projector,teacher,factPage,detail,trailPage} from '../map/src/exhibits.js';
@@ -131,7 +136,99 @@ for(const [id,name,pair,camera] of R.extraViews){
 }
 console.log('All landmark clues and additional views passed');
 const ground=levels(values,2027);
+assert.deepEqual(Object.keys(pins),scenes.map(s=>s.id));
+const kinds=new Set();
+for(const f of scenes){
+  const points=scenePins(f);
+  assert.ok(points.length<=4,'Keep the picture uncluttered');
+  for(const w of [282,320,352,630,974]){
+    const height=Math.round(w/1.65);
+    for(const split of [0,15,35,50,63,88,100]){
+      const tabs=[{x:9,y:9,w:54,h:28},{x:w-63,y:9,w:54,h:28}].filter((t,i)=>i?split<80:split>20);
+      const spots=arrange(f,split,w,height,tabs);
+      if(split===50)assert.ok(spots.some(Boolean),f.id+' no pins in the starting split');
+      for(const [i,spot] of spots.entries()){
+        const earlier=points[i].year===f.years[0];
+        if(split===0||split===100)assert.equal(Boolean(spot),earlier===(split===100),f.id+' missing in whole-year view');
+        if(!spot)continue;
+        assert.ok(earlier?points[i].x<split:points[i].x>split);
+        assert.ok(spot.u>=22&&spot.u<=w-22&&spot.v>=22&&spot.v<=height-22);
+        for(const q of spots.slice(0,i).filter(Boolean))
+          assert.ok(Math.abs(q.u-spot.u)>=43.99||Math.abs(q.v-spot.v)>=43.99,f.id+' overlapping touch targets');
+      }
+    }
+  }
+  assert.deepEqual(new Set(points.map(p=>p.year)),new Set(f.years),f.id);
+  assert.equal(new Set(points.map(p=>p.title)).size,points.length,f.id);
+  for(const [i,pin] of points.entries()){
+    assert.ok(pin.x>=9&&pin.x<=91&&pin.y>=16&&pin.y<=87,f.id);
+    assert.ok(pin.title&&pin.text.length>30&&pin.text.length<=180,f.id);
+    assert.ok(['record','estimate','artist'].includes(pin.kind),f.id);
+    kinds.add(pin.kind);
+    const doc=R.link.get(pin.source);
+    assert.ok(doc?.url.startsWith('https://')||doc?.url.startsWith('http://'),pin.source);
+    assert.ok(f.refs.includes(pin.source)||f.assets.some(([k])=>R.asset.get(k).source===pin.source),f.id+' '+pin.source);
+    if(pin.image)assert.ok(f.assets.some(([k])=>k===pin.image),pin.image);
+    const text=reading(f,i);
+    assert.ok(!text.includes('undefined')&&text.includes(pin.source),pin.title);
+  }
+}
+assert.equal(kinds.size,3);
+console.log(Object.values(pins).flat().length+' picture anchors linked to both dates and their sources');
 assert.ok(ground(784,778)>9&&ground(784,778)<16);
+// Both resolutions of the Blender exporter use this web terrain patch.
+// No cracks, duplicate corners, reversed triangles or hanging edge vertices.
+const tile={e:400,n:-200};
+assert.equal(archGrid(tile,64,1848),null);
+for(const rows of [32,64]){
+  const {positions:p,indices:q}=archGrid(tile,rows,1959);
+  const edges=new Map();
+  let area=0;
+  for(let i=0;i<q.length;i+=3){
+    const [a,b,c]=q.slice(i,i+3).map(k=>2*k);
+    const w=(p[b+1]-p[a+1])*(p[c]-p[a])-(p[b]-p[a])*(p[c+1]-p[a+1]);
+    assert.ok(w>0);area+=w/2;
+    for(const [l,r] of [[a,b],[b,c],[c,a]]){
+      const edge=[Math.min(l,r),Math.max(l,r)].join(',');
+      edges.set(edge,(edges.get(edge)||0)+1);
+    }
+  }
+  assert.equal(area,1);
+  let boundary=0;
+  for(const [key,count] of edges){
+    if(count===2)continue;
+    assert.equal(count,1);
+    const [a,b]=key.split(',').map(Number);
+    assert.ok([0,1].some(i=>p[a+i]===p[b+i]&&[0,1].includes(p[a+i])));
+    boundary++;
+  }
+  assert.equal(boundary,4*rows);
+  for(const year of [1849,1959,2027]){
+    const g=levels(values,year);
+    // Check every triangle touching the usable road and splayed verges.
+    for(let i=0;i<q.length;i+=3){
+      const pts=q.slice(i,i+3).map(k=>{
+        const x=400+200*p[2*k],y=-200-200*p[2*k+1],e=x-562.464,n=y+341.064;
+        const u=Math.abs(.96825*e-.25002*n),v=.96825*n+.25002*e;
+        const inside=Math.abs(v)<11.4&&u<3.72+.579*Math.max(0,Math.abs(v)-4.6);
+        return {inside,rise:g(x,y)-(6.314+.011*v+.008*u)};
+      });
+      if(pts.some(t=>t.inside))assert.ok(pts.every(t=>t.rise<.13),'terrain in the low arch');
+    }
+  }
+}
+for(const [year,x,y,angle] of [[1965,761.17,-14.56,138.46],[1974,777.33,23.36,-120.56]]){
+  const g=levels(values,year),a=(angle+90)*Math.PI/180,scale=.943;
+  const fit=suspension(year<1974?'SaloonDetail':'EstateDetail',x,y,a,scale,scale,g);
+  assert.ok(fit);
+  for(const s of [-1,1])for(const t of [-1,1]){
+    const u=s*(year<1974?1.429:1.492)*scale,v=t*(year<1974?.751:.801)*scale;
+    const z=roadLevel(g,x+u*Math.cos(a)-v*Math.sin(a),y+u*Math.sin(a)+v*Math.cos(a));
+    assert.ok(Math.abs(z-fit.z-u*Math.sin(fit.pitch)-v*Math.sin(fit.roll)*Math.cos(fit.pitch))<.04);
+  }
+}
+assert.equal(suspension('Car',0,0,0,1,1,(x,y)=>4+x*.39),null);
+console.log('Arch, stitched terrain, contact with sloping drives and steep bank exclusion passed');
 for(const pair of R.evidence){
   const candidates=forActivity(pair.id);
   assert.ok(candidates.length>=1&&candidates.every(f=>f.place===pair.place),pair.id);
@@ -152,6 +249,10 @@ const previous=new Map();
 let continuity=0;
 for(let year=1820;year<=2027;year++){
   const town=terrain(data,year,year===2007?'flood':'normal');
+  for(const {id,camera,years} of scenes)if(years.includes(year)){
+    const [x,y,z]=camera.eye;
+    assert.ok(z-town.ground(x,y)>.5,id+' lens below ground in '+year);
+  }
   assert.equal(town.grid.length,256);
   for(const p of R.places)assert.ok(Number.isFinite(town.ground(p.easting-476000,p.northing-172000)));
   const models=new Set(town.sites.map(i=>i.model));

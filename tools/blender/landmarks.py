@@ -32,8 +32,18 @@ def boathouse(b):
         b.box(x,-3.419,-.127,.219,.089,eave+.127,'b89a76')
         b.beam((x,-3.419,eave-.91),(x*.47,-3.419,eave-.18),.114,'b49670')
         b.box(x*1.289,-1.537,-.083,.646,9.847,.223,'937050',TIMBER)
+        # Interpret the deck as cross-laid planks. Keep the existing
+        # landing outline, beyond the road and its approach railings.
+        for j in range(54):
+            y=3.292-j*.1808
+            b.flat(x*1.289,y,.144,.645,.169,shade('937150',.92+.04*(j%5)),TIMBER)
+        for j in range(18):
+            b.box(x*1.052,.01,.014+j*.132,.037,6.756,.114,
+                  shade('72513a',.915+.046*((j*7)%4)),TIMBER)
         for j in range(5):
             b.post(x*1.584,2.54-j*2.18,-1.27,.077,1.75,'644633')
+            b.post(x*1.584,2.54-j*2.18,.344,.079,.041,'382e25',8)
+            b.post(x*1.584,2.54-j*2.18,.477,.071,.008,'ac8867',8)
         b.beam((x*1.22,-3.637,eave),(0,-3.637,ridge),.123,'c0a37d')
     b.box(0,3.29,-.336,2.46,.17,eave+.336,'513e32',TIMBER)
     b.hip(0,0,eave,2.541,6.77,ridge-eave,'63534b',0,'82614a',tex=SLATE,gable_tex=TIMBER)

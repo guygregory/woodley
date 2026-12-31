@@ -110,23 +110,31 @@ if (typeId>.5 && (typeId<2.5 || (typeId>3.5 && typeId<4.5))) {
     float gap=seam(course.x,.039,footprint.x);
     vec3 change=vec3(.35*unitNoise+.058*second,.31*unitNoise,.27*unitNoise-.073*second);
     diffuseColor.rgb*=1.+change*individual;
-    diffuseColor.rgb*=1.-.41*overlap-.36*gap+.29*lip;
+    diffuseColor.rgb*=1.-.55*overlap-.41*gap+.36*lip;
     vec2 st=gpos*vec2(.54,.79);
     float weather=noise2(st)-.5;
     float moss=smoothstep(.16,.67,weather+.51*field+.29*patina);
     diffuseColor.rgb*=1.+(.18*weather+.16*field+.13*patina)*visibility;
-    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.118,.123,.067),moss*.29);
+    float wash=noise2(uvLocal*vec2(5.4,.737)+floor(course.x)*.15)-.5;
+    diffuseColor.rgb*=1.+(.29*wash+.129*patina)*individual;
+    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.10,.112,.059),moss*.41);
     if(clay)diffuseColor.rgb*=vec3(.864,.934,.962);
   } else {
     float joint=seam(course.y,.122,footprint.y);
     float head=seam(course.x,.041,footprint.x);
     float edge=seam(course.y-.094,.062,footprint.y);
     vec3 base=diffuseColor.rgb;
-    vec3 facing=base*(1.+vec3(.39*unitNoise+.077*second,.385*unitNoise+.18*second,.33*unitNoise+.21*second)*individual);
-    vec3 mortar=mix(base,vec3(.422,.366,.286),.69);
-    diffuseColor.rgb=mix(facing,mortar,max(joint,head)*.76);
-    diffuseColor.rgb*=1.-.18*edge;
-    diffuseColor.rgb*=(1.+(.154*field+.12*patina)*visibility)*(.8+.2*dryBase);
+    // Bed joints stay fine at map scale. Separate warm and overfired
+    // faces only when the lens can resolve an individual brick.
+    vec3 facing=base*(1.+vec3(.49*unitNoise+.081*second,.455*unitNoise+.24*second,.41*unitNoise+.28*second)*individual);
+    vec3 mortar=mix(base,vec3(.422,.366,.286),.73);
+    float fired=smoothstep(.409,.5,second)*individual;
+    facing*=1.-vec3(.38,.32,.18)*fired;
+    float pointing=max(joint,head);
+    diffuseColor.rgb=mix(facing,mortar,pointing*.78);
+    float runoff=noise2((vScene.xz+vScene.y*.027)*3.86)-.51;
+    diffuseColor.rgb*=1.-.26*edge+.088*seam(course.y+.097,.055,footprint.y);
+    diffuseColor.rgb*=(1.+(.18*field+.16*patina+.139*runoff)*visibility)*(.73+.27*dryBase);
   }
 } else if (typeId>2.5 && typeId<3.5){
   // A pane intercepts different light above its sill and under the eaves.
@@ -142,7 +150,7 @@ if (typeId>.5 && (typeId<2.5 || (typeId>3.5 && typeId<4.5))) {
   float crown=noise2(gpos*2.28)-.48;
   float spray=noise2(stem*5.152)-.482;
   float leaf=noise2(gpos*11.548)-.503;
-  float light=smoothstep(-.083,.147,leaf+spray*.61+.441*grain);
+  float light=smoothstep(-.083,.147,leaf+spray*.61+.281*grain);
   float sunlitPatch=smoothstep(.01,.273,crown+.66*spray+.481*field);
   float volume=.858+.27*field+.384*crown+.252*spray+.176*sunlitPatch;
   diffuseColor.rgb*=max(.193,volume+(.39*leaf+.343*grain+.61*(light-.41))*crisp);
@@ -151,7 +159,7 @@ if (typeId>.5 && (typeId<2.5 || (typeId>3.5 && typeId<4.5))) {
   // branch mass is left intact in the middle distance for stability.
   if(crisp>.081){
     float rim=1.-abs(dot(normalize(vNormal),normalize(vViewPosition)));
-    if(grain+spray*.72+leaf*.54<-.951+.414*rim*rim*crisp)discard;
+    if(grain*.68+spray*.88+leaf*.95<-.866+.461*rim*crisp)discard;
   }
 } else {
   diffuseColor.rgb*=1.+(.061*patina+.049*field)*visibility;
@@ -176,9 +184,15 @@ if (typeId>2.5 && typeId<3.5){
   vec3 trees=mix(vec3(.057,.092,.079),vec3(.19,.205,.179),canopy);
   vec3 airy=mix(vec3(.271,.39,.49),vec3(.61,.678,.73),cloud);
   vec3 sceneLight=mix(trees,airy,sky);
+  // A darker room behind the lower lights, with a broken reflection of
+  // the tree canopy. Window normals are measured in world space.
+  float shade=smoothstep(.03,.86,noise2(vec2(pane*.83,vScene.y*.317)));
+  float glimmer=smoothstep(.66,.87,noise2(street*vec2(3.31,8.63)));
+  outgoingLight*=.57+.36*shade;
+  sceneLight=mix(sceneLight,trees,.49*glimmer*crisp);
   float horizon=1.-smoothstep(.004,.021,abs(high-canopy));
   vec3 glint=vec3(.014,.016,.019)*horizon;
-  outgoingLight+=sceneLight*(.232+.362*grazing)+glint;
+  outgoingLight+=sceneLight*(.237+.451*grazing)+glint;
 } else if(typeId>5.5 && typeId<6.5) {
   outgoingLight+=diffuseColor.rgb*.079*max(0.,-wn.y);
 } else if(typeId>1.5 && typeId<4.5) {
@@ -194,7 +208,7 @@ export function architecture(){
       .replace('#include <color_fragment>','#include <color_fragment>\n'+surface)
       .replace('#include <opaque_fragment>',light+'\n#include <opaque_fragment>');
   };
-  m.customProgramCacheKey=()=> 'woodley-metre-v3';
+  m.customProgramCacheKey=()=> 'woodley-metre-v4';
   return m;
 }
 
@@ -216,6 +230,14 @@ if(green>.02&&water<.6) {
   float sun=clamp(.32+field+.57*broken+.257*band,0.,1.);
   diffuseColor.rgb+=green*vec3(.039,.017,.002)*sun;
   diffuseColor.rgb*=mix(vec3(1.),vec3(.838,.93,.815),green);
+  float tufts=noise2(p*vec2(14.735,8.56)+broken)-.46;
+  float dry=smoothstep(.061,.476,.428*rough+field+.36*fine);
+  diffuseColor.rgb*=1.+green*detail*(.366*tufts+.127*broken);
+  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.451,.386,.127),dry*green*.25);
+}else if(water<.05){
+  float aggregate=noise2(p*18.2)-.5;
+  float worn=smoothstep(.17,.72,field+rough*.76+broken*.49);
+  diffuseColor.rgb*=1.+(.16*aggregate+.21*(worn-.38))*detail;
 }
 if(water>.05) {
   vec3 flow=mix(vec3(.032,.06,.049),vec3(.075,.154,.155),.57+field);
@@ -269,6 +291,6 @@ export function groundMaterial(texture,uniforms){
       .replace('#include <map_fragment>','#include <map_fragment>\n'+land)
       .replace('#include <opaque_fragment>',reflection+'\n#include <opaque_fragment>');
   };
-  m.customProgramCacheKey=()=> 'woodley-land-v3';
+  m.customProgramCacheKey=()=> 'woodley-land-v4';
   return m;
 }

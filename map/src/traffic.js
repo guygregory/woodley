@@ -32,3 +32,32 @@ export function clearTraffic(dimensions){
     return true;
   };
 }
+
+// Axle offsets and half tracks in metres, from tools/blender/vehicles.py.
+// Local +X is the bonnet and +Y the passenger side in Blender.
+const wheels={
+  Saloon:[1.429,-1.429,.751],Car:[1.243,-1.243,.786],
+  Estate:[1.492,-1.492,.801],Tourer:[1.527,-1.527,.825],Motor:[1.403,-1.299,.806]
+};
+// Terrain faces follow the NW/SW/NE and NE/SW/SE diagonals. A bilinear
+// height or a centre sample can leave a tyre suspended on a gradient.
+export function roadLevel(g,x,y){
+  if(Math.abs(x-562.464)<13&&Math.abs(y+341.064)<16)return g(x,y);
+  const a=Math.floor(x*.32)*3.125,b=Math.ceil(y*.32)*3.125;
+  let u=(x-a)*.32,v=(b-y)*.32;
+  const ne=g(a+3.125,b),sw=g(a,b-3.125);
+  if(u+v<=1)return ne*u+sw*v+g(a,b)*(1-u-v);
+  return ne*(1-v)+sw*(1-u)+g(a+3.125,b-3.125)*(u+v-1);
+}
+export function suspension(key,x,y,a,w,d,g){
+  const [front,rear,track]=wheels[key.replace(/Detail$/,'')];
+  const c=Math.cos(a),s=Math.sin(a);
+  const tyre=(l,r)=>roadLevel(g,x+l*w*c-r*d*s,y+l*w*s+r*d*c);
+  const fl=tyre(front,track),fr=tyre(front,-track),rl=tyre(rear,track),rr=tyre(rear,-track);
+  const grade=(fl+fr-rl-rr)/(2*(front-rear)*w);
+  const cross=(fl+rl-fr-rr)/(4*track*d);
+  // Omit invented traffic straddling a step, river bank or cutting.
+  if(Math.abs(grade)>.19||Math.abs(cross)>.141||Math.abs(fl-fr-rl+rr)>.29)return null;
+  return {z:(fl+fr+rl+rr)*.25-grade*(front+rear)*.5*w-.005,
+    pitch:Math.atan(grade),roll:Math.atan(cross/Math.hypot(1,grade))};
+}

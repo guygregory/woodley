@@ -962,3 +962,100 @@ body.surveying #field #ink-mat{display:block}
   .scene-wipe{border-left:3px solid CanvasText}
   .scene-tools [aria-pressed=true]{outline:2px solid Highlight}
 }
+
+/* Optional evidence in the registered pictures. The small point of the
+   marker, not the middle of the number, is the measured image coordinate. */
+#pin-toggle{padding:8px 12px;min-height:42px;gap:6px;border-radius:11px;background:#e7eee4;font-size:15px}
+#pin-toggle:hover{background:#d6e6d9}
+#pin-toggle[aria-expanded=true]{background:var(--pine);color:var(--white)}
+#scene-pins{position:absolute;inset:0;pointer-events:none}
+.scene-pin{width:44px;height:44px;position:absolute;transform:translate(-50%,-100%) rotate(var(--angle,0deg));transform-origin:50% 100%;pointer-events:auto;border-radius:50%;padding-bottom:10px;filter:drop-shadow(0 2px 3px #14261b74)}
+.scene-pin:after{content:"";position:absolute;bottom:0;border:9px solid transparent;border-top:14px solid white;border-bottom:none;z-index:-1}
+.scene-pin b{transform:rotate(calc(0deg - var(--angle,0deg)))}
+.scene-pin b,.pin-choices b{font-variant-numeric:tabular-nums;display:grid;place-content:center;width:32px;height:32px;flex-shrink:0;background:var(--amber);color:var(--dark);font-size:17px;border-radius:50%;border:3px solid white;line-height:1}
+.scene-pin:hover b,.scene-pin[aria-pressed=true] b{background:var(--pine);color:white;box-shadow:0 0 0 3px var(--amber)}
+#pin-guide{margin-top:12px}
+.pin-choices,.pin-sources,.pin-caption{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.pin-choices button{background:#f9f4e5;border:1px solid #dedac7;padding:5px 10px 5px 6px;min-height:44px;gap:6px;text-align:left;font-size:15px;line-height:1.2;border-radius:12px;flex:1 1 116px}
+.pin-choices b{width:25px;height:25px;font-size:14px;border:none}
+.pin-choices button small{display:block;font-size:13px;font-weight:500}
+.pin-choices button:hover{border-color:var(--pine)}
+.pin-choices button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:white}
+.pin-intro{margin-top:9px;font-size:14px;color:var(--soft)}
+.pin-reading{padding:14px 16px;background:#edf3ea;border-radius:13px;margin-top:10px}
+.pin-reading.pin-estimate{background:#fcf0d4}
+.pin-reading.pin-artist{background:#edf0f7}
+.pin-caption{justify-content:space-between;flex-direction:row-reverse;gap:4px 10px}
+.pin-caption span{display:flex;align-items:center;gap:5px;font-size:14px;font-weight:650}
+.pin-caption strong{font-size:17px}
+.pin-reading p{font-size:clamp(17px,1.45vw,24px);line-height:1.38;margin:6px 0 9px}
+.pin-reading>small{display:block;color:var(--soft);font-size:12px;margin-top:6px;overflow-wrap:anywhere}
+.pin-source{background:var(--white);position:relative;justify-content:flex-start;min-width:0;font-size:15px;text-align:left;padding:4px 12px 4px 4px;border-radius:10px;gap:10px}
+.pin-source img{border-radius:7px;width:81px;height:56px;object-fit:cover;background:var(--line)}
+.pin-source svg{position:absolute;left:55px;bottom:6px;width:26px;height:26px;padding:4px;background:var(--white);border-radius:50%}
+.pin-original{font-size:14px;display:inline-flex;align-items:center;gap:5px;min-height:42px;margin-inline:4px}
+.pin-source:hover,.pin-source:focus-visible{box-shadow:0 0 0 2px var(--pine)}
+#sheet.project-scene:has(#pin-guide:not([hidden])) .scene-layout{max-width:max(490px,calc((100dvh - 320px)*1.65))}
+@media(max-width:1175px){.scene-hint{display:none}}
+@media(max-width:600px){
+  #pin-toggle{font-size:14px;padding:7px 9px;gap:3px}
+  .pin-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .pin-choices button{font-size:14px;padding-right:5px}
+  .pin-choices button:last-child:nth-child(odd){grid-column:1/-1}
+  .pin-reading{padding:11px}
+  .pin-caption{flex-direction:column;align-items:flex-start}
+  .pin-source{font-size:14px}
+  .pin-source img{height:47px;width:64px}
+  .pin-source svg{left:39px}
+}
+@media(max-width:408px){
+  #pin-toggle .icon{display:none}
+  #pin-toggle{padding-inline:7px;font-size:13px}
+  .scene-tools [role=group] button{padding-inline:7px}
+}
+@media(max-width:362px){
+  #pin-toggle span{display:none}
+  #pin-toggle .icon{display:block}
+  #pin-toggle{width:40px}
+  .scene-tools .square{width:38px}
+}
+@media(forced-colors:active){
+  .scene-pin b,.pin-choices button{border:2px solid ButtonText}
+  [data-pin][aria-pressed=true],#pin-toggle[aria-expanded=true]{outline:3px solid Highlight}
+}
+.scene-notes #pin-guide{margin-top:0}
+.scene-notes .pin-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.scene-notes .pin-choices button{padding-inline:5px;font-size:14px;gap:5px}
+.scene-notes .pin-choices button:last-child:nth-child(odd){grid-column:1/-1}
+.scene-notes .pin-caption{flex-direction:column;align-items:flex-start}
+.scene-notes .pin-reading{padding:12px}
+.scene-notes .pin-reading p{font-size:17px}
+.scene-notes .pin-sources{gap:3px}
+.scene-notes .pin-original{margin-left:0}
+/* On a phone turned sideways leave room for the words beside the picture.
+   The larger-picture control still switches to a single column. */
+@media(min-width:640px) and (max-height:565px){
+  #sheet.scenes{--pad:10px}
+  #sheet.scenes #sheetTop{padding-block:6px}
+  #sheet.scenes #sheetTop .eyebrow{font-size:10px;margin-bottom:2px}
+  #sheet.scenes #sheetTitle{font-size:19px}
+  .scene-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(281px,46%)}
+  .scene-notes{width:100%;margin-top:0}
+  #sheet.scenes:not(.project-scene) .scene-pair{max-width:max(289px,calc((100dvh - 145px)*1.65));margin-block:0}
+  .scene-tools{gap:5px;margin-top:6px}
+  .scene-tools [role=group] button{font-size:14px;padding-inline:7px}
+  .scene-tools .square{width:40px}
+  #pin-toggle{font-size:13px;padding-inline:6px}
+  #pin-toggle .icon,.scene-tools [role=group] svg{display:none}
+  .scene-notes .pin-reading p{font-size:16px}
+}
+@media(min-width:851px) and (min-height:566px),(min-width:640px) and (max-height:565px){
+  #sheet.scenes:not(.project-scene) .scene-pair:has(#pin-toggle[aria-expanded=true]){position:sticky;top:0;align-self:start;margin-block:0}
+}
+@media(min-width:601px){
+  #sheet.project-scene .pin-reading{display:grid;grid-template-columns:1fr minmax(170px,24%);gap:1px 18px}
+  #sheet.project-scene .pin-sources{grid-column:2;grid-row:1/4;gap:0}
+  #sheet.project-scene .pin-reading>small{margin:0}
+  #sheet.project-scene .pin-source img{width:57px;height:46px}
+  #sheet.project-scene .pin-source svg{left:31px}
+}

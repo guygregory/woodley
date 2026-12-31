@@ -2,6 +2,7 @@
 // viewer. Called by make_scene.py on localhost. No WebGL or GPU is needed.
 import {inundation} from '../../map/src/water.js';
 import {layout} from '../../map/src/town.js';
+import {archGrid} from '../../map/src/arch-grid.js';
 import {dataFiles,terrain,stride} from '../../map/src/geo.js';
 import {paintTile} from '../../map/src/paint.js';
 import {cameras,shortPlaces,extraViews,pairCameras} from '../../map/src/collection.js';
@@ -22,8 +23,8 @@ window.buildScene=async function({year,weather,bounds,pixels}){
   const instances=[];
   const m={px:pixels,v:{year},fast:false,
     visible:(x,y,z,r)=>x+r>=west&&x-r<=east&&y+r>=south&&y-r<=north};
-  const faces=layout(scene,m,(key,x,y,z,a,w,h,d,colour)=>{
-    if(contains(x,y))instances.push([key,x-800,y-400,z,a,w,d,h,colour.r,colour.g,colour.b]);
+  const faces=layout(scene,m,(key,x,y,z,a,w,h,d,colour,pitch,roll)=>{
+    if(contains(x,y))instances.push([key,x-800,y-400,z,a,w,d,h,colour.r,colour.g,colour.b,pitch,roll]);
   });
   const mesh=[],tints=[];
   const pos=faces.getAttribute('position').array,col=faces.getAttribute('color').array;
@@ -78,8 +79,11 @@ window.buildScene=async function({year,weather,bounds,pixels}){
 window.groundTile=function({id,size,steps}){
   const tile=tiles[id],x=tile.e,y=tile.n;
   const cv=paintTile(tile,scene,size);
-  const heights=[];
-  for(let j=0;j<=steps;j++)for(let i=0;i<=steps;i++)
+  const heights=[],patch=archGrid(tile,steps,scene.year);
+  if(patch){
+    const q=patch.positions;
+    for(let i=0;i<q.length;i+=2)heights.push(scene.ground(x+stride*q[i],y-stride*q[i+1]));
+  }else for(let j=0;j<=steps;j++)for(let i=0;i<=steps;i++)
     heights.push(scene.ground(x+stride*i/steps,y-stride*j/steps));
-  return {east:x-800,north:y-400,steps,heights,png:cv.toDataURL('image/png').split(',')[1]};
+  return {east:x-800,north:y-400,steps,heights,patch,png:cv.toDataURL('image/png').split(',')[1]};
 };

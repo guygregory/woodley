@@ -252,7 +252,7 @@ export function interpret({year:Y,weather,ground,sites,lines,areas},{addLine:L,a
     // Keep bays independent of the dates of the refits (D01, D04).
     const car=(x,y,heading,hue)=>P(Y<1974?'Saloon':'Car',...at(x,y),a+heading,.965,null,hue);
     car(-9.325,-10.52,-Math.PI/2,'#47616b');
-    car(11.945,-10.52,Math.PI/2,'#9a4838');
+    car(11.945,-10.52,Math.PI/2,Y<1974?'#385248':'#9a4838');
     if(Y>=1974){
       car(-6.735,-10.52,Math.PI/2,'#afad9f');
       car(25.2,2.435,0,'#344356');
