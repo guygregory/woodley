@@ -455,14 +455,24 @@ def test_classroom(p,base):
     p.locator('#notes').click()
     assert p.locator('#contents a[href*="20473998"]').count()>=1
     p.locator('#close').click()
-    p.goto(url+'#trail=shapes')
-    assert p.locator('#contents a[href$="classroom/shapes.pdf"]').count()==1
-    p.locator('#begin').click()
-    for title in ['Which way round?', 'A circle and a triangle', 'Where did the cars go?']:
-        assert title in p.locator('body').inner_text()
-        p.locator('#next').click()
-    assert 'time order' in p.locator('#contents').inner_text()
-    shot(p,'classroom-shapes')
+    # Body text can include every option in a select, or none, depending
+    # on the browser. Check which card was actually selected and displayed.
+    cards={c['id']:c for c in get_data('evidence')}
+    for trail in get_data('trails'):
+        p.goto(url+'#trail='+trail['id'])
+        p.locator('#begin').wait_for()
+        if trail['id']=='shapes':
+            assert p.locator('#contents a[href$="classroom/shapes.pdf"]').count()==1
+        p.locator('#begin').click()
+        for index,key in enumerate(trail['cards']):
+            card=cards[key]
+            assert p.input_value('#jump')==str(index)
+            assert p.locator('#jump option:checked').text_content().endswith(' · '+card['name'])
+            assert p.inner_text('#question')==card['question']
+            p.locator('#next').click()
+        assert trail['finish'] in p.locator('#contents').inner_text()
+        if trail['id']=='shapes':
+            shot(p,'classroom-shapes')
     print('Classroom download, reconstruction, teacher links and mobile width passed',flush=True)
 
 
