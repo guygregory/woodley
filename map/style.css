@@ -308,6 +308,10 @@ body.comparing #mapnote .status{pointer-events:auto}
 button.object-info:hover{background:#edf0df}
 .clue-proof .map-choice{width:100%;margin:14px 0 2px;grid-template-columns:minmax(60px,24%) 1fr 18px;gap:10px}
 .clue-proof .map-choice img{width:100%;height:102px}
+.path-picture{margin:14px 0 18px}
+.path-picture img{display:block;width:100%;height:auto;border-radius:10px;cursor:zoom-in}
+.path-picture figcaption{font-weight:650;line-height:1.35}
+.path-picture small{display:block;font-weight:500;margin:6px 0}
 .clue-proof a.arrow-text{display:inline-flex;align-items:center;gap:5px}
 .clue-proof .actions:empty{display:none}
 .clue-proof .actions{margin-block:5px 12px}

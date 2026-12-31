@@ -153,15 +153,15 @@ export function credits(){
     '<p>© Environment Agency copyright and/or database right 2025. All rights reserved. LIDAR Composite 1 m terrain and surface models used under the '+openLink('https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/','Open Government Licence v3.0')+'.</p>'+
     '<h3>Download a Blender scene</h3><p>Every file includes terrain, buildings and cameras. Use the left and right arrow keys to change views.</p>'+
     '<ul class="model-downloads">'+[
-      ['models/Road-2027.blend','Rivermead Road · 2027',11.7],
+      ['models/Road-2027.blend','Rivermead Road · 2027',12.1],
       ['models/School-2027.blend','Rivermead Primary · 2027',14.3],
-      ['models/Loddon-2027.blend','Loddon Bridge and Showcase · 2027',42.6],
+      ['models/Loddon-2027.blend','Loddon Bridge and Showcase · 2027',43.0],
       ['models/Centre-2027.blend','Town centre and park · 2027',19.5],
       ['models/Rivermead-1939.blend','Rivermead · 1939',11.4],
       ['models/Rivermead-1967.blend','Rivermead · 1967',15.9],
       ['models/Woodley-1967.blend','The whole map · 1967',47.2],
       ['models/Fields-1974.blend','Triangle Fields · 1974',32.4],
-      ['models/Loddon-2007.blend','Loddon flood · 2007',38.7]
+      ['models/Loddon-2007.blend','Loddon flood · 2007',39.1]
     ].map(([url,title,size])=>'<li>'+openLink(url,title)+' <small>'+size+' MiB</small></li>').join('')+'</ul>'+
     '<p>'+openLink(repo+'models/README.md','Blender guide and model library')+' · '+openLink(repo+'research/up-close.md','All the comparisons and evidence')+'</p>'+
     '<h3>Built for the web</h3><p>Exterior models built in Blender. Three.js renders the landscape with the Meshopt decoder and fflate. Type set in Fraunces and DM Sans.</p>'+

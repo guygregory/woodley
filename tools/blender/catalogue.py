@@ -487,6 +487,8 @@ def kit(create):
         ('Trees','RiverRush',partial(H.marginal,kind='rush')),
         ('Trees','RiverShingle',partial(H.marginal,kind='shingle')),
         ('Trees','GardenBorder',border),
+        ('Furniture','PathLight',Green.lamp),('Furniture','GateBrick',Green.pier),
+        ('Furniture','GardenEdge',Green.wall),
         ('Furniture','LakeReeds',W.reeds),('Furniture','Cart',U.cart),
         ('Furniture','Hedge',H.bush),('Furniture','Fence',H.rail),
         ('Furniture','ParkLight',H.park_light),('Furniture','Lamp',H.lamp),('Furniture','Signal',T.signal),
@@ -521,7 +523,7 @@ def kit(create):
         for suffix,lod in [('',0),('Detail',2)]:
             create('Transport',style+suffix,partial(vehicle,style=style),lod)
     for lod in range(3):
-        for n in range(8):
+        for n in range(10):
             create('Trees',f'Oak{n}_{lod}',partial(H.tree,n=n),lod)
         for t in H.DIM:
             for n in range(1 if t=='shed' else 10):

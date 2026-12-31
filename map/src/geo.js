@@ -6,7 +6,7 @@ import {fresh} from './files.js';
 // Local coordinates in all the flattened arrays are E − 476000 and N − 172000.
 import {roadFurniture,section,pavedWidth} from './junctions.js';
 import {earlierWay,earlierHome,observedStock} from './surveyed.js';
-import {greenLevel} from './green.js';
+import {greenLevel,greenCrown} from './green.js';
 import {terrace,thresholds} from './estate.js';
 import {valleyGrade} from './meadow.js';
 import {lakeGrade} from './northlake.js';
@@ -354,6 +354,7 @@ export function terrain(data,year,weather){
     home(row,i);
   }
   for(const [i,[x,y,h,r]] of data.trees.entries()){
+    if(year>=1974&&greenCrown(x,y))continue;
     if(x>181&&x<254&&y>1430&&y<1470)continue;
     if(x>211&&x<370&&y>1317+.207*(x-211)&&y<1351+.207*(x-211))continue;
     // The open yard in M06 and the separate garden plots on M10.

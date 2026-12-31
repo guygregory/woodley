@@ -29,20 +29,54 @@ def doorway(b,x,y,coat):
     b.front(x-.652,y-.131,1.91,.12,.114,'f1e2bc')
 
 
-def homes(b,w,d,h,n):
+def lamp(b):
+    # Slim footway column with a short shoe and compact head.
+    b.post(0,0,-.52,.104,1.31,'61706e',10,.086)
+    b.post(0,0,.78,.089,.11,'bac1b6',10,.068)
+    b.post(0,0,.88,.068,4.11,'a4aca6',10,.044)
+    b.post(0,0,4.96,.065,.104,'778684',9)
+    b.box(0,-.108,5.02,.182,.402,.063,'788386',base=True)
+    b.box(0,-.194,4.965,.174,.265,.062,'f0eee1',base=True)
+    b.box(0,-.103,.155,.069,.01,.37,'4c5758')
+
+
+def pier(b):
+    b.box(0,0,-.46,.359,.359,1.43,'bd7951',BRICK)
+    b.box(0,0,.966,.37,.37,.035,'ab8973')
+    b.box(0,0,.997,.386,.386,.078,'926045',BRICK)
+
+
+def wall(b):
+    b.box(0,0,-.55,2.09,.256,.904,'98543a',BRICK)
+    b.box(0,0,.351,2.10,.318,.074,'a39484')
+    for j in [-1,0,1]:
+        b.box(.696*j,0,.423,.68,.322,.033,'b6a393')
+
+
+def homes(b,w,d,h,n,north):
     # D66 and D67. Upper hanging tiles, opposing entrance pairs, the
     # long living-room window and smaller opening light at the front.
     pitch=w/n
-    roofs(b,w,d,h,1.965,WALL,SLATES,hang=True)
+    roofs(b,w,d,h,1.965,WALL,'776552' if north else SLATES,hang=True)
     for i in range(n):
         x=pitch*(i+.5-n/2)
         s=1 if i%2==0 else -1
+        if north and n==2:s=-s
         with b.at(x,-d/2):
             casement(b,-s*1.03,-.104,3.53,1.954,1.185,-s,True)
             casement(b,s*1.385,-.104,3.53,1.358,1.185,s)
-            casement(b,-s*1.037,0,.366,2.127,1.797,-s,True)
-            b.box(-s*1.03,-.108,1.52,2.084,.044,.066,FASCIA)
-            doorway(b,s*1.346,0,FRONTS[(n+i)%6])
+            # The row opposite the low extensions has pale panels
+            # below the living-room windows and paired entrance paths.
+            if north:
+                b.box(-s*1.025,-.024,.112,2.238,.091,.72,'d6d8cf')
+                for j in range(5):
+                    b.box(-s*1.025,-.077,.137+.13*j,2.216,.022,.021,'b9bdb6')
+                casement(b,-s*1.025,-.02,.842,2.136,1.285,-s,True)
+                doorway(b,s*1.346,0,'433d3a' if n==3 and i==0 else 'e6e6dc')
+            else:
+                casement(b,-s*1.037,0,.366,2.127,1.797,-s,True)
+                b.box(-s*1.03,-.108,1.52,2.084,.044,.066,FASCIA)
+                doorway(b,s*1.346,0,FRONTS[(n+i)%6])
             b.box(s*2.387,-.026,.087,.129,.198,2.38,'d7c9ae')
             b.box(0,-.311,2.342,pitch-.016,.77,.094,FASCIA,base=True)
             b.box(0,-.326,2.435,pitch-.016,.798,.055,'57514d')
@@ -126,13 +160,22 @@ def front(b,w,d,h,style):
     low,high=-d/2-.161,d/2+.017
     a=w/2
     b.box(0,0,-.726,w,d,e+.726,WALL,BRICK)
-    b.face([(-a,low,e),(a,low,e),(a,high,h),(-a,high,h)],SLATES,TILE)
+    b.face([(-a,low,e),(a,low,e),(a,high,h),(-a,high,h)],'836f62' if style==2 else SLATES,TILE)
     for s in [-1,1]:
         pts=[(s*a,low,e),(s*a,high,e),(s*a,high,h)]
         b.face(pts if s==1 else pts[::-1],WALL,BRICK)
         b.beam((s*a,low,e),(s*a,high,h),.085,FASCIA)
     b.box(0,high-.036,h-.022,w+.02,.095,.074,LEAD)
     if style==2:
+        # Flush vent tile visible just below the window line in the
+        # local view. Offset vertically to clear the sloping roof mesh.
+        def vent(x,y,w,depth,z,col):
+            b.face([(u,v,e+(h-e)*(v-low)/(high-low)+z)
+                    for u,v in rectangle(x,y,w,depth)],col)
+        vent(.96,-.71,.416,.33,.012,'a28b76')
+        vent(.96,-.71,.275,.192,.02,'564139')
+        for k in (-1,0,1):
+            vent(.96+k*.077,-.71,.059,.158,.03,'403330')
         # Two roof lights on the approved front elevation.
         for x in [-1.287,-.376]:
             for width,dep,z,c in [(.92,.9,.035,LEAD),(.772,.757,.059,'597682')]:
@@ -142,7 +185,7 @@ def front(b,w,d,h,style):
                 b.face(pts,c,GLASS if z>.045 else PLAIN)
     s=1 if style in [0,2,3] else -1
     rain(b,0,low,e,w,[s*(a-.18)],'60574e')
-    doorway(b,s*1.35,-d/2,'dfded0' if style==2 else FRONTS[style])
+    doorway(b,s*1.35,-d/2,'dfded0' if style in (2,3) else FRONTS[style])
     casement(b,-s*.96,-d/2,.988,2.107,1.178,s,True)
 
 
@@ -182,7 +225,7 @@ def build(b,group):
     u,v,z=group['origin']
     for x,y,a,level,kind,w,d,h,i in group['plots']:
         with b.at(x-u,y-v,radians(a),level-z):
-            if kind=='homes':homes(b,w,d,h,i)
+            if kind=='homes':homes(b,w,d,h,i,a==0)
             elif kind=='lockups':lockups(b,w,d,h,i)
             elif kind=='front':front(b,w,d,h,i)
             elif kind=='wing':wing(b,w,d,h,i)

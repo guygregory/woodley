@@ -104,6 +104,7 @@ export const extraViews=[
  ['road','The six garage doors','gap',[715.3,158.5,31,133,29,2027,1967]],
  ['road','Opposite the six garages','gap',[715.3,158.5,32,239,32,2027,1967]],
  ['road','New roofs along the green','gap',[734,110,48,216,57,2027,1974]],
+ ['road','Between the two trees','gap',[729.9,123.6,44,72,22,2027,1974]],
  ['road','The eastern garages','trees',[815,130,84,312,44,1967,2027]],
  ['road','The steps in the terrace','gap',[735,109,67,21,37,1974,1967]],
  ['school','Five pointed windows','appears',[679.1,967,29,302,18,2027,1969]],

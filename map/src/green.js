@@ -33,6 +33,67 @@ export function greenLevel(x,y,z){
 
 const path=points=>points.flatMap(([x,y])=>greenPoint(x,y));
 const rect=(l,b,r,t)=>path([[l,b],[r,b],[r,t],[l,t]]);
+// One shared path. Coordinates follow the bend on D77, checked against
+// the lamp, opposite doorways and two trunks in the local view. All the
+// shorter runs end on it. There is no second route parallel to the houses.
+const spine=[[-5.91,15.74],[-1.6,15.44],[2.87,15.53],[7.6,18.22],[10.64,19.16],
+  [15.94,19.16],[20.36,17.67],[25.64,12.81],[30.52,12.63]];
+function join(u){
+  const i=spine.findIndex(([x])=>x>=u);
+  if(i===0)return spine[0];
+  const [a,b]=spine[i-1],[c,d]=spine[i];
+  return [u,b+(d-b)*(u-a)/(c-a)];
+}
+
+// The paths from paired doors merge before they reach the common path.
+// At the western end the approach turns through the break in the wall.
+const northPaths=[
+  [[-6.9,21.63],[-5.91,19.52],join(-5.91)],
+  [[-4.51,21.63],[-5.91,19.52],join(-5.91)],
+  [[3.18,18.55],join(3.95)],
+  [[5.38,26.14],[5.19,18.86],join(5.19)],
+  [[12.78,25.62],join(12.78)]
+];
+const southPaths=[
+  [[-9.1,12.19],[-5.91,12.19],join(-5.91)],
+  [[-3.61,9.16],[-5.91,10.55],[-5.91,12.19],join(-5.91)],
+  [[3.81,9.41],[5.18,11.41],join(4.79)],
+  [[5.18,11.41],join(4.79)],
+  [[14.51,14.14],join(14.61)],
+  [[16.46,11.84],[14.51,14.14],join(14.61)]
+];
+// Replace two sampled canopy high points with explicit tree positions.
+export const greenCrown=(x,y)=>(x===734.5&&y===126.5)||(x===714.5&&y===116.5);
+
+function greenFronts(year,{A,P,T,edge}){
+  const grow=.23+.77*ramp((year-1974)/46);
+  // A spreading tree on the far side, a paler slender trunk on the near
+  // side. Leave a clear walking width between their roots even at maturity.
+  T(...greenPoint(9.62,22.57),12.3*grow,3.68*grow,5733,8);
+  T(...greenPoint(12.55,17.22),10.81*grow,2.33*grow,5971,9);
+  T(...greenPoint(-9.96,16.33),9.82*grow,4.39*grow,1946,7);
+  P('PathLight',...greenPoint(-.04,14.49),angle+Math.PI,1);
+  // The low wall runs alongside the western approach with a break to the lawn.
+  for(const v of [8.54,10.63,13.75])P('GardenEdge',...greenPoint(-7.03,v),angle+Math.PI/2,1);
+  edge([-8.61,13.11],[-8.61,19.96],2.03,'Hedge');
+  edge([15.82,17.68],[20.02,16.32],.96,'Hedge');
+  edge([20.02,16.32],[23.37,12.8],.96,'Hedge');
+  const planting=(u,v,size,rot=0)=>P('GardenBorder',...greenPoint(u,v),angle+rot,size);
+  for(const [x,y,size] of [[-7.52,15.97,1.91],[-7.92,16.7,1.87],[-6.96,17.9,1.24],[-3.78,17.79,2.75],
+    [-3.61,13.28,1.08],[-2.89,13.28,.81],[1.42,16.93,1.67],[2.31,17.36,1.11],
+    [.46,17.47,1.17],[.26,18.32,1.29],[1.57,18.27,1.37],[1.55,19.27,1.24],
+    [.98,20.31,1.87],[1.73,21.23,1.07],[1.88,22.21,.96],[2.13,23.41,.81]])
+    planting(x,y,size,x*4.87);
+  // Show the present paved approach separately from the shared path.
+  if(year>=2018){
+    A('pave',path([[11.22,20.46],[18.38,20.46],[28.88,21.13],[27.12,25.63],
+      [18.48,25.31],[18.48,30.62],[10.72,30.62],[10.72,26.54]]));
+    for(const u of [11.42,14.3,16.63])P('GateBrick',...greenPoint(u,20.58),angle,1);
+    edge([14.44,20.58],[16.49,20.58],.73,'Fence');
+    P('Car',...greenPoint(16.96,22.84),angle-.07,.97,null,'#bbc3c4');
+  }
+}
+
 export function common(year,{area:A,line:L,boundary,prop:P,tree:T,sites}){
   if(year<1974)return;
   const edge=(a,b,h=1.36,style='Fence')=>boundary(path([a,b]),h,style,0);
@@ -54,10 +115,7 @@ export function common(year,{area:A,line:L,boundary,prop:P,tree:T,sites}){
   // open green. The shared footpath is approached from the street end.
   A('turf',rect(-11.45,-16.02,20.91,48.71));
   A('grass',rect(-10.62,11.87,21.5,21.61));
-  walk([[-10.61,11.81],[20.62,11.81],[25.64,12.81],[34.12,12.56]],1.39);
-  walk([[-10.61,21.59],[20.62,21.59],[25.64,12.81]],1.32);
-  walk([[-10.61,11.81],[-10.61,21.59]]);
-  walk([[20.62,11.81],[20.62,21.59]]);
+  greenFronts(year,{A,P,T,edge});
   // Leave the street and the garage approach clear of the garden ends.
   // Split the two corners instead of drawing a hedge across the path.
   for(const [a,b] of [[[20.41,-15.83],[26.26,-15.83]],[[26.26,-15.83],[26.26,1.87]],
@@ -65,7 +123,7 @@ export function common(year,{area:A,line:L,boundary,prop:P,tree:T,sites}){
   walk([[25.64,12.81],[27.65,2.23],[27.65,-6.2],[27.65,-16.9],[23.35,-18.74]],1.31);
   for(const north of [false,true]){
     const key=north?'NorthTerrace':'SouthTerrace';
-    const sign=north?-1:1, lane=north?21.59:11.81,back=north?48.71:-15.83;
+    const sign=north?-1:1, back=north?48.71:-15.83;
     const blocks=plan.groups[key].plots;
     let index=0;
     for(const [a,b,,,,w,d,,count] of blocks){
@@ -74,14 +132,19 @@ export function common(year,{area:A,line:L,boundary,prop:P,tree:T,sites}){
         const left=a-w/2+i*step,mid=left+step/2;
         const extension=active.find(([u,v,,,type])=>type==='front'&&Math.abs(u-mid)<.17&&Math.abs(v-front)<2);
         const deep=extension?.[6]||0;
-        const side=extension?([0,2,3].includes(extension[8])?-sign:sign):((north?i:count-i-1)%2?sign:-sign);
+        const flip=north&&count===2;
+        const hand=(north?i:count-i-1)%2?sign:-sign;
+        const side=extension?([0,2,3].includes(extension[8])?-sign:sign):flip?-hand:hand;
         const door=mid+side*1.346;
-        walk([[door,front+(deep+.12)*sign],[door,lane]],1.05);
+        const approach=[door,front+(deep+.12)*sign];
+        const routes=north?northPaths:southPaths;
+        const run=!north&&index===0&&!extension?
+          [[-5.91,12.19],join(-5.91)]:routes[index];
+        const p=path([approach,...run]);
+        L(!north&&index===3&&extension?'brickPath':'doorPath',.94,p);
         const planting=2*mid-door;
         for(const shift of [-.36,.44])
           P('GardenBorder',...greenPoint(planting+shift,front+sign*(deep+.986)),angle,.67);
-        if(Math.abs(front-lane)>deep+3.2)
-          edge([left+.125,front+sign*.18],[left+.125,lane-sign*1.32],.65,'Hedge');
         // Rear plot lines belong on the outside of the two rows.
         edge([left,rear],[left,back],1.54);
         edge([left,back],[left+step,back],1.48,index%3===1?'Hedge':'Fence');
@@ -90,6 +153,7 @@ export function common(year,{area:A,line:L,boundary,prop:P,tree:T,sites}){
       }
     }
   }
-  for(const [x,y,h,r] of [[-8.42,15.27,5.09,1.95],[-4.85,17.03,3.3,1.24],[14.48,15.76,5.02,1.85],
-    [1.16,45.26,4.3,1.65],[21.4,43.7,4.96,1.53]])T(...greenPoint(x,y),h,r,Math.round(518+x*88));
+  // Paint the continuous surface over the ends of the little paths.
+  L('greenPath',1.45,path(spine));
+  for(const [x,y,h,r] of [[1.16,45.26,4.3,1.65],[21.4,43.7,4.96,1.53]])T(...greenPoint(x,y),h,r,Math.round(518+x*88));
 }

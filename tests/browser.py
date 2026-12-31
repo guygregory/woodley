@@ -92,14 +92,15 @@ def test_green(p,base):
     draw(p,2027)
     assert p.locator('body').get_attribute('data-ready')=='3d'
     for title,span,other in [('Across the green',128,1974),('The six garage doors',31,1967),
-                             ('Opposite the six garages',32,1967),('New roofs along the green',48,1974)]:
+                             ('Opposite the six garages',32,1967),('Between the two trees',44,1974),
+                             ('New roofs along the green',48,1974)]:
         click(p,'saved')
         p.locator('button[data-do="extra"]').filter(has_text=title).click()
         draw(p,2027)
         state=fragment(p)
         assert state['place']=='road' and float(state['view'].split(',')[2])==span,state
         shot(p,'green-'+str(span))
-        if span in [31,48]:
+        if span in [31,44,48]:
             click(p,'compare')
             draw(p)
             assert int(fragment(p)['compare'])==other,fragment(p)
@@ -116,7 +117,12 @@ def test_green(p,base):
     click(p,'basis','GreenFront',parent='dialog')
     assert 'D66' in p.locator('dialog .clue-proof').inner_text()
     assert 'R44' in p.locator('dialog .clue-proof').inner_text()
-    print('Mobile rooflights linked to plan and report',flush=True)
+    check(p,'document.querySelector("dialog .path-picture img").naturalWidth===1100')
+    view=p.locator('dialog .path-picture')
+    assert '3D model' in view.inner_text() and 'between the trees' in view.inner_text()
+    assert 'green-path.webp' in view.locator('a').get_attribute('href')
+    shot(p,'green-roof-note')
+    print('Mobile rooflights linked to plan, report and rendered path view',flush=True)
 
 
 def test_core(p,base):

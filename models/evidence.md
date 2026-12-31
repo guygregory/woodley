@@ -69,6 +69,16 @@ The **western court** has six and five bays. Compare the divisions and entrance 
 
 The base groups appear in the 1974 stage. Only the additions change. The model uses 2013 for the two earlier front rooms, 2016 for the existing glazed side room, 2018 for the three-metre front room and opposite end roof, and 2025 for the raised side wing and estimated lower rear return. These are display dates. The [2017 decision](../research/sources.md#r45) is evidence of consent, the [2018 report](../research/sources.md#r44) confirms earlier work next door, and 2025 is the composite height dataset edition. None gives an exact build date. The 2018 proposal beside the rooflights is omitted following local confirmation that the frontage remains unchanged.
 
+#### Between the two trees
+
+[![Rendered view looking across the green. The main footpath runs between a broad trunk and a paler, slimmer tree. Short paths lead to the doors.](../map/assets/green-path.webp)](https://woodley.guygregory.com/#place=road&year=2027&view=476729.9,172123.6,44,72,22&card=off&labels=off)
+
+*2027 reconstruction. Geography © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) and © Environment Agency 2025. [Data and licences](../map/NOTICE.md).*
+
+A local view across the green in December 2026 shows one bending path between the trees. The low wall has a break on the left. The lamp stands just off the shared path. A paved drive and brick piers are visible on the right. The view also helped place the entrance paths, pale lower panels of the opposite row and a vent on the near roof. This illustration comes from the 3D model. The original photograph stays private.
+
+The bend follows [D77](../research/sources.md#d77). The canopy heights use [D61](../research/sources.md#d61) as a guide. A canopy peak can be several metres from its trunk. The [layout](../map/src/green.js) places both trunks using the sight lines in the local view. The 1.45 m shared width, 0.94 m spurs, individual materials, tree shapes, planting dates and earlier layout are estimates. The map shows summer foliage at all dates.
+
 #### Compare the models in class
 
 These are illustrations from the 3D map. Use the [2018 plan](../research/sources.md#d77) for the garage count and the [front elevation](../research/sources.md#d66) for the rooflights. The map uses [OpenStreetMap data and Environment Agency heights](../map/NOTICE.md).

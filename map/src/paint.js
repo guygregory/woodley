@@ -166,6 +166,23 @@ function road(c,line,year,pass,detail){
     }
     return;
   }
+  if(k==='greenPath'||k==='doorPath'||k==='brickPath'){
+    if(pass!==0)return;
+    const main=k==='greenPath',brick=k==='brickPath';
+    outline(c,p,w+.105,'#827966');
+    outline(c,p,w,main?'#888179':brick?'#b3977d':'#c4bbab');
+    if(detail){
+      for(let j=2;j<p.length;j+=2){
+        const x=p[j-2],y=p[j-1],dx=p[j]-x,dy=p[j+1]-y,len=Math.hypot(dx,dy);
+        local(c,x,y,Math.atan2(dy,dx));
+        const pitch=main?2.42:brick?.21:.79;
+        for(let k=pitch;k<len;k+=pitch)rect(c,k,0,brick?.021:.036,w,'#584c3e66');
+        if(brick)for(let k=-3;k<=3;k++)rect(c,len/2,k*.116,len,.016,'#7357417f');
+        c.restore();
+      }
+    }
+    return;
+  }
   const isRoad=['street','lane','main'].includes(k);
   let fill=paths[k];
   if(year>=1974&&isRoad&&section(line.i,year)?.carriageway)fill='#75726d';

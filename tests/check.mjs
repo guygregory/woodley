@@ -276,6 +276,42 @@ function bankClearance(deck,site){
   const half=(w*Math.abs(Math.sin(b))+d*Math.abs(Math.cos(b)))/2;
   return centre-half-deck.bounds[1]-inventory.dimensions[deck.model][1]/2;
 }
+function checkGreen(town){
+  const spines=town.lines.filter(l=>l.k==='greenPath');
+  const doors=town.lines.filter(l=>l.k==='doorPath'||l.k==='brickPath');
+  const trunks=town.trees.filter(t=>t.kind===8||t.kind===9);
+  const lamps=town.props.filter(t=>t.model==='PathLight');
+  const built=town.year>=1974;
+  assert.deepEqual([spines.length,doors.length,trunks.length,lamps.length],
+    built?[1,11,2,1]:[0,0,0,0],town.year+' path and frontages');
+  if(!built)return;
+  const [main]=spines;
+  // Distance and side of the closest segment, including the kink at the lamp.
+  function offset({p},x,y){
+    let best=Infinity;
+    for(let i=2;i<p.length;i+=2){
+      const dx=p[i]-p[i-2],dy=p[i+1]-p[i-1],a=x-p[i-2],b=y-p[i-1];
+      const t=Math.max(0,Math.min(1,(a*dx+b*dy)/(dx*dx+dy*dy)));
+      const dist=Math.hypot(a-t*dx,b-t*dy);
+      if(dist<Math.abs(best))best=(dx*b-dy*a<0?-1:1)*dist;
+    }
+    return best;
+  }
+  assert.ok(offset(main,trunks[0].x,trunks[0].y)*offset(main,trunks[1].x,trunks[1].y)<0,
+    'the shared path must pass between the two trunks');
+  // Exclude the former perimeter loop even if it returns as a normal walk.
+  const centre=greenPoint(5,16.5);
+  assert.ok(!town.lines.some(l=>l.k==='walk'&&Math.abs(offset(l,...centre))<8),
+    'no parallel perimeter path through the green');
+  for(const {p} of doors){
+    assert.ok(Math.abs(offset(main,p.at(-2),p.at(-1)))<.01,'a door path stops short');
+  }
+  for(const {x,y,kind} of [...trunks,...lamps])for(const line of [main,...doors]){
+    assert.ok(Math.abs(offset(line,x,y))>line.width/2+(kind ? .44 : .11),
+      'keep trunks and lamp off the path in '+town.year);
+  }
+}
+
 const previous=new Map();
 let continuity=0;
 for(let year=1820;year<=2027;year++){
@@ -286,6 +322,7 @@ for(let year=1820;year<=2027;year++){
   }
   assert.equal(town.grid.length,256);
   for(const p of R.places)assert.ok(Number.isFinite(town.ground(p.easting-476000,p.northing-172000)));
+  checkGreen(town);
   const models=new Set(town.sites.map(i=>i.model));
   assert.equal(models.size,town.sites.length,'Duplicate landmark in '+year);
   const expected=inventory.sites.filter(v=>year>=v.start&&year<(v.end||2028));

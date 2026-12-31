@@ -100,7 +100,66 @@ def pine(b,tone):
                 b.face([C,point(.849,.034*k,-.127),A][::k],shade(f,.922),LEAF)
 
 
+def green_tree(b,slender):
+    """Two open-grown crowns flanking the footway. The pale trunk leans
+    away from its neighbour. Thick ivy wraps the other trunk below the fork.
+    Foliage follows the leafy season used across the rest of the atlas."""
+    rng=Random(8931 if slender else 541)
+    bark='c0b7a3' if slender else '806a4b'
+    tone='849655' if slender else '617c41'
+    radius=.18 if slender else .255
+    lean=.185 if slender else .043
+    def stem(z):
+        return (max(z,0)*lean,.054*sin(z*1.62),z)
+    top=stem(8.8)
+    if not b.lod:
+        branch(b,stem(-1),top,radius*1.35,.048,bark,6)
+        leafmass(b,stem(7.11),(3.15,3.2,2.96),tone,1,.22)
+        return
+    for i,(z,t) in enumerate(zip([-1,.27,1.78,3.44,5.27,7],[.27,1.78,3.44,5.27,7,8.8])):
+        branch(b,stem(z),stem(t),radius*[1.58,1.1,.98,.87,.68,.37][i],
+               radius*[1.11,.99,.89,.69,.38,.11][i],bark,9)
+    for j in range(7):
+        a=2*pi*j/7
+        branch(b,stem(.62),(.51*cos(a),.51*sin(a),-.07),radius*.76,.062,bark)
+    # Trunk markings or climbing foliage. Leave short clear stretches of bark.
+    for j in range(27 if b.lod==2 else 10):
+        z=rng.uniform(.6,4)
+        x,y,_=stem(z)
+        a=rng.random()*2*pi
+        x+=radius*.91*cos(a)
+        y+=radius*.91*sin(a)
+        if slender:
+            branch(b,(x,y,z),(x+.022,y,z+rng.uniform(.04,.17)),.038,.016,'625546',4)
+        elif z>1.05:
+            leafmass(b,(x,y,z),(.185,.206,.24),rng.choice(['415d2d','657f37','4f692c']),1,.29)
+    # Keep both trees open below their crowns so the path remains visible.
+    leafmass(b,stem(7.8),(1.95,2.08,2.18),tone,1,.19)
+    for i in range(12):
+        a=2.4*i
+        z=5.1+i*.315
+        reach=(2.69-.071*i)*rng.uniform(.87,1.08)
+        x,y,_=stem(z*.63)
+        x+=reach*cos(a)
+        y+=reach*sin(a)
+        fork=stem(2.48+i*.27)
+        elbow=(fork[0]*.65+.35*x,fork[1]*.6+.4*y,z-1.31)
+        branch(b,fork,elbow,.104 if not slender else .077,.061,bark)
+        branch(b,elbow,(x,y,z),.062,.02,'705c46')
+        for k in range(3 if b.lod==2 else 1):
+            theta=a+2.1*k
+            tip=(x+.61*cos(theta),y+.53*sin(theta),z+rng.uniform(-.54,.51))
+            if b.lod==2:branch(b,elbow,tip,.041,.015,'715a41',4)
+            extent=1.07 if b.lod==2 else 1.5
+            leafmass(b,tip,(extent,extent,extent*1.21),shade(tone,rng.uniform(.91,1.13)),1,.27)
+            if b.lod==2:
+                for v in range(3):
+                    leafmass(b,(tip[0]+.95*cos(theta+2*v),tip[1]+.96*sin(theta+2*v),tip[2]-.33),
+                             (.52,.53,.76),shade(tone,rng.uniform(.88,1.14)),1,.3)
+
+
 def tree(b,n):
+    if n in (8,9):return green_tree(b,n==9)
     tone=['788e4e','75934b','5e7e46','658343','819448','66815a','52713d','425e47'][n]
     if n==7:
         pine(b,tone)

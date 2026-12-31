@@ -1,6 +1,7 @@
 // A clue for each of the ten locations and a short explanation of each
 // model. Evidence of a feature and evidence of its exact form are separate.
 import {asset,link} from './collection.js';
+import {fresh} from './files.js';
 import {overlayLink} from './surveys.js';
 import {act,esc,icon,label,outbound} from './html.js';
 
@@ -106,7 +107,7 @@ note('WestPairs','Filling the gap','Look across the road from the first few home
 note('Terraces','Five homes by the road','Count the front doors. Can you find a group of three and a pair? Follow the short paths back to the road.','street-1967','D77');
 note('WestGarages','Which row is longer?','Find the flat roofs. A local photo shows the dark felt that keeps out the rain. Count six doors on one side and five on the other. We guessed the paint colours.','street-1967','D77');
 note('SouthTerrace','Why does the roof take a step?','Find four homes under one roof and two under the next. Follow the path to the front doors. Which pair sticks out towards the green?','street-1967','R25');
-note('NorthTerrace','Facing the green','Stand on the grass in your mind. Can you see front doors on both sides? Where would you walk to reach the garages?','street-1967','D77');
+note('NorthTerrace','Facing the green','Find one path across the grass. The smaller paths lead to front doors on both sides. Which two doors share a path?','street-1967','D77');
 note('EarlierFronts','Two short roofs','Find two little roofs in front of the long roof. A report tells us that people had added rooms here by 2013. We had to guess their exact shape.','street-1967','R25');
 note('GreenFront','Windows in a roof','Look for two panes of glass in the low roof. Why might you put windows up there? A drawing shows them and a later report tells us the room was built.','street-1967','R44');
 note('NorthAddition','The end of the row','Look at the house nearest the road. Can you trace the extra roof at its side? A plan helped us guess the shape.','street-1967','R48');
@@ -333,7 +334,12 @@ export function evidenceClue(s,model){
   const date=a.title?a.date.slice(0,4):source.date;
   const caption=(a.title||'Ordnance Survey')+' · '+date;
   const displayTitle=a.kind==='photo'?'Open photograph':'Open survey';
+  const green=s.v.year>=2026&&['NorthTerrace','SouthTerrace','GreenFront'].includes(model);
+  const roofView=fresh('map/assets/green-path.webp');
   return '<section class="clue-proof"><h3>'+esc(title)+'</h3><p>'+esc(body)+'</p>'+
+    (green?'<figure class="path-picture"><a href="'+roofView+'" target="_blank" rel="noopener">'+
+      '<img src="'+roofView+'" width="1100" height="825" alt="Open the full model picture. One path passes between two trees. Smaller paths lead to the front doors."></a>'+
+      '<figcaption><small>3D model · 2027 · based on a local photograph</small>Can you trace the path between the trees with your finger?</figcaption></figure>':'')+
     '<button class="map-choice" '+act('asset',id)+'><img src="research/'+a.file+'" alt="">'+
     '<span>'+label(a.source+' · '+date)+'<b>'+displayTitle+'</b><small>'+esc(a.alt)+'</small></span>'+icon('zoom',18)+'</button>'+
     '<div class="actions">'+overlayLink({asset:id,label:caption})+

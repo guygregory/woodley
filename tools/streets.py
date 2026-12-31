@@ -20,7 +20,6 @@ import time
 from playwright.sync_api import sync_playwright
 
 root = Path(__file__).resolve().parents[1]
-width, height = 1485, 900
 out = root / '.test-output'
 dest = root / 'map' / 'views'
 
@@ -30,7 +29,7 @@ class Quiet(SimpleHTTPRequestHandler):
         pass
 
 
-def draw(jobs):
+def draw(jobs, width=1485, height=900):
     out.mkdir(exist_ok=True)
     dest.mkdir(exist_ok=True)
     subprocess.run(['node_modules/.bin/esbuild', 'tools/streets.js', '--bundle',
@@ -66,7 +65,7 @@ if __name__ == '__main__':
     parser.add_argument('--missing', action='store_true')
     args = parser.parse_args()
     scenes = json.loads((root / 'research/data/scenes.json').read_text())
-    unknown = set(args.ids) - {s['id'] for s in scenes}
+    unknown = set(args.ids) - {s['id'] for s in scenes} - {'green-path'}
     if unknown:
         parser.error('Unknown scenes ' + ', '.join(sorted(unknown)))
     jobs = []
@@ -83,3 +82,11 @@ if __name__ == '__main__':
             jobs.append((scene['place'], year, params, name))
     if jobs:
         draw(jobs)
+    if not args.ids or 'green-path' in args.ids:
+        # One illustrative view across the green for the model notes.
+        # Same georeferenced perspective renderer as the comparison pairs.
+        name = root/'map/assets/green-path.webp'
+        if not args.missing or not name.is_file():
+            camera = dict(eye=[733.72362,110.61316,15.22], look=[723.98627,126.9283,8.86269],
+                          fov=95, light=[-430,1110,536])
+            draw([('road',2027,camera,name)],1100,825)

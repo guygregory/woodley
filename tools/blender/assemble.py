@@ -104,11 +104,11 @@ def which(key):
         return landmarks
     if (key.startswith('Oak') and key[3:4].isdigit()) or key=='GardenBorder':
         return greenery
-    if key in ('Hedge', 'Fence'):
+    if key in ('Hedge', 'Fence', 'GateBrick', 'GardenEdge'):
         return edges
     if key.startswith('Rail') or key.removesuffix('Detail') in ('Car', 'Saloon', 'Motor', 'Estate', 'Tourer', 'Signal', 'Pier', 'Engine', 'Wagon', 'TrafficLights', 'CrossingRail', 'BusStop'):
         return tracks
-    if key in ('Lamp', 'Bench', 'PlayFenceEast', 'PlayFenceWest', 'PlanterBench'):
+    if key in ('Lamp', 'PathLight', 'Bench', 'PlayFenceEast', 'PlayFenceWest', 'PlanterBench'):
         return props
     return homes
 
