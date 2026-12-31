@@ -532,8 +532,15 @@ button.object-info:hover{background:#edf0df}
   #story .topline .square{width:35px;height:35px}
   #story .topline .square .icon{width:20px;height:20px}
   .place-title{font-size:26px;text-wrap:pretty;line-height:1.12}
-  .clue-thumb{height:clamp(112px,17vh,169px)}
   .story-content{padding:0 18px 18px}
+  /* Keep the Place arrows still as text wraps. Pictures can shrink,
+     but longer quotes scroll with the rest of the story. */
+  #story:has([data-do=cycle]){height:clamp(430px,300px + 17vh,470px)}
+  #story:has([data-do=cycle]) .story-content{display:flex;flex-direction:column;flex:1}
+  .story-content>*{flex-shrink:0}
+  .clue-thumb{height:clamp(112px,17vh,169px);flex:1 0 96px;min-height:96px}
+  .clue-thumb:has(blockquote){flex-basis:auto;height:auto}
+  .clue-thumb blockquote{font-size:clamp(18px,5.5vw,22px);padding-block:8px}
   .excerpt{font-size:15.5px}
   #mapnote{left:var(--gap);right:var(--gap);bottom:calc(var(--base) + 72px);gap:5px}
   .status{padding:5px 7px}

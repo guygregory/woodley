@@ -117,7 +117,7 @@ function playback(on){
 function stop(){if(playing)playback(false)}
 function visit(id,camera=cameras[id],options={}){
   s.scan='';s.hunt=s.found=false;beforeScan='';endTape();
-  const {keep=false,pair='',same=false,lesson='',index=0,split=0}=options;
+  const {keep=false,pair='',same=false,lesson='',index=0,split=0,expanded=false}=options;
   const year=s.v.year;
   if(!same)s.v=asView(camera);
   if(keep)s.v.year=year;
@@ -127,7 +127,7 @@ function visit(id,camera=cameras[id],options={}){
   s.other=pair&&camera[6]!=null?camera[6]:timePair(id,s.v.year);
   s.compare=split>0&&split<100;s.portion=s.compare?split:50;
   s.weather=autoWeather(id,s.v.year);
-  s.hidden=false;s.expanded=false;
+  s.hidden=false;s.expanded=expanded;
   refresh();touchYear();
 }
 function goPair(id,lesson='',index=0,keep=false){
@@ -300,7 +300,11 @@ function changeView(action,tag){
     case 'inn-view':
       visit('bridge',[537,-446,36,282,18,v.year,v.year===2007?2016:2007],{pair:'tables'});return;
     case 'place':visit(tag,undefined,{keep:sheets.keep});return;
-    case 'cycle':visit(places[(place.get(s.id).number-1+Number(tag)+places.length)%places.length].id,undefined,{keep:true});return;
+    case 'cycle':{
+      const next=(place.get(s.id).number-1+Number(tag)+places.length)%places.length;
+      visit(places[next].id,undefined,{keep:true,expanded:s.expanded});
+      return;
+    }
     case 'preset':{
       const a=view.get(tag);
       visit(a.place,frameFor(a),{pair:a.pair});return;
@@ -451,7 +455,7 @@ $('wipe').oninput=e=>{s.portion=Number(e.target.value);atlas.wipe();write()};
 let sizeFrame;
 window.addEventListener('resize',()=>{
   clearTimeout(sizeFrame);
-  sizeFrame=setTimeout(()=>{s.expanded=false;refresh()},115);
+  sizeFrame=setTimeout(refresh,115);
 });
 pointers(atlas,stop,selectModel,measure);
 rail(s,setYear,stop);

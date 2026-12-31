@@ -366,10 +366,28 @@ def test_small(p,base):
     shot(p,'phone')
     p.locator('#mini [data-do="expand"]').tap()
     assert p.locator('#story').is_visible()
+    # Tap the same two screen positions, even when the place title wraps.
+    # Looking up a fresh button for each tap would hide a moving target.
+    places=get_data('places')['places']
+    index=next(i for i,item in enumerate(places) if item['id']=='school')
+    arrows={}
+    for step in (-1,1):
+        box=p.locator(f'#story [data-do="cycle"][data-val="{step}"]').bounding_box()
+        arrows[step]=(box['x']+box['width']/2,box['y']+box['height']/2)
+    for step in [-1,-1,1,1]+[1]*len(places):
+        p.touchscreen.tap(*arrows[step])
+        index=(index+step)%len(places)
+        assert p.locator('#story').is_visible()
+        assert p.inner_text('#story .place-title')==places[index]['name']
+        state=fragment(p)
+        assert state['place']==places[index]['id'] and state['year']=='1967',state
+    draw(p,1967)
+    shot(p,'phone-places')
     p.locator('#story [data-do="pictures"]').tap()
     assert p.locator('dialog').is_visible()
     shot(p,'phone-evidence')
     click(p,'teacher');click(p,'dismiss');click(p,'minimise')
+    assert p.locator('#story').is_hidden() and p.locator('#mini').is_visible()
     click(p,'compare');draw(p)
     slider=p.locator('#rule span').bounding_box()
     x=slider['x']+slider['width']/2;y=slider['y']+slider['height']/2
@@ -383,6 +401,12 @@ def test_small(p,base):
     touch('touchStart',[(100,280),(200,280)])
     touch('touchMove',[(74,246),(240,289)]);touch('touchEnd',[]);draw(p)
     assert float(fragment(p)['view'].split(',')[2])<180,fragment(p)
+    p.set_viewport_size({'width':320,'height':568})
+    p.goto(base+'#place=fields&year=1932&mode=2d');draw(p,1932)
+    p.locator('#mini [data-do="expand"]').tap()
+    assert p.locator('#story .clue-thumb blockquote').is_visible()
+    assert p.locator('#story .clue-thumb').evaluate('e=>e.scrollHeight<=e.clientHeight+1')
+    p.locator('#story [data-do="minimise"]').tap()
     for w,h in [(320,640),(390,844),(740,790),(768,1024),(820,510),(1024,768),(1200,700),(1920,1080)]:
         p.set_viewport_size({'width':w,'height':h});p.wait_for_timeout(210);draw(p)
         for key in ['#masthead','#timeline','#mapnote','#story','#mini','#tools']:
