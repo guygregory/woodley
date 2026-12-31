@@ -40,6 +40,20 @@ for ob in named.objects:
     dimensions = inventory['dimensions'][ob.name]
     bounds = list(zip(*ob.bound_box))
     assert all(abs(max(values)-min(values)-w)<.003 for values,w in zip(bounds,dimensions))
+if 'WestGarages' in expected:
+    # Sample the actual mesh across the full depth of every bay. A fall,
+    # a ridge or a gap between strips would contradict the local roof view.
+    court = json.loads((ROOT/'map/data/rivermead-green.json').read_text())['groups']['WestGarages']
+    u0,v0,z0 = court['origin']
+    garage = named.objects['WestGarages']
+    for u,v,angle,level,kind,w,d,h,count in court['plots']:
+        assert abs(angle)==90 and kind=='lockups'
+        for j in range(count):
+            y = v-v0 + w*((j+.5)/count-.5)
+            for offset in [-.42,0,.42]:
+                start = Vector((u-u0+d*offset,y,5))
+                hit,point,normal,_ = garage.ray_cast(start,Vector((0,0,-1)))
+                assert hit and normal.z>.999 and abs(point.z-(level-z0+h-.025))<.015, (j,point)
 # Viewport swatches are constant across each face, including leaves.
 for mesh in bpy.data.meshes:
     if 'Studio swatches' in mesh.uv_layers:

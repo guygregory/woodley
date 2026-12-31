@@ -15,6 +15,8 @@ import {suspension,roadLevel} from '../map/src/traffic.js';
 import scenes from '../research/data/scenes.json' with {type:'json'};
 import {landmarks,evidenceClue} from '../map/src/notes.js';
 import {terrain,levels} from '../map/src/geo.js';
+import {greenPoint} from '../map/src/green.js';
+import green from '../map/data/rivermead-green.json' with {type:'json'};
 import {pictures,projector,teacher,factPage,detail,trailPage} from '../map/src/exhibits.js';
 import {OrthographicCamera,Vector3} from 'three';
 
@@ -136,6 +138,35 @@ for(const [id,name,pair,camera] of R.extraViews){
 }
 console.log('All landmark clues and additional views passed');
 const ground=levels(values,2027);
+// D77 has a six and a five facing across one yard. The older court
+// across the road has different divisions and starts in another year.
+const {WestGarages,SouthTerrace,NorthTerrace,GreenFront,SouthAddition}=green.groups;
+const [west,east]=WestGarages.plots;
+assert.deepEqual(WestGarages.plots.map(p=>[p[2],p[8]]),[[90,6],[-90,5]]);
+assert.ok(east[0]-west[0]-(east[6]+west[6])/2>6);
+for(const [u,v,rot,level,,w,d,,count] of WestGarages.plots){
+  assert.ok(Math.abs(v-w/2-49.26)<.01);
+  for(let i=0;i<count;i++){
+    const threshold=greenPoint(u+Math.sign(rot)*(d/2+.28),v-w/2+w*(i+.5)/count);
+    assert.ok(Math.abs(ground(...threshold)-level)<.13,'garage threshold above or below yard');
+  }
+}
+assert.deepEqual(SouthTerrace.plots.map(p=>[p[2],p[8]]),[[180,4],[180,2]]);
+assert.deepEqual(NorthTerrace.plots.map(p=>[p[2],p[8]]),[[0,3],[0,2]]);
+for(const {plots:[a,b]} of [SouthTerrace,NorthTerrace]){
+  assert.ok(Math.abs(b[1]-a[1]-4)<.2,'stagger in R25');
+  assert.ok(Math.abs(a[0]+a[5]/2-b[0]+b[5]/2)<.01,'shared party wall');
+}
+const [[blockX,blockY,,,,,depth],[pairX,,,,,pairWidth]]=SouthTerrace.plots;
+const [[frontX,frontY,,,,,projection]]=GreenFront.plots;
+const [[wingX,,,,,wingWidth]]=SouthAddition.plots;
+// A neighbouring consent did not result in building work. Keep the
+// third original doorway clear between the projected front rooms.
+for(const {plots} of Object.values(green.groups))for(const [x,y,,,kind,w] of plots){
+  if(kind==='front'&&y<10)assert.ok(Math.abs(x-2.45)>w/2,'unchanged frontage beside the rooflights');
+}
+assert.ok(frontX>blockX&&Math.abs(frontY-projection/2-blockY-depth/2)<.05);
+assert.ok(Math.abs(wingX-wingWidth/2-pairX-pairWidth/2)<.05);
 assert.deepEqual(Object.keys(pins),scenes.map(s=>s.id));
 const kinds=new Set();
 for(const f of scenes){
@@ -270,6 +301,9 @@ for(let year=1820;year<=2027;year++){
     previous.set(s.model,current);
   }
   assert.equal(models.has('SeniorSchool'),year>=1939);
+  if(year>=1974)for(const [x,y] of [[710.6,154.8],[721.6,157.5]]){
+    assert.ok(!town.homes.some(h=>Math.hypot(h.x-x,h.y-y)<.6),'duplicate garage block');
+  }
   assert.equal(models.has('StationForecourt'),year>=2023);
   assert.equal(models.has('LinesideRange'),year>=1987);
   assert.equal(models.has('BedShrubs'),year>=2024);
@@ -348,6 +382,10 @@ for(let year=1820;year<=2027;year++){
   assert.equal(town.areas.some(a=>a.k==='flood'),year===2007);
   assert.ok(!Array.from(models).some(k=>/canopy/i.test(k)));
   for(const [name,a,b] of [['WestBlock',1959,2014],['WestRange',1967,2000],['TwoCourts',1959,1974],
+    ['GarageCourts',1967,2028],['WestGarages',1974,2028],['NorthTerrace',1974,2028],
+    ['SouthTerrace',1974,2028],['EarlierFronts',2013,2028],['GreenFront',2018,2028],
+    ['NorthAddition',2018,2028],['OldLeanTo',2016,2025],['SouthAddition',2025,2028],
+    ['GardenRoom',2025,2028],
     ['SmallHall',2000,2028],['EarlierFront',1939,2005],['SouthExtensions',2005,2028],
     ['AddingtonEast',1974,2012],['AddingtonNorth',1974,2012],['EastPortable',2006,2012],
     ['LinkedRoom',2006,2012],['GlassRoof',2025,2028],['PlayHouse',2025,2028],

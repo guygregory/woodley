@@ -81,7 +81,7 @@ def collect(p, work):
             page.on('pageerror', lambda e: print('Error preparing the scene', e, flush=True))
             page.goto(f'http://127.0.0.1:{server.server_port}/' + entry.relative_to(ROOT).as_posix())
             scene = page.evaluate('(p)=>window.buildScene(p)', {
-                'year': p.year, 'weather': p.weather, 'bounds': AREAS[p.area],
+                'year': p.year, 'area': p.area, 'weather': p.weather, 'bounds': AREAS[p.area],
                 'pixels': {'light': .68, 'medium': 1.2, 'high': 6.6}[p.detail]
             })
             scene.update(area=p.area, detail=p.detail, resolution=p.resolution)

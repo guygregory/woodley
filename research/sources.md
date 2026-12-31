@@ -700,6 +700,36 @@ Volumes 2–5 span December 1960 to July 1969. Look for land transfers and agree
 Royal Berkshire Archives · 1936-1972 · Catalogue<br>
 See administrative history. The name was Building and Planning Committee from July 1945 until May 1972. For the minute volume sequence use R38.
 
+### R44
+
+**[182594 · report on a front extension by the green](https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=10B7C662D3A111E880E1000D3AB3C255)** · [Related record](https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=F9A22C8FC4CC11E880D4000D3AB5D1F1)<br>
+Wokingham Borough Council · 19 October 2018 · Planning record<br>
+PDF pp. 2–3. The officer distinguishes a neighbour’s existing three-metre extension under 130474 from the new proposal. Compare the existing work with D66. The attached plan for the next house does not establish completion.
+
+### R45
+
+**[163100 · decision on the two-storey side addition](https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=0CE1686E862D11E880CF000D3AB5D1F1)** · [Related record](https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=4C503861862F11E880CF000D3AB5D1F1)<br>
+Wokingham Borough Council · 16 March 2017 · Planning record<br>
+Read the approved drawings list with D67 and the report, p. 4. The revision separates the side addition from the earlier scheme for the rear. Permission gives no completion date.
+
+### R46
+
+**[171928 · proposed rear room and side elevations](https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=4235F7E2B00611E880D4000D3AB5D1F1)** · [Related record](https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=4235F7DDB00611E880D4000D3AB5D1F1)<br>
+Wokingham Borough Council · August 2017 · Planning record<br>
+Compare the north, south and east elevations with D67. The little flat roof at the back is a separate change. The related certificate concerns lawfulness and cannot date building work.
+
+### R47
+
+**[171928 · earlier rear roof in a site photograph](https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=4235F7E1B00611E880D4000D3AB5D1F1)**<br>
+Wokingham Borough Council · 2017 · Planning record<br>
+Exterior photograph in the application file. A low structure already stood behind the house. A similar low return in height data alone cannot establish which version survives.
+
+### R48
+
+**[051540 · the other end house facing the green](https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=E3F5BC78849211E880CF000D3AB5D1F1)**<br>
+Wokingham Borough Council · 2005 · Planning record<br>
+PDF p. 2, site plan, and p. 7, elevations. Compare the projected front and wider end with the outline in D77 and the higher roof surface in D61. The details of the later finish are uncertain.
+
 <a name="set-m"></a>
 
 ## Ordnance Survey sheets
@@ -2344,7 +2374,7 @@ Page 1, existing front and flank. A continuous roof sits above a patterned upper
 
 **[163100 · Rivermead Road · front and end of a terrace](https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=8672DA47862911E880CF000D3AB5D1F1)**<br>
 Wokingham Borough Council · 23 February 2017 · filed · Planning record<br>
-Use only the existing elevations and the street outline. Compare the gable, depth and line of the neighbouring houses with the different roof shape of a semi. Exterior type only.
+Revised sheet 150–01C. Compare the existing low glazed room at the end of the terrace with the narrower, two-storey gable in the proposal. R45 covers the side addition. Check the later rear proposal separately against R46 and R47.
 
 ### D68
 
@@ -2404,7 +2434,7 @@ An application for an addition to a dwelling in the new close. Its address is us
 
 **[182594 · Rivermead · the shape of the western rows](https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=6B8AE8D3C4CA11E880D4000D3AB5D1F1)**<br>
 Wokingham Borough Council · 20 September 2018 · filed · Planning record<br>
-Use the roof outlines and the shift of the building lines in this 2018 consultation map. See R25 for the reported setback. The coloured boundary relates to consultation, not construction.
+The western terraces face one another across a path. Count the divisions of the two short garage rows beside the turning head. Compare the stepped fronts with R25. The heavy line and envelope symbols mark consultation, not building work.
 
 ### D78
 

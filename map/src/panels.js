@@ -153,6 +153,7 @@ export function credits(){
     '<p>© Environment Agency copyright and/or database right 2025. All rights reserved. LIDAR Composite 1 m terrain and surface models used under the '+openLink('https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/','Open Government Licence v3.0')+'.</p>'+
     '<h3>Download a Blender scene</h3><p>Every file includes terrain, buildings and cameras. Use the left and right arrow keys to change views.</p>'+
     '<ul class="model-downloads">'+[
+      ['models/Road-2027.blend','Rivermead Road · 2027',11.7],
       ['models/School-2027.blend','Rivermead Primary · 2027',14.3],
       ['models/Loddon-2027.blend','Loddon Bridge and Showcase · 2027',42.6],
       ['models/Centre-2027.blend','Town centre and park · 2027',19.5],

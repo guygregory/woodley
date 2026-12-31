@@ -167,7 +167,7 @@ def check():
     assert not sites.intersection(props)
     assert set(lib['dimensions'])==sites|props
     for name, minimum in [('Woodley',800000), ('Rivermead-1967',14_000_000), ('Woodley-1967',40_000_000),
-                          ('School-2027',11_000_000), ('Loddon-2027',32_000_000),
+                          ('Road-2027',10_000_000), ('School-2027',11_000_000), ('Loddon-2027',32_000_000),
                           ('Centre-2027',18_000_000), ('Loddon-2007',30_000_000),
                           ('Rivermead-1939',10_000_000), ('Fields-1974',20_000_000)]:
         scene = ROOT/'models'/(name+'.blend')
@@ -176,7 +176,7 @@ def check():
         assert minimum < scene.stat().st_size < 50*1024*1024
         if name!='Woodley':
             assert ('models/'+scene.name) in (ROOT/'map/src/panels.js').read_text()
-    print('Eight dated Blender downloads present')
+    print('Nine dated Blender downloads present')
     print(f'Blender library with {len(sites)} site models and {len(props)} reusable models')
     for f in ['THREE','FFLATE','MESHOPT']:
         assert 'Permission is hereby granted' in (ROOT/f'map/{f}-LICENSE.txt').read_text()

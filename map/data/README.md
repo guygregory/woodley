@@ -20,6 +20,8 @@ Historical Ordnance Survey extracts and measurements are reproduced with the per
 | [junctions.json](junctions.json) | Lane counts, direction, turn arrows where recorded, 33 traffic signal and crossing nodes, and two bus stops on the A329. Keyed to OSM way IDs in the line records. Each fixture gives ID, type, x, y and the local direction in radians. |
 | [areas.json.gz](areas.json.gz) | 309 area records. Each row gives cover, first display year, exterior ring and optional interior rings. |
 | [trees.json.gz](trees.json.gz) | 15,751 candidate crowns. Each row gives x, y, estimated height and radius. These are local maxima away from roofs and roads. |
+| [rivermead.json](rivermead.json) | Street groups and their plots in the atlas frame. The western court uses its own frame below. |
+| [rivermead-green.json](rivermead-green.json) | [Western terraces and garages](../../models/evidence.md#the-bend-and-the-western-rows). The datum gives x, y and rotation in degrees. Each plot gives local u, v, extra rotation, ground level, type, width, depth, height and a count or design variant. Start years are inclusive and end years exclusive. |
 | [inventory.json](../models/inventory.json) | Blender mesh dimensions, grid placements, time intervals and source IDs. Yaw here is in degrees. |
 
 Vertices are flat lists of alternating x and y. Plan units are metres on the British National Grid, EPSG 27700. Add 476000 to x for easting and 172000 to y for northing. The model bounds are E 475200–478400 and N 170800–174000, a 3.2 km square. Detailed work is concentrated within the ten places. Geometry outside the square may be clipped.

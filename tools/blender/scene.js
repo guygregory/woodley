@@ -14,7 +14,7 @@ function dataURL(array){
   for(let n=0;n<bytes.length;n+=24576)raw+=String.fromCharCode(...bytes.subarray(n,n+24576));
   return btoa(raw);
 }
-window.buildScene=async function({year,weather,bounds,pixels}){
+window.buildScene=async function({year,weather,bounds,pixels,area}){
   const [west,south,east,north]=bounds;
   const contains=(x,y)=>x>=west&&x<east&&y>=south&&y<north;
   scene=terrain(await dataFiles(),year,weather);
@@ -55,6 +55,11 @@ window.buildScene=async function({year,weather,bounds,pixels}){
   const viewpoints=[];
   function camera(name,[x,y,span,heading,pitch]){
     if(contains(x,y)&&!viewpoints.some(v=>v[0]===name))viewpoints.push([name,x-800,y-400,scene.ground(x,y),span,heading,pitch]);
+  }
+  // Start the compact Rivermead Road download on the two terraces.
+  if(area==='road'&&year===2027){
+    const [,name,,view]=extraViews.find(([,label])=>label==='Across the green');
+    camera(name,view);
   }
   for(const id of ['school','road','companions','bridge','fields','showcase','precinct','crockhamwell','library','oakwood']){
     camera(shortPlaces[id],cameras[id]);

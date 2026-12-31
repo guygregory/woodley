@@ -1,14 +1,17 @@
 // The materialised frames in tools/blender/estate.py use these same
 // entrances, ridgelines and ground levels. No household information.
+import {common,greenBounds} from './green.js';
 import groups from '../data/rivermead.json' with {type:'json'};
 import {RAD,hash,atGrid,clamp,mix} from './geo.js';
-export const estateBounds={};
+export const estateBounds={...greenBounds};
 for(const [key,{origin:[a,b,c],plots}] of Object.entries(groups))
   estateBounds[key]=plots.map(([x,y,deg,z,,w,d,h])=>[x-a,y-b,w,d,h+z-c,deg]);
 
 // Replace only those modern envelopes covered by a detailed group. Some
 // blocks are partitioned by OSM into narrow strips with shared ridges.
 export function replaced(x,y){
+  // Shed boxes over the west lock-ups are separate from the eastern court.
+  if(Math.hypot(x-721.6,y-157.5)<.6||Math.hypot(x-710.6,y-154.8)<.6)return true;
   if(x<709||x>827||y< -34||y>192)return false;
   return (x>748&&x<772&&y< -11)||
     (x>783&&x<799&&y>=-8&&y<37)||
@@ -102,18 +105,17 @@ export function street(Y,{area:A,line:L,boundary,tree:T,prop:P,row,oval,sites}){
   for(const [x,y,xx,yy] of [[801,76,833,65],[805,88,836,78],[806,106,841,92],[818,114,845,104]])
     boundary([x,y,xx,yy],1.16,'Hedge',.025);
   if(Y>=1974){
+    common(Y,{area:A,line:L,boundary,prop:P,tree:T,sites});
     // Rivermead Open Space. D74 labels a playground. R07 calls it a
     // fenced grassed area. The evidence gives no apparatus inventory.
     boundary([781.66,45.71,780.29,35.37,787.8,33.2,798.97,61.11,785.5,69.84,781.95,48.52],1.06,'Fence',0);
     L('walk',1.46,[778.1,47.53,782.5,46.92]);
     for(const [x,y] of [[782.4,36.88],[795.14,60.15],[787.29,66.42]])T(x,y,4.25,1.55,atGrid(x,y,871));
-    // Meet the ends of the stepped terrace paths at their actual
+    // Meet the ends of the stepped terrace paths at their modelled
     // setbacks. Keep the long shared paths off the carriageways.
-    for(const p of [[741.6,98.1,740.6,101.2],[728.5,124.2,727.2,128.1],
-      [738.8,131.9,749.94,135.61,751.69,136.21],
-      [752.1,105.1,764.07,109.12,767.76,111.7],
+    for(const p of [[757.414,106.946,764.07,109.12,767.76,111.7],
       [764.89,133.1,764.3,132,774.7,126.2,783.4,117.42],
-      [752.1,105.1,757.31,93.69,765.08,70.29,766.94,55.81,766.8,40.37,766.94,29.82,767.16,20.3,771.36,17.33],
+      [757.31,93.69,765.08,70.29,766.94,55.81,766.8,40.37,766.94,29.82,767.16,20.3,771.36,17.33],
       [758.41,90.4,764.65,93.04,771.56,101.37],[762.09,78.93,776.91,80.41]])
       L('walk',1.31,p);
   }

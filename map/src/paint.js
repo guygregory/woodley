@@ -1,3 +1,4 @@
+import {greenPoint,greenDivisions} from './green.js';
 import {soften} from './shore.js';
 import {paintApproach} from './wharfedale.js';
 import {paintPark} from './loddonpark.js';
@@ -15,13 +16,13 @@ const inks={
   pasture:'#a7b76f',
   patio:'#c8b9a4',lake:'#4b9096',wet:'#6a9390',grass:'#94b571',wood:'#819d5c',park:'#90b273',turf:'#84a85a',school:'#94ad68',
   gravel:'#c8ae80',earth:'#92795c',rough:'#b0aa76',sand:'#c3ad88',pitch:'#8ba657',sport:'#789982',
-  homes:'#9caf75',retail:'#bbb29e',parking:'#98968d',asphalt:'#928f84',yard:'#b4ac9c',pave:'#d1c3a9',court:'#b7a996',play:'#aaa792',
+  homes:'#9caf75',retail:'#bbb29e',parking:'#98968d',asphalt:'#928f84',garageApron:'#aaa59b',yard:'#b4ac9c',pave:'#d1c3a9',court:'#b7a996',play:'#aaa792',
   hay:'#cdb66d',reed:'#8e9f5b',garden:'#80a44b',flood:'#659e9a'
 };
 const fields=['#c3b677','#b7bf75','#b4bc6e','#c6b46c','#a4b56b','#ced08a','#c7b575','#b4ba71','#a8b770','#bab36e'];
 const paths={lane:'#85817a',street:'#918e83',path:'#c7b998',rail:'#7c7164',walk:'#c2b499',service:'#aeaa98',
   track:'#c1aa81',main:'#827f79',plaza:'#d8c6a7',river:'#438796',stream:'#518f95'};
-const priorities=['pasture','wood','park','school','pitch','turf','grass','retail','homes','hay','reed','rough','gravel','sand','earth','parking','yard','asphalt','pave','court','sport','play','garden','patio','lake','wet','flood'];
+const priorities=['pasture','wood','park','school','pitch','turf','grass','retail','homes','hay','reed','rough','gravel','sand','earth','parking','yard','asphalt','garageApron','pave','court','sport','play','garden','patio','lake','wet','flood'];
 function path(c,p,close=false){
   c.moveTo(p[0],p[1]);
   for(let i=2;i<p.length;i+=2)c.lineTo(p[i],p[i+1]);
@@ -59,6 +60,19 @@ function area(c,a,detail,year,plan){
     c.restore();
   }
   if(!detail)return;
+  if(k==='garageApron'){
+    // The overhead photograph shows a jointed hardstanding. Keep the
+    // joints in the same orientation as the doors on the skewed rows.
+    c.save();c.clip('evenodd');
+    const joint=(x,y,u,v,w)=>outline(c,[...greenPoint(x,y),...greenPoint(u,v)],w,'#534f4d80');
+    for(let i=0;i<7;i++){
+      const v=49.26+i*2.6;
+      joint(.8,v,7.6,v,.055);
+      joint(i%2?.82:6.07,v,i%2?2.46:7.6,v,.093);
+    }
+    joint(4.13,49.26,4.13,64.86,.052);
+    c.restore();
+  }
   if(['school','pitch','turf','park','parking','play','yard','sport','garden','gravel','hay','pave','lake','retail'].includes(k)){
     c.save();c.clip('evenodd');
     const [l,b,r,t]=bbox(p),cx=(l+r)*.5,cy=(b+t)*.5,w=r-l,d=t-b;
@@ -367,12 +381,17 @@ function building(c,site,dimensions,plan){
     for(const seat of [-1.49,0,1.49])rect(c,seat,0,.37,1.48,'#c69a60');
     for(const side of [-1,1])outline(c,[-1.79,side*.49,1.59,side*1.24],.1,'#e2c499');
   }else if(ranges[v]){
-    for(const [u,t,a,b,h,yaw=0] of ranges[v]){
+    for(const [i,[u,t,a,b,h,yaw=0]] of ranges[v].entries()){
       local(c,u,t,yaw*RAD);
       if(plan){
         rect(c,0,0,a,b,'#705542');
         rect(c,0,0,Math.max(.1,a-.39),Math.max(.1,b-.39),
-          v==='SchoolPanels'?'#455672':v==='Market'?'#427569':v==='Sail'||v==='Stage'?'#f7ecce':h>=9?'#886754':'#a18267');
+          v==='WestGarages'?'#677076':v==='SchoolPanels'?'#455672':v==='Market'?'#427569':v==='Sail'||v==='Stage'?'#f7ecce':h>=9?'#886754':'#a18267');
+        const count=greenDivisions[v]?.[i];
+        if(count){
+          for(let j=1;j<count;j++)rect(c,-a/2+j*a/count,0,.12,b,v==='WestGarages'?'#414746':'#725844');
+          rect(c,0,-b/2+.15,a-.28,.19,'#e5d5b8');
+        }
       }else if(!['FirstWaitrose','FrozenFood','WestRidge','SchoolPanels'].includes(v)){
         stamp(c,.19,.32,a+1,b+1,.51);
       }

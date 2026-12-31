@@ -6,6 +6,7 @@ import {fresh} from './files.js';
 // Local coordinates in all the flattened arrays are E − 476000 and N − 172000.
 import {roadFurniture,section,pavedWidth} from './junctions.js';
 import {earlierWay,earlierHome,observedStock} from './surveyed.js';
+import {greenLevel} from './green.js';
 import {terrace,thresholds} from './estate.js';
 import {valleyGrade} from './meadow.js';
 import {lakeGrade} from './northlake.js';
@@ -127,6 +128,7 @@ export function levels(values,year,weather='normal',lines){
       }
     }
     if(year>=1959&&e>743&&e<819&&n>135&&n<206)z=terrace(e,n,z);
+    if(year>=1974&&e>695&&e<761&&n>86&&n<179)z=greenLevel(e,n,z);
     if(year>=1965&&e>733&&e<806&&n> -44&&n<41)z=thresholds(e,n,z,year);
     if(year>=1932&&Math.abs(e-734)<17&&Math.abs(n+12.65)<17){
       const x=(e-734.1)*.77051+(n+12.65)*.63742,y=-(e-734.1)*.63742+(n+12.65)*.77051;

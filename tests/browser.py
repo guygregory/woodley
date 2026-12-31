@@ -22,7 +22,7 @@ def get_data(name):
     return json.loads((ROOT/'research/data'/(name+'.json')).read_text())
 parser=argparse.ArgumentParser()
 parser.add_argument('--url')
-parser.add_argument('--suite', choices=['core','registration','clues','flat','small','direct','failure','classroom','showcase','gallery','scenes','all'], default='all')
+parser.add_argument('--suite', choices=['core','registration','clues','flat','small','direct','failure','classroom','showcase','green','gallery','scenes','all'], default='all')
 parser.add_argument('--screens', action='store_true')
 args=parser.parse_args()
 SHOTS=ROOT/'.test-output'/'screens'
@@ -66,6 +66,58 @@ def shot(p,n):
 
 def report(p,n):
     print(n,p.evaluate("({mode:document.body.dataset.ready,backend:document.querySelector('#map').dataset.backend,year:document.querySelector('#map').dataset.year})"),flush=True)
+
+def test_green(p,base):
+    # Choose the two rows separately in the plan, including their rotated
+    # footprints. The lane between the rows must stay selectable as ground.
+    p.goto(base+'#place=road&year=2027&view=476715.26,172159.07,33,18.46,90&mode=2d&labels=off&card=off')
+    draw(p,2027)
+    assert p.locator('body').get_attribute('data-ready')=='plan'
+    shot(p,'west-plan')
+    rect=p.locator('#map').bounding_box()
+    x=rect['x']+rect['width']/2
+    height=p.locator('#timeline').bounding_box()['y']-rect['y']-18
+    y=rect['y']+height/2
+    step=min(rect['width'],height*1.62)/33
+    p.mouse.click(x,y)
+    assert not p.locator('dialog').is_visible()
+    for direction in [-1,1]:
+        p.mouse.click(x+direction*5.9*step,y)
+        p.locator('dialog').wait_for(state='visible',timeout=6000)
+        text=p.locator('dialog .clue-proof').inner_text()
+        assert 'D77' in text and 'six doors' in text,text
+        click(p,'dismiss')
+    print('Both rows select the western garage record and the lane stays clear',flush=True)
+    click(p,'flat')
+    draw(p,2027)
+    assert p.locator('body').get_attribute('data-ready')=='3d'
+    for title,span,other in [('Across the green',128,1974),('The six garage doors',31,1967),
+                             ('Opposite the six garages',32,1967),('New roofs along the green',48,1974)]:
+        click(p,'saved')
+        p.locator('button[data-do="extra"]').filter(has_text=title).click()
+        draw(p,2027)
+        state=fragment(p)
+        assert state['place']=='road' and float(state['view'].split(',')[2])==span,state
+        shot(p,'green-'+str(span))
+        if span in [31,48]:
+            click(p,'compare')
+            draw(p)
+            assert int(fragment(p)['compare'])==other,fragment(p)
+            click(p,'compare')
+            draw(p)
+        print(title,span,'passed',flush=True)
+    p.set_viewport_size({'width':390,'height':844})
+    p.goto(base+'#place=road&year=2027&view=476734,172110,48,216,57&labels=off&card=off')
+    draw(p,2027)
+    p.wait_for_timeout(500)
+    draw(p,2027)
+    shot(p,'green-phone')
+    click(p,'basis',parent='#mapnote')
+    click(p,'basis','GreenFront',parent='dialog')
+    assert 'D66' in p.locator('dialog .clue-proof').inner_text()
+    assert 'R44' in p.locator('dialog .clue-proof').inner_text()
+    print('Mobile rooflights linked to plan and report',flush=True)
+
 
 def test_core(p,base):
     start=time.monotonic()
@@ -152,7 +204,7 @@ def test_core(p,base):
     click(p,'dismiss')
     click(p,'layers')
     click(p,'credits')
-    for name in ['Rivermead-1967','Woodley-1967','School-2027','Loddon-2027',
+    for name in ['Rivermead-1967','Woodley-1967','Road-2027','School-2027','Loddon-2027',
                  'Centre-2027','Loddon-2007','Rivermead-1939','Fields-1974']:
         a=p.locator(f'dialog a[href="models/{name}.blend"]')
         assert a.count()==1 and a.is_visible()
@@ -776,7 +828,7 @@ def test_scenes(p,base):
 with address() as base,sync_playwright() as api:
     browser=api.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH') or shutil.which('chromium'),
                                 args=['--enable-unsafe-swiftshader','--disable-dev-shm-usage'])
-    for suite in ['core','registration','clues','flat','small','direct','failure','classroom','showcase','gallery','scenes']:
+    for suite in ['core','registration','clues','flat','small','direct','failure','classroom','showcase','green','gallery','scenes']:
         if args.suite not in ('all',suite):continue
         w,h=(390,844) if suite=='small' else (1144,751)
         errors=[]

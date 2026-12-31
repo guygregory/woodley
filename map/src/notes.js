@@ -103,7 +103,16 @@ note('StreetPairs','The houses by the bend','Follow the road north. A small squa
 note('EastHouses','Count the little steps','Look on the east side for groups with a little step at the front. Some have two numbers in one half. We can follow the roof line but the map cannot show us all the rooms.','street-1967','M12');
 note('GarageCourts','Nine doors and seven doors','Find the two rows of small rectangles. One has nine spaces and one has seven. How would you drive between them? The colour of the doors is our guess.','garage-court-1967','M12');
 note('WestPairs','Filling the gap','Look across the road from the first few homes. In 1967 the map still left a space here. Later maps show the fronts set back from the street. We are unsure of the year they appeared.','street-1967','R24');
-note('Terraces','Why does the roof take a step?','Trace the roof from end to end. A council report describes houses set about four metres back. Look for the step and compare it with the open space on the earlier map.','street-1967','R25');
+note('Terraces','Five homes by the road','Count the front doors. Can you find a group of three and a pair? Follow the short paths back to the road.','street-1967','D77');
+note('WestGarages','Which row is longer?','Find the flat roofs. A local photo shows the dark felt that keeps out the rain. Count six doors on one side and five on the other. We guessed the paint colours.','street-1967','D77');
+note('SouthTerrace','Why does the roof take a step?','Find four homes under one roof and two under the next. Follow the path to the front doors. Which pair sticks out towards the green?','street-1967','R25');
+note('NorthTerrace','Facing the green','Stand on the grass in your mind. Can you see front doors on both sides? Where would you walk to reach the garages?','street-1967','D77');
+note('EarlierFronts','Two short roofs','Find two little roofs in front of the long roof. A report tells us that people had added rooms here by 2013. We had to guess their exact shape.','street-1967','R25');
+note('GreenFront','Windows in a roof','Look for two panes of glass in the low roof. Why might you put windows up there? A drawing shows them and a later report tells us the room was built.','street-1967','R44');
+note('NorthAddition','The end of the row','Look at the house nearest the road. Can you trace the extra roof at its side? A plan helped us guess the shape.','street-1967','R48');
+note('OldLeanTo','A low glass roof','Look at the end of the row. Can you spot the little glass room? An old drawing shows it here. Try the latest year to see what changed.','street-1967','D67');
+note('SouthAddition','One more roof','Look at the end of the pair. Find a roof just below the long one. A plan shows two floors here. We are unsure when they were built.','street-1967','R45');
+note('GardenRoom','A room by the garden','Look behind the end house. Can you see a small flat roof? We used a drawing to guess how this room might look.','street-1967','R46');
 note('Carpenters','A courtyard in place of the yard','Find the two sheds on the old map. Now count the new roofs. The plans kept some of the old walls around the new homes. The exact building year and the surviving walls are uncertain.','yard-detail-1967','D71');
 note('FarmBarn','The outbuildings by the bend','Find the small marks near the top edge. Only parts of this group are clear on the sheet. The model uses low sheds.','farm-clue-1959');
 note('BuildersYard','The yard beside the new houses','Find two long, narrow shapes next to the uneven ground. Can you still see the yard on the next map? Later records call this a timber yard. We have guessed how the wood was stacked.','yard-1959','R02');
@@ -287,7 +296,12 @@ const local={
     [y<2004?'hall-1966':'oakwood-2025','Find the earlier hall on the edge of the park and look west. Where is the newer building?']
 };
 export function objectName(key){
-  return key.replace(/([a-z])([A-Z])/g,'$1 $2').replace('Builders Yard','Builder’s yard')
+  const greenNames={WestGarages:'Garages by the green',GarageCourts:'Garages across the road',
+    NorthTerrace:'Five homes facing the green',SouthTerrace:'Six homes facing the green',
+    EarlierFronts:'Two lower roofs',GreenFront:'The room with two rooflights',
+    NorthAddition:'Wider end house',OldLeanTo:'The old glass room',
+    SouthAddition:'Two-storey side extension',GardenRoom:'The rear room'};
+  return greenNames[key]||key.replace(/([a-z])([A-Z])/g,'$1 $2').replace('Builders Yard','Builder’s yard')
     .replace('Lanes ','Lane’s ').replace('Plot416','Plot 416');
 }
 export function evidenceClue(s,model){
@@ -327,6 +341,8 @@ export function evidenceClue(s,model){
       outbound(link.get('T45').url,'T45 · Lane plan','arrow-text')+
       outbound(link.get('T49').url,'T49 · Building in December','arrow-text')+
       outbound(link.get('T50').other_url,'T50 · Find the arrow','arrow-text'):
+      model==='GreenFront'?outbound(link.get('D66').url+'#page=2','D66 · Find the rooflights','arrow-text')+
+      outbound(link.get('R44').url+'#page=2','R44 · Check the report','arrow-text'):
       cinema?outbound(link.get('T28').url,'T28 · December 1999','arrow-text')+
       outbound(link.get('T30').url,'T30 · December 2023','arrow-text'):
       play?outbound(link.get('S44').url,'S44 · School from above','arrow-text')+

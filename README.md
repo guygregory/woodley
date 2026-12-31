@@ -14,6 +14,8 @@ Which came first, Rivermead Road or the school that now shares its name? Read th
 
 [Circle, triangle, arrow](https://woodley.guygregory.com/#trail=shapes&step=1&pictures=on) is an eight-minute history puzzle. [Print four sets of shape cards](https://woodley.guygregory.com/research/classroom/shapes.pdf) or draw your own. Which came first, the roundabout, the cinema or the drive-through?
 
+[Which row has more doors?](models/evidence.md#compare-the-models-in-class) Count the garages beside the green. [Move the divider from 1974 to 2027](https://woodley.guygregory.com/#place=road&year=2027&view=476734,172110,48,216,57&compare=1974&split=50&card=off&labels=off) to find two windows in a low roof. Check the [drawings and local observations](research/rivermead-road.md#the-green-and-the-two-garage-rows).
+
 [Where did the cars go?](https://woodley.guygregory.com/#pair=five-guys&compare=2017) Sweep across the cinema car park from 2017 to 2027. [Open the picture pair](https://woodley.guygregory.com/#pair=five-guys&pictures=on) to compare a survey word with an arrow on a sign. The [research notes](research/valley.md#where-did-the-cars-go) link the plans, the steel frame and the opening-week photographs. [Above the cinema doors](https://woodley.guygregory.com/#pair=cinema), compare the letters on the November 1996 building with the view today.
 
 Each of the 98 historic map overlays has a **Find a clue** activity. Start with [a mark on the school site](https://woodley.guygregory.com/#sheet=school-1938-additions&clue=on) or [a new street name](https://woodley.guygregory.com/#sheet=road-clue-1965&clue=on). Ask the class to point before revealing the ring. Return to the reconstruction with the camera in the same place.
@@ -35,7 +37,7 @@ Choose **Evidence** to reveal numbered pins. Each of the 83 clues links to a rec
 1. Open [From a farm to a school](https://woodley.guygregory.com/#trail=walk&step=1&pictures=on). Read the question. Ask children to point to the same name on two maps. Use **Look closer**, **Help** and **Reveal** in that order if needed.
 2. Move to the next clue. Follow the first visit and opening day in [Two days in June](https://woodley.guygregory.com/#pair=first-day&pictures=on). A teacher can open the original handwritten page from **Teacher & originals**. Check external records privately before projecting them.
 3. Slide between [the fields and the school](https://woodley.guygregory.com/#place=school&year=1967&compare=1932). Choose [Rivermead Road in two stages](https://woodley.guygregory.com/#place=road&year=1967&compare=1959) and ask which view has a gap in the houses.
-4. Use **Classroom** for all eight trails and 33 activities. Search 355 dated findings, 657 source records and 166 included pictures. The [teacher’s guide](research/classroom/README.md) also covers the printable edition.
+4. Use **Classroom** for all eight trails and 33 activities. Search 355 dated findings, 662 source records and 166 included pictures. The [teacher’s guide](research/classroom/README.md) also covers the printable edition.
 
 [Open the offline-capable picture pack](https://woodley.guygregory.com/research/classroom/woodley.html) · [Download it for a classroom computer](https://github.com/guygregory/woodley/raw/refs/heads/main/research/classroom/woodley.html) · [Printable PDF, 70 pages](https://woodley.guygregory.com/research/classroom/woodley.pdf)
 
@@ -53,7 +55,7 @@ The scale is metric. The landscape is an evidence-led reconstruction, with appro
 
 ## Open a landscape in Blender
 
-Choose from [eight dated landscapes and the editable model library](models/README.md). The meshes, ground textures and cameras are packed. Use the left and right arrow keys to change views. Press F12 to render the current camera.
+Choose from [nine dated landscapes and the editable model library](models/README.md). The meshes, ground textures and cameras are packed. Use the left and right arrow keys to change views. Press F12 to render the current camera.
 
 - Start with [Rivermead in 1939](https://woodley.guygregory.com/models/Rivermead-1939.blend). Then compare camera 11 in [Rivermead 1967](https://woodley.guygregory.com/models/Rivermead-1967.blend) with camera 14 in [School 2027](https://woodley.guygregory.com/models/School-2027.blend) from the same spot on the playing field.
 - [The whole town in 1967](https://woodley.guygregory.com/models/Woodley-1967.blend) has 26 cameras. [Triangle Fields in 1974](https://woodley.guygregory.com/models/Fields-1974.blend) includes the road over the railway.

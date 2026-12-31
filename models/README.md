@@ -10,21 +10,22 @@ We chose 1967 because the mapped school has two open courtyards and the new stre
 
 | Blender file | Coverage | Cameras | Download |
 |---|---|---:|---:|
+| [Rivermead Road, 2027](https://woodley.guygregory.com/models/Road-2027.blend) | The green, both garage courts, the bend and the former works | 13 | 11.7 MiB |
 | [School, 2027](https://woodley.guygregory.com/models/School-2027.blend) | Rivermead Primary, play areas and neighbours | 15 | 14.3 MiB |
-| [Loddon, 2027](https://woodley.guygregory.com/models/Loddon-2027.blend) | The George, Loddon Bridge, Showcase Roundabout, Five Guys, cinema and station | 32 | 42.6 MiB |
+| [Loddon, 2027](https://woodley.guygregory.com/models/Loddon-2027.blend) | The George, Loddon Bridge, Showcase Roundabout, Five Guys, cinema and station | 36 | 42.6 MiB |
 | [Centre, 2027](https://woodley.guygregory.com/models/Centre-2027.blend) | Precinct, Crockhamwell Road, library, Oakwood Centre and Woodford Park | 19 | 19.5 MiB |
 | [Rivermead, 1939](https://woodley.guygregory.com/models/Rivermead-1939.blend) | Opening year, with fields by the school | 9 | 11.4 MiB |
 | [Rivermead, 1967](https://woodley.guygregory.com/models/Rivermead-1967.blend) | School, street and The Good Companions | 14 | 15.9 MiB |
 | [Woodley, 1967](https://woodley.guygregory.com/models/Woodley-1967.blend) | Full 3.2 km square, medium detail | 26 | 47.2 MiB |
 | [Fields, 1974](https://woodley.guygregory.com/models/Fields-1974.blend) | Triangle Fields, gravel workings, new roads and the railway | 16 | 32.4 MiB |
 | [Loddon, 2007](https://woodley.guygregory.com/models/Loddon-2007.blend) | July flood at the crossing, garden centre, flyover and cinema | 18 | 38.7 MiB |
-| [Model library](https://woodley.guygregory.com/models/Woodley.blend) | Individual models across all dates | — | 23.2 MiB |
+| [Model library](https://woodley.guygregory.com/models/Woodley.blend) | Individual models across all dates | — | 23.5 MiB |
 
 ### A few cameras to try
 
 - **The school.** In Rivermead 1939 choose 9 for [the first day](https://woodley.guygregory.com/#scene=first). In Rivermead 1967 choose 11. In School 2027 choose 14. The last two cameras look from [the same spot on the field](https://woodley.guygregory.com/#scene=field-gate).
-- **Rivermead Road.** In Rivermead 1967 choose 14 for [the old yard](https://woodley.guygregory.com/#scene=yard). In Loddon 2027 choose 26 to see the houses from that position and 27 to turn towards the bend.
-- **The George and Showcase.** In Loddon 2027 choose 3 or 4 to look at the pub from either side. Use 13–16 for [Five Guys](https://woodley.guygregory.com/#pair=five-guys), the entrance steps, two order lanes and serving windows. Try 28 to face The George, 31 above the roundabout and 32 by the drive-through.
+- **Rivermead Road.** Road 2027 opens [across the green](https://woodley.guygregory.com/#place=road&year=2027&view=476725,172137,128,23,68&card=off&labels=off). Compare the two sets of garage doors in cameras 4 and 5. In camera 6 find the rooflights beside the unchanged entrance. [Read the records](../research/rivermead-road.md#the-green-and-the-two-garage-rows). In Rivermead 1967 choose 14 for [the old yard](https://woodley.guygregory.com/#scene=yard). In Loddon 2027 choose 30 to see the houses from that position and 31 to turn towards the bend.
+- **The George and Showcase.** In Loddon 2027 choose 3 or 4 to look at the pub from either side. Use 17–20 for [Five Guys](https://woodley.guygregory.com/#pair=five-guys), the entrance steps, two order lanes and serving windows. Try 32 to face The George, 35 above the roundabout and 36 by the drive-through.
 - **The flood.** In Loddon 2007 use 16 for the [arrows of light](https://woodley.guygregory.com/#scene=light) and 18 for the [reflected cinema](https://woodley.guygregory.com/#scene=flood). Press **F12** to see light reflected in the water. Compare with the original photographs before asking what the models get right.
 - **The centre.** In Centre 2027 choose 15 for the precinct, 16 and 17 for Crockhamwell Road, 18 for the library and 19 for the café.
 
@@ -39,7 +40,7 @@ The assembled landscapes are ordinary Blender files. Open one in Blender 4.3.2 o
 - **F12** renders the current camera with Cycles. The solid viewport uses a packed palette and studio lighting. Cycles uses the original vertex colours and procedural materials. The web renderer has its own lighting, shadowing and surface detail.
 - **Object Properties → Custom Properties** gives the record IDs, coordinates and display range for a landmark. Use the [source index](../research/sources.md) to look it up. A date in the model can be a survey or a decision date. It is never sufficient by itself to establish an opening.
 - A house, tree or fence is a separate object. Meshes are shared to keep the file manageable. Choose **Object → Relations → Make Single User → Object & Data** before altering the shape of a single instance. Shadows and paths in the baked ground texture stay in place when objects move.
-- For just the editable building types, [Woodley.blend](Woodley.blend) contains 318 landmark models and dated parts, plus 235 reusable models. This is the source library. Its Outliner contains older hidden versions. Unhide only the layers you want to inspect together.
+- For just the editable building types, [Woodley.blend](Woodley.blend) contains 327 landmark models and dated parts, plus 236 reusable models. This is the source library. Its Outliner contains older hidden versions. Unhide only the layers you want to inspect together.
 
 The numbered views start with orthographic map cameras. Perspective views follow where the year matches a [comparison](../research/up-close.md) and both the camera and subject are inside the file. Select a perspective camera to find its web link, records and assumptions in **Custom Properties**. Its sight line and 1.65 aspect ratio are shared across dates. Its sun direction is keyed to that frame. The [sky and water](../tools/blender/daylight.py) are calculated in Cycles. Lighting, cloud shapes, water height, moving objects and colours are illustrative. The terrain is [compressed losslessly](../tools/blender/packing.py).
 
@@ -53,6 +54,7 @@ Use the supplied landscape database and the checked-in library. Install Node.js 
 npm ci
 python3 -m pip install playwright
 python3 -m playwright install chromium
+python3 tools/blender/make_scene.py --area road --year 2027
 python3 tools/blender/make_scene.py --area school --year 2027
 python3 tools/blender/make_scene.py --area rivermead --year 1939
 python3 tools/blender/make_scene.py --area rivermead --year 1967

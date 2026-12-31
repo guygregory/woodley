@@ -50,6 +50,7 @@ import memorial as Memorial
 import woodford as Woodford
 import bend as Bend
 import estate as Estate
+import green as Green
 from functools import partial
 
 def collection(create):
@@ -156,6 +157,7 @@ def collection(create):
     estate('GarageCourts',1967,'M12 D61 D74',(1967,))
     estate('WestPairs',1974,'M12 D61 D68 D74 D77 R24 R25',(2003,))
     estate('Terraces',1974,'M12 M14 D61 D66 D67 D68 D74 D77 R24 R25',(2003,2013,2018))
+    Green.register(entry)
     estate('Carpenters',2002,'D61 D71 D72 D73 D74 D78 M22',())
     entry('road','Windpump',U.windpump,706.3,32.6,19,1932,1959,'M05',(1932,))
     # M02, M03 and M05 show a narrow crossing several metres south of

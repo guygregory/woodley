@@ -46,6 +46,10 @@ with ThreadingHTTPServer(('127.0.0.1',0), partial(Quiet,directory=str(root))) as
         print(name,file.stat().st_size,flush=True)
     render('opening','school',1440,834,335,106)
     render('playground','school',1230,594,0,0,[781.5,740,65,356,53,2027])
+    render('green-six','road',940,605,0,0,[715.3,158.5,31,133,29,2027])
+    render('green-five','road',940,605,0,0,[715.3,158.5,32,239,32,2027])
+    for year in (1974,2027):
+        render('green-'+str(year),'road',1134,664,0,0,[734,110,48,216,57,year])
     render('cinema-parking','showcase',1230,594,0,0,[705,-551,73,326,47,2017])
     render('five-guys','showcase',1230,594,0,0,[705,-551,73,326,47,2027])
     render('cinema','showcase',1230,594,0,0,[695,-449,47,343,17,1996])

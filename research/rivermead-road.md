@@ -111,6 +111,26 @@ In the [current front elevation](sources.md#d66) filed in 2013, look for paired 
 
 “Surveyors drew a farm here in 1959. By 1965 they could write the name of a new road. In 1967 there was still room for more homes.”
 
+### The green and the two garage rows
+
+[Look across the green in 2027](https://woodley.guygregory.com/#place=road&year=2027&view=476725,172137,128,23,68&card=off&labels=off). Find the two groups of homes with their front doors facing one another. The southern row has four homes and a pair. The northern row has three and a pair. Follow the path between them to the road. On the [1967 sheet](https://woodley.guygregory.com/#sheet=street-1967) there is still a gap here. The model first fills it at the 1974 stage. The earlier decisions in [R23–25](sources.md#r23) do not give the year the homes were occupied.
+
+**A counting question.** In the [2018 council plan](sources.md#d77), find the two narrow strips just below the turning head. The little envelopes show where the council sent letters. Ignore them and count the divisions of the strips. Turn from [six doors](https://woodley.guygregory.com/#place=road&year=2027&view=476715.3,172158.5,31,133,29&card=off&labels=off) to [the five opposite](https://woodley.guygregory.com/#place=road&year=2027&view=476715.3,172158.5,32,239,32&card=off&labels=off). Which row ends first? The [nine and seven doors on the earlier sheet](https://woodley.guygregory.com/#sheet=garage-court-1967) belong to a different yard across the road.
+
+**What keeps the rain out?** A local overhead photograph supplied in December 2026 shows flat roofs covered in asphalt roofing felt. Look for the dark and pale sections. The colour changes are clues to different surface finishes. They cannot date a repair or tell us what covered the roofs when the garages were new. The photograph is a private reference.
+
+**Reading the changes to the roofs.** [Compare the same houses in 1974 and 2027](https://woodley.guygregory.com/#place=road&year=2027&view=476734,172110,48,216,57&compare=1974&split=50&card=off&labels=off). Look for a low slope with two windows in it, a narrow new roof at the end of the pair and an original frontage between two projecting rooms.
+
+| Part of the row | Evidence and limits |
+|---|---|
+| 29, on the end | The [existing elevations](sources.md#d67) show a low glazed room. The [2017 decision](sources.md#r45) covers the two-storey side addition. The present extension was confirmed locally in December 2026. The narrower ridge is consistent with the [surface data](sources.md#d61). The [rear drawings](sources.md#r46) and [earlier photograph](sources.md#r47) leave the precise form of the lower rear roof uncertain. |
+| 31 and 33 | The step between the pair and the next four homes is described in [R25](sources.md#r25). The [front drawing](sources.md#d66) shows two rooflights. A [later officer report](sources.md#r44) records the three-metre addition as already built by October 2018. The room is confirmed, the glazing follows the proposal. |
+| 35 | The 2018 application [182594](sources.md#r44) was approved. A local observation in December 2026 confirms that the original frontage remains. The proposed room is omitted. |
+| 37 and 39 | [R25](sources.md#r25) and [the surface heights](sources.md#d61) inform the two shorter projecting fronts. Their individual lengths and finishes are approximate. |
+| 41 to 49, opposite | The terrace faces back across the green. Compare the wider end on [the consultation plan](sources.md#d77) with [the earlier drawings](sources.md#r48). The building line is better supported than the detail of individual doorways. |
+
+The local observations concern exterior changes only. They are separate from the council records. The [modelling notes](../models/evidence.md#the-bend-and-the-western-rows) explain how the dates were chosen.
+
 ## Two sites beside Norton Road
 
 | [A loop and a separate oval](https://woodley.guygregory.com/#sheet=norton-loop-1959) | [The yard in 1967](https://woodley.guygregory.com/#sheet=yard-detail-1967) | [The garage court](https://woodley.guygregory.com/#sheet=garage-court-1967) |
