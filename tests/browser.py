@@ -70,7 +70,7 @@ def test_core(p,base):
     draw(p,1967)
     report(p,'Opening view %.1f s'%(time.monotonic()-start))
     assert p.locator('body').get_attribute('data-ready')=='3d'
-    assert int(p.locator('#map').get_attribute('data-assets'))>=178
+    assert int(p.locator('#map').get_attribute('data-assets'))>=193
     assert 'Rivermead Primary School' in p.locator('#story').inner_text()
     assert p.locator('#world').is_visible()
     shot(p,'rivermead')
@@ -110,6 +110,14 @@ def test_core(p,base):
     click(p,'dismiss')
     check(p,'document.querySelectorAll("#traces polygon").length>1')
     click(p,'basis',parent='#mapnote');check(p,'document.querySelector("dialog").innerText.includes("84.7")')
+    click(p,'basis','SeniorSchool',parent='dialog')
+    assert p.locator('dialog [data-do="asset"]').get_attribute('data-val')=='courts-1967'
+    assert 'S12' in p.locator('dialog .clue-proof').inner_text()
+    shot(p,'model-note')
+    click(p,'asset','courts-1967')
+    check(p,'document.querySelector("#zoom-image img").naturalWidth>0')
+    click(p,'back')
+    click(p,'back')
     click(p,'switch-traces');draw(p)
     click(p,'flat');draw(p)
     assert p.locator('body').get_attribute('data-ready')=='plan'

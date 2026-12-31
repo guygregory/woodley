@@ -155,6 +155,14 @@ def farm(b):
         b.window(x,-5.14,3.09,1.19,1.4,CREAM,2,3)
     b.hip(0,-5.57,2.22,2.23,1.4,.57,'80472f')
     for s in [-1,1]:b.post(1.05*s,-6.13,-.08,.075,2.36,WOOD,6)
+def farm_sheds(b):
+    # The edge of the sheet clips the north-east end of this short row.
+    for j in [-1,0,1]:
+        with b.at(j*3.47,0):
+            b.box(0,0,-.47,3.47,4.26,3.18,'836654',TIMBER)
+            b.hip(0,0,2.71,3.57,4.55,1.13,'5b534a',0,'685548',tex=SLATE)
+            b.front(0,-2.14,.14,2.59,2.2,'645948',TIMBER)
+            b.box(0,-2.18,.12,.057,.087,2.15,WOOD)
 def barn(b):
     b.box(0,0,-.96,14.9,6.04,1.64,STONE)
     b.box(0,0,.64,14.85,5.92,3.52,'74533d',TIMBER)
@@ -179,15 +187,17 @@ def windpump(b):
     b.flat(0,0,1.24,4.2,4.2,GLAZE)
 def yard(b):
     for i in range(2):
-        with b.at((i-.5)*25.16,0,pi*.5):
+        with b.at((i-.5)*28.4,0,pi*.5):
             b.box(0,0,-1.2,26.35,6.33,4.36,'946e59',BRICK)
             b.hip(0,0,3.16,26.35,6.33,1.33,'666c6b',0,'936853',tex=SLATE)
             for j in range(5):
                 b.front((j-2)*5,-3.18,.09,3.87,2.77,shade(TEAL,.93+.065*j),TIMBER)
-    b.box(-8.85,19.36,-.6,16.12,13.01,5.78,RUSSET,BRICK)
-    b.hip(-8.85,19.36,5.21,16.12,13.01,2.97)
-    for z in [.67,3.21]:
-        for i in range(4):b.window(-8.86+(i-1.5)*3.9,12.81,z,2.15,1.58,'eee6d3',3,2)
+    # Separate building by the north-west gate, recorded on M12.
+    with b.at(-30.1,20.04,.26):
+        b.box(0,0,-.63,17.35,13.87,5.78,RUSSET,BRICK)
+        b.hip(0,0,5.15,17.35,13.87,2.97)
+        for z in [.67,3.21]:
+            for i in range(4):b.window((i-1.5)*3.9,-6.94,z,2.15,1.58,'eee6d3',3,2)
     for i in range(6):
         b.box(0,5-i*1.77,-.09,9.98,1.68,b.rand.uniform(.19,1.54),shade(BUFF,b.rand.uniform(.81,1.1)),TIMBER)
 def boathouse(b):

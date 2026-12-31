@@ -180,3 +180,69 @@ def old_church(b):
         with b.at(s*4.71-2,0,s*pi/2):
             for j in range(5):b.window(4.32*(j-2),0,1.1,1.78,2.93,CREAM,2,3)
     b.door(8.3,.14,.1,1.57,2.62,WOOD)
+
+def former_pool(b):
+    # M21 labels the pool and shades a small structure at the east end.
+    # Model the enclosure and the basin without inferring a roof over it.
+    b.box(0,0,-.53,28.05,10.87,.62,'b7ad92',top='ddcfa7')
+    b.flat(-3.57,0,.114,16.7,5.17,'578a90')
+    for i in range(3):
+        b.flat(-3.59,-1.71+i*1.71,.117,16.49,.052,'295c66')
+    for i in (-1,1):
+        b.box(-3.57,i*2.76,.1,17.34,.37,.14,CREAM)
+        b.box(-3.57+8.49*i,0,.1,.34,5.17,.14,CREAM)
+        b.box(-3.21,i*5.34,.08,21.28,.17,.84,'9c765f',BRICK)
+        for j in range(12):b.post(-13.89+j*1.9,i*5.34,.88,.034,.89,IRON,5)
+        b.box(-3.38,i*5.34,1.74,21.18,.07,.06,IRON)
+    b.box(-13.89,0,.08,.21,10.81,.84,'9c765f',BRICK)
+    with b.at(10.66,0,pi*.5):
+        block(b,0,0,10.42,6.34,2.86,1.28,'706c65','9c7354')
+        b.door(-2.56,-3.18,.04,1.46,2.23,TEAL)
+        b.window(2,-3.18,1.16,3.47,1.11,CREAM,4,1)
+
+def works(b):
+    b.box(0,0,-.92,22.8,11.71,5.38,'a36b4d',BRICK)
+    for i in range(2):
+        b.hip(0,(i-.5)*5.93,4.43,22.93,5.94,1.35,'686762',0,'91765b',tex=SLATE)
+    for i in range(5):
+        b.window(-8.95+i*3.56,-5.86,1.7,2.88,1.89,CREAM,4,2)
+    b.front(8.67,-5.88,.18,4,3.53,TEAL,TIMBER)
+    b.stack(-9.8,3.2,4.52,.88,.68,2.16)
+
+def advice(b):
+    # The two returns follow the public-building footprint beside the library.
+    for x,y,w,d in [(0,2.24,12.14,4.22),(3.06,-1.99,6.02,4.33)]:
+        b.box(x,y,-.81,w,d,3.57,'956246',BRICK)
+        b.box(x,y,2.73,w+.18,d+.22,.35,'90877c',top='77766d')
+    b.door(-1.16,.1,.03,1.5,2.15,'354f60')
+    b.window(-4.12,.1,.84,2.61,1.48,CREAM,3,2)
+    b.window(3.36,-4.17,.84,3.12,1.48,CREAM,3,2)
+    for i in range(3):b.post(-5.6+i*2.42,-.64,-.16,.077,2.82,IRON,7)
+    b.box(-3,-.39,2.51,5.92,1.55,.23,IRON)
+
+def workshop(b):
+    b.box(0,0,-.86,11.83,6.83,3.81,'966649',BRICK)
+    b.box(0,0,2.94,12.02,7.03,.36,'726b5b',top='625e54')
+    b.door(3.52,-3.44,0,1.22,2.38)
+    for i in [-3.5,.18]:b.window(i,-3.43,.97,2.71,1.53,CREAM,4,2)
+
+def cottage(b):
+    # One interpretation of a roadside cottage, kept distinct from the
+    # separate names in the auction records. The well itself is unlocated.
+    block(b,0,0,10.54,6.37,4.28,3.04,'78503d','c8ad88',False)
+    block(b,-1.12,4.29,6.2,3.12,2.29,1.22,'7b4d36','ac785c')
+    b.door(.21,-3.21,.03,1.16,2.09,'365b53')
+    b.hip(.21,-3.59,2.19,2.05,1.32,.5,'73503c')
+    for j in (-1,1):
+        x=j*3.2
+        for z in (.72,2.96):
+            b.window(x,-3.19,z,1.52,1.21,CREAM,3,3)
+            b.box(x,-3.29,z+1.21,1.65,.18,.144,'97533f',BRICK)
+        b.stack(j*4.7,0,6.5,1.06,.9,2.11)
+    with b.at(9.38,4.51,-.19):
+        block(b,0,0,4.22,3.23,2.36,1.33,'635e51','886445',False)
+        b.front(0,-1.63,.07,1.26,1.86,WOOD,TIMBER)
+    for j in range(23):
+        if j in [10,11,12]:continue
+        b.box(-5.96+j*.56,-6.12,-.28,.25,.13,1.21,CREAM)
+    for x in (-3.44,3.82):b.box(x,-6.06,.52,5.49,.13,.13,CREAM)

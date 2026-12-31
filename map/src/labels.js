@@ -29,7 +29,7 @@ export function anchor(id,y){
 // Hand-set reading points. A label links the pupil to a picture question or
 // to the relevant year. Labels outside a period cannot leak into that view.
 const stops=[
-  ['Tennis courts',885,797,2,1959,2012,'courts'],
+  ['Tennis courts',885.3,798.5,2,1959,2012,'courts'],
   ['Playing field',800,706,0,1939,0,'courts'],
   ['The chapel',676,963,12,1834,1982,'appears'],
   ['Former chapel',676,963,12,1982,0,'appears'],
@@ -38,18 +38,22 @@ const stops=[
   ['Gravel pit',777,121,0,1932,1959,'pit'],
   ['Windpump',751,14,9,1932,1959,'pit'],
   ['Rivermead Farm',734,-14,6,1965,1974,'name'],
-  ['Builder’s yard',780,162,6,1959,1974,'gap'],
-  ['Tree symbols',780,105,5,1967,1968,'trees'],
+  ['Builder’s yard',779,169,6,1959,1974,'gap'],
+  ['Tree symbols',780,109,5,1967,1968,'trees'],
   ['New Road',308,-257,4,1898,1972,'ramps'],
-  ['Telephone box',591,433,2.7,1959,1987,'telephone'],
+  ['Telephone box',585.4,431.9,2.7,1959,1987,'telephone'],
   ['Boat house',563,-398,5,1871,1974,'tea'],
-  ['Tea gardens',629,-490,1,1932,1974,'tea'],
+  ['Tea gardens',605,-602,2,1932,1959,'tea'],
+  ['Changing cubicles',616,-666,3,1942,1959,'tea'],
   ['Railway bridge',634,-361,10,1849,0,'crossings'],
   ['High road',765,-325,14,1974,0,'ramps'],
   ['Reading Road',804,-587,1,1974,0,'circle'],
   ['Winnersh Triangle station',1089,-531,12,1986,0,'ramps'],
   ['The Moor',1039,210,0,1947,0,'pit-or-pond'],
-  ['Redwood Lake',1639,429,0,1987,0,'meadow'],
+  ['Redwood Lake',1538,549,0,1987,0,'meadow'],
+  ['Crockham Well area',119,892,5,1871,1967,'well'],
+  ['Swimming pool',263.9,1194.6,2,1974,1987,'library-site'],
+  ['Printing works',202.7,1233.1,5,1974,1987,'library-site'],
   ['The Chequers',151,1265,8,1871,1965,'shops'],
   ['St John Bosco',65,1280,10,1948,1967,'shops'],
   ['Clock',139,1167,7,1971,0,'clock'],
@@ -60,12 +64,13 @@ const stops=[
 
 // Use only lines whose names and direction can be supported under the label.
 const lines=[
-  ['The Bader Way',1995,0,[[1044,55,1149,258]],false],
-  ['River Loddon',1820,1974,[[574,-435,618,-381],[693,-331,754,-283]],true],
+  ['The Bader Way',1995,0,[[1149,127,1271,179],[1411,284,1508,398]],false],
+  ['River Loddon',1820,1974,[[574,-435,618,-381],[682,-300,725,-272]],true],
   ['River Loddon',1974,0,[[566,-433,589,-376],[776,-234,877,-178]],true],
   ['Loddon Bridge Road',1834,0,[[654,671,659,762],[659,812,665,897],[596,405,607,484]]],
-  ['Colemans Moor Road',1932,0,[[742,-134,810,-76]]],
-  ['Norton Road',1950,0,[[701,261,812,211]]],
+  ['Colemans Moor Road',1932,0,[[749,-104,806,-48]]],
+  ['Norton Road',1950,0,[[696,282,804,232]]],
+  ['Crockhamwell Road',1871,0,[[87,910,104,1014],[138,818,223,740],[255,714,361,622]]],
   ['Headley Road',1932,0,[[218,1313,297,1334]]]
 ];
 

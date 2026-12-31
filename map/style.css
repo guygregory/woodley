@@ -298,8 +298,17 @@ body.comparing #mapnote .status{pointer-events:auto}
 .definition{margin:15px 0}
 .definition b{font-size:16px}
 .definition p{margin-top:4px}
-.object-info{padding:12px 0;border-top:1px solid var(--line)}
-.object-info .sample{float:right;font-size:14px;font-weight:650}
+.object-info{display:flex;gap:10px;align-items:center;text-align:left;width:100%;padding:14px 2px;border-top:1px solid var(--line);line-height:1.3}
+.object-info>span:first-child{flex:1;min-width:0}
+.object-info .sample{font-size:14px;font-weight:650}
+button.object-info:hover{background:#edf0df}
+.clue-proof .map-choice{width:100%;margin:14px 0 2px;grid-template-columns:minmax(60px,24%) 1fr 18px;gap:10px}
+.clue-proof .map-choice img{width:100%;height:102px}
+.clue-proof a.arrow-text{display:inline-flex;align-items:center;gap:5px}
+.clue-proof .actions:empty{display:none}
+.clue-proof .actions{margin-block:5px 12px}
+.clue-proof h3{font-size:21px;line-height:1.13}
+@media(max-width:520px){.clue-proof .map-choice{grid-template-columns:57px 1fr 14px}.clue-proof .map-choice img{height:74px}.object-info{gap:5px}.object-info b{font-size:14px}}
 #tape{position:absolute;bottom:calc(var(--base) + 55px);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:5px;padding:6px 10px 6px 18px;font-weight:650;width:max-content;max-width:92%}
 #map.measuring~#pins{display:none}
 

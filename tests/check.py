@@ -61,7 +61,7 @@ def check():
     assert lib['units']=='metres' and lib['origin']==[476800,172400,35]
     assert lib['offset']==[476000,172000]
     assert 83.5<lib['dimensions']['SeniorSchool'][0]<86
-    assert len(lib['sites'])>=45
+    assert len(lib['sites'])>=59
     for m in lib['sites']:
         assert m['refs'] and not set(m['refs'])-refs,m
         assert m['place'] in addresses and (not m['end'] or m['end']>m['start'])

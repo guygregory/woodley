@@ -31,19 +31,29 @@
       4.09
     ],
     "TwoCourts": [
-      29.7,
-      29.7,
+      34.0,
+      34.0,
       3.679
     ],
     "WestBlock": [
-      18.01,
-      8.27,
-      4.09
+      10.1,
+      6.775,
+      4.58
     ],
-    "WestStores": [
-      18.01,
-      8.27,
-      4.09
+    "WestStore": [
+      10.6,
+      7.675,
+      4.58
+    ],
+    "WestRange": [
+      31.2,
+      8.285,
+      4.58
+    ],
+    "WestEnd": [
+      27.8,
+      8.175,
+      4.58
     ],
     "AddingtonNorth": [
       21.16,
@@ -76,14 +86,14 @@
       10.14
     ],
     "FarmBarn": [
-      15.37,
-      6.555,
-      7.83
+      10.93,
+      5.07,
+      4.41
     ],
     "BuildersYard": [
-      33.125,
-      39.56,
-      9.48
+      58.138,
+      42.704,
+      9.42
     ],
     "Windpump": [
       6.48,
@@ -109,6 +119,31 @@
       46.13,
       9.37,
       11.29
+    ],
+    "GardenCourt": [
+      16.4,
+      34.66,
+      3.81
+    ],
+    "SouthCourt": [
+      16.4,
+      34.66,
+      3.81
+    ],
+    "TeaRooms": [
+      15.448,
+      14.459,
+      11.47
+    ],
+    "DanceHall": [
+      21.14,
+      8.97,
+      8.02
+    ],
+    "Cubicles": [
+      44.1,
+      2.895,
+      3.55
     ],
     "TheGeorge": [
       15.305,
@@ -210,6 +245,41 @@
       9.35,
       4.45
     ],
+    "RoadsideCottage": [
+      18.188,
+      12.925,
+      9.8
+    ],
+    "SwimmingPool": [
+      28.39,
+      10.936,
+      5.04
+    ],
+    "PrintingWorks": [
+      23.45,
+      12.29,
+      7.99
+    ],
+    "LibraryParade": [
+      26.95,
+      14.47,
+      10.47
+    ],
+    "AdviceBuilding": [
+      12.32,
+      8.804,
+      3.89
+    ],
+    "SmallWorkshop": [
+      12.02,
+      7.48,
+      4.16
+    ],
+    "MarketStore": [
+      49.62,
+      24.27,
+      12.67
+    ],
     "Library": [
       27.75,
       34.75,
@@ -244,6 +314,11 @@
       1.0,
       0.16,
       1.77
+    ],
+    "Goal": [
+      5.0,
+      1.704,
+      2.357
     ],
     "Lamp": [
       0.34,
@@ -1015,8 +1090,8 @@
       "model": "TwoCourts",
       "place": "school",
       "xy": [
-        885,
-        797
+        885.3,
+        798.5
       ],
       "yaw": 1.1,
       "start": 1959,
@@ -1036,14 +1111,56 @@
       "model": "WestBlock",
       "place": "school",
       "xy": [
-        735,
-        756
+        733.3,
+        750.9
       ],
-      "yaw": 89,
+      "yaw": 91.5,
+      "start": 1959,
+      "end": 2014,
+      "refs": [
+        "M10",
+        "M13"
+      ],
+      "seen": [
+        1959,
+        1967
+      ],
+      "level": null
+    },
+    {
+      "model": "WestStore",
+      "place": "school",
+      "xy": [
+        735.9,
+        740.7
+      ],
+      "yaw": 91.5,
+      "start": 1959,
+      "end": 2014,
+      "refs": [
+        "M10",
+        "M13"
+      ],
+      "seen": [
+        1959,
+        1967
+      ],
+      "level": null
+    },
+    {
+      "model": "WestRange",
+      "place": "school",
+      "xy": [
+        735.4,
+        718.8
+      ],
+      "yaw": 88.1,
       "start": 1967,
       "end": 2014,
       "refs": [
-        "M13"
+        "M13",
+        "S35",
+        "S37"
       ],
       "seen": [
         1967
@@ -1051,17 +1168,19 @@
       "level": null
     },
     {
-      "model": "WestStores",
+      "model": "WestEnd",
       "place": "school",
       "xy": [
-        735,
-        714
+        734.2,
+        689.4
       ],
-      "yaw": 89,
+      "yaw": 87.9,
       "start": 1967,
       "end": 2014,
       "refs": [
-        "M13"
+        "M13",
+        "S35",
+        "S37"
       ],
       "seen": [
         1967
@@ -1201,17 +1320,19 @@
       "model": "FarmBarn",
       "place": "road",
       "xy": [
-        718,
+        719.5,
         -3
       ],
       "yaw": 42,
       "start": 1959,
-      "end": 1965,
+      "end": 1974,
       "refs": [
-        "M08"
+        "M08",
+        "M11"
       ],
       "seen": [
-        1959
+        1959,
+        1965
       ],
       "level": null
     },
@@ -1219,10 +1340,10 @@
       "model": "BuildersYard",
       "place": "road",
       "xy": [
-        780,
-        163
+        779,
+        169
       ],
-      "yaw": -29,
+      "yaw": -27,
       "start": 1959,
       "end": 1974,
       "refs": [
@@ -1335,6 +1456,96 @@
         2015
       ],
       "level": 2.52
+    },
+    {
+      "model": "GardenCourt",
+      "place": "bridge",
+      "xy": [
+        585,
+        -651
+      ],
+      "yaw": 11,
+      "start": 1932,
+      "end": 1959,
+      "refs": [
+        "M05",
+        "B13",
+        "B14"
+      ],
+      "seen": [
+        1932
+      ],
+      "level": null
+    },
+    {
+      "model": "SouthCourt",
+      "place": "bridge",
+      "xy": [
+        593,
+        -691
+      ],
+      "yaw": 11,
+      "start": 1939,
+      "end": 1959,
+      "refs": [
+        "B13",
+        "B14"
+      ],
+      "seen": [],
+      "level": null
+    },
+    {
+      "model": "TeaRooms",
+      "place": "bridge",
+      "xy": [
+        633,
+        -551
+      ],
+      "yaw": -24,
+      "start": 1939,
+      "end": 1959,
+      "refs": [
+        "M05",
+        "B13",
+        "M16"
+      ],
+      "seen": [],
+      "level": null
+    },
+    {
+      "model": "DanceHall",
+      "place": "bridge",
+      "xy": [
+        592,
+        -596
+      ],
+      "yaw": 51,
+      "start": 1939,
+      "end": 1959,
+      "refs": [
+        "B13",
+        "B14",
+        "M05",
+        "M16"
+      ],
+      "seen": [],
+      "level": null
+    },
+    {
+      "model": "Cubicles",
+      "place": "bridge",
+      "xy": [
+        616,
+        -667
+      ],
+      "yaw": -79,
+      "start": 1942,
+      "end": 1959,
+      "refs": [
+        "B14"
+      ],
+      "seen": [],
+      "level": null
     },
     {
       "model": "TheGeorge",
@@ -1479,8 +1690,8 @@
       "model": "RedTelephone",
       "place": "companions",
       "xy": [
-        591,
-        433
+        585.4,
+        431.9
       ],
       "yaw": 78,
       "start": 1959,
@@ -1765,6 +1976,141 @@
       ],
       "seen": [
         2022
+      ],
+      "level": null
+    },
+    {
+      "model": "RoadsideCottage",
+      "place": "crockhamwell",
+      "xy": [
+        112.6,
+        891.8
+      ],
+      "yaw": -65,
+      "start": 1871,
+      "end": 1967,
+      "refs": [
+        "M01",
+        "M27",
+        "C35",
+        "C36",
+        "L02",
+        "L11"
+      ],
+      "seen": [],
+      "level": null
+    },
+    {
+      "model": "SwimmingPool",
+      "place": "library",
+      "xy": [
+        263.9,
+        1194.6
+      ],
+      "yaw": 19,
+      "start": 1974,
+      "end": 1987,
+      "refs": [
+        "M21"
+      ],
+      "seen": [
+        1974
+      ],
+      "level": null
+    },
+    {
+      "model": "PrintingWorks",
+      "place": "library",
+      "xy": [
+        202.7,
+        1233.1
+      ],
+      "yaw": 17.7,
+      "start": 1974,
+      "end": 1987,
+      "refs": [
+        "M21"
+      ],
+      "seen": [
+        1974
+      ],
+      "level": null
+    },
+    {
+      "model": "LibraryParade",
+      "place": "library",
+      "xy": [
+        202.1,
+        1230.9
+      ],
+      "yaw": 198.7,
+      "start": 1987,
+      "end": null,
+      "refs": [
+        "M22",
+        "C12"
+      ],
+      "seen": [
+        2019,
+        2026
+      ],
+      "level": null
+    },
+    {
+      "model": "AdviceBuilding",
+      "place": "library",
+      "xy": [
+        236.6,
+        1215.9
+      ],
+      "yaw": 17.5,
+      "start": 2002,
+      "end": null,
+      "refs": [
+        "C09",
+        "C10",
+        "M22"
+      ],
+      "seen": [
+        2026
+      ],
+      "level": null
+    },
+    {
+      "model": "SmallWorkshop",
+      "place": "library",
+      "xy": [
+        225.8,
+        1196.7
+      ],
+      "yaw": -61.8,
+      "start": 1987,
+      "end": null,
+      "refs": [
+        "M22"
+      ],
+      "seen": [
+        2026
+      ],
+      "level": null
+    },
+    {
+      "model": "MarketStore",
+      "place": "library",
+      "xy": [
+        195.1,
+        1273.6
+      ],
+      "yaw": 104.6,
+      "start": 1974,
+      "end": null,
+      "refs": [
+        "M21",
+        "M22"
+      ],
+      "seen": [
+        1974,
+        2026
       ],
       "level": null
     },

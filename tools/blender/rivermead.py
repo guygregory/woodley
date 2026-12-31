@@ -138,9 +138,9 @@ def portable(b):
     for y,a in [(-3.61,0),(3.61,pi)]:
         classical_windows(b,0,y,a,16.65,7,.97,1.75,1)
 def tennis(b):
-    b.box(0,0,-.84,29.5,29.5,.88,'879073',top='9d9a7a')
-    for x in [-6.8,6.8]:
-        b.flat(x,0,.059,12.99,27.08,'78917b')
+    b.box(0,0,-.84,33.9,33.9,.88,'879073',top='9d9a7a')
+    for x in [-7.62,7.62]:
+        b.flat(x,0,.059,14.31,30.44,'78917b')
         for u in [-5.485,-4.115,4.115,5.485]:
             b.flat(x+u,0,.072,.091,23.77,WHITE)
         for y in [-11.885,-6.4,6.4,11.885]:
@@ -153,5 +153,40 @@ def tennis(b):
         for y in [.12,.37,.63,.88]:b.box(x,0,y,11.84,.042,.027,'485e54')
     for i in range(4):
         with b.at(0,0,pi*i/2):
-            for j in range(-5,6):b.post(2.96*j,14.8,-.54,.05,3.34,IRON,5)
-            for h in [.13,2.76]:b.box(0,14.8,h,29.59,.08,.079,IRON)
+            for j in range(-5,6):b.post(3.39*j,16.95,-.54,.05,3.34,IRON,5)
+            for h in [.13,2.76]:b.box(0,16.95,h,33.95,.08,.079,IRON)
+
+def west_hut(b,length=30.1,depth=6.81):
+    # Elongated footprints. There is no proven allocation of the permissions
+    # for prefabricated classes to any of these exact buildings.
+    b.box(0,0,-.9,length,depth,3.85,'997a5e',TIMBER)
+    b.hip(0,0,2.95,length+.58,depth+.55,.63,'555654',0,'a29885',tex=SLATE)
+    for side in [-1,1]:
+        with b.at(0,0,pi if side==1 else 0):
+            n=max(1,int(length/3))
+            b.box(0,-depth*.5-.03,2.84,length,.074,.19,CREAM)
+            for i in range(n):
+                x=(i+.5-n/2)*length/n
+                if i==0 and side==-1:
+                    b.door(x,-depth*.5,.02,1.42,2.26,TEAL)
+                    b.box(x,-depth*.5-.48,-.46,1.9,1.02,.59,STONE)
+                else:b.window(x,-depth*.5,.86,min(2.18,length/n*.73),1.61,CREAM,3,2)
+            for j in (-1,1):
+                b.post((length*.5-.21)*j,-depth*.5-.1,-.4,.087,3.26,IRON,6)
+
+def goal(b):
+    # Illustrative white posts on the shared playing field. No dated proof of
+    # exact pitch dimensions, goal positions or net pattern.
+    for x in (-2.44,2.44):
+        b.post(x,0,-.16,.06,2.29,WHITE,8)
+        b.beam((x,0,.05),(x,1.62,.07),.053,CREAM)
+        b.beam((x,1.62,.07),(x,.43,2.14),.055,CREAM)
+        b.beam((x,.43,2.14),(x,0,2.14),.055,CREAM)
+    b.beam((-2.5,0,2.14),(2.5,0,2.14),.114,WHITE)
+    for i in range(23):
+        x=(i-11)*.22
+        b.beam((x,1.62,.07),(x,.43,2.14),.016,'cdd1ba')
+    for i in range(10):
+        y=1.62-i*.132
+        z=.07+i*.23
+        b.beam((-2.44,y,z),(2.44,y,z),.016,'cdd1ba')

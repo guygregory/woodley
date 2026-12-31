@@ -212,12 +212,15 @@ function school(c,year){
   outline(c,[0,-21,0,21],.16,'#f0eab778');
   c.restore();
   if(year>=1959&&year<2012){
-    rect(c,885,797,29.5,29.5,'#748b71');
+    local(c,885.3,798.5,1.1*RAD);
+    rect(c,0,0,33.9,33.9,'#748b71');
     c.lineWidth=.14;c.strokeStyle='#eee5c9';
     for(const j of [-1,1]){
-      c.strokeRect(885+j*6.8-5.48,785.1,10.97,23.77);
-      c.strokeRect(885+j*6.8-4.11,790.6,8.23,12.8);
+      c.strokeRect(j*7.62-5.48,-11.885,10.97,23.77);
+      c.strokeRect(j*7.62-4.11,-11.885,8.23,23.77);
+      c.strokeRect(j*7.62-4.11,-6.4,8.23,12.8);
     }
+    c.restore();
   }
 }
 function building(c,site,dimensions,plan){
@@ -231,6 +234,29 @@ function building(c,site,dimensions,plan){
         rect(c,x0,y0,w0,d0,'#a26147');rect(c,x0,y0+d0*.23,w0,d0*.45,'#6744386b');
       }
     }
+  }else if(v==='GardenCourt'||v==='SouthCourt'){
+    rect(c,0,0,16.4,34.66,'#82a05c');
+    c.strokeStyle='#ecf0dd';c.lineWidth=.16;c.strokeRect(-5.485,-11.885,10.97,23.77);
+    c.strokeRect(-4.115,-6.4,8.23,12.8);rect(c,0,0,12,.22,'#e9e7dc');
+  }else if(v==='Cubicles'){
+    if(plan)for(const x of [-14.86,0,14.86])for(let j=0;j<10;j++)rect(c,x+(j-4.5)*1.37,0,1.24,1.81,j%2?'#54746c':'#965d4e');
+  }else if(v==='SwimmingPool'){
+    rect(c,0,0,28.25,10.96,'#b8ad95');
+    rect(c,-3.57,0,16.71,5.17,'#568594');
+    if(plan)rect(c,10.66,0,6.44,10.72,'#947059');
+  }else if(v==='BuildersYard'){
+    for(const x of [-14.2,14.2]){
+      if(plan)rect(c,x,0,6.33,26.35,'#71695e');
+      else stamp(c,x,0,7.12,27.1,.74);
+    }
+    local(c,-30.1,20.04,.26);
+    if(plan)rect(c,0,0,17.35,13.87,'#94634e');
+    else stamp(c,0,0,18.15,14.23,.65);
+    c.restore();
+  }else if(v==='EastAnnexe'){
+    if(plan){
+      rect(c,0,0,20.64,7.66,'#956046');rect(c,6.48,-.31,7.32,16.26,'#906145');
+    }else stamp(c,0,0,21.57,8.2,.73);
   }else if(['TwoCourts','SouthExtensions','Parasols','RiversideTables','RoofPanels','CafeCover'].includes(v)){
     if(plan&&v==='SouthExtensions'){
       rect(c,-11,-19,11.3,11.3,'#854830');rect(c,14,-17,16.9,5.8,'#854830');
@@ -256,8 +282,8 @@ export function paint(c,tile,scene,detail,plan=false){
   for(const {x,y,x2,y2,h,type} of tile.hedges){
     outline(c,[x,y,x2,y2],type==='Fence'?.31:h*.93,type==='Fence'?'#85674b':'#5c743b');
   }
-  const lines=tile.lines.filter(v=>v.flag!==1||v.k==='rail'&&v.p[0]<670);
-  for(const line of lines)if(line.k==='river'||line.k==='stream')road(c,line,scene.year,0,detail);
+  const lines=tile.lines.filter(v=>v.flag!==1&&(plan||v.k!=='rail'));
+  for(const k of ['stream','river'])for(const line of lines)if(line.k===k)road(c,line,scene.year,0,detail);
   for(let pass=0;pass<3;pass++)for(const line of lines)if(line.k!=='river'&&line.k!=='stream')road(c,line,scene.year,pass,detail);
   for(const a of areas)if(a.k==='flood')area(c,a,detail);
   if(plan)for(const line of tile.lines)if(line.flag===1){

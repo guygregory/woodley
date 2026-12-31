@@ -4,6 +4,9 @@ import {gunzipSync} from 'node:zlib';
 import * as R from '../map/src/collection.js';
 import {project,limits} from '../map/src/projection.js';
 import {read,encode,position,fromPosition} from '../map/src/state.js';
+import {support} from '../map/src/panels.js';
+import {railBed,gradeTerrain} from '../map/src/rail.js';
+import {landmarks,evidenceClue} from '../map/src/notes.js';
 import {terrain,levels} from '../map/src/geo.js';
 import {pictures,projector,teacher,factPage,detail,trailPage} from '../map/src/exhibits.js';
 import {OrthographicCamera,Vector3} from 'three';
@@ -66,9 +69,28 @@ const values=new Int16Array(buf.buffer,buf.byteOffset,buf.byteLength/2);
 for(let i=1025*1025;i<values.length;i++)values[i]+=values[i-1025*1025];
 const data={inventory,values};
 for(const k of ['areas','lines','trees','buildings'])data[k]=JSON.parse(unpack(k+'.json'));
+for(const p of R.places)for(const year of Array.from({length:207},(_,i)=>1820+i)){
+  const clue=evidenceClue({id:p.id,v:{year}});
+  assert.ok(clue.includes('data-do="asset"')&&!clue.includes('undefined'));
+}
+assert.deepEqual(new Set(Object.keys(landmarks)),new Set(inventory.sites.map(s=>s.model)));
+for(const site of inventory.sites){
+  const note=landmarks[site.model];
+  assert.ok(note.body.length>48&&R.asset.has(note.specimen),site.model);
+  assert.ok(!note.record||R.link.has(note.record),site.model);
+  const s=read('#place='+site.place+'&year='+site.start);
+  const body=support(s,{sites:[site]},site.model).body;
+  assert.ok(body.includes('data-do="asset"')&&body.includes(site.refs[0])&&!body.includes('undefined'));
+}
+for(const [id,name,pair,camera] of R.extraViews){
+  assert.ok(R.picture.get(pair)?.place===id,name);
+  const v=R.asView(camera||R.pairCameras[pair]);
+  assert.ok([v.x,v.y,v.span,v.heading,v.pitch,v.year].every(Number.isFinite),name);
+}
+console.log('All landmark clues and additional views passed');
 const ground=levels(values,2026);
 assert.ok(ground(784,778)>9&&ground(784,778)<16);
-for(const year of [...R.stops,1849,1938,1972,1973,1984,2003,2014]){
+for(const year of [...R.stops,1849,1938,1942,1972,1973,1984,1987,1995,2003,2006,2014]){
   const town=terrain(data,year,year===2007?'flood':'normal');
   assert.equal(town.grid.length,256);
   for(const p of R.places)assert.ok(Number.isFinite(town.ground(p.easting-476000,p.northing-172000)));
@@ -80,6 +102,29 @@ for(const year of [...R.stops,1849,1938,1972,1973,1984,2003,2014]){
   assert.equal(models.has('GoodCompanions'),year>=1956);
   assert.equal(town.areas.some(a=>a.k==='flood'),year===2007);
   assert.ok(!Array.from(models).some(k=>/canopy/i.test(k)));
+  for(const [name,a,b] of [['WestBlock',1959,2014],['WestRange',1967,2014],['TwoCourts',1959,2012],
+    ['SwimmingPool',1974,1987],['PrintingWorks',1974,1987],['Library',1987,2027],
+    ['RoadsideCottage',1871,1967],['GardenCourt',1932,1959],['SouthCourt',1939,1959],['Cubicles',1942,1959]]){
+    assert.equal(models.has(name),year>=a&&year<b,name+' at '+year);
+  }
+  const ways=new Set(town.lines.map(a=>a.i));
+  assert.equal(ways.has(1033061297),year>=1974);
+  assert.equal(ways.has(32880819),year>=1974);
+  assert.equal(ways.has(8125852),year>=1995);
+  assert.equal(ways.has(55338995),year>=2006);
+  assert.equal(ways.has(224543235),year>=1995);
+  assert.equal(town.homes.some(h=>h.x===328.3&&h.y===-242),year>=1898&&year<1972);
+  if(year>=1849){
+    assert.ok(railBed(634)-town.ground(634,-361)>7);
+    if(year>=1973)assert.ok(railBed(811)-town.ground(811,-415)>4.3);
+    for(let x=575;x<845;x++)assert.ok(Math.abs(railBed(x)-railBed(x-1))<.011);
+    assert.ok(gradeTerrain(634,-361,2.51)===2.51);
+  }
+  if(year===1959)assert.ok(!town.homes.some(h=>h.x>716&&h.x<820&&h.y>0&&h.y<130&&h.ty!=='shed'));
+  if(year===1967){
+    for(const x of [778.4,782.6])assert.ok(town.trees.some(t=>Math.abs(t.x-x)<.001),'tree '+x);
+    assert.ok(!town.homes.some(h=>h.x>718&&h.x<765&&h.y>50&&h.y<135));
+  }
   const parts=town.lines.filter(a=>a.i===31671357);
   assert.equal(parts.length,year<1965?0:year<1967?1:2);
   for(const prop of town.props)assert.ok(inventory.dimensions[prop.model],prop.model);

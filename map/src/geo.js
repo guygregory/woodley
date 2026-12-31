@@ -1,4 +1,6 @@
 // Local coordinates in all the flattened arrays are E − 476000 and N − 172000.
+import {earlierWay,earlierHome,observedStock} from './surveyed.js';
+import {gradeTerrain} from './rail.js';
 import {gardens} from './planting.js';
 // In the viewer x=e-800, y=m above the 35 m datum, z=400-n.
 import {gunzipSync} from 'three/addons/libs/fflate.module.js';
@@ -43,6 +45,24 @@ export function levels(values,year){
     const x=clamp((e+800)*.32,0,1023.9999),y=clamp((2000-n)*.32,0,1023.9999);
     const i=offset+Math.floor(y)*1025+Math.floor(x),tx=x%1,ty=y%1;
     let z=.05*mix(mix(values[i],values[i+1],tx),mix(values[i+1025],values[i+1026],tx),ty);
+    // The first link passed underneath the railway. The main road
+    // continuing to Reading waits for the next stage (T06 and T07).
+    if(year===1973&&e>762&&n<75&&n> -520){
+      const later=offset-1025*1025;
+      const road=.05*mix(mix(values[later+i],values[later+i+1],tx),mix(values[later+i+1025],values[later+i+1026],tx),ty);
+      z=mix(z,road,clamp((e-762)/31)*clamp((n+520)/46));
+    }
+    // Blend the short east abutment into the upper road instead of
+    // letting the low returns from the route underneath break the deck.
+    if(year>=1973&&e>864&&e<988&&n> -331&&n< -192){
+      const d=Math.abs(n+280.6-(e-878)*.263);
+      const w=clamp((e-864)/13)*clamp((988-e)/44)*clamp((35-d)/13);
+      z=mix(z,11.67-(e-878)*.0075,w);
+    }
+    if(year>=1973&&year<1995&&e>792&&e<833&&n> -448&&n< -374){
+      const w=clamp((e-792)*.1)*clamp((833-e)*.11)*clamp((-374-n)/13)*clamp((448+n)/14);
+      z=mix(z,3.62-(n+385)*.008,w);
+    }
     // The two significant early excavations are schematic depressions.
     if(year>=1932&&year<1965&&e>681&&e<869&&n>0&&n<278){
       const pit=((e-783)/61)**2+((n-123)/106)**2;
@@ -54,7 +74,7 @@ export function levels(values,year){
     if(year<1974&&e>895&&e<1200&&n>30&&n<340){
       z-=clamp(1-((e-1053)/79)**2-((n-195)/108)**2)*.62;
     }
-    return z;
+    return year>=1849?gradeTerrain(e,n,z):z;
   };
 }
 export function bbox(p,pad=0){
@@ -111,24 +131,26 @@ export function terrain(data,year,weather){
     bin('sites',site,x-96,y-96,x+96,y+96);
   }
   for(const [k,from,p,...holes] of data.areas){
+    if(year<1987&&k==='parking'&&p[0]>180&&p[0]<370&&p[1]>1200&&p[1]<1330)continue;
     if(from<=year)addArea(k,p,...holes);
   }
   for(const [k,from,flag,w,i,p] of data.lines){
+    if(i===153237955&&year>=1974&&year<1997){
+      addLine('main',6.32,p,1,i);
+      if(year>=1995)addLine('service',4.68,[729,-330.7,810,-324.1],1,153237959);
+      continue;
+    }
     if(from>year)continue;
+    if(i===153237959){addLine(k,w,p,1,i);continue}
+    if(earlierWay(year,i,p,k,w,addLine))continue;
     if(i===31680111&&year<1974){addLine('lane',6,p);continue}
-    if(k==='rail'&&flag===1&&p[0]>718&&year<1974){addLine(k,w,p,0,i);continue}
+    if(k==='rail'&&flag===1&&p[0]>718&&year<1973){addLine(k,w,p,0,i);continue}
     if(k==='service'&&p[0]>560&&p[0]<790&&p[1]<-367&&p[1]>-577&&year<1997)continue;
     addLine(k,w,p,flag,i);
   }
   for(const [i,row] of data.buildings.entries()){
-    if(row[6]>year)continue;
-    const [x,y]=row;
-    if(year<1974&&x>710&&x<765&&y>0&&y<243)continue;
-    if(year<2012&&x>833&&x<899&&y>774&&y<841)continue;
-    if(year<1967&&x>725&&x<926&&y>590&&y<880)continue;
-    if(year<1974&&x>689&&x<783&&y>12&&y<133)continue;
-    if(year<1974&&x>730&&x<794&&y>136&&y<208)continue;
-    if(year<1974&&x>72&&x<219&&y>1010&&y<1299)continue;
+    if(row[6]>year&&!observedStock(row,year))continue;
+    if(!earlierHome(row[0],row[1],year))continue;
     home(row,i);
   }
   for(const [i,[x,y,h,r]] of data.trees.entries()){
@@ -141,6 +163,7 @@ export function terrain(data,year,weather){
     }
     if(year<1974&&x>699&&x<846&&y>-49&&y<240)continue;
     if(year<1974&&x>0&&x<855&&y<-173&&y>-334&&chance>.25)continue;
+    if(year<1974&&x>564&&x<830&&y< -471&&y> -670&&chance>.18)continue;
     if(year<1939&&x>28&&x<932&&y>720&&y<913&&chance>.22)continue;
     if(year<1987&&x>908&&y<1023&&chance>.39)continue;
     if(year<1974&&x>20&&x<300&&y>1044&&y<1329&&chance>.25)continue;

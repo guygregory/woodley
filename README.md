@@ -25,6 +25,8 @@ The 3.2 km square covers eleven connected places in Woodley and the Loddon valle
 
 Move between 1820 and 2026. Choose the large date to enter any year. Explore [the water at The Moor in 1959](https://woodley.guygregory.com/#pair=pit-or-pond) and [the July 2007 flood by The George](https://woodley.guygregory.com/#place=george&year=2007). Each has a water switch. Earlier history is in the records. A browser without WebGL 2 can use the flat map.
 
+Select a building and choose **Open survey** or **Open photograph**. Its note explains what was observed and what was estimated. For a short counting activity, [visit the changing rooms in 1942](https://woodley.guygregory.com/#pair=tea&year=1942&view=476616,171333,77,281,24&card=off&labels=off). Count the doors in tens, then check [the sale catalogue description](https://ww2.berkshirenclosure.org.uk/CalmView/Record.aspx?src=CalmView.Catalog&id=DENS%2FB%2F61%2F7). The number comes from the catalogue. The three rows are a teaching arrangement.
+
 The scale is metric. The landscape is an evidence-led reconstruction, with approximate early levels, background buildings and appearance. Dated changes are stepped between observations. The **Layers** button distinguishes recorded features, estimates and general areas of proposals. See [how the models were made](models/evidence.md) and [the measurement checks](research/reconstruction.md).
 
 ## Follow the evidence

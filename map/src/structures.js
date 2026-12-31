@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {track} from './rail.js';
 import {hash,mix,clamp} from './geo.js';
 
 class Faces {
@@ -55,22 +56,23 @@ function block(f,{foot:p,h,x,y,seed},base,detail){
 // Physical lower and upper crossings. The mesh respects the drop beneath
 // the decks. Heights come from sample runs on the 1 m surface returns.
 function viaduct(f,segment,ground,year,instance){
-  const {i:id,p,width:w,k}=segment;
+  const {i:id,p,width:w}=segment;
   if(segment.flag!==1)return;
-  const rail=k==='rail',fly=id===32880819||id===32880822||id===153237955;
+  const fly=id===32880819||id===32880822||id===153237955;
   const major=fly||id===168217606;
-  let width=rail?4.05:w+.64;
+  let width=w+.64;
   if(fly&&w<4)width=6.01;
   const start=ground(p[0],p[1]),end=ground(p.at(-2),p.at(-1));
-  const depth=rail?.84:fly?1.43:major?.88:.39;
+  const depth=fly?1.43:major?.88:.39;
   const totalLength=p.slice(2).reduce((a,c,j)=>j%2?a:a+Math.hypot(c-p[j],p[j+3]-p[j+1]),0);
   const nPiers=fly?Math.max(3,Math.floor(totalLength/27.5)):id===168217606?2:0;
-  let dx=0,atPier=1;
+  let dx=0,atPier=1,nextCar=id===32880819?18:27;
   function level(x,y,u){
-    if(rail)return x<585?11.9-(x-562)*.005:x<673?11.41-(x-634)*.006:x<942?10.46-(x-808)*.005:8.33;
-    if(id===32880819)return 13.64-(x-562)*.00699;
+    if(id===32880819)return 13.64-(x-562)*.0062;
     if(id===32880822)return 14.01-(x-553)*.00656;
-    if(id===153237955)return 13.7-6.1*u*u;
+    if(id===153237955)return 8.18+4.19*u;
+    if(id===153237959)return 8.18-4.91*(x-729)/81.1;
+    if(id===-15)return 8.18-4.45*Math.min(1,u*1.34);
     if(id===168217606)return mix(Math.max(6.9,start),Math.max(6.43,end),u)+Math.sin(u*Math.PI)*.18;
     if(id===104111543)return 4.61+.44*Math.sin(u*Math.PI);
     return mix(start,end,u)+.36+Math.sin(Math.PI*u)*2.1;
@@ -85,23 +87,32 @@ function viaduct(f,segment,ground,year,instance){
       f.quad(prep(d1,u,z1),prep(d2,u,z1),prep(d2,v,z2),prep(d1,v,z2),col);
     };
     const r=width/2;
-    panel(r,-r,0,0,rail?0x6c5848:0x86837c);
+    panel(r,-r,0,0,0x86837c);
     panel(-r,r,-depth,-depth,0x766c5b);
     for(const side of [-1,1]){
       const y=side*r;
-      panel(y,y,-depth,.23,rail?0x91745c:0xb2aa99);
-      if(rail){
-        panel(side*.66,side*.82,.075,.075,0xbbbbb2);
-        if(x>610&&x<661)continue;
-      }else if(major){
+      panel(y,y,-depth,.23,0xb2aa99);
+      if(major){
         panel(y-side*.4,y-side*.6,.021,.021,0xe3decd);
         if(w>7)for(let t=0;t<len;t+=9)panel(-.097,.097,.024,.024,0xe9e2cf,t,Math.min(t+2.9,len));
       }
       const offset=y-side*.114;
-      if(!rail||y*id>0){
+      {
         panel(offset,offset,.39,.47,0x706e67);
         panel(offset,offset,.91,.994,0x6c6d66);
         for(let l=0;l<len;l+=2.99)panel(offset,offset,.13,.98,0x616662,l,l+.11);
+      }
+    }
+    if(id===32880819||id===32880822){
+      // The north deck runs east and the south deck runs west. Place the
+      // vehicle on the deck surface, independently of the road below.
+      while(nextCar<dx+len){
+        const seed=id+Math.round(nextCar*21);
+        const lane=hash(seed*3)>.32?-1.89:1.89;
+        const [cx,cz,cy]=prep(nextCar-dx,lane,.08);
+        const color=[0xe4d8c4,0x707979,0x78463e,0xd0933d,0x344f5e,0x7d897a][Math.floor(hash(seed)*6)];
+        instance('Car',cx+800,400-cy,cz,a,1,1,1,color);
+        nextCar+=29+hash(seed*7)*57;
       }
     }
     while(atPier<=nPiers){
@@ -109,6 +120,7 @@ function viaduct(f,segment,ground,year,instance){
       if(dist>=len)break;
       atPier++;
       const cx=x+up*dist,cy=y+right*dist;
+      if((cx>832&&cx<869)||cx<581)continue;
       const isRiver=cx>645&&cx<721&&Math.abs(cy+323)<40;
       if(isRiver&&cx>659&&cx<700)continue;
       const z=ground(cx,cy)-.72;
@@ -125,6 +137,9 @@ export function infrastructure(scene,show,instance){
     const h=scene.ground(v.x,v.y);
     if(show.visible(v.x,v.y,h,Math.max(v.w,v.d)+50))block(faces,v,h,show.px>.76);
   }
-  for(const line of scene.lines)if(line.flag===1)viaduct(faces,line,scene.ground,scene.year,instance);
+  for(const line of scene.lines){
+    if(line.k==='rail')track(faces,line,scene.ground,show);
+    else if(line.flag===1)viaduct(faces,line,scene.ground,scene.year,instance);
+  }
   return faces.end();
 }

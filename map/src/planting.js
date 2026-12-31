@@ -2,7 +2,7 @@
 // boundaries where historical and surveyed lines disagree.
 import {clamp,hash,rng,stride} from './geo.js';
 
-function inside(x,y,p){
+export function inside(x,y,p){
   let yes=false;
   for(let i=0,j=p.length-2;i<p.length;j=i,i+=2){
     if((p[i+1]>y)!==(p[j+1]>y)&&x<(p[j]-p[i])*(y-p[i+1])/(p[j+1]-p[i+1])+p[i])yes=!yes;
@@ -29,7 +29,25 @@ function roadOrRiver(tile,x,y,r){
 function inland(tile,x,y){
   return !tile.areas.some(a=>(a.k==='lake'||a.k==='wet')&&inside(x,y,a.p)&&!a.holes.some(h=>inside(x,y,h)));
 }
+const clearance={
+  GardenCourt:[9.7,18],SouthCourt:[9.7,18],TeaRooms:[8.2,10],DanceHall:[11,4.7],Cubicles:[23.8,3.2],
+  SeniorSchool:[42,21],Library:[14,14],AdviceBuilding:[6,4.6],SmallWorkshop:[6,3.5],
+  MarketStore:[25,12],LibraryParade:[14.6,6.6],PrintingWorks:[12,6],SwimmingPool:[14.5,6],
+  WestBlock:[5.1,3.5],WestStore:[5.7,3.7],WestRange:[15.8,4.1],WestEnd:[14.5,4.1],
+  TwoCourts:[17,17],EastAnnexe:[10,8.21],EastBlock:[9.5,4],CoronationHall:[7,14],
+  GoodCompanions:[14,9],TheGeorge:[8,6],RivermeadFarm:[6.3,6.3],RoadsideCottage:[5.7,4],
+  EastChequers:[24,12],PrintRow:[28.5,13],WestCorner:[33,11.5],WestArcade:[39,10.5],
+  SouthParade:[28,12],SouthArcade:[45,13.2],Market:[5,5],OakwoodCentre:[16.3,21]
+};
 function openSpace(tile,x,y){
+  // Do not put trees inside the public site models. Some models have
+  // irregular footprints so keep individual ranges and roofless parts open.
+  for(const site of tile.sites){
+    const r=clearance[site.model];if(!r)continue;
+    const dx=x-site.xy[0],dy=y-site.xy[1];
+    const a=site.yaw*Math.PI/180;
+    if(Math.abs(dx*Math.cos(a)+dy*Math.sin(a))<r[0]&&Math.abs(dy*Math.cos(a)-dx*Math.sin(a))<r[1])return false;
+  }
   for(const h of tile.homes){
     const dx=h.x-x,dy=h.y-y;
     if(Math.abs(dx)+Math.abs(dy)>h.w+h.d+6)continue;
@@ -77,11 +95,11 @@ export function gardens(scene,tree){
     plant(748,787,5,6,1.8,2.32);
     plant(731,809,7,49,1.7,3.6);
     if(Y<2012){
-      plant(805,816,12,41,4.15,9.61);
+      if(Y>=1974)plant(805,816,12,41,4.15,9.61);
       plant(727,852,9,66,5.16,9.46);
       plant(778,867,12,78,4.1,9.94);
-      plant(902,781,9,5,21,11.91);
-      plant(882,736,6,2,31,11.08);
+      plant(913,778,6,5,21,9.7);
+      if(Y>=1974)plant(882,736,6,2,31,11.08);
       plant(930,708,21,28,107,11.48);
     }
   }
@@ -97,7 +115,7 @@ export function gardens(scene,tree){
     plant(746,74,13,3,49,2.3);
   }
   if(Y>=1974)plant(125,1112,6,6,36,5.5);
-  if(Y>=1987)plant(232,1191,8,19,6,6.8);
+  if(Y>=1987)plant(236,1185,5,13,6,5.4);
   if(Y>=2004)plant(204,1332,8,9,4.04,5.41);
   for(const {x,y,a,w,d,ty,seed} of scene.homes){
     if(ty==='shed'||ty==='block'||x< -440||x>1930||y< -895||y>1740)continue;

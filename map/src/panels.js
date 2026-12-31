@@ -3,6 +3,7 @@ import {place,places,picture,cameras,shortPlaces,pad,plans,extraViews,repo,event
         story,host,asset,choices,stops,link,timePair,trail,pairCameras} from './collection.js';
 import {bookmarks,encode,read} from './state.js';
 import {records,factSummary} from './exhibits.js';
+import {objectName,evidenceClue} from './notes.js';
 import {livePlans} from './labels.js';
 
 const topics={
@@ -108,27 +109,31 @@ export function support(s,scene,model){
   const e=event.get(story(s.id,s.v.year).id);
   const entries=(scene?.sites||[]).filter(a=>a.place===s.id&&(!model||a.model===model));
   const references=entries.flatMap(m=>m.refs);
-  const name=m=>m.replace(/([a-z])([A-Z])/g,'$1 $2');
   const area=entries.map(m=>{
     const seen=m.seen.includes(s.v.year);
-    return '<div class="object-info"><b>'+esc(name(m.model))+'</b><span class="sample '+(seen?'':'guess')+'">'+(seen?'Recorded':'Estimated')+'</span>'+
-      '<small>'+esc(m.refs.join(' · '))+(m.seen.length?' · evidence stops '+m.seen.join(', '):' · illustrative placement')+'</small></div>';
+    const text='<span><b>'+esc(objectName(m.model))+'</b><small>'+esc(m.refs.join(' · '))+
+      (m.seen.length?' · evidence years '+m.seen.join(', '):' · illustrative placement')+'</small></span>'+
+      '<span class="sample '+(seen?'':'guess')+'">'+(seen?'Recorded':'Estimated')+'</span>';
+    return model?'<div class="object-info">'+text+'</div>':
+      '<button class="object-info" '+act('basis',m.model)+'>'+text+icon('right',16)+'</button>';
   }).join('');
   return {title:'How do we know?',over:place.get(s.id).name+' · '+s.v.year,body:
-    '<div class="intro"><div><h3>What a map can tell us</h3><p>Old maps help place buildings. A map can show the shape of a school without telling us the colour of its roof.</p></div></div>'+
+    evidenceClue(s,model)+(model?area:'')+
+    '<div class="actions">'+bt('switch-traces',s.traces?'Hide outlines':'Show outlines','layers','','primary')+
+    bt('layers','Layers','map')+bt('teacher','Originals','book')+'</div>'+
+    (model?'<h3>Model sources</h3>'+records(references):'')+
+    '<h3>Reading the outlines</h3>'+
     '<div class="definition"><b class="sample">Recorded</b><p>A record for this year shows or names the feature. The solid outline locates it. Shape, height, materials and use can still be uncertain.</p></div>'+
     '<div class="definition"><b class="sample guess">Estimated</b><p>Hatching marks examples carried across from another year or built from clues. Treat all background houses, planting, vehicles, paths and early ground levels as estimates, even where the hatching is hidden at wide scales.</p></div>'+
     '<div class="definition"><b class="sample proposal">Proposed</b><p>A dotted circle marks an area mentioned in a plan. Building dates need another record. No verified position means no exact outline.</p></div>'+
     '<p class="muted">Outlines are simplified guides. Unknown features are often left out. Open space in this reconstruction cannot prove an area was empty. Blue stripes in 2007 show an illustrative flood area, without a surveyed edge or depth.</p>'+
-    '<div class="actions">'+bt('switch-traces',s.traces?'Hide outlines':'Show outlines','layers','','primary')+
-    bt('layers','Layers','map')+bt('teacher','Originals','book')+'</div>'+
     '<h3>The clue behind this story</h3>'+factSummary(e)+
-    (area?'<h3>Model features</h3>'+area:'<p>Roads, field patches and township buildings are interpreted in groups. Check the record or the model notes for local uncertainties.</p>')+
+    (model?'':area?'<h3>Explore a feature</h3>'+area:'<p>Roads, fields and buildings in the background are interpreted in groups. Use the model notes to check local uncertainties.</p>')+
     '<h3>What is to scale?</h3><p>The ground is a 3.2 km square on the British National Grid. One model unit is one metre. The scale bar measures across the screen. Tilt can make distances look shorter.</p>'+
-    '<p class="muted">The school range is about 85 metres across on a 1959 map. The 3D version is 84.7 metres. Elevations start with modern terrain data and an estimated reconstruction of older ground. This is an interpretation for teaching.</p>'+
+    '<p class="muted">'+(s.id==='school'&&model!=='SeniorSchool'?'The 1959 map shows a school range about 85 metres across. The model spans 84.7 metres. ':'')+'Elevations start with modern terrain data and an estimated reconstruction of older ground. This is an interpretation for teaching.</p>'+
     '<div class="actions">'+bt('measure','Measure distance','measure')+outbound(repo+'models/evidence.md','Reconstruction notes','quiet')+
       outbound(repo+'research/reconstruction.md','How we measured','quiet')+'</div>'+
-    '<h3>Related sources</h3>'+records([...e.sources,...references,...place.get(s.id).sources])};
+    '<h3>Related sources</h3>'+records([...e.sources,...place.get(s.id).sources].filter(id=>!model||!references.includes(id)))};
 }
 export function credits(){
   return {title:'Credits & data',over:'Woodley through time',body:

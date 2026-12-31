@@ -2,6 +2,8 @@ import * as T from 'three';
 import {stride,hash,RAD,clamp,terrain} from './geo.js';
 import {architecture,groundMaterial,modelLibrary} from './materials.js';
 import {paintTile} from './paint.js';
+import {railBed} from './rail.js';
+import {inside} from './planting.js';
 import {infrastructure} from './structures.js';
 
 const vehiclePalette=['#8a3224','#745f45','#caa56e','#c8bfaa','#4d7571','#435555','#a86335','#dee0cd','#52647b','#463c37'];
@@ -12,9 +14,11 @@ function matrix(x,y,height,a,w,h,d){
   return kMatrix.compose(kPosition,kBody,kScale);
 }
 function placement(scene,resource,material,map,objects){
+  const flood=scene.areas.filter(a=>a.k==='flood');
   const piles=new Map();
   const hue=new T.Color();
   function add(key,x,y,z,a=0,w=1,h=1,d=1,tint=null){
+    if((key==='Car'||key==='Saloon')&&flood.length&&z<8&&flood.some(v=>inside(x,y,v.p)))return;
     let pile=piles.get(key);
     if(!pile){pile={matrices:[],tints:[]};piles.set(key,pile)}
     const m=matrix(x,y,z,a,w,h,d);
@@ -112,12 +116,13 @@ function placement(scene,resource,material,map,objects){
     }
   }
   if(scene.year>=1849){
-    const angle=-.282;
-    const x=690,y=-378;
+    const angle=-Math.atan(.296),steam=v.year<1967;
+    const x=690,y=-369.6-(x-655.3)*.296;
     if(map.visible(x,y,10,125)){
       for(let a=0;a<4;a++){
-        const xx=x-a*17.6,yy=y+5.02*a;
-        add(a===0&&v.year<1967?'Engine':'Wagon',xx,yy,11.45-.007*(xx-634),angle,1,1,1);
+        const shift=(a*18.46-(steam&&a>0?3.49:0))*Math.cos(angle);
+        const xx=x-shift,yy=y+shift*.296;
+        add(a===0&&steam?'Engine':'Wagon',xx,yy,railBed(xx)+.158,angle,1,1,1);
       }
     }
   }
