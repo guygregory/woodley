@@ -602,7 +602,7 @@
   {
     "id": "tables",
     "number": 11,
-    "place": "george",
+    "place": "bridge",
     "name": "Where did the garden go?",
     "years": [
       2007,
@@ -628,7 +628,7 @@
     "help": "Look at the bench legs and the tree trunk. Where should the grass be?",
     "reveal": "The River Loddon flooded the garden. The photo caught the water all round the tables.",
     "follow_up": "How could we find out whether the water went away?",
-    "teacher_note": "These are the garden and the street side of the same inn, in different years. A dry street view cannot measure a past flood. The old map places the inn close to the water.",
+    "teacher_note": "These are two sides of The George at Loddon Bridge in different years. Find the inn and the boat house on the map. A dry street view cannot measure a past flood. On the 2019 drawing, count three upper windows facing the road.",
     "originals": [
       {
         "source": "P03",
@@ -645,10 +645,10 @@
         "target": "url"
       },
       {
-        "source": "B01",
-        "label": "A listed building",
-        "cue": "Compare the tiled roof and three upper windows. The listing date is much later than the building.",
-        "page": null,
+        "source": "B27",
+        "label": "See the four sides",
+        "cue": "On the bottom left drawing, find the entrance below a narrow window. Now look back at the photograph.",
+        "page": 1,
         "target": "url"
       }
     ],
@@ -656,7 +656,10 @@
       "P03",
       "P04",
       "M05",
-      "B01"
+      "B01",
+      "B05",
+      "B27",
+      "B28"
     ]
   },
   {
@@ -848,7 +851,7 @@
   {
     "id": "ramps",
     "number": 15,
-    "place": "triangle",
+    "place": "showcase",
     "name": "A loop over the railway",
     "years": [
       1959,
@@ -874,7 +877,7 @@
     "help": "Follow the straight strip with tiny strokes on its sides. That is the railway.",
     "reveal": "The railway is still there. A new road curves over the valley. The loop helps traffic join another road.",
     "follow_up": "Can two roads cross without meeting?",
-    "teacher_note": "This is the area of the later linked junctions. The loop is a slip road. Avoid calling it the present Bader Way circle. Use the four-junction plan for orientation.",
+    "teacher_note": "This is the area of the later linked junctions. The loop is a slip road. It is separate from Showcase Roundabout on Reading Road and the circle at The Bader Way. Use the four-junction plan for orientation.",
     "originals": [
       {
         "source": "H04",
@@ -911,7 +914,7 @@
   {
     "id": "arrows",
     "number": 16,
-    "place": "triangle",
+    "place": "showcase",
     "name": "Who painted the arrows?",
     "years": [
       2007
@@ -970,7 +973,7 @@
   {
     "id": "circle",
     "number": 17,
-    "place": "triangle",
+    "place": "showcase",
     "name": "Which way round?",
     "years": [
       1959,
@@ -996,12 +999,12 @@
     "question": "Which map has a big circle?",
     "help": "Find the sloping road in A. Look for the same road in B.",
     "reveal": "A roundabout appeared on Reading Road. There are several big junctions close together here.",
-    "follow_up": "How could we tell one circle from another?",
-    "teacher_note": "Show the southern Reading Road junction in the wider Winnersh Triangle view. The northern stop by The Bader Way is a different roundabout. Do not date it from this map.",
+    "follow_up": "Trace the straight road. How would you go round the new circle?",
+    "teacher_note": "This is the site of today’s Showcase Roundabout on the A329. The 2021 report calls it Loddon Bridge roundabout. The road bridge by The George and the northern roundabout at The Bader Way are separate. The 1974 sheet shows an earlier layout.",
     "originals": [
       {
         "source": "M17",
-        "label": "The southern circle",
+        "label": "Reading Road in 1974",
         "cue": "Zoom out to see Reading Road on both sides of the junction.",
         "page": null,
         "target": "url"
@@ -1016,7 +1019,7 @@
       {
         "source": "T09",
         "label": "Teacher check · four junctions",
-        "cue": "Read the junction descriptions in section 3.3.",
+        "cue": "In section 3.2.3 find the crossings near the cinema. Look for the bus stops in 3.2.11.",
         "page": null,
         "target": "url"
       }
@@ -1025,7 +1028,8 @@
       "M16",
       "M17",
       "T17",
-      "T09"
+      "T09",
+      "M22"
     ]
   },
   {
@@ -1471,6 +1475,75 @@
       "C22",
       "C23",
       "C27"
+    ]
+  },
+  {
+    "id": "playground",
+    "number": 25,
+    "place": "school",
+    "name": "Tunnels on the grass",
+    "years": [
+      1967,
+      2026
+    ],
+    "panels": [
+      {
+        "kind": "map",
+        "asset": "school-1967",
+        "source": "M13",
+        "label": "1967",
+        "alt": "School buildings at the top of the playing field. Look for the long wall with two open spaces behind it."
+      },
+      {
+        "kind": "text",
+        "source": "S46",
+        "label": "4 September 2026",
+        "style": "School letter · short extract",
+        "text": "“the tunnels in the KS1 play area”",
+        "alt": "School letter. The tunnels in the KS1 play area.",
+        "page": 4,
+        "model": "playground",
+        "model_alt": "A 3D reconstruction of two fenced play areas, the zigzag of tunnels, a tower and a long white roof beside the school."
+      }
+    ],
+    "question": "Where could you crawl through a tunnel?",
+    "help": "Find the school on the old map. Run a finger along the edge of the field. Now listen to the letter.",
+    "reveal": "The letter tells us about tunnels. In the school photo, three silver tubes make a zigzag on the grass.",
+    "follow_up": "Make the zigzag with three pencils. How many black tyres can you count beside it?",
+    "teacher_note": "Open the high view. Look left of the white roof and count six tyres. The school published the photographs by July 2025. Its 2026 letter names the tunnels. The 1967 map cannot tell us all the games children played.",
+    "originals": [
+      {
+        "source": "S44",
+        "label": "School from above",
+        "cue": "Follow the three tubes. Look across the gap in the grass to the climbing frame.",
+        "page": null,
+        "target": "url"
+      },
+      {
+        "source": "S44",
+        "label": "Look from the field",
+        "cue": "Find the open end of a tunnel and the low wooden fence.",
+        "page": null,
+        "target": "other_url"
+      },
+      {
+        "source": "S46",
+        "label": "Read the letter",
+        "cue": "On page 4, find the words about the tunnels under Playground equipment.",
+        "page": 4,
+        "target": "url"
+      }
+    ],
+    "sources": [
+      "M13",
+      "S44",
+      "S46",
+      "S43",
+      "S45",
+      "S02",
+      "S47",
+      "S48",
+      "S49"
     ]
   }
 ]

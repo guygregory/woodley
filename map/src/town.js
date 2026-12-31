@@ -4,6 +4,7 @@ import {architecture,groundMaterial,modelLibrary} from './materials.js';
 import {paintTile} from './paint.js';
 import {railBed} from './rail.js';
 import {inside} from './planting.js';
+import {section} from './junctions.js';
 import {infrastructure} from './structures.js';
 
 const vehiclePalette=['#8a3224','#745f45','#caa56e','#c8bfaa','#4d7571','#435555','#a86335','#dee0cd','#52647b','#463c37'];
@@ -13,18 +14,14 @@ function matrix(x,y,height,a,w,h,d){
   kPosition.set(x-800,height,400-y);kScale.set(w,h,d);
   return kMatrix.compose(kPosition,kBody,kScale);
 }
-function placement(scene,resource,material,map,objects){
+// The browser and Blender scene exporter share one set of placements. The
+// receiver consumes tint before the next call, as the colour object is reused.
+export function layout(scene,map,emit){
   const flood=scene.areas.filter(a=>a.k==='flood');
-  const piles=new Map();
   const hue=new T.Color();
   function add(key,x,y,z,a=0,w=1,h=1,d=1,tint=null){
     if((key==='Car'||key==='Saloon')&&flood.length&&z<8&&flood.some(v=>inside(x,y,v.p)))return;
-    let pile=piles.get(key);
-    if(!pile){pile={matrices:[],tints:[]};piles.set(key,pile)}
-    const m=matrix(x,y,z,a,w,h,d);
-    pile.matrices.push(...m.elements);
-    const color=tint instanceof T.Color?tint:hue.set(tint??0xffffff);
-    pile.tints.push(color.r,color.g,color.b);
+    emit(key,x,y,z,a,w,h,d,tint instanceof T.Color?tint:hue.set(tint??0xffffff));
   }
   const g=scene.ground,m=map.px,v=map.v;
   const detail=m>1.28&&!map.fast;
@@ -38,10 +35,6 @@ function placement(scene,resource,material,map,objects){
   }
   // Large public and commercial buildings retain their individual polygons.
   const structure=infrastructure(scene,map,add);
-  const stone=new T.Mesh(structure,objects.masonry);
-  stone.castShadow=true;stone.receiveShadow=true;
-  objects.group.add(stone);objects.temp.push(structure);
-  const lens=Math.min(1,m/3);
   for(const b of scene.homes){
     if(b.ty==='block')continue;
     const {x,y,a,w,d,h,ty,seed,variant,drive}=b;
@@ -88,6 +81,7 @@ function placement(scene,resource,material,map,objects){
     const old=v.year<1974;
     for(const {k,p,width,flag,i} of scene.lines){
       if(!['street','main','lane'].includes(k)||flag===1)continue;
+      const spec=section(i,v.year);
       let next=11;
       for(let j=2;j<p.length;j+=2){
         const x=p[j-2],y=p[j-1],dx=p[j]-x,dy=p[j+1]-y,l=Math.hypot(dx,dy);
@@ -98,14 +92,17 @@ function placement(scene,resource,material,map,objects){
           const mul=hash(idx*527)<.49?-1:1;
           const u=x+c*next,t=y+s*next;
           if(map.visible(u,t,10,45)){
-            if(v.year>=1956&&width>4.4&&hash(idx*13)<.86){
+            const clear=!spec?.fixtures.some(([,k,x,y])=>Math.hypot(x-u,y-t)<(k==='crossing'?5.4:3.21));
+            if(clear&&v.year>=1956&&width>4.4&&hash(idx*13)<.86){
               let xx=u-s*(width/2+1.23),yy=t+c*(width/2+1.23);
               add('Lamp',xx,yy,g(xx,yy),a,1,1,1);
             }
             const probability=(k==='main'?.63:k==='lane'?.38:.17)*(v.year<1956?.24:old?.66:1);
-            if(hash(idx*171+137)<probability&&width>=4.3){
-              const xx=u-s*mul*width*.24,yy=t+c*mul*width*.24;
-              add(old?'Saloon':'Car',xx,yy,g(xx,yy)+.08,a+(mul<0?Math.PI:0),1,1,1,
+            if(clear&&hash(idx*171+137)<probability&&width>=4.3){
+              const lane=spec?.oneway&&spec.lanes===3?Math.floor(hash(idx*13)*3)-1:mul;
+              const side=lane*width*(spec?.oneway&&spec.lanes===3?1/3:.24);
+              const xx=u-s*side,yy=t+c*side;
+              add(old?'Saloon':'Car',xx,yy,g(xx,yy)+.08,a+(!spec?.oneway&&mul<0?Math.PI:0),1,1,1,
                 vehiclePalette[Math.floor(hash(idx*3)*vehiclePalette.length)]);
             }
           }
@@ -126,6 +123,20 @@ function placement(scene,resource,material,map,objects){
       }
     }
   }
+  return structure;
+}
+
+function placement(scene,resource,material,map,objects){
+  const piles=new Map();
+  const structure=layout(scene,map,(key,x,y,z,a,w,h,d,color)=>{
+    let pile=piles.get(key);
+    if(!pile){pile={matrices:[],tints:[]};piles.set(key,pile)}
+    pile.matrices.push(...matrix(x,y,z,a,w,h,d).elements);
+    pile.tints.push(color.r,color.g,color.b);
+  });
+  const stone=new T.Mesh(structure,objects.masonry);
+  stone.castShadow=true;stone.receiveShadow=true;
+  objects.group.add(stone);objects.temp.push(structure);
   for(const [key,pile] of piles){
     const n=pile.matrices.length/16;
     const mesh=new T.InstancedMesh(resource.get(key),material,n);

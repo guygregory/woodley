@@ -67,6 +67,10 @@ h1,h2{letter-spacing:-.027em;line-height:1.12}
 .date{font-size:clamp(1.05rem,1.45vw,1.58rem);font-weight:770}
 .expand{font-weight:550;color:#42625d;font-size:.84rem}
 .paper{display:grid;place-items:center;background:#f6f2e6;min-height:0;min-width:0}
+.paper.reconstruction{grid-template-rows:auto minmax(0,1fr) auto;gap:.35rem;text-align:center;padding:.6rem .45rem .5rem;background:#f8f0d8}
+.reconstruction .typed{font-size:clamp(1rem,1.65vw,2rem)}
+.reconstruction .cap{font-size:clamp(.66rem,.84vw,.94rem);text-transform:none;letter-spacing:0}
+.zoom .reconstruction .typed{font-size:clamp(1.3rem,2.4vw,2.3rem)}
 .paper.photo{background:#173837}
 .paper img{display:block;max-height:100%;width:100%;height:100%;min-height:0;object-fit:contain}
 .paper.text{background:repeating-linear-gradient(0deg,transparent,transparent 36px,#24454312 36px,#24454312 37px),#f8f0d8;text-align:center;padding:2.2%;align-content:center;gap:15px}
@@ -177,7 +181,7 @@ Woodley through time</button>
 <p>Look at two clues. Tell a partner what you see. What makes you think that?</p>
 <nav class="filter" aria-label="Find a picture pair"><button data-mode="places" aria-pressed="true">Places</button><button data-mode="years" aria-pressed="false">Years</button><button data-mode="trails" aria-pressed="false">Short trails</button></nav>
 <div id="picks"></div>
-<p class="help" id="homehint">Choose a numbered place on the map or in the list. All 24 picture pairs work offline.</p>
+<p class="help" id="homehint">Choose a numbered place on the map or in the list. All 25 picture pairs work offline.</p>
 </div>
 </section>
 <section class="stage" id="stage" aria-labelledby="question" hidden>
@@ -202,7 +206,7 @@ Woodley through time</button>
 <script>
 'use strict';
 const byId = id => document.getElementById(id);
-const {cards,places,trails,media,sources,gallery,timeline} = JSON.parse(byId('book').textContent);
+const {cards,places,trails,media,models,sources,gallery,timeline} = JSON.parse(byId('book').textContent);
 const number = n => String(n).padStart(2,'0');
 const letter = i => 'AB'[i];
 const place = id => places.find(p=>p.id===id);
@@ -233,8 +237,8 @@ function mode(name) {
   };
   if(name==='places') {
     places.forEach(p=>btn('<span class="num">'+p.number+'</span><span>'+esc(p.name)+'</span>',()=>pick(p.id)));
-    btn('All 24 pairs &nbsp; ›',()=>start(cards),'primary');
-    byId('homehint').textContent='Choose a numbered place on the map or in the list. All 24 picture pairs work offline.';
+    btn('All '+cards.length+' pairs &nbsp; ›',()=>start(cards),'primary');
+    byId('homehint').textContent='Choose a numbered place on the map or in the list. All 25 picture pairs work offline.';
   } else if(name==='years') {
     const cuts=[[1820,1918],[1919,1945],[1946,1959],[1960,1969],[1970,1989],[1990,2006],[2007,2015],[2016,2026]];
     for (const [lo,hi] of cuts) {
@@ -262,7 +266,11 @@ function home(focus=true) {
   if(focus)(focusBack&&focusBack.isConnected?focusBack:byId('welcome')).focus();
   window.scrollTo(0,0);
 }
-function pick(id) { start(cards.filter(c=>c.place===id)) }
+function pick(id) {
+  const pairs=cards.filter(c=>c.place===id);
+  if(id==='showcase')pairs.sort((a,b)=>Number(b.id==='circle')-Number(a.id==='circle'));
+  start(pairs);
+}
 function start(items,t=null,pos=0){
   if(!items.length)return;
   if(!t)focusBack=document.activeElement;
@@ -272,13 +280,17 @@ function start(items,t=null,pos=0){
   render();
 }
 function paper(p) {
+  if(p.model)return '<span class="paper reconstruction"><span class="typed">'+esc(p.text)+
+    '</span><img draggable="false" alt="'+esc(p.model_alt)+'" src="'+models[p.model].src+
+    '"><span class="cap">2026 · 3D reconstruction with estimated details</span></span>';
   if (p.kind==='text')return '<span class="paper text"><span class="cap">'+esc(p.style)+'</span><span class="typed">'+esc(p.text)+'</span></span>';
   return '<span class="paper '+p.kind+'"><img draggable="false" alt="'+esc(p.alt)+'" src="'+media[p.asset].src+'"></span>';
 }
 function credit(p,detailed=false){
   const s=sources[p.source];
-  const link=external(s.url,p.source+(detailed?' · '+s.title:''));
-  if(p.kind==='text')return link+' · '+esc(s.by)+(detailed?' · '+esc(s.date):'')+' · '+esc(p.style);
+  const link=external(s.url+(p.page?'#page='+p.page:''),p.source+(detailed?' · '+s.title:''));
+  if(p.kind==='text')return link+' · '+esc(s.by)+(detailed?' · '+esc(s.date):'')+' · '+esc(p.style)+
+    (p.model?' · '+external('https://woodley.guygregory.com/#pair='+p.model,'3D view')+' · '+external('https://github.com/guygregory/woodley/blob/main/map/NOTICE.md','© OpenStreetMap contributors · © Environment Agency 2025'):'');
   const m=media[p.asset];
   let text=link+' · '+esc(m.credit)+' · '+external(m.license_url,m.license);
   if(p.kind==='map')text+=' · crop';
@@ -502,7 +514,9 @@ document.addEventListener('keydown',e=>{
 });
 function openReference() {
   const params=new URLSearchParams(location.hash.slice(1));
-  const pair=match(params.get('pair')),p=place(params.get('place'));
+  const id=params.get('place');
+  const pair=match(params.get('pair')||(id==='george'?'tables':''));
+  const p=place(id==='george'?'bridge':id==='triangle'?'showcase':id);
   const path=trails.find(t=>t.id===params.get('trail'));
   if(byId('projection').open)byId('projection').close();
   if(modal.open)modal.close();

@@ -4,7 +4,9 @@
 
 Find **Classroom → Historic overlays** or choose **Overlay** beside a map. Ask children to follow the ink with a finger. Switch to **Model**. Can they point to the same two courtyards? Fade the ink back and change the year below. Which is older, the tennis courts or the buildings on that side of the school? Check the two dated sheets together before deciding.
 
-We offer 36 extracts covering all eleven places, drawn from the 17 Ordnance Survey National Grid sheets below. Each extract opens with the camera pointing straight down. Changing the model year leaves the survey fixed. Two sheets have revision ranges. We start the model at the last year in the range and keep the range visible on the map. Empty areas and the edges of sheets need particular care. Earlier county maps use a different system and remain separate in **Explore evidence**.
+All **56 map extracts** have overlays. The 36 later extracts are from 17 National Grid sheets. The 20 earlier extracts are from nine County Series sheets. The evidence differs. The grid checks compare printed lines. The [earlier checks](#before-the-national-grid) compare landmarks on two drawings. Use each for a classroom discussion, never for navigation, property or construction.
+
+Each extract opens with the camera pointing straight down. Changing the model year leaves the original ink in place. Where a survey spans years, we start at the last year of the range and label the range separately. For the map with 1938 additions the base survey dates from 1932. A date of survey, a date of revision, a publication date and the date an event took place can all be different.
 
 ## What can a grid check tell us?
 
@@ -23,7 +25,7 @@ E = E0 + 100 (u − b v − c) / a
 N = N0 − 100 (v − e u − f) / d
 ```
 
-[register.py](../../tools/surveys/register.py) recomputes the coefficients offline using only the Python standard library and checks them against the rounded positions in the [original Rivermead work](../../research/data/measurements.json). From the repository root run `python3 tools/surveys/register.py` then `npm run build`. The automated checks compare the stored coefficients to a fresh fit. To audit image readings independently, [readings.py](../../tools/surveys/readings.py) needs Pillow, NumPy and SciPy. Run `python3 tools/surveys/readings.py PATH_TO_SAMPLES` to check original unmodified strip responses, or list individual IIIF region URLs where absent. Follow the library’s usage terms. The narrow strips are omitted from this repository.
+[register.py](../../tools/surveys/register.py) recomputes the coefficients offline using only the Python standard library and checks them against the rounded positions in the [original Rivermead work](../../research/data/measurements.json). From the repository root run `python3 tools/surveys/register.py` then `python3 tools/surveys/county.py` and `npm run build`. The automated checks compare the stored coefficients to a fresh fit. To audit image readings independently, [readings.py](../../tools/surveys/readings.py) needs Pillow, NumPy and SciPy. Run `python3 tools/surveys/readings.py PATH_TO_SAMPLES` to check original unmodified strip responses, or list individual IIIF region URLs where absent. Follow the library’s usage terms. The narrow strips are omitted from this repository.
 
 ## The scans and withheld checks
 
@@ -48,6 +50,42 @@ Ordnance Survey. Reproduced with the permission of the [National Library of Scot
 | [M23](https://maps.nls.uk/view/144796865) | SU7671NW A · 1:1,250 | surveyed Oct 1959, pub. 1960 | 22 | 12 | 0.106 | 0.150 |
 | [M24](https://maps.nls.uk/view/144796868) | SU7671NW B · 1:1,250 | rev. Jul 1965, pub. 1966 | 24 | 12 | 0.146 | 0.222 |
 | [M25](https://maps.nls.uk/view/144796871) | SU7671NW C · 1:1,250 | surveyed Oct 1959, rev. Jul 1974, pub. 1975 | 23 | 12 | 0.101 | 0.182 |
+
+## Before the National Grid
+
+Ask the class to point to the fields on [the 1932 school map](https://woodley.guygregory.com/#sheet=school-1932). Switch to [the sheet with additions in 1938](https://woodley.guygregory.com/#sheet=school-1938-additions). Can they find a black shape and the word School? With this ink still in place, change the model to 1939. Look at [the two days in June](https://woodley.guygregory.com/#pair=first-day&pictures=on). The mark on a map and the day pupils started are different clues.
+
+A second example is [the old pit and the windpump](https://woodley.guygregory.com/#sheet=gravel-1932). Find the group at the south-west corner of the working. Compare [the later farm label](https://woodley.guygregory.com/#sheet=farm-1959). The two readings for the main building are about **4.6 m apart**. Similar positions do not prove that the occupier, use, name or fabric stayed the same.
+
+### What was measured
+
+1. Read small extracts of each full scan. [anchors.json](anchors.json) lists the matched features by name. Each observation is the region name and the horizontal and vertical pixel reading on that region. Its entry gives the OS reference, full-scan pixel rectangle, dimensions of the response, NLS IIIF URL and SHA-256. The first coordinate is measured from the left and the second from the top. Each reading is a manual estimate. The measurement samples are available at their original URLs. The 56 teaching images are in the [picture register](../../research/media.md).
+2. On the later sheets convert each reference point to British National Grid using the printed grid fit above. Examples include the junction by The Chequers, the ends of a surviving field boundary near Norton Road and the railway over the Loddon. The 3D model supplies no coordinates for this step. A building can be extended and a road can be widened. We dropped ambiguous matches including the block at The Chequers and the southern turn into Colemans Moor.
+3. On each earlier scan match four to seven features to the later points. Solve for translation, rotation and a single uniform scale by least squares. In complex notation the full-scan pixel is `z = u − iv`, the later grid position is `w = E + iN`, and the equation is `w ≈ mz + c`. This is a **local approximation** over the illustrated area. It is unsuitable for extending across Berkshire.
+4. **49 pairs** set these fits. **36 other pairs** are for comparison. The table gives two-dimensional distances between the early and later map readings. We reviewed correspondences during trial fits, so these are internal checks. The comparisons can include a real change, generalisation at small scale, print or scanning distortion and our uncertainty about what the marks represent. Check points are clustered, especially on the north sheets. Features at the edge of a crop can differ by more than these numbers. Some features and surveys are used in several comparisons.
+5. The largest gap, **11.22 m**, is at the road crossing of the Loddon on the 1871–72 sheet. A large difference here could include change to the bridge itself. No single difference measures how far a structure moved. The table below is separate from the one-dimensional printed line checks above.
+
+Run `python3 tools/surveys/county.py` from the repository root to recompute [county.json](county.json) and print every comparison. The [calculation](../../tools/surveys/county.py) uses Python's standard library. It writes the same pixel-to-grid format as the later sheets. Run `npm run build` to include the new results on the site. Ordnance Survey. Reproduced with the permission of the [National Library of Scotland](https://maps.nls.uk/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Selected regions are cropped, reduced, measured and aligned for display.
+
+| Original | Try an extract | Survey or revision and publication | Fit | Other pairs | RMS (m) | Largest (m) |
+|---|---|---|---:|---:|---:|---:|
+| [M01](https://maps.nls.uk/view/102339995) | [Berkshire Sheet XXXVIII · 1:10,560](https://woodley.guygregory.com/#sheet=lanes-1871-72) | surveyed 1871 to 1872, pub. 1883 | 5 | 3 | 6.81 | 11.22 |
+| [M02](https://maps.nls.uk/view/104198023) | [Berkshire XXXVIII.5 · 1:2,500](https://woodley.guygregory.com/#sheet=land-1898) | rev. 1898, pub. 1899 | 5 | 3 | 4.70 | 6.66 |
+| [M03](https://maps.nls.uk/view/104198020) | [Berkshire XXXVIII.5 · 1:2,500](https://woodley.guygregory.com/#sheet=land-1910) | rev. 1910, pub. 1912 | 5 | 3 | 4.24 | 6.34 |
+| [M04](https://maps.nls.uk/view/104197993) | [Berkshire XXXVIII.1 · 1:2,500](https://woodley.guygregory.com/#sheet=school-fields-1910) | rev. 1910, pub. 1912 | 4 | 3 | 3.78 | 5.21 |
+| [M05](https://maps.nls.uk/view/104198017) | [Berkshire XXXVIII.5 · 1:2,500](https://woodley.guygregory.com/#sheet=gravel-1932) | rev. 1932, pub. 1933 | 5 | 4 | 3.73 | 4.55 |
+| [M06](https://maps.nls.uk/view/104197990) | [Berkshire XXXVIII.1 · 1:2,500](https://woodley.guygregory.com/#sheet=school-fields-1932) | rev. 1932, pub. 1933 | 4 | 3 | 3.55 | 4.29 |
+| [M07](https://maps.nls.uk/view/97792282) | [Berkshire Sheet XXXVIII.NW · 1:10,560](https://woodley.guygregory.com/#sheet=school-1938-additions) | 1932, additions 1938, pub. c. 1944 | 7 | 6 | 5.73 | 9.03 |
+| [M26](https://maps.nls.uk/view/97792237) | [Berkshire Sheet XXXVIII.NW · 1:10,560](https://woodley.guygregory.com/#sheet=school-1898) | rev. 1898, pub. 1900 | 7 | 5 | 3.75 | 5.47 |
+| [M27](https://maps.nls.uk/view/97792267) | [Berkshire Sheet XXXVIII.NW · 1:10,560](https://woodley.guygregory.com/#sheet=school-1932) | rev. 1932, pub. ca. 1934 | 7 | 6 | 4.41 | 7.09 |
+
+### Reading the small marks
+
+The [six supplementary extracts and 19 readings](details.json) use the existing County Series fits. These points help position the scenery. They play no part in fitting or checking the sheets. Each small image below is an OS extract from the National Library of Scotland, selected and reduced under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Read from the top left. Decimal places make the calculation repeatable, while the actual differences between maps are measured in metres.
+
+- **Follow the line.** In the [1932 pit yard](https://map-view.nls.uk/iiif/2/10419%2F104198017/10350,3080,905,805/!512,512/0/default.jpg) find the word Windpump. A thin line leads to a tiny mark above it, around pixel 223,246. This gives E 476706.3 N 172032.6. The separate tank sign to the north-east is around 406,140. The map gives no tower height. On the [north side of the pit](https://map-view.nls.uk/iiif/2/10419%2F104198017/10450,2010,981,1254/!512,512/0/default.jpg) we have interpreted some irregular outlines as possible standing water. Their colour, depth and extent are estimates.
+- **Which group?** [Plot 416 in 1910](https://map-view.nls.uk/iiif/2/10419%2F104198020/9880,3273,1573,1480/!512,512/0/default.jpg) and the corresponding group in 1932 lie beside the road. Find the number 415a on [this wider view](https://map-view.nls.uk/iiif/2/10419%2F104198017/10087,3296,1633,1493/!512,512/0/default.jpg). The building just above it was further south-east. This second group is close to the [1959 farm label](https://woodley.guygregory.com/#sheet=farm-clue-1959). It carries no farm name on this 1932 extract.
+- **Cross the road.** Start at [field 349](https://map-view.nls.uk/iiif/2/10419%2F104197990/9670,7920,2953,1833/!512,512/0/default.jpg). Follow its northern edge west to Loddon Bridge Road. [Lane’s Farm](https://map-view.nls.uk/iiif/2/10419%2F104197990/9914,7663,787,1138/!512,512/0/default.jpg) stood on the other side of the road. The separate marks put one building near E 476625 N 172899 and ranges on three sides of a yard to the south. Their doors, cart bays, roof materials and heights are reconstructed.
 
 ## What we changed after aligning the sheets
 

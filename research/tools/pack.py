@@ -23,13 +23,19 @@ def build():
             raise ValueError('Changed image: ' + item['file'])
         item['src'] = 'data:image/jpeg;base64,' + base64.b64encode(raw).decode()
         media[item['id']] = item
+    # A labelled model view can accompany a short extract. It stays
+    # separate from the catalogue of originals and their permissions.
+    models = {}
+    for key in {p['model'] for c in cards for p in c['panels'] if 'model' in p}:
+        raw = (ROOT.parent / 'map' / 'assets' / (key + '.webp')).read_bytes()
+        models[key] = dict(src='data:image/webp;base64,' + base64.b64encode(raw).decode())
     used = {p['asset'] for c in cards for p in c['panels'] if 'asset' in p}
     codes = {s for row in cards + timeline for s in row['sources']}
     codes.update(x['source'] for g in gallery for x in g['originals'])
     if not used <= media.keys() or not codes <= sources.keys():
         raise ValueError('Unresolved classroom reference')
     payload = dict(cards=cards, gallery=gallery, places=data('places')['places'], trails=data('trails'),
-                   media=media, sources=sources, timeline=timeline)
+                   media=media, models=models, sources=sources, timeline=timeline)
     encoded = json.dumps(payload, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
     locator = (ROOT / 'assets' / 'locator.svg').read_text(encoding='utf-8')
     locator = locator.replace('role="img"', 'role="group"')

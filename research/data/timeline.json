@@ -6,7 +6,7 @@
     "date": "18th century",
     "basis": "account",
     "places": [
-      "george"
+      "bridge"
     ],
     "finding": "Historic England dates the core of The George to this century.",
     "limit": "Surviving elevations include later work. Keep the construction year open.",
@@ -96,7 +96,6 @@
       "road",
       "school",
       "bridge",
-      "george",
       "companions",
       "fields",
       "precinct",
@@ -167,7 +166,7 @@
     "date": "c. 1843",
     "basis": "map",
     "places": [
-      "triangle",
+      "showcase",
       "fields",
       "bridge"
     ],
@@ -186,7 +185,6 @@
     "date": "1847",
     "basis": "account",
     "places": [
-      "george",
       "bridge"
     ],
     "finding": "A Monday cattle market drew butchers from Reading. Railway discussions refer to a market behind the inn.",
@@ -205,9 +203,8 @@
     "basis": "account",
     "places": [
       "bridge",
-      "george",
       "fields",
-      "triangle"
+      "showcase"
     ],
     "finding": "The railway to Redhill was open through the valley. A brick crossing carried it over the Loddon.",
     "limit": "A halt here was proposed. No station should appear here in this scene.",
@@ -227,7 +224,7 @@
     "date": "1851",
     "basis": "account",
     "places": [
-      "george"
+      "bridge"
     ],
     "finding": "The innkeeper also farmed 56 acres and employed two labourers in a census transcription.",
     "limit": "Do not assign particular fields to this household from the number alone.",
@@ -264,8 +261,7 @@
     "date": "1864",
     "basis": "catalogue",
     "places": [
-      "bridge",
-      "george"
+      "bridge"
     ],
     "finding": "A payment towards the crossing by the turnpike trustees is recorded.",
     "limit": "No proof of toll collection inside The George.",
@@ -288,7 +284,6 @@
       "crockhamwell",
       "precinct",
       "bridge",
-      "george",
       "fields"
     ],
     "finding": "The OS shows New Farm, the chapel, Wheeler’s Green, Crockham Well, the railway and the inn.",
@@ -324,7 +319,6 @@
     "date": "1896",
     "basis": "catalogue",
     "places": [
-      "george",
       "bridge",
       "fields"
     ],
@@ -413,7 +407,6 @@
     "date": "1925",
     "basis": "catalogue",
     "places": [
-      "george",
       "bridge"
     ],
     "finding": "An offer of building land opposite the hotel and particulars for a grass farm show different land uses.",
@@ -548,8 +541,7 @@
     "date": "1932",
     "basis": "map",
     "places": [
-      "bridge",
-      "george"
+      "bridge"
     ],
     "finding": "Boat House by The George and tea gardens with a tennis court across the road.",
     "limit": "The later inventories describe additional facilities.",
@@ -627,7 +619,7 @@
     "date": "1936",
     "basis": "catalogue",
     "places": [
-      "george"
+      "bridge"
     ],
     "finding": "A lease of boating and fishing rights is indexed.",
     "limit": "Boat house already appears on maps. No boat inventory follows from the lease.",
@@ -1022,7 +1014,7 @@
     "basis": "image",
     "places": [
       "fields",
-      "triangle"
+      "showcase"
     ],
     "finding": "Aerial photographs show the stud, railway, hedges and river in relation to Woodley.",
     "limit": "Oblique archival previews. The angles do not preserve scale.",
@@ -1305,7 +1297,7 @@
     "basis": "map",
     "places": [
       "bridge",
-      "triangle"
+      "showcase"
     ],
     "finding": "New Road runs from Loddon Bridge Road along the railway past houses and a copse.",
     "limit": "Trace across the sheet boundary at easting 476500.",
@@ -1474,7 +1466,7 @@
     "date": "16 May 1963",
     "basis": "catalogue",
     "places": [
-      "triangle",
+      "showcase",
       "bridge"
     ],
     "finding": "An aerial survey contract includes A329 land east of Loddon Bridge.",
@@ -1545,7 +1537,7 @@
     "basis": "map",
     "places": [
       "bridge",
-      "triangle"
+      "showcase"
     ],
     "finding": "The row on New Road remains. Neighbours have appeared in Lismore Close and Clivedale Road.",
     "limit": "Compare with the 1974 road corridor.",
@@ -1684,7 +1676,7 @@
     "date": "26 Jan 1967",
     "basis": "record",
     "places": [
-      "george"
+      "bridge"
     ],
     "finding": "The George entered the list at Grade II.",
     "limit": "The building was already centuries old.",
@@ -1966,7 +1958,7 @@
     "basis": "account",
     "places": [
       "bridge",
-      "triangle"
+      "showcase"
     ],
     "finding": "Local history places the disappearance of New Road during motorway works in this year.",
     "limit": "It is visible in 1965 and absent by the July 1974 revision.",
@@ -1987,7 +1979,7 @@
     "basis": "account",
     "places": [
       "bridge",
-      "triangle"
+      "showcase"
     ],
     "finding": "A span collapsed during construction of the access viaduct. Three workers died.",
     "limit": "Adult context only. Keep the location separate from the road bridge at the inn.",
@@ -2008,7 +2000,7 @@
     "date": "30 Jan 1973",
     "basis": "account",
     "places": [
-      "triangle",
+      "showcase",
       "bridge"
     ],
     "finding": "A specialist chronology dates opening from Loddon Bridge to Twyford Road.",
@@ -2086,7 +2078,7 @@
     "date": "14 Feb 1974",
     "basis": "account",
     "places": [
-      "triangle"
+      "showcase"
     ],
     "finding": "The specialist chronology puts the Reading to Loddon Bridge opening here.",
     "limit": "Confirm with contemporary notices. The road had a different designation then.",
@@ -2130,16 +2122,17 @@
     "basis": "map",
     "places": [
       "road",
-      "triangle",
+      "showcase",
       "bridge"
     ],
     "finding": "The mapped divided road crosses the valley, New Road has gone and a southern circle appears on Reading Road. The Rivermead junction remains.",
-    "limit": "This circle is south of The Bader Way stop. The northern Rivermead frontage lies off the sheet.",
+    "limit": "This is the site of today’s Showcase Roundabout, south of The Bader Way. The northern Rivermead frontage lies off the sheet.",
     "sources": [
       "M15",
       "M17",
       "M25",
-      "T09"
+      "T09",
+      "M22"
     ],
     "pairs": [
       "crossings",
@@ -2154,7 +2147,7 @@
     "date": "14 Nov 1974",
     "basis": "account",
     "places": [
-      "triangle"
+      "showcase"
     ],
     "finding": "Twyford Road to Coppid Beech opened in the specialist account.",
     "limit": "Local history uses 1975 for completion throughout. Separate sections from the wider project.",
@@ -2304,7 +2297,7 @@
     "date": "1986",
     "basis": "account",
     "places": [
-      "triangle"
+      "showcase"
     ],
     "finding": "A railway history places the opening of Winnersh Triangle station in this year.",
     "limit": "Check the reported 12 May date against a timetable or notice.",
@@ -2322,7 +2315,7 @@
     "date": "1987",
     "basis": "catalogue",
     "places": [
-      "triangle"
+      "showcase"
     ],
     "finding": "The Thorp archive lists photographs of a 1:500 model for Covell Matthew.",
     "limit": "A design model can show intentions. Compare the industrial park photograph.",
@@ -2339,7 +2332,7 @@
     "date": "15 Nov 1990",
     "basis": "proposal",
     "places": [
-      "triangle"
+      "showcase"
     ],
     "finding": "An outline approval combines a cinema, parking and flood storage.",
     "limit": "Do not start showing an operating cinema on this date.",
@@ -2355,7 +2348,7 @@
     "date": "29 May 1991",
     "basis": "proposal",
     "places": [
-      "triangle"
+      "showcase"
     ],
     "finding": "Park and ride was approved. A separate shelter and café scheme was refused.",
     "limit": "Retain the separate outcomes.",
@@ -2371,7 +2364,7 @@
     "date": "Feb 1992",
     "basis": "proposal",
     "places": [
-      "triangle"
+      "showcase"
     ],
     "finding": "The cinema access proposal was revised.",
     "limit": "Use the final drawing for a model of the junction.",
@@ -2404,7 +2397,7 @@
     "date": "27 Jul 1995",
     "basis": "proposal",
     "places": [
-      "triangle"
+      "showcase"
     ],
     "finding": "The multiplex and parking received full permission.",
     "limit": "Seek an opening announcement and dated photograph.",
@@ -2436,7 +2429,7 @@
     "date": "1997",
     "basis": "account",
     "places": [
-      "triangle",
+      "showcase",
       "bridge"
     ],
     "finding": "The Reading section was reclassified A3290 in the road chronology.",
@@ -2454,7 +2447,7 @@
     "date": "Oct 1997",
     "basis": "proposal",
     "places": [
-      "triangle"
+      "showcase"
     ],
     "finding": "The planning history mentions changed traffic lights in lieu of a bridge.",
     "limit": "Confirm the implemented access arrangements.",
@@ -2703,7 +2696,7 @@
     "date": "17 Oct 2005",
     "basis": "image",
     "places": [
-      "triangle"
+      "showcase"
     ],
     "finding": "Station and Wharfedale Road views provide a check on the developing business park.",
     "limit": "They show a particular viewpoint at one date.",
@@ -2739,10 +2732,9 @@
     "date": "21–22 Jul 2007",
     "basis": "image",
     "places": [
-      "george",
-      "triangle",
-      "fields",
-      "bridge"
+      "bridge",
+      "showcase",
+      "fields"
     ],
     "finding": "Water reaches the picnic tables, covers the car park and spreads across fields below the road.",
     "limit": "Use a temporary flood layer. Photos at different times cannot fix one water level everywhere.",
@@ -2908,7 +2900,7 @@
     "basis": "image",
     "places": [
       "fields",
-      "triangle"
+      "showcase"
     ],
     "finding": "A photograph records The Bader Way towards Woodley.",
     "limit": "This is a dated view. The exact opening date of the road is unresolved.",
@@ -3002,7 +2994,7 @@
     "date": "2015",
     "basis": "account",
     "places": [
-      "triangle"
+      "showcase"
     ],
     "finding": "The park and ride service moved from the flood-prone site near the cinema to the station area.",
     "limit": "The two parking areas have distinct histories.",
@@ -3040,7 +3032,7 @@
     "date": "17 Oct 2016",
     "basis": "image",
     "places": [
-      "george"
+      "bridge"
     ],
     "finding": "The sign, red brick and roof forms at The George can be compared with the listing.",
     "limit": "Later extensions alter the outline.",
@@ -3071,6 +3063,27 @@
     ],
     "pairs": [
       "library-site"
+    ]
+  },
+  {
+    "id": "inn-drawings",
+    "start_year": 2019,
+    "end_year": 2019,
+    "date": "Feb–May 2019",
+    "basis": "record",
+    "places": [
+      "bridge"
+    ],
+    "finding": "Scale drawings record the three-bay road front of The George, two river-facing hips, the linked northern range and the raised deck.",
+    "limit": "Existing exterior in 2019. The drawings cannot date every addition or establish delivery of the proposed pergola.",
+    "sources": [
+      "B27",
+      "B28",
+      "B05",
+      "B01"
+    ],
+    "pairs": [
+      "tables"
     ]
   },
   {
@@ -3116,11 +3129,11 @@
     "date": "Feb 2021",
     "basis": "record",
     "places": [
-      "triangle",
+      "showcase",
       "fields"
     ],
-    "finding": "The transport statement distinguishes four junctions and the elevated through route.",
-    "limit": "The northern circle is the chosen map stop. The old road bridge is separate.",
+    "finding": "The transport statement describes push-button crossings with guard rails by the cinema and two bus stops just east of the roundabout. It distinguishes the junctions to the north and the elevated through route.",
+    "limit": "Its Loddon Bridge roundabout is the A329 junction now mapped as Showcase Roundabout. The old road bridge lies to the north-west.",
     "sources": [
       "T09",
       "M22"
@@ -3259,7 +3272,7 @@
     "date": "18 Jul 2023 report",
     "basis": "account",
     "places": [
-      "triangle",
+      "showcase",
       "fields"
     ],
     "finding": "A road closure report describes the link from the airfield estate to Winnersh.",
@@ -3322,6 +3335,27 @@
     "pairs": [
       "clock",
       "oak"
+    ]
+  },
+  {
+    "id": "play-photo",
+    "start_year": 2025,
+    "end_year": 2025,
+    "date": "By 16 Jul 2025",
+    "basis": "image",
+    "places": [
+      "school"
+    ],
+    "finding": "Two fenced play areas stand between the school and the open grass. Aerial photographs show tubes, tyres, a tower, a climbing frame and a long white shelter.",
+    "limit": "The school dated its gallery. The equipment may predate it. The eastern frame, bar and a gazebo are already visible in a 2019 photograph.",
+    "sources": [
+      "S43",
+      "S44",
+      "S02",
+      "S45"
+    ],
+    "pairs": [
+      "playground"
     ]
   },
   {
@@ -3440,6 +3474,29 @@
     "pairs": []
   },
   {
+    "id": "play-letter",
+    "start_year": 2026,
+    "end_year": 2026,
+    "date": "4 Sep 2026",
+    "basis": "record",
+    "places": [
+      "school"
+    ],
+    "finding": "The school names adventure playgrounds, a boat, a trail play area and tunnels for younger children.",
+    "limit": "The letter supports continued use. Carry other shapes forward cautiously. Sports provision alone does not establish permanent football markings.",
+    "sources": [
+      "S46",
+      "S45",
+      "S44",
+      "S47",
+      "S48",
+      "S49"
+    ],
+    "pairs": [
+      "playground"
+    ]
+  },
+  {
     "id": "locator",
     "start_year": 2026,
     "end_year": 2026,
@@ -3449,16 +3506,15 @@
       "road",
       "school",
       "bridge",
-      "george",
       "companions",
       "fields",
-      "triangle",
+      "showcase",
       "precinct",
       "crockhamwell",
       "library",
       "oakwood"
     ],
-    "finding": "A dated modern map extract supports orientation between all eleven places.",
+    "finding": "The modern map links all ten places. It names the A329 junction on Reading Road as Showcase Roundabout.",
     "limit": "A database snapshot is not a simultaneous site inspection. Some views rely on earlier evidence.",
     "sources": [
       "M22",

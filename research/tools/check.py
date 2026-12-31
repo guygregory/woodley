@@ -8,6 +8,7 @@ from functools import lru_cache
 from urllib.parse import unquote, urlsplit
 
 from pack import ROOT, build, data
+import timeline
 
 
 def require(condition, detail):
@@ -94,13 +95,16 @@ def main():
     place = index(atlas['places'])
     card = index(data('evidence'))
     event = index(data('timeline'))
+    require(timeline.PATH.read_text(encoding='utf-8') == timeline.build(), 'Run python3 research/tools/timeline.py')
     trail = index(data('trails'))
     assets = index(data('maps') + data('photos'))
     views = index(data('viewpoints')['views'])
     grid = data('measurements')
     gallery = data('gallery')
     require(atlas['crs'] == grid['crs'] == data('viewpoints')['crs'] == 'EPSG:27700', 'CRS')
-    require(len(place) == 11, 'Check study coverage')
+    require('george' not in place and 'triangle' not in place and
+            place['showcase']['name']=='Showcase Roundabout' and place['bridge']['name']=='Loddon Bridge', 'Current stops')
+    require(len(place) == 10, 'Check study coverage')
     for group in [place, card]:
         require([r['number'] for r in group.values()] == list(range(1, len(group)+1)), 'Number order')
     for group in (gallery, card.values(), views.values()):

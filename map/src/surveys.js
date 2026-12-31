@@ -1,11 +1,23 @@
 // Licensed NLS extracts in their own grid frame. Each historic image remains
 // intact. Applying this affine transform to CSS pixels leaves the original file
 // untouched. A tilted camera would introduce parallax, so hold the view vertical.
-import sheets from '../surveys/sheets.json' with {type:'json'};
+import county from '../surveys/county.json' with {type:'json'};
+import grids from '../surveys/sheets.json' with {type:'json'};
 import {asset,places,place,link,prefix,pad,repo} from './collection.js';
 import {esc,icon,act,bt,control,label,outbound,put,$} from './html.js';
 
+const sheets={...grids,...county};
 const names={
+  'lanes-1871-72':'The lane past New Farm','bridges-1871-72':'Two ways across the Loddon',
+  'well-1871-72':'Crockham Well and the bend','land-1898':'Fields between the roads',
+  'land-1910':'Plot 393 and a little group of buildings','school-fields-1910':'The farm and the chapel',
+  'gravel-1932':'The pit and the windpump','school-fields-1932':'Field 349',
+  'tea-gardens-1932':'A place for tea by the water','tennis-1932':'Courts in the memorial ground',
+  'tennis-1932-river':'Tennis beside the Loddon','school-1938-additions':'A school mark before opening day',
+  'road-1938-additions':'Pits and long gardens','memorial-1938':'New streets near the park',
+  'school-1898':'Lane’s Farm next to the chapel','road-1898':'A gravel pit to the north',
+  'town-1898':'The lodge and The Chequers','school-1932':'Before the school mark',
+  'road-1932':'The tank and The Moor','town-1932':'A lodge and a recreation ground',
   'farm-1959':'Rivermead Farm and the old road','junction-1965':'The new turn',
   'yard-1959':'The yard and an oval','street-1967':'Houses on the eastern side',
   'school-1959':'The school grounds','school-1967':'The changing campus',
@@ -27,7 +39,7 @@ const names={
 };
 export const registered=[...asset.values()].filter(a=>sheets[a.source]&&a.kind==='map');
 export const validScan=id=>!!sheets[asset.get(id)?.source];
-export const dateLabel=source=>({'M14':'1967–68','M18':'1959–65'}[source]||String(sheets[source]?.year||''));
+export const dateLabel=source=>({'M01':'1871–72','M07':'1938*','M14':'1967–68','M18':'1959–65'}[source]||String(sheets[source]?.year||''));
 export const scanTitle=id=>names[id]||asset.get(id)?.alt||'';
 export const byPlace=id=>registered.filter(a=>a.places.includes(id));
 export function sheetFrame(id){
@@ -64,9 +76,10 @@ export function surveyMenu(s,all=false){
       '<b>'+esc(scanTitle(a.id))+'</b><small>'+esc(a.source)+' · '+esc(link.get(a.source).title.split('·').pop())+'</small></span>'+icon('right',17)+'</button>';
     }).join('')+'</div></section>';
   }).join('');
-  return {title:'Lay an old map over the model',over:'Ordnance Survey · 1959 to 1974',style:'archive',body:
+  return {title:'Lay an old map over the model',over:'Ordnance Survey · 1871 to 1974',style:'archive',body:
     '<p>Choose an extract. Slide between the old ink and the roofs, then change the model year. Which shapes still line up?</p>'+
-    '<div class="actions">'+bt(all?'surveys':'all-surveys',all?'Just this place':'All eleven places','map')+
+    '<p class="muted">Earlier maps use matching landmarks. Later ones have a printed grid. * The 1938 additions are on a 1932 map.</p>'+
+    '<div class="actions">'+bt(all?'surveys':'all-surveys',all?'Just this place':'All ten places','map')+
       bt('registration','How the maps fit','info','','arrow-text')+'</div>'+sections+
     '<p class="caption">Ordnance Survey. Reproduced with the permission of the National Library of Scotland · '+
      outbound('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0','inline')+' · cropped and reduced.</p>'};
@@ -74,14 +87,22 @@ export function surveyMenu(s,all=false){
 export function registration(s){
   const a=validScan(s.scan)?asset.get(s.scan):byPlace(s.id)[0];
   const sheet=sheets[a.source],src=link.get(a.source);
+  const early=sheet.kind==='county';
+  const detail=early?
+    '<p>These older county sheets have no printed National Grid. We matched features such as road junctions, buildings or railway crossings to later Ordnance Survey maps. The whole sheet moves, turns and changes size together.</p>':
+    '<p>Map makers printed a numbered grid on these sheets. We measured the printed lines in two directions, allowing for slightly different scales and a small rotation. We kept the middle readings separate to check the fit.</p>';
+  const check=early?
+    '<p>'+sheet.fit+' pairs of landmarks set the fit. We compared '+sheet.checks+' other features. The largest gap was about '+sheet.max_m.toFixed(1)+' m'+
+      (a.source==='M01'?' at the road bridge over the Loddon':'')+'.</p>'+
+    '<p><b>Use this to find an area.</b> The two maps may show changed features. The gap also includes our choice of where to point. It can be larger elsewhere, especially near the edges.</p>':
+    '<p>'+sheet.fit+' line readings set the fit. Across '+sheet.checks+' separate checks the largest mismatch with a printed line was about '+sheet.max_m.toFixed(1)+' m.</p>'+
+    '<p><b>Allow several metres for individual features.</b> This test measures only the printed grid. Line widths, scan distortion, later mapping, roof overhang and approximate 3D shapes can move a feature. The source picture may include a margin or a neighbouring parish.</p>';
   return {title:'How the maps fit',over:'A guide to the evidence',body:
     '<div class="intro"><div><h3>Try the corners</h3><p>Place a finger over a corner of the old school, a crossing or a bend. Slide from the survey to the model. Does that corner move?</p></div></div>'+
-    '<p>Map makers printed a numbered grid on these sheets. We measured the printed lines in two directions, allowing for slightly different scales and a small rotation. We kept the middle readings separate to check the fit.</p>'+
-    '<h3>'+esc(scanTitle(a.id))+'</h3><p>'+esc(a.alt)+'</p>'+
+    detail+'<h3>'+esc(scanTitle(a.id))+'</h3><p>'+esc(a.alt)+'</p>'+
     '<p>'+esc(a.source)+' · '+esc(src.title)+' · '+esc(src.date)+'.</p>'+
-    '<p>'+sheet.fit+' line readings set the fit. Across '+sheet.checks+' separate checks the largest mismatch with a printed line was about '+sheet.max_m.toFixed(1)+' m.</p>'+
-    '<p><b>Allow several metres for individual features.</b> This test measures only the printed grid. Line widths, scan distortion, later mapping, roof overhang and approximate 3D shapes can move a feature. The source picture may include a margin or a neighbouring parish.</p>'+
-    '<p>Only the selected National Grid sheets have this check. We keep earlier county sheets in the picture viewer. The original map keeps its own date even when you move the timeline.</p>'+
+    (a.source==='M07'?'<p><b>* This is a 1932 map with later additions.</b> The school symbol is a clue to what map makers knew. A visit on 5 June and opening on 6 June 1939 are recorded in the '+outbound(link.get('S01').url,'school log','inline')+'.</p>':'')+
+    check+'<p>The original map keeps its own date even when you move the timeline.</p>'+
     '<div class="actions">'+outbound(a.original,'Full OS sheet','primary')+outbound(repo+'map/surveys/README.md','Method and checks','quiet')+
      bt('asset','Inspect the crop','zoom',a.id)+'</div>'+
     '<p class="muted">Ordnance Survey. Reproduced with the permission of the National Library of Scotland. '+
@@ -107,7 +128,7 @@ export function surveyBar(s){
       '<div class="blend"><button '+act('blend',0)+'>Model</button><input id="opacity" type="range" min="0" max="100" step="1" value="'+s.fade+'" aria-label="Opacity of historic map">'+
       '<button '+act('blend',100)+'>Map</button></div>'+
       control('fit-scan','Fit this sheet','max')+control('end-overlay','Return to previous view','close')+'</div>'+
-      '<div class="sheet-origin"><button '+act('registration')+'>'+icon('info',14)+' Approximate fit</button> · '+
+      '<div class="sheet-origin"><button '+act('registration')+'>'+icon('info',14)+(img.source==='M07'?' *1932 + additions':county[img.source]?' Landmark fit':' Approximate fit')+'</button> · '+
       outbound(img.original,'OS / NLS '+img.source,'inline')+' · '+outbound(img.license_url,'CC BY 4.0','inline')+'</div>');
   $('opacity').oninput=e=>{s.fade=+e.target.value;opacity(s)};
   opacity(s);

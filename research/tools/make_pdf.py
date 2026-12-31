@@ -40,7 +40,7 @@ total = 4 + 2 * len(cards)
 pdf = canvas.Canvas(str(ROOT/'classroom'/'woodley.pdf'), pagesize=(W, H), pageCompression=1, invariant=1)
 pdf.setTitle('Woodley through time | Picture detectives')
 pdf.setAuthor('Woodley history map')
-pdf.setSubject('KS1 local history • 24 picture pairs, teacher notes and links to records')
+pdf.setSubject(f'KS1 local history • {len(cards)} picture pairs, teacher notes and links to records')
 pdf.setCreator('Woodley history map | research/tools/make_pdf.py')
 width = pdfmetrics.stringWidth
 
@@ -166,6 +166,16 @@ def credit(panel,x,y,w):
 
 
 def display(p,x,y,w,h,large):
+    if p.get('model') and large:
+        box(x,y,w,h,'#f6ead0',7)
+        text(x+w/2,y+17,p['style'].upper(),10,'Bold',pine,'center')
+        text(x+w/2,y+41,p['text'],17,'Serif',ink,'center',w-12)
+        view = ROOT.parent / 'map' / 'assets' / (p['model'] + '.webp')
+        image(view,x,y+47,w,h-68)
+        text(x+w/2,y+h-6,'2026   /   3D reconstruction · estimated details',11,'Bold',pine,'center')
+        link(x,y,w,46,sources[p['source']]['url']+'#page='+str(p['page']))
+        link(x,y+47,w,h-47,'https://woodley.guygregory.com/#pair='+p['model'])
+        return
     if p['kind']!='text':
         box(x,y,w,h,'#f2eddf' if p['kind']=='map' else '#1c3939',7)
         image(assets[p['asset']]['file'],x,y,w,h)
@@ -193,7 +203,7 @@ def cover():
     text(37,208,'through time',50,'Serif',white)
     text(40,253,'Picture detectives',25,'Bold',yellow)
     body(40,290,418,'What can a farm name, two courtyards and a flooded garden tell us about a town?',20,29,'Reg',white)
-    text(40,430,'24 pairs   /   11 places   /   7 short trails',16,'Bold','#c2ead8')
+    text(40,430,f'{len(cards)} pairs   /   {len(places)} places   /   {len(trails)} short trails',16,'Bold','#c2ead8')
     tab(40,462,157,'Start at the map','map',yellow,ink,40)
     tab(208,462,110,'Pick a trail','trails',pine,white,40)
     tab(329,462,110,'Index','index',pine,white,40)
@@ -217,17 +227,23 @@ def map_page():
     raw=cairosvg.svg2png(url=str(ROOT/'assets'/'locator.svg'),output_width=1498,output_height=1806)
     image(ImageReader(BytesIO(raw)),24,62,391,472)
     text(448,85,'Where shall we start?',26,'Serif')
-    text(448,113,'Select a place to open its first picture pair.',14)
+    text(448,113,'Select a place to open a picture pair.',14)
     for i,p in enumerate(places.values()):
-        y=129+i*36.7
+        y=129+i*40.4
         ns=[c['number'] for c in cards if c['place']==p['id']]
-        fill=[ink,ink,teal,teal,pine,pine,teal,red,red,red,red][i]
+        fill=[ink,ink,teal,pine,pine,teal,red,red,red,red][i]
         box(443,y,491,32,white,9)
         badge(463,y+16,i+1,fill,r=13)
         text(488,y+21,p['name'],13.5,'Bold')
-        nstr=f'{ns[0]:02}' if len(ns)==1 else f'{ns[0]:02}–{ns[-1]:02}'
+        runs=[]
+        for n in ns:
+            if runs and runs[-1][-1]+1==n:
+                runs[-1].append(n)
+            else:
+                runs.append([n])
+        nstr=', '.join(f'{g[0]:02}' if len(g)==1 else f'{g[0]:02}–{g[-1]:02}' for g in runs)
         text(915,y+21,nstr,13,'Bold',pine,'right')
-        link(443,y,491,32,'q'+str(ns[0]),p['name'])
+        link(443,y,491,32,'q'+str(ns[-1] if p['id']=='showcase' else ns[0]),p['name'])
     text(220,545,'© OpenStreetMap contributors · ODbL 1.0 · approximate positions',9,'Reg',muted,'center')
     link(27,530,390,19,'https://www.openstreetmap.org/copyright')
     nav(2,('How to teach','trails'))
@@ -246,7 +262,7 @@ def trails_page():
         text(43,y+34,t['time'],10,'Bold',pine)
         body(275,y+4,469,t['finish'],11,15,'Reg',muted,2)
         for j,k in enumerate(t['cards']):
-            x=770+j*40
+            x=747+j*37
             tab(x,y+6,35,f'{ids[k]:02}','q'+str(ids[k]),pine,white,30)
     body(30,493,900,'Picture dates can differ from print dates. Ask what the evidence leaves out. A blank space can still have a story. Print the question pages alone for pupils or show a pair and its notes on screen. Web links need a connection.',13,18,'Reg',ink,2)
     nav(3,('Find a picture','index'))
@@ -258,8 +274,9 @@ def index_page():
     header('Choose a picture pair','03   /   INDEX')
     text(28,79,'Select a title to show the pictures. Use the gold button to turn over.',16,'Bold')
     for i,c in enumerate(cards):
-        x=26+(i//12)*461
-        y=96+(i%12)*34.6
+        rows=(len(cards)+1)//2
+        x=26+(i//rows)*461
+        y=94+(i%rows)*422/rows
         n=c['number']
         box(x,y,446,31,white,6)
         text(x+10,y+20,f'{n:02}',12,'Black',pine)
@@ -287,7 +304,11 @@ def question(c):
         display(p,x+8,169,435,278,True)
         credit(p,x+4,473,443)
     text(W/2,510,c['help'],17,'Bold',ink,'center',918)
-    if any(p['kind']=='map' for p in c['panels']):
+    if any(p.get('model') for p in c['panels']):
+        text(W/2,527,'Ordnance Survey extract reproduced with the permission of the National Library of Scotland. Select the map, words or 3D view to open each one.',10,'Reg',muted,'center')
+        text(W/2,541,'Model terrain and context · © OpenStreetMap contributors · ODbL · © Environment Agency copyright and/or database right 2025. All rights reserved.',9,'Reg',muted,'center')
+        link(128,531,700,14,'https://github.com/guygregory/woodley/blob/main/map/NOTICE.md')
+    elif any(p['kind']=='map' for p in c['panels']):
         text(W/2,537,'Ordnance Survey extracts. Reproduced with the permission of the National Library of Scotland. Select a picture to open the original.',10,'Reg',muted,'center')
         link(W/2-202,523,297,20,nls)
     else:

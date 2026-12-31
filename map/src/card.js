@@ -1,12 +1,14 @@
 import {surveyBar,overlayLink} from './surveys.js';
-import {place,picture,trail,story,asset,prefix,nearestPanel,stops,pad,shortPlaces,choices,autoWeather} from './collection.js';
+import {places,place,picture,trail,story,asset,prefix,nearestPanel,stops,pad,shortPlaces,choices,autoWeather} from './collection.js';
 import {esc,icon,bt,control,act,$,put,title,buttonFocus} from './html.js';
 import {position,fromPosition,validYear} from './state.js';
 import {phone,slab} from './renderer.js';
 import {livePlans} from './labels.js';
 
 export const typeName=p=>p.kind==='map'?'OS map':p.kind==='photo'?'Photograph':p.style.split(' · ')[0];
-export function specimen(p){
+export function specimen(p,showModel=true){
+  if(p.model&&showModel)return '<span class="model-exhibit"><strong>'+esc(p.text)+'</strong><img src="map/assets/'+esc(p.model)+
+    '.webp" width="1230" height="594" alt="'+esc(p.model_alt)+'"><small>2026 · 3D reconstruction with estimated details</small></span>';
   const a=asset.get(p.asset);
   if(!a)return '<blockquote>'+esc(p.text).replaceAll('\n','<br>')+'</blockquote>';
   return '<img width="'+(a.width_px||512)+'" height="'+(a.height_px||384)+'" src="'+prefix+a.file+'" alt="'+esc(p.alt)+'">';
@@ -14,7 +16,7 @@ export function specimen(p){
 
 export function card(s,display=true){
   surveyBar(s);
-  const p=place.get(s.id),item=picture.get(s.pair),lesson=trail.get(s.trail),line=story(s.id,s.v.year);
+  const p=place.get(s.id),item=picture.get(s.pair),lesson=trail.get(s.trail),line=story(s.id,s.v.year,s.pair);
   const panel=nearestPanel(item,s.v.year),index=item.panels.indexOf(panel);
   const aside=$('story');
   const regain=buttonFocus(document.activeElement,aside);
@@ -30,14 +32,16 @@ export function card(s,display=true){
   if(display){
     const head=lesson?
       '<button class="eyebrow" '+act('trail-detail',lesson.id)+'>'+icon('trail',17)+'Clue '+(s.step+1)+' of '+lesson.cards.length+'</button>':
-      '<button class="eyebrow" '+act('places')+'>'+icon('pin',17)+'Place '+pad(p.number)+' of 11</button>';
+      '<button class="eyebrow" '+act('places')+'>'+icon('pin',17)+'Place '+pad(p.number)+' of '+places.length+'</button>';
     const thumbAlt=(panel.kind==='photo'?asset.get(panel.asset).creator:typeName(panel))+' · '+panel.label;
+    const prompt=!lesson&&s.pair==='tables'&&s.v.year!==2007?
+      (s.v.year>=2016?'Can you find the name of the inn twice?':'Which wall looks out over the river?'):item.question;
     const body='<div class="story-content">'+
       '<h2 class="place-title">'+esc(p.name)+'</h2>'+
       '<p class="excerpt">'+esc(line.text)+'</p>'+
-      '<button class="clue-thumb" '+act('zoom-panel',index)+' aria-label="Look closer at '+esc(thumbAlt)+'">'+specimen(panel)+'<span class="enlarge">'+icon('zoom',18)+'</span></button>'+
+      '<button class="clue-thumb" '+act('zoom-panel',index)+' aria-label="Look closer at '+esc(thumbAlt)+'">'+specimen(panel,false)+'<span class="enlarge">'+icon('zoom',18)+'</span></button>'+
       '<div class="figure-ref"><span>'+esc(thumbAlt)+'</span>'+overlayLink(panel,true)+'<button '+act('teacher')+' title="Teacher notes and credit for this clue">Source</button></div>'+
-      '<p class="question">'+icon('chat',21)+'<span>'+esc(item.question)+'</span></p>'+
+      '<p class="question">'+icon('chat',21)+'<span>'+esc(prompt)+'</span></p>'+
       '<button class="primary" '+act('pictures')+'>'+icon('picture',21)+'Explore evidence'+icon('go')+'</button></div>';
     put('story','<div class="topline">'+head+'<div class="grow"></div>'+arrows+'<span class="sep"></span>'+
       control('minimise','Hide story',phoneScreen?'down':'close')+'</div>'+body);
@@ -63,7 +67,7 @@ export function card(s,display=true){
   $('layers').setAttribute('aria-pressed',String(s.traces||s.proposals||!s.labels));
   $('angle').hidden=!!s.basic;
   const weather=$('condition');
-  const a=s.v.year===1959&&s.id==='fields',b=s.v.year===2007&&['fields','triangle','george','bridge'].includes(s.id);
+  const a=s.v.year===1959&&s.id==='fields',b=s.v.year===2007&&['fields','showcase','bridge'].includes(s.id);
   weather.hidden=!(a||b)||s.compare||s.basic;
   if(!weather.hidden){
     const tab=(tag,text)=>bt('weather',text,'',tag,'','aria-pressed="'+String(tag===s.weather)+'"');

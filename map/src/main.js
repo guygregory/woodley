@@ -15,7 +15,7 @@ const s=read(location.hash);
 let atlas,sheets,beforeScan='',timer=null,playing=false,lastHash='',tape=null,painted=false;
 const requestedPictures=()=>new URLSearchParams(location.hash.slice(1)).get('pictures')==='on';
 const firstPic=requestedPictures();
-const touchYear=()=>say(place.get(s.id).name+', '+s.v.year+'. '+story(s.id,s.v.year).text);
+const touchYear=()=>say(place.get(s.id).name+', '+s.v.year+'. '+story(s.id,s.v.year,s.pair).text);
 
 function write(){
   const hash=encode(s,sheets?.inActivity);
@@ -257,6 +257,8 @@ function changeView(action,tag){
       if(tag===s.id){s.expanded=phone();s.hidden=false}
       else {visit(tag,undefined,{keep:true});return}
       break;
+    case 'inn-view':
+      visit('bridge',[537,-446,36,282,18,v.year,v.year===2007?2016:2007],{pair:'tables'});return;
     case 'place':visit(tag,undefined,{keep:sheets.keep});return;
     case 'cycle':visit(places[(place.get(s.id).number-1+Number(tag)+places.length)%places.length].id,undefined,{keep:true});return;
     case 'preset':{

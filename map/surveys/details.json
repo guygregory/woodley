@@ -1,0 +1,323 @@
+{
+  "credit": "Ordnance Survey. Reproduced with the permission of the National Library of Scotland. Selected regions, reduced for measurement. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+  "reference": "Approximate EPSG:27700 positions from the County Series fits, not survey coordinates. Read from the top left of each reduced sample. Pixel estimates to nearest pixel, calculated positions shown to 0.1 m to reproduce the arithmetic only.",
+  "regions": {
+    "M03farm": {
+      "source": "M03",
+      "region_px": [
+        9880,
+        3273,
+        1573,
+        1480
+      ],
+      "size": [
+        512,
+        483
+      ],
+      "url": "https://map-view.nls.uk/iiif/2/10419%2F104198020/9880,3273,1573,1480/!512,512/0/default.jpg",
+      "sha256": "ea4b5d33ef6f34a244db9bcead186578d997444c456040a9acfe434b5c8b2529",
+      "sheet": "https://maps.nls.uk/view/104198020",
+      "readings": [
+        {
+          "mark": "Group on 416",
+          "px": [
+            259,
+            86
+          ],
+          "bng": [
+            476695.4,
+            172025.3
+          ]
+        }
+      ]
+    },
+    "M05wind": {
+      "source": "M05",
+      "region_px": [
+        10350,
+        3080,
+        905,
+        805
+      ],
+      "size": [
+        512,
+        455
+      ],
+      "url": "https://map-view.nls.uk/iiif/2/10419%2F104198017/10350,3080,905,805/!512,512/0/default.jpg",
+      "sha256": "ac249c8b31d96633a26540c9535004efc3ecff47174af8de65b1156e042d75d6",
+      "sheet": "https://maps.nls.uk/view/104198017",
+      "readings": [
+        {
+          "mark": "Windpump leader ends at small mark",
+          "px": [
+            223,
+            246
+          ],
+          "bng": [
+            476706.3,
+            172032.6
+          ]
+        },
+        {
+          "mark": "Tank by pit",
+          "px": [
+            406,
+            140
+          ],
+          "bng": [
+            476757.1,
+            172062.7
+          ]
+        },
+        {
+          "mark": "Group on 416",
+          "px": [
+            186,
+            272
+          ],
+          "bng": [
+            476696.1,
+            172025.2
+          ]
+        },
+        {
+          "mark": "Shed north of the track",
+          "px": [
+            231,
+            160
+          ],
+          "bng": [
+            476708.3,
+            172056.6
+          ]
+        },
+        {
+          "mark": "Range south of track, eastern part",
+          "px": [
+            312,
+            221
+          ],
+          "bng": [
+            476731.1,
+            172039.8
+          ]
+        }
+      ]
+    },
+    "M05pond": {
+      "source": "M05",
+      "region_px": [
+        10450,
+        2010,
+        981,
+        1254
+      ],
+      "size": [
+        401,
+        512
+      ],
+      "url": "https://map-view.nls.uk/iiif/2/10419%2F104198017/10450,2010,981,1254/!512,512/0/default.jpg",
+      "sha256": "28bb9d7085e0556e5d36444794094441657182bfed2daccf162db3a7c6fb46af",
+      "sheet": "https://maps.nls.uk/view/104198017",
+      "readings": [
+        {
+          "mark": "Western rectangle at top left",
+          "px": [
+            139,
+            58
+          ],
+          "bng": [
+            476711.3,
+            172248.1
+          ]
+        },
+        {
+          "mark": "Foot of rectangle east side",
+          "px": [
+            159,
+            125
+          ],
+          "bng": [
+            476719.3,
+            172222.2
+          ]
+        },
+        {
+          "mark": "Indented unshaded shape on west",
+          "px": [
+            151,
+            254
+          ],
+          "bng": [
+            476716.8,
+            172172.2
+          ]
+        },
+        {
+          "mark": "Arm of unshaded shape to north",
+          "px": [
+            284,
+            128
+          ],
+          "bng": [
+            476767.7,
+            172221.5
+          ]
+        }
+      ]
+    },
+    "M05farm": {
+      "source": "M05",
+      "region_px": [
+        10087,
+        3296,
+        1633,
+        1493
+      ],
+      "size": [
+        513,
+        468
+      ],
+      "url": "https://map-view.nls.uk/iiif/2/10419%2F104198017/10087,3296,1633,1493/!512,512/0/default.jpg",
+      "sha256": "ecf36f974ed97605b0d1ba7697629e6480c436b16ee26df28b5d77fe412b45de",
+      "sheet": "https://maps.nls.uk/view/104198017",
+      "readings": [
+        {
+          "mark": "Building north of plot 415a number",
+          "px": [
+            262,
+            149
+          ],
+          "bng": [
+            476734.7,
+            171992.4
+          ]
+        },
+        {
+          "mark": "Sheds nearer road",
+          "px": [
+            233,
+            134
+          ],
+          "bng": [
+            476720.0,
+            171999.8
+          ]
+        }
+      ]
+    },
+    "M06farm": {
+      "source": "M06",
+      "region_px": [
+        9914,
+        7663,
+        787,
+        1138
+      ],
+      "size": [
+        355,
+        513
+      ],
+      "url": "https://map-view.nls.uk/iiif/2/10419%2F104197990/9914,7663,787,1138/!512,512/0/default.jpg",
+      "sha256": "23cca6f47f0732ddb89b0c23ee664734244300614c8b96d63334f568930c5188",
+      "sheet": "https://maps.nls.uk/view/104197990",
+      "readings": [
+        {
+          "mark": "Lane’s Farm, north block",
+          "px": [
+            199,
+            244
+          ],
+          "bng": [
+            476624.6,
+            172899.1
+          ]
+        },
+        {
+          "mark": "South barn",
+          "px": [
+            233,
+            371
+          ],
+          "bng": [
+            476636.7,
+            172854.5
+          ]
+        },
+        {
+          "mark": "East range",
+          "px": [
+            263,
+            327
+          ],
+          "bng": [
+            476647.2,
+            172870.0
+          ]
+        },
+        {
+          "mark": "West range",
+          "px": [
+            182,
+            331
+          ],
+          "bng": [
+            476618.7,
+            172868.4
+          ]
+        }
+      ]
+    },
+    "M06field": {
+      "source": "M06",
+      "region_px": [
+        9670,
+        7920,
+        2953,
+        1833
+      ],
+      "size": [
+        513,
+        319
+      ],
+      "url": "https://map-view.nls.uk/iiif/2/10419%2F104197990/9670,7920,2953,1833/!512,512/0/default.jpg",
+      "sha256": "617b0feb26cbce72849de6d541ae1ab0e8057345be059d125e0fe5c7dd94c967",
+      "sheet": "https://maps.nls.uk/view/104197990",
+      "readings": [
+        {
+          "mark": "349, north edge at road",
+          "px": [
+            160,
+            148
+          ],
+          "bng": [
+            476662.4,
+            172809.5
+          ]
+        },
+        {
+          "mark": "349, junction",
+          "px": [
+            309,
+            141
+          ],
+          "bng": [
+            476798.2,
+            172816.6
+          ]
+        },
+        {
+          "mark": "349, trees to east",
+          "px": [
+            409,
+            132
+          ],
+          "bng": [
+            476889.4,
+            172825.2
+          ]
+        }
+      ]
+    }
+  }
+}

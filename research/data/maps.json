@@ -373,8 +373,7 @@
     "change": "Region selected and reduced by NLS IIIF. No features added.",
     "sha256": "c4766d7b641346cad4a74a33e7d8e9cdbed179128e3d695a972fdc8c000cf20e",
     "places": [
-      "bridge",
-      "george"
+      "bridge"
     ]
   },
   {
@@ -399,8 +398,7 @@
     "change": "Region selected and reduced by NLS IIIF. No features added.",
     "sha256": "57e2be129c1bedd80b720eda13f5749ab9505f32601f3ba8973244e4103bc573",
     "places": [
-      "bridge",
-      "george"
+      "bridge"
     ]
   },
   {
@@ -425,8 +423,7 @@
     "change": "Region selected and reduced by NLS IIIF. No features added.",
     "sha256": "aa730a992a7c030bc71a34ebfe9be8d76a64b009c3775573016e6bf691e4ace2",
     "places": [
-      "bridge",
-      "george"
+      "bridge"
     ]
   },
   {
@@ -451,8 +448,7 @@
     "change": "Region selected and reduced by NLS IIIF. No features added.",
     "sha256": "d93593c59c37a8bb1c0c45fa60193507c35e85f8444f0adb41e32954def3ce4c",
     "places": [
-      "bridge",
-      "george"
+      "bridge"
     ]
   },
   {
@@ -580,7 +576,7 @@
     "sha256": "1664ed3cd3abac3133ef195e7d5991d1d1958753cd72ae08532f05e5b80980cd",
     "places": [
       "bridge",
-      "triangle"
+      "showcase"
     ]
   },
   {
@@ -605,7 +601,7 @@
     "change": "Region selected and reduced by NLS IIIF. No features added.",
     "sha256": "daa4800eb3890981d3b13aa200cb9e7f0b8f6e6a1c9a3eab3ab886e2e64ffe43",
     "places": [
-      "triangle"
+      "showcase"
     ]
   },
   {
@@ -630,7 +626,7 @@
     "change": "Region selected and reduced by NLS IIIF. No features added.",
     "sha256": "69e420409cfb9384b0dcaa4d69b558f34e7e0418f2f455d7760b68487b7cc9be",
     "places": [
-      "triangle"
+      "showcase"
     ]
   },
   {
@@ -655,7 +651,7 @@
     "change": "Region selected and reduced by NLS IIIF. No features added.",
     "sha256": "465e5d668f6827bfd18e5bb6df0e9bea056bc8139b1fea12f9f04a0fb7e7c40f",
     "places": [
-      "triangle"
+      "showcase"
     ]
   },
   {
@@ -681,7 +677,7 @@
     "sha256": "672a17afa74045a02b1cb86d8e45d8f425cf552de1af294a4d531b9b3e10786f",
     "places": [
       "fields",
-      "triangle"
+      "showcase"
     ]
   },
   {
@@ -1165,8 +1161,7 @@
     "change": "Region selected and reduced by NLS IIIF. No features added.",
     "sha256": "33b882aa9db19afc7fff60bac0acffb8b847639a826c4833ff21156785d33109",
     "places": [
-      "bridge",
-      "george"
+      "bridge"
     ]
   },
   {
@@ -1218,7 +1213,7 @@
     "sha256": "65266861502b33206bc574363c3c7514fab18334b15c7dcd745351f89a49dfa1",
     "places": [
       "bridge",
-      "triangle"
+      "showcase"
     ]
   },
   {
@@ -1244,7 +1239,7 @@
     "sha256": "ada23f64437cf9cb1d6eea9a396fdd7eea9b450369659ee73426e2277eb0b73e",
     "places": [
       "bridge",
-      "triangle"
+      "showcase"
     ]
   },
   {
@@ -1270,7 +1265,7 @@
     "sha256": "34d9b7b2998c9448014ad9a42ec9a3fedf89c20b4835a58b67f70e7df2c2d3be",
     "places": [
       "bridge",
-      "triangle"
+      "showcase"
     ]
   },
   {

@@ -41,20 +41,28 @@ The road name recalls the aviator Douglas Bader and his accident at Woodley in *
 
 Both Geograph via Wikimedia Commons · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) · full frames. These are nearby views in different seasons and conditions. They are not a matched pair from a fixed camera. Ask a class to find blades of grass sticking through the water and decide whether the picture alone proves a lake is always here.
 
-## Winnersh Triangle roundabout
+<a name="winnersh-triangle-roundabout"></a>
+
+## Showcase Roundabout
 
 ### Keep four junctions apart
 
-For the project’s **Winnersh Triangle** stop use the **A3290 / The Bader Way** junction as the initial camera position, with a view over the linked junctions. Keep the whole group selectable. The everyday name can refer to a wider area. A transport statement deposited in February 2021 distinguishes the following places. [T09](sources.md#t09) [M22](sources.md#m22)
+[Stop 6](https://woodley.guygregory.com/#place=showcase) looks down on **Showcase Roundabout** on the A329, Reading Road. Find the road through the middle of the circle and follow it towards the cinema. The 29 December 2026 map extract identifies the [roundabout by name](https://www.openstreetmap.org/way/443651140). The centre of the curved road sections is close to **E 476765, N 171381** in the British National Grid. The Bader Way junction is about 530 metres to the north-east. [M22](sources.md#m22)
 
-| Label to display | How to locate it |
+Start [pair 17](https://woodley.guygregory.com/#pair=circle&pictures=on) with the two Reading Road maps. Only one has a large circle. In the [1974 revision](https://woodley.guygregory.com/#sheet=roundabout-1974) the centre is still whole. Check the old approach roads before adding the present lanes. The revision gives a latest date for what the surveyor recorded. [M16](sources.md#m16) [M17](sources.md#m17)
+
+A transport statement lodged in February 2021 calls this junction **Loddon Bridge roundabout** in section 3.2.3. It describes push buttons, tactile paving, guard rails and staggered crossings here. Section 3.2.11 places two bus stops immediately east. Sections 3.3.1–3.3.7 trace the junctions to the north. The historic river crossing at [Loddon Bridge](places.md#loddon-bridge), by The George, has its own history and its own stop. Travel north from Showcase to explore the linked roads, railway and flood photographs in pairs 15 and 16. [T09](sources.md#t09) [M22](sources.md#m22)
+
+| Name in the transport evidence | How to locate it |
 |---|---|
 | **The Bader Way** | Northern roundabout. The pedestrian bridge is immediately west. The 2021 report identifies the river path as WOOD FP4 I. |
 | **Wharfedale Road west** | Southern end of the A3290 link in the transport statement. A spur gives access towards the cinema. |
 | **Wharfedale Road east** | The junction described as A329(M) / Wharfedale Road north of Winnersh Triangle station. |
-| **Loddon Bridge roundabout** | On Reading Road further south. A circle appears here on the 1974 revision. The transport report describes a signalised junction. The old river road bridge is further west. |
+| **Loddon Bridge roundabout** | Showcase Roundabout on Reading Road, further south. A circle appears here on the 1974 revision. The transport report describes a signalised junction. The old river road bridge is further west. |
 
 The statement also describes a through carriageway high above the former park and ride, and the local link below. A flat road map will draw false intersections. Store crossing levels and directions separately. The 2021 text refers to future path upgrades. Check delivery before adding them. [T09](sources.md#t09) [P05](sources.md#p05) [P19](sources.md#p19)
+
+The model uses the modern map to trace thirteen curved road sections. Look for the signals, the guarded refuges between the carriageways and both bus stops. They appear from the 2021 report as a guide. Lane widths, paint, pole positions and the length of the rails are estimates. The same symbols at the crossing by The George follow the 2016 photograph. Neither display year dates an installation. [M22](sources.md#m22) [T09](sources.md#t09) [P04](sources.md#p04)
 
 ### A new road high above the valley
 

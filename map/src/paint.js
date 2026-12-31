@@ -1,7 +1,9 @@
 // Vector-paint each portion of ground at its current display resolution.
 // The same painter drives the overhead option for non-WebGL browsers.
+import {section,markings} from './junctions.js';
 import {stride,hash,rng,clamp,bbox,RAD} from './geo.js';
 const inks={
+  pasture:'#a7b76f',
   lake:'#4b9096',wet:'#6a9390',grass:'#94b571',wood:'#819d5c',park:'#90b273',turf:'#84a85a',school:'#94ad68',
   gravel:'#c8ae80',earth:'#92795c',rough:'#b0aa76',sand:'#c3ad88',pitch:'#8ba657',sport:'#789982',
   retail:'#bbb29e',parking:'#98968d',yard:'#b4ac9c',pave:'#d1c3a9',court:'#b7a996',play:'#aaa792',
@@ -10,7 +12,7 @@ const inks={
 const fields=['#c3b677','#b7bf75','#b4bc6e','#c6b46c','#a4b56b','#ced08a','#c7b575','#b4ba71','#a8b770','#bab36e'];
 const paths={lane:'#85817a',street:'#918e83',path:'#c7b998',rail:'#7c7164',walk:'#c2b499',service:'#aeaa98',
   track:'#c1aa81',main:'#827f79',plaza:'#d8c6a7',river:'#438796',stream:'#518f95'};
-const priorities=['wood','park','school','pitch','turf','grass','retail','hay','reed','rough','gravel','sand','earth','parking','yard','pave','court','sport','play','garden','lake','wet','flood'];
+const priorities=['pasture','wood','park','school','pitch','turf','grass','retail','hay','reed','rough','gravel','sand','earth','parking','yard','pave','court','sport','play','garden','lake','wet','flood'];
 function path(c,p,close=false){
   c.moveTo(p[0],p[1]);
   for(let i=2;i<p.length;i+=2)c.lineTo(p[i],p[i+1]);
@@ -77,6 +79,12 @@ function area(c,a,detail){
         const x=l+gen()*w,y=b+gen()*d;
         if(k==='lake')rect(c,x,y,.42+gen()*3,.13,'#b6d9c334');
         else disk(c,x,y,gen()*(k==='garden'?.62:1.2),k==='garden'?'#b7a844':'#76563639');
+      }
+    }else if(k==='turf'||k==='school'){
+      // A little uneven colour on open grass, no painted or mown strips.
+      const gen=rng(Math.round(l+t+4323));
+      for(let j=0;j<Math.min(1250,w*d*.034);j++){
+        disk(c,l+gen()*w,b+gen()*d,1.62+gen()*3.7,gen()>.5?'#e5d06b0d':'#718e4e0c');
       }
     }else if(k!=='retail'){
       const step=k==='hay'?3.8:15.5;
@@ -168,7 +176,9 @@ function road(c,line,year,pass,detail){
   }
   if(isRoad&&year>=1956){
     c.lineCap='butt';
-    if(k!=='street'&&flag!==2)outline(c,p,w>9?.21:.136,'#efecd7',k==='main'?[3,6]:[2,5.4]);
+    const spec=section(line.i,year);
+    if(spec)markings(c,spec,line,detail,{outline,rect,local});
+    else if(k!=='street'&&flag!==2)outline(c,p,w>9?.21:.136,'#efecd7',k==='main'?[3,6]:[2,5.4]);
     if(detail&&w>=9)outline(c,p,w-.6,'#e6dfc72a');
     c.lineCap='round';
   }else if(k==='rail'&&detail){
@@ -199,18 +209,23 @@ function footprint(c,v,plan){
 }
 function school(c,year){
   if(year<1939)return;
-  // Playing field markings are an interpretation of school use.
-  local(c,802,710,.02);
-  rect(c,0,0,88,46,'#88aa61');
-  for(let i=-4;i<=4;i++)if(i%2===0)rect(c,i*9.78,0,9.78,46,'#d2df711d');
-  c.lineWidth=.16;c.strokeStyle='#f0eab778';c.strokeRect(-42,-21,84,42);
-  for(const side of [-1,1]){
-    c.strokeRect(side*42,-10,-side*10.5,20);
-    c.strokeRect(side*42,-5.2,-side*3.25,10.4);
+  if(year>=2019){
+    const plot=(x,y,w,d)=>{
+      local(c,x,y,1.1*RAD);
+      rect(c,0,0,w,d,'#8ba955');
+      c.lineWidth=.23;c.strokeStyle='#77674a';
+      c.strokeRect(-w/2,-d/2,w,d);
+      c.restore();
+    };
+    plot(795.9,742.4,17.45,13.25);
+    if(year>=2025){
+      plot(769,735.1,20.5,14.05);
+      local(c,752.5,735.94,1.1*RAD);
+      rect(c,0,0,12.22,12.37,'#91ac48');
+      c.restore();
+    }
   }
-  c.beginPath();c.arc(0,0,7.4,0,Math.PI*2);c.stroke();
-  outline(c,[0,-21,0,21],.16,'#f0eab778');
-  c.restore();
+  // Only the courts to the east have dated map evidence of this use.
   if(year>=1959&&year<2012){
     local(c,885.3,798.5,1.1*RAD);
     rect(c,0,0,33.9,33.9,'#748b71');
@@ -257,9 +272,50 @@ function building(c,site,dimensions,plan){
     if(plan){
       rect(c,0,0,20.64,7.66,'#956046');rect(c,6.48,-.31,7.32,16.26,'#906145');
     }else stamp(c,0,0,21.57,8.2,.73);
-  }else if(['TwoCourts','SouthExtensions','Parasols','RiversideTables','RoofPanels','CafeCover'].includes(v)){
+  }else if(v==='InnReturn'){
+    if(plan){
+      rect(c,-.247,-2.497,13.16,5.51,'#814636');rect(c,-3.43,1.61,6.61,7.51,'#764434');
+      rect(c,3.17,2.02,6.32,3.76,'#8b6950');
+    }
+  }else if(v==='InnNorth'){
+    if(plan){
+      rect(c,-3.39,4.85,15.53,7.81,'#80513e');rect(c,4.84,3.74,6.53,9.31,'#89523d');
+      rect(c,2.78,-3.67,12.1,6.02,'#84513a');rect(c,3.34,-7.68,7.43,3.03,'#7a544a');
+      rect(c,9.59,-3.65,3.01,2.94,'#8c553e');
+    }
+  }else if(v==='InnDeck'||v==='InnSign'){
+    if(plan&&v==='InnDeck')rect(c,8.94,1.32,3.86,10.97,'#916d52');
+  }else if(v==='RiversideTables'){
+    if(plan){
+      for(let j=0;j<6;j++)rect(c,1.24+.071*j,-6.46+j*2.144,1.51,1.9,'#5c3e29');
+      for(let j=0;j<3;j++)rect(c,-1.72,-3.96+j*3.62,1.94,1.46,'#674b38');
+    }
+  }else if(v==='GardenWillow'){
+    disk(c,0,0,5.42,'#23331a71');
+    if(plan){disk(c,0,0,5,'#637a39');disk(c,-.57,1,3.38,'#899548');}
+  }else if(v==='PlayTunnels'){
+    const line=[-4,-1.35,-1.38,1.33,1.32,-1.31,3.94,1.26];
+    outline(c,line,1.36,'#46432f7a');
+    if(plan)outline(c,line,1.05,'#dcddd6');
+  }else if(v==='TyreSteps'){
+    if(plan)for(const [x0,y0] of [[-2.29,.67],[-.54,.65],[.9,.54],[-.83,-.62],[.61,-.54],[2.11,-.63]]){
+      disk(c,x0,y0,.62,'#353332');disk(c,x0,y0,.29,'#8ba955');
+    }
+  }else if(v==='PlayTower'){
+    stamp(c,0,0,2.3,2.1,.48);
+    if(plan){rect(c,0,0,1.84,1.71,'#705d4b');rect(c,-2.12,0,2.65,.71,'#f8c336');}
+  }else if(v==='ClimbingNet'||v==='YellowBar'||v==='PlayBoat'){
+    stamp(c,0,0,w,d,.42);
+    if(plan)rect(c,0,0,w,Math.max(.25,d),v==='PlayBoat'?'#47788b':v==='YellowBar'?'#fac636':'#695443');
+  }else if(v==='FieldShelter'){
+    stamp(c,0,0,w,d,.38);
+    if(plan)rect(c,0,0,w,d,'#efeee2');
+  }else if(v.endsWith('Gazebo')){
+    disk(c,0,0,2.43,plan?'#635543':'#52452f67');
+  }else if(['TwoCourts','SchoolPanels','SouthExtensions','Parasols','RoofPanels','CafeCover'].includes(v)){
     if(plan&&v==='SouthExtensions'){
-      rect(c,-11,-19,11.3,11.3,'#854830');rect(c,14,-17,16.9,5.8,'#854830');
+      rect(c,-10.89,-20.52,11.32,12.36,'#854830');rect(c,14.57,-17.37,16.48,7.76,'#854830');
+      rect(c,-.48,-16.91,12.11,5.7,'#884e38');rect(c,-13.26,6.89,14.41,9.86,'#765947');
     }
   }else if(['LoddonBridge','FirstWidening','Turnpike','BrickRailwayArch'].includes(v)){
     if(plan){rect(c,0,0,w,d,'#8d7862');rect(c,0,0,w,d*.74,'#beae90');}

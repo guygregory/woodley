@@ -31,7 +31,7 @@ def dwelling(b,ty,n):
     e=0 if ty=='row' else .24
     b.box(0,0,-1.27,w,d,1.27+eave,brick,BRICK,top=False)
     if b.lod:
-        b.hip(0,0,eave,w,d,h-eave,tile,hip,brick,over=e)
+        b.hip(0,0,eave,w,d,h-eave,tile,hip,brick,over=e,along_x=ty=='row')
         b.box(0,0,-.69,w+.08,d+.08,1.02,shade(brick,.68),BRICK,top=False)
     else:
         a=w*.5+e

@@ -67,6 +67,23 @@
       "focus": "Look down at the two courts, with the tennis courts to the east. Keep the framing while the school changes use."
     },
     {
+      "id": "play-areas",
+      "place": "school",
+      "name": "The zigzag on the grass",
+      "target_en_m": [
+        476781,
+        172740
+      ],
+      "width_m": 85,
+      "pair": "playground",
+      "events": [
+        "school-photo",
+        "play-photo",
+        "play-letter"
+      ],
+      "focus": "The two fenced areas on the grass. Follow the zigzag, count the six tyres, then find the white roof."
+    },
+    {
       "id": "chapel",
       "place": "school",
       "name": "Across the road",
@@ -109,8 +126,8 @@
     },
     {
       "id": "inn",
-      "place": "george",
-      "name": "Tables by the river",
+      "place": "bridge",
+      "name": "The George by the bridge",
       "target_en_m": [
         476543,
         171580
@@ -123,9 +140,10 @@
         "sale",
         "listed",
         "flood",
-        "george-view"
+        "george-view",
+        "inn-drawings"
       ],
-      "focus": "Look across the inn plot towards the river. Compare ordinary water and the 2007 event."
+      "focus": "Find the inn beside Loddon Bridge, then the riverside tables. Compare ordinary water and the 2007 flood."
     },
     {
       "id": "corner",
@@ -167,8 +185,25 @@
       "focus": "See land on both sides of The Bader Way. Find the river, The Moors and Redwood Lake without fixing a Triangle Fields boundary."
     },
     {
+      "id": "reading-road",
+      "place": "showcase",
+      "name": "Showcase Roundabout",
+      "target_en_m": [
+        476765,
+        171381
+      ],
+      "width_m": 362,
+      "pair": "circle",
+      "events": [
+        "roads",
+        "junctions",
+        "locator"
+      ],
+      "focus": "Follow the A329 here in 1959. Look for the new circle on the 1974 survey, then compare the lane through the middle today."
+    },
+    {
       "id": "junctions",
-      "place": "triangle",
+      "place": "showcase",
       "name": "Over and under",
       "target_en_m": [
         476960,
@@ -186,12 +221,12 @@
         "flood",
         "junctions"
       ],
-      "focus": "Overview of the four junctions. The selectable northern circle is the main pin. Use the wide view for comparing grades."
+      "focus": "Find Showcase Roundabout at the bottom of the view on Reading Road. Follow the route north to the separate circle by The Bader Way."
     },
     {
       "id": "bader",
-      "place": "triangle",
-      "name": "The north roundabout",
+      "place": "showcase",
+      "name": "The Bader Way roundabout",
       "target_en_m": [
         476950,
         171874
@@ -203,7 +238,7 @@
         "flood",
         "junctions"
       ],
-      "focus": "Look from above the northern approach, then choose a photograph under the road. Keep the earlier southern circle distinct."
+      "focus": "Follow the northern approach. Compare this separate junction with Showcase Roundabout on the A329."
     },
     {
       "id": "parades",

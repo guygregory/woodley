@@ -16,9 +16,14 @@ export function read(url=''){
   const scan=validScan(args.get('sheet'))?args.get('sheet'):'';
   const lesson=trail.get(args.get('trail'));
   const step=lesson?Math.round(numeric(args.get('step'),1,1,lesson.cards.length))-1:0;
-  const set=picture.get(lesson?.cards[step]||args.get('pair'));
-  const id=set?.place||place.get(args.get('place'))?.id||asset.get(scan)?.places[0]||'school';
-  const v=asView(scan?fitSheet(scan):set?pairCameras[set.id]:cameras[id]);
+  // Keep old links and saved cameras usable after combining the inn with
+  // the crossing and moving the previous junction pin to Reading Road.
+  const name=args.get('place');
+  const formerInn=name==='george';
+  const set=picture.get(lesson?.cards[step]||args.get('pair')||(formerInn?'tables':''));
+  const id=set?.place||place.get(name==='triangle'?'showcase':name)?.id||asset.get(scan)?.places[0]||'school';
+  const v=asView(scan?fitSheet(scan):formerInn&&!lesson?pairCameras.tables:
+    set&&!(place.has(name)||name==='triangle')?pairCameras[set.id]:cameras[id]);
   v.year=validYear(args.get('year'),v.year);
   const nums=(args.get('view')||'').split(',').map(Number);
   if(nums.length===5&&nums.every(n=>Number.isFinite(n)&&Math.abs(n)<1000000)){

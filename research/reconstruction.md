@@ -87,7 +87,7 @@ These are **comparison stops** for the first simplified release. The complete [t
 
 ## Viewpoints and detail
 
-[Fourteen proposed camera frames](data/viewpoints.json) cover all eleven places. Begin directly overhead, north up. Keep the same centre and width while changing date. Move to an oblique view only after checking height and orientation. At the historic road crossing look towards the railway and viaduct to show the difference between over and under. At Oakwood keep the other hall in frame until the class can distinguish the two.
+[Sixteen overhead camera frames](data/viewpoints.json) cover all ten places. Begin directly overhead, north up. Keep the same centre and width while changing date. Move to an oblique view only after checking height and orientation. At the historic road crossing look towards the railway and viaduct to show the difference between over and under. At Oakwood keep the other hall in frame until the class can distinguish the two.
 
 For each model element record evidence separately for **position**, **shape**, **appearance**, **use** and **date**. For example, the 1959 school has a mapped footprint, a log for its original use and a later photograph suggesting materials. Only the first two bear directly on the older story. A confidently placed building can still have an estimated roof. [M10](sources.md#m10) [S01](sources.md#s01) [S02](sources.md#s02)
 

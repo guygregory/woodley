@@ -266,6 +266,48 @@ Address at the top of the letter is Woodlands Avenue. The school name is the sam
 Ofsted · 2–3 July 2013 · Published document<br>
 Cover and behaviour and safety section. The school is at Woodlands Avenue in its purpose-built accommodation.
 
+### S43
+
+**[Outdoor learning and grounds](https://www.rivermeadprimary.org.uk/News/Galleries/?SSID=1424&ParentCat=1063)**<br>
+Rivermead Primary School · 16 July 2025 listing · Photographs viewed<br>
+Gallery listed with 29 photographs. View the buildings and field from the air. The listing dates publication, not installation or the exact day of photography. Some images include pupils. Use the two wide views in S44 for the classroom. [Related source](https://www.rivermeadprimary.org.uk/News/Galleries/)
+
+### S44
+
+**[The two play enclosures seen from the field](https://www.rivermeadprimary.org.uk/i/photos/Gallery/Galleries/1424-Outdoor-learning-and-grounds/Rivermead-25_04_24-2.jpg)**<br>
+Rivermead Primary School · Published by July 2025 · Photographs viewed<br>
+The higher view shows the zigzag tunnels, six loose-looking tyres, small raised structure, bar, climbing frame and a long white roof. The lower view shows their relative heights, the yellow posts and the face of the school. Check the spaces between the two fences. Photographs linked at source. [Second view](https://www.rivermeadprimary.org.uk/i/photos/Gallery/Galleries/1424-Outdoor-learning-and-grounds/Rivermead-25_04_24-5.jpg)
+
+### S45
+
+**[The Rivermead Round-Up · Use of school grounds after school](https://www.rivermeadprimary.org.uk/docs/newsletters/Round-Up_12_September.pdf)**<br>
+Rivermead Primary School · 12 September 2025 · School newsletter<br>
+Page 1, Playground equipment. Mentions adventure playgrounds, the boat, trail play area and KS1 tunnels. A useful cross-check on the photographs.
+
+### S46
+
+**[The Rivermead Round-Up · Playground equipment](https://www.rivermeadprimary.org.uk/docs/newsletters/Round-Up_4_September.pdf)**<br>
+Rivermead Primary School · 4 September 2026 · School newsletter<br>
+Page 4, Use of school grounds after school. Read the two bullets about the boat and KS1 tunnels. The 18 September issue, page 2, again mentions the adventure playground. These are notices about use. They do not give a construction date. [Related source](https://www.rivermeadprimary.org.uk/docs/newsletters/Round_Up_18_September.pdf)
+
+### S47
+
+**[Physical Education](https://www.rivermeadprimary.org.uk/Physical-Education/)**<br>
+Rivermead Primary School · Viewed December 2026 · School curriculum<br>
+The description includes field, court and track sports. A curriculum does not locate painted lines or goalposts.
+
+### S48
+
+**[PE and Sport Premium statement](https://www.rivermeadprimary.org.uk/docs/General/Curriculum_by_year_group/RPS_Pe___Sports_Premium_Statement_2024_25__1_.pdf)**<br>
+Rivermead Primary School · 2024–25 · Published document<br>
+Read the opening paragraph on the field, the equipment list and the competitions. Football equipment and participation do not establish a marked pitch on this field.
+
+### S49
+
+**[The Rivermead Round-Up · KS1 tunnels and playhouses](https://www.rivermeadprimary.org.uk/docs/newsletters/Round-Up_11_September.pdf)**<br>
+Rivermead Primary School · 11 September 2026 listing · School newsletter<br>
+Page 3. The words about use of the KS1 play area include playhouses. The file name, PDF creation date and newsletter index point to 11 September. The July heading conflicts. Use S46 to date continued use of the tunnels. No precise positions for movable playhouses. [Related source](https://www.rivermeadprimary.org.uk/News/Newsletters/)
+
 <a name="set-a"></a>
 
 ## School and education archives
@@ -1066,6 +1108,18 @@ Six upper openings, hipped tiled roof, chimney, brick and outdoor tables. Link o
 Emma Merchant, Wokingham.Today · 26 July 2022 · Local reporting<br>
 Account of a community event. Reading for adults.
 
+### B27
+
+**[The George · 191180 · existing elevations, 19007-012 A](https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=96F2E7578B5511E9B55C8CA982DCE9F1)**<br>
+ADS Design via Wokingham Borough Council · April 2019, revised 24 May 2019 · Planning record<br>
+Four exterior views, with a key plan. Use the 5 m elevation scale, separate from the smaller key plan. Count the three first-floor windows on the south-west front. Compare the tall stack and the two hips in the river view. [Application](https://planning.wokingham.gov.uk/FastWebPL/detail.asp?AltRef=191180)
+
+### B28
+
+**[The George · 191180 · existing plan, 19007-011](https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=96F2E75A8B5511E9B55C8CA982DCE9F1)**<br>
+ADS Design via Wokingham Borough Council · February 2019 · Planning record<br>
+Exterior footprint, parking court, patio, raised deck and riverside steps at 1 to 100 on A1. Use the north arrow. The front facing the A329 is at the right of this sheet. The site plan 015 A is separately labelled as proposed. [Application](https://planning.wokingham.gov.uk/FastWebPL/detail.asp?AltRef=191180)
+
 <a name="set-t"></a>
 
 ## Transport, fields and park
@@ -1122,7 +1176,7 @@ Further section. Avoid applying this date to the whole interchange.
 
 **[211398 · Winnersh Park & Ride Facility, transport statement 49583/001 rev C](https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=F756A686A8B811EBAE20E0DB55E37AEE)**<br>
 Transport statement via Wokingham Borough Council · February 2021 · Planning record<br>
-Sections 2.1, 3.2.5, 3.2.8 and 3.3.1–3.3.7. Distinguishes four junctions, elevated road, pedestrian bridge and routes to the station. Figure 2.1 for the old car park.
+Section 3.2.3 locates the signalised Loddon Bridge roundabout and staggered crossings by the cinema. See 3.2.11 for the two bus stops. Sections 3.2.5, 3.2.8 and 3.3.1–3.3.7 distinguish the pedestrian bridge, station routes and northern junctions. See figure 2.1 for the old car park.
 
 ### T10
 

@@ -40,7 +40,9 @@ The 1932 map puts **Loddon Tea Gardens** south of the road, on the opposite bank
 
 The river here flows generally **northwards**. South on the sheet is upstream. Do not confuse the garden south of the road with the inn garden north of it. For pupils, try “What could we pack for a day here?” Reveal one item from the sale list at a time. Keep swimming as a historical activity.
 
-## The George
+### The George
+
+The pub is a labelled landmark at [stop 3, Loddon Bridge](https://woodley.guygregory.com/#place=bridge). Select [the inn from the road](https://woodley.guygregory.com/#pair=tables&year=2016&view=476537,171554,36,282,18) or [the flooded garden](https://woodley.guygregory.com/#pair=tables&year=2007) without leaving the crossing.
 
 [![A two-storey brick inn, a high gable, two chimneys and a hanging sign](assets/photos/george-2016.jpg)](https://commons.wikimedia.org/wiki/File:The_George_by_Loddon_Bridge_-_geograph.org.uk_-_5167789.jpg)
 
@@ -49,6 +51,10 @@ The river here flows generally **northwards**. South on the sheet is upstream. D
 **One building, several addresses.** The National Heritage List attaches the inn to Earley, grid reference **SU 76543 71580**. Its older description uses Woodley and Reading Road, the statutory address uses Loddon Bridge Road, and planning records use Wokingham Road. The river, the bend and the two transport crossings identify the same place. Search all these names as well as *George Hotel* and *George Inn*. [B01](sources.md#b01) [B05](sources.md#b05) [B06](sources.md#b06) [B18](sources.md#b18)
 
 **What is old?** Historic England attributes the core to the **eighteenth century**, altered in the twentieth, and lists the building at Grade II from **26 January 1967**. There are two storeys over a cellar, a west chimney and a tiled roof with hips to the east. Look for three bays and a small rectangular fanlight above the principal door. On the river side the list describes two hipped gables and later changes to the bays. Northward additions change the plan. The 2019 statement repeats much of the listing, then adds a photograph and a useful distinction between the two-storey red brick core and later low work. Never use the listed date as a building date. [B01](sources.md#b01) [B05](sources.md#b05) [P04](sources.md#p04)
+
+**Four faces of one pub.** The [existing elevations](https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=96F2E7578B5511E9B55C8CA982DCE9F1) in the 2019 works file show all four sides. Begin at the **lower left** on the drawing. Measure across the front using the elevation scale. The three-bay section is about 13 m wide. The little window over the door is narrower than either neighbour. Turn to the river side to find two roof peaks and the projecting windows below. The key plan in the corner uses a different scale. The [existing plan](https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=96F2E75A8B5511E9B55C8CA982DCE9F1) shows how the street frontage, lower northern buildings and garden fit together. Both drawings record an existing building. Neither licenses a return to the eighteenth century with every sash and sign unchanged. [B27](sources.md#b27) [B28](sources.md#b28)
+
+**Where would you sit?** Look at [page 7 of the statement](https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=96F2E7568B5511E9B55C8CA982DCE9F1#page=7). A strip of decking stands on the river side of the flood defence wall. Steps link the levels. Another photograph shows the paved space behind the inn. Compare [the tables in July 2007](assets/photos/tables-2007.jpg). We can see water up the legs. We cannot measure the level against a different surface photographed twelve years later. The later proposal for a pergola has been kept out of the reconstructed exterior. [B05](sources.md#b05) [P03](sources.md#p03)
 
 **Who was here?** The local compilation names William Wheelwright in the 1847 directory. Its 1851 census transcription describes him as an innkeeper and farmer of 56 acres employing two labourers. That is a helpful reminder that farming and serving travellers could be combined. A local tradition links the site to a toll house. An actual payment towards the bridge is documented, but a toll collector at this building has yet to be demonstrated. [L04](sources.md#l04) [B22](sources.md#b22)
 

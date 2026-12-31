@@ -15,6 +15,14 @@ for(let i=1820;i<=2026;i++)assert.equal(fromPosition(position(i)),i);
 assert.equal(read('#year=9999').v.year,2026);
 assert.equal(read('#place=__proto__').id,'school');
 assert.equal(read('#event=accident').event,undefined);
+assert.deepEqual([read('#place=george').id,read('#place=george').pair],['bridge','tables']);
+assert.ok(!R.place.has('george')&&!R.place.has('triangle'));
+for(const name of ['triangle','showcase']){
+  const {id,v}=read('#place='+name);
+  assert.deepEqual([id,v.x,v.y,v.year],['showcase',765,-619,2026]);
+}
+assert.equal(read('#place=george&view=476530,171420,56,0,62').v.x,530);
+assert.equal(read('#pair=playground').v.year,2026);
 for(const p of R.places){
   let year=0;
   const v=R.asView(R.cameras[p.id]);
@@ -59,10 +67,14 @@ for(const t of R.trails)for(let j=0;j<t.cards.length;j++){
   assert.ok(trailPage(s,t.id).body.includes('Start trail'));
 }
 for(const e of R.history)assert.ok(factPage(read(),e.id).body.includes('Source records'));
-console.log('Camera projection, 207 years, 11 histories, 24 picture pairs, seven trails and source records passed');
+console.log('Camera projection, 207 years, 10 histories, 25 picture pairs, seven trails and source records passed');
 
 const file=n=>readFileSync('map/'+n);
 const inventory=JSON.parse(file('models/inventory.json'));
+const roads=JSON.parse(file('data/junctions.json'));
+assert.equal(Object.values(roads.ways).filter(a=>a.ring).length,13);
+assert.equal(Object.values(roads.ways).flatMap(a=>a.fixtures).length,33);
+assert.equal(roads.bus.length,2);
 const unpack=n=>gunzipSync(file('data/'+n+'.gz'));
 const buf=unpack('relief.bin');
 const values=new Int16Array(buf.buffer,buf.byteOffset,buf.byteLength/2);
@@ -90,12 +102,24 @@ for(const [id,name,pair,camera] of R.extraViews){
 console.log('All landmark clues and additional views passed');
 const ground=levels(values,2026);
 assert.ok(ground(784,778)>9&&ground(784,778)<16);
-for(const year of [...R.stops,1849,1938,1942,1972,1973,1984,1987,1995,2003,2006,2014]){
+for(const year of [...R.stops,1849,1938,1942,1972,1973,1984,1987,1995,2003,2006,2014,2016,2018,2019,2020,2021,2024,2025]){
   const town=terrain(data,year,year===2007?'flood':'normal');
   assert.equal(town.grid.length,256);
   for(const p of R.places)assert.ok(Number.isFinite(town.ground(p.easting-476000,p.northing-172000)));
   const models=new Set(town.sites.map(i=>i.model));
   assert.equal(models.has('SeniorSchool'),year>=1939);
+  assert.ok(!('Goal' in inventory.dimensions)&&!town.props.some(v=>v.model==='Goal'));
+  assert.equal(town.props.some(v=>v.model==='PlayFenceEast'),year>=2019);
+  assert.equal(town.props.some(v=>v.model==='PlayFenceWest'),year>=2025);
+  for(const key of ['ClimbingNet','YellowBar','MiddleGazebo'])assert.equal(models.has(key),year>=2019,key);
+  for(const key of ['PlayTunnels','TyreSteps','PlayTower','PlayBoat','FieldShelter','SchoolPanels','EastGazebo','WestGazebo'])assert.equal(models.has(key),year>=2025,key);
+
+  for(const [name,first] of [['TheGeorge',1820],['InnReturn',1932],['RiversideTables',2007],
+    ['GardenWillow',2007],['InnNorth',2016],['InnSign',2016],['InnDeck',2019]]){
+    assert.equal(models.has(name),year>=first,name);
+  }
+  for(const [name,first] of [['CrossingRail',2021],['BusStop',2021],['TrafficLights',2016]])
+    assert.equal(town.props.some(v=>v.model===name),year>=first,name);
   assert.equal(models.has('BrickRailwayArch'),year>=1849);
   assert.equal(models.has('RivermeadFarm'),year>=1959&&year<1974);
   assert.equal(models.has('TriangleStation'),year>=1986);
@@ -103,6 +127,8 @@ for(const year of [...R.stops,1849,1938,1942,1972,1973,1984,1987,1995,2003,2006,
   assert.equal(town.areas.some(a=>a.k==='flood'),year===2007);
   assert.ok(!Array.from(models).some(k=>/canopy/i.test(k)));
   for(const [name,a,b] of [['WestBlock',1959,2014],['WestRange',1967,2014],['TwoCourts',1959,2012],
+    ['LanesEast',1898,1950],['LanesWest',1910,1950],['Plot416',1898,1959],
+    ['PitTank',1932,1959],['LowerHouse',1932,1959],['Windpump',1932,1959],
     ['SwimmingPool',1974,1987],['PrintingWorks',1974,1987],['Library',1987,2027],
     ['RoadsideCottage',1871,1967],['GardenCourt',1932,1959],['SouthCourt',1939,1959],['Cubicles',1942,1959]]){
     assert.equal(models.has(name),year>=a&&year<b,name+' at '+year);
@@ -134,7 +160,7 @@ assert.ok(pond(terrain(data,1959,'normal'))&&!pond(terrain(data,1959,'dry')));
 console.log('Dated school, street, railway, water and road geometry passed');
 
 import {sheetFrame,fitSheet,registered,byPlace,scanTitle,registration,surveyMenu} from '../map/src/surveys.js';
-assert.equal(registered.length,36);
+assert.equal(registered.length,56);
 for(const p of R.places){
   assert.ok(byPlace(p.id).length>0,p.id);
   assert.ok(!surveyMenu(read('#place='+p.id)).body.includes('undefined'));
@@ -156,8 +182,12 @@ for(const img of registered){
   assert.ok(p[0]<q[0]&&p[1]>q[1]);
   assert.ok(Math.abs(p[0]+q[0]-frame.x*2)<1e-7);
   assert.ok(Math.abs(p[1]+q[1]-frame.y*2)<1e-7);
-  assert.ok(frame.s.max_m<1.1);
+  assert.ok(frame.s.max_m<(frame.s.kind==='county'?11.3:1.1));
+  assert.ok(registration(s).body.includes(frame.s.kind==='county'?'pairs of landmarks':'line readings'));
+  assert.ok(!registration(s).body.includes('href=""'));
 }
 const [ex,ny]=sheetFrame('courts-1967').at(.5,.5);
 assert.ok(Math.hypot(ex-813.84,ny-777.46)<.05);
-console.log('36 source-aligned overlays and permanent links passed');
+const [sx,sy]=sheetFrame('school-1938-additions').at(240/469,271/513);
+assert.ok(Math.hypot(sx-784,sy-779)<20);
+console.log('56 source-aligned overlays and permanent links passed');

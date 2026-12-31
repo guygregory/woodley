@@ -45,6 +45,7 @@ with ThreadingHTTPServer(('127.0.0.1',0), partial(Quiet,directory=str(root))) as
         file.write_bytes(base64.b64decode(raw.split(',')[1]))
         print(name,file.stat().st_size,flush=True)
     render('opening','school',1440,834,335,106)
+    render('playground','school',1230,594,0,0,[781.5,740,65,356,53,2026])
     for name in page.evaluate('window.presetNames'):
         render(name,name)
     browser.close()

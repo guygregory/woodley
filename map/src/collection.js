@@ -32,8 +32,8 @@ export const minYear=1820,maxYear=2026;
 export const stops=[1820,1872,1898,1932,1939,1956,1959,1965,1967,1974,1986,2007,2026];
 export const shortPlaces={
   road:'Rivermead Road',school:'Rivermead School',bridge:'Loddon Bridge',
-  george:'The George',companions:'Good Companions',fields:'Triangle Fields',
-  triangle:'Winnersh Triangle',precinct:'Shopping precinct',crockhamwell:'Crockhamwell Road',
+  companions:'Good Companions',fields:'Triangle Fields',
+  showcase:'Showcase Roundabout',precinct:'Shopping precinct',crockhamwell:'Crockhamwell Road',
   library:'Woodley Library',oakwood:'Oakwood Centre'
 };
 
@@ -42,11 +42,10 @@ export const shortPlaces={
 export const cameras={
   road:[783,56,270,19,47,1967,1959],
   school:[813,773,221,28,40,1967,1932],
-  bridge:[583,-427,268,-24,35,1959,1974],
-  george:[544,-433,103,-43,32,2007,2016],
+  bridge:[554,-455,180,315,36,1959,1974],
   companions:[575,469,119,26,34,1959,2014],
   fields:[1226,247,966,-26,51,2007,1959],
-  triangle:[917,-227,716,19,45,2026,1959],
+  showcase:[765,-619,327,344,52,2026,1974],
   precinct:[139,1198,266,11,46,2025,1959],
   crockhamwell:[116,869,544,20,53,1932,1974],
   library:[253,1218,148,24,41,2019,1974],
@@ -54,20 +53,21 @@ export const cameras={
 };
 export const pairCameras={
   name:[797,-30,222,12,48,1965,1959],
-  pit:[775,130,291,22,49,1932,1898],
+  pit:[755,128,354,19,44,1932,1898],
   gap:[782,109,287,22,50,1967,1959],
   trees:[775,101,132,18,49,1967,1974],
   appears:[725,783,382,19,55,1939,1932],
   'first-day':[782,776,163,-18,32,1939,1932],
   courts:cameras.school,
+  playground:[782,740,66,352,49,2026,1967],
   older:[784,779,270,18,42,2003,1967],
   crossings:[611,-383,477,23,43,1974,1959],
   tea:[619,-603,373,26,48,1939,1974],
-  tables:cameras.george,telephone:cameras.companions,meadow:cameras.fields,
+  tables:[549,-436,54,22,46,2007,2016],telephone:cameras.companions,meadow:cameras.fields,
   'pit-or-pond':[1041,221,401,9,51,1959,1967],
   ramps:[907,-342,806,21,52,1974,1959],
   arrows:[787,-318,311,24,25,2007,2015],
-  circle:[812,-581,419,14,44,1974,1959],
+  circle:[765,-619,342,344,52,1974,1959],
   shops:[139,1189,345,19,53,1974,1959],
   clock:[137,1174,106,21,33,2022,1966],
   well:cameras.crockhamwell,walk:[134,1180,190,11,37,2007,1959],
@@ -75,15 +75,24 @@ export const pairCameras={
   'library-words':cameras.library,oak:cameras.oakwood
 };
 export const extraViews=[
- ['road','The old gravel pit','pit'],['road','Two trees on the plan','trees'],
+ ['road','The old gravel pit','pit'],['road','The tank and the windpump','pit',[720,37,143,331,29,1932,1959]],
+ ['school','The yard at Lane’s Farm','appears',[632,878,126,50,37,1932,1959]],['road','Two trees on the plan','trees'],
  ['school','Opening morning','first-day'],['school','The changing campus','older'],
+ ['school','Rivermead at play','playground'],
+ ['school','Six tyres and a zigzag','playground',[769,735,29,11,26,2026,1967]],
+ ['school','Look up from the field','playground',[785,750,78,2,19,2026,1967]],
+ ['bridge','The George from the road','tables',[537,-446,36,282,18,2016,1959]],
+ ['bridge','The George from the river','tables',[543,-437,50,73,34,2019,1959]],
+ ['bridge','The flooded garden at The George','tables',[552,-434,28,23,34,2007,2019]],
  ['bridge','Tea by the river','tea'],
  ['bridge','Count the changing rooms','tea',[616,-667,77,281,24,1942,1932]],
  ['fields','The Moor in June','pit-or-pond'],
- ['triangle','The lost row on New Road','ramps',[320,-250,410,14,49,1965,1974]],
- ['triangle','The railway station','ramps',[1089,-525,247,16,34,1986,1974]],
- ['triangle','The southern roundabout','circle'],
- ['triangle','Under the flyover','arrows'],['precinct','The market clock','clock']
+ ['showcase','The lost row on New Road','ramps',[320,-250,410,14,49,1965,1974]],
+ ['showcase','The railway station','ramps',[1089,-525,247,16,34,1986,1974]],
+ ['showcase','Showcase site in 1974','circle'],
+ ['showcase','Across the circle','circle',[764,-619,175,9,54,2026,1974]],
+ ['showcase','The staggered crossings','circle',[699,-596,77,322,29,2026,1974]],
+ ['showcase','Under the flyover','arrows'],['precinct','The market clock','clock']
 ];
 export const asView=([x,y,span,heading,pitch,year])=>({x,y,span,heading,pitch,year});
 export const frameFor=p=>[p.target_en_m[0]-476000,p.target_en_m[1]-172000,p.width_m,0,90,...pairCameras[p.pair].slice(5)];
@@ -111,7 +120,8 @@ const accounts={
   [2009,'older','neighbours-move','Addington moved away. Rivermead stayed on Loddon Bridge Road.'],
   [2019,'courts','school-photo','Look for the long rows of windows facing the field. Now look at the old maps.'],
   [2023,'older','academy','The school became an academy here. Can you still find the old part of the school?'],
-  [2026,'courts','roof','Today, younger children learn here. Look for parts of the school that have stayed the same.']
+  [2025,'playground','play-photo','Two fences stand on the grass. Can you find the long white roof?'],
+  [2026,'playground','play-letter','Start at the long white roof. Look across the grass for a silver zigzag. What could it be?']
  ],
  road:[
   [1820,'pit','enclosure','This part of Woodley was mostly fields. Trace a long hedge with your finger.'],
@@ -128,25 +138,20 @@ const accounts={
   [2025,'name','bus','A bus loop links the junctions. Follow the road and hunt for its name on two old maps.']
  ],
  bridge:[
-  [1820,'crossings','crossing-works','People crossed the Loddon by road long before any train came here.'],
+  [1820,'tables','inn','The George stood beside the river. Which way would you go to cross the water?'],
+  [1847,'tables','market','People came to The George for a cattle market on Mondays. What might you hear?'],
   [1849,'crossings','train','A railway now crossed the river too. Imagine the sound of a steam train.'],
-  [1932,'tea','river-play','People came to the river for a day out. Look for a little boat house.'],
-  [1939,'tea','garden-sale','There was a café and even a dance hall by the river. What else could you do here?'],
-  [1942,'tea','bathing','Can you spot the little changing rooms by the tennis courts? Count the doors in tens.'],
-  [1959,'crossings','new-road','Trace the railway. Now trace the road past The George. Where do they cross the river?'],
-  [1973,'crossings','east-link','A new road link reached Loddon Bridge. Can you see where the road goes under the tracks?'],
+  [1896,'tables','sale','The George was up for sale. A meadow by the water was for sale too.'],
+  [1932,'tea','river-play','A boat house stood by The George. Follow the river towards the railway.'],
+  [1939,'tea','garden-sale','There was a café and even a dance hall across the river from the inn. What else could you do here?'],
+  [1942,'tea','bathing','Look south of the bridge for the changing rooms by the tennis courts. Count the doors in tens.'],
+  [1959,'crossings','new-road','The George is right beside Loddon Bridge. Follow the road over the river. Where else could you cross?'],
+  [1967,'tables','listed','The George became a protected building. What would you keep about it?'],
+  [1973,'crossings','east-link','A new road link reached Loddon Bridge. Look north towards the tracks.'],
   [1974,'crossings','roads','New roads stretched across the valley. Follow the water under them.'],
-  [2007,'crossings','flood','In July the river spilled onto the land. Look for the ways across the valley.'],
-  [2008,'crossings','ordinary-water','Look for bricks beneath the railway. Which crossing would you take on foot?']
- ],
- george:[
-  [1820,'tables','inn','The oldest part of this inn was already here. Look for the river beside it.'],
-  [1847,'tables','market','Imagine the sound of cows. People came here for a cattle market on Mondays.'],
-  [1896,'tables','sale','The inn was up for sale. A meadow by the water was for sale too.'],
-  [1932,'tables','river-play','A boat house stood by the inn. Follow the river towards the railway.'],
-  [1967,'tables','listed','The old inn became a protected building. What would you keep about it?'],
-  [2007,'tables','flood','Look behind the inn. A photographer came here on a wet day in July.'],
-  [2008,'tables','george-view','Look for the red brick walls and the sign outside. Find the inn beside the bridge.']
+  [2007,'tables','flood','Look behind The George. What happened to the garden beside the river in July?'],
+  [2008,'tables','george-view','Can you find the red brick walls of The George? Look for the bridge next to the inn.'],
+  [2019,'tables','inn-drawings','Start at the front door of The George. Count the windows above it and on either side.']
  ],
  companions:[
   [1820,'telephone','enclosure','Follow the old lanes to a corner. A new meeting place will appear here.'],
@@ -167,18 +172,19 @@ const accounts={
   [2007,'meadow','flood','A photographer came to the fields in July. What happened beside the road?'],
   [2008,'meadow','ordinary-water','Can you follow a path across the grass? Look for the river near The Bader Way.']
  ],
- triangle:[
-  [1820,'ramps','enclosure','The river curved through fields. Try to imagine a very busy road here.'],
-  [1849,'ramps','train','A railway crossed the valley. Follow the tracks towards the river.'],
-  [1959,'ramps','new-road','People lived beside the railway on a street called New Road. What came next?'],
-  [1965,'ramps','new-road-survives','New Road was still here. Look for the long line of tracks across the valley.'],
-  [1972,'ramps','loss','New Road disappeared while people were building the big road.'],
-  [1973,'ramps','east-link','The first stretch of a fast road opened here. Trace the new route.'],
-  [1974,'circle','roads','Down by Reading Road, traffic went round in a loop. Where did the tracks go?'],
-  [1986,'ramps','station','Trains could now stop at Winnersh Triangle station. Follow the railway.'],
-  [1997,'ramps','designation','The route towards Reading got a new number. Can you trace a loop?'],
-  [2007,'arrows','flood','A photographer looked under the road in July. What was holding it up?'],
-  [2008,'circle','junctions','There is more than one roundabout. Follow the highest road over the others.']
+ showcase:[
+  [1820,'circle','enclosure','Look at the way through the fields. Where could a big circle fit?'],
+  [1849,'circle','train','Follow the road towards the river. Look north for a new railway.'],
+  [1959,'circle','new-road','Follow Reading Road past the long gardens. Was there a roundabout yet?'],
+  [1963,'circle','aerial-survey','A camera looked down on this part of the road. Trace it past the fields.'],
+  [1973,'circle','east-link','A new stretch of fast road opened nearby. What might change on Reading Road?'],
+  [1974,'circle','roads','A big circle now appears on the map. Can you trace the ways in and out?'],
+  [1986,'circle','station','A station opened to the north-east. Look for the railway beyond the roundabout.'],
+  [1990,'circle','cinema-outline','There was a plan for a cinema near the circle. Where could people park?'],
+  [1995,'circle','cinema','The cinema plan had permission. What other clue could show when people saw their first film here?'],
+  [1997,'circle','designation','Follow the road north. The road towards Reading had a new number.'],
+  [2021,'circle','junctions','There is a road through the middle. How was this different in 1974?'],
+  [2026,'circle','locator','This is Showcase Roundabout. Can you go round the edge and through the middle? Try both ways with your finger.']
  ],
  precinct:[
   [1820,'shops','cart-route','Imagine carts following a narrow lane. Where might the shops go one day?'],
@@ -224,7 +230,16 @@ const accounts={
  ]
 };
 export {accounts};
-export function story(placeId,year){
+export function story(placeId,year,pair){
+  if(placeId==='bridge'&&pair==='tables'&&year!==2007)return {
+    since:1820,pair,id:year>=2019?'inn-drawings':year>=2016?'george-view':year>=1967?'listed':year>=1896?'sale':'inn',
+    text:year>=2016?'Find the tall chimney and the sign at The George. Which side of the inn faces the bridge?':
+      'Here is The George. Can you see how close the inn stands to the water?'};
+  if(placeId==='showcase'&&pair==='ramps')return {since:1849,pair,id:year>=1974?'roads':year>=1965?'new-road-survives':'new-road',
+    text:year>=1974?'Follow the railway. Where does the new road go over it?':'Look for the row of houses beside the railway. Could you see them from the train?'};
+  if(placeId==='school'&&pair==='courts'&&year>=2026)return {since:2026,pair,id:'roof',text:'Today, younger children learn here. Look for parts of the school that have stayed the same.'};
+  if(placeId==='showcase'&&pair==='arrows')return {since:2007,pair,id:'flood',text:'In July 2007 a photographer looked under a road. Can you spot the reflection?'};
+
   let line=accounts[placeId][0];
   for(const entry of accounts[placeId])if(entry[0]<=year)line=entry;
   return {since:line[0],pair:line[1],id:line[2],text:line[3]};
@@ -238,5 +253,5 @@ export const displayYear=p=>Number(p.label.match(/\d{4}/)?.[0]);
 export const pad=n=>(''+n).padStart(2,'0');
 export const choices=placeId=>evidence.filter(item=>item.place===placeId);
 export const interpolate=year=>year===1959||year===2007;
-export const floodPlaces=['bridge','george','fields','triangle'];
+export const floodPlaces=['bridge','fields','showcase'];
 export const autoWeather=(id,year)=>year===2007&&floodPlaces.includes(id)?'flood':'normal';

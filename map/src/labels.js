@@ -4,21 +4,20 @@ import {$,esc,act,put} from './html.js';
 
 const colloquial={
   school:y=>y<1938?'Future school site':y<1939?'School site':y<1944?'Woodley Senior School':y<1970?'Secondary school':y<1973?'School site':'Rivermead Primary',
-  george:()=> 'The George',companions:y=>y<1956?'Future pub site':'Good Companions',
+  companions:y=>y<1956?'Future pub site':'Good Companions',
   fields:()=> 'Triangle Fields',bridge:()=> 'Loddon Bridge',
-  triangle:y=>y<1995?'Winnersh Triangle area':'Winnersh Triangle',
+  showcase:y=>y<1974?'Reading Road':y<1997?'Reading Road roundabout':'Showcase Roundabout',
   road:y=>y<1932?'Future road site':y<1959?'Gravel pit':y<1965?'Rivermead Farm':'Rivermead Road',
   precinct:y=>y<1965?'Future precinct':'Shopping precinct',
   crockhamwell:()=> 'Crockhamwell Road',
   library:y=>y<1987?'Future library site':'Woodley Library',
   oakwood:y=>y<2004?'Future centre site':'Oakwood Centre'
 };
-const lift={school:8,george:9,companions:9,library:7,oakwood:9};
+const lift={school:8,companions:9,library:7,oakwood:9};
 export function anchor(id,y){
   const p=place.get(id);
-  if(id==='road'&&y<1965)return y<1959?[770,120,0]:[734,-14,6];
+  if(id==='road'&&y<1965)return y<1959?[758,159,0]:[734,-14,6];
   if(id==='school')return [782,793,y>=1939?7.5:0];
-  if(id==='george')return [539,-440,9];
   if(id==='companions')return [575,459,y>=1956?8:0];
   if(id==='precinct')return [140,1200,0];
   if(id==='library')return [258,1219,y>=1987?8:0];
@@ -30,13 +29,15 @@ export function anchor(id,y){
 // to the relevant year. Labels outside a period cannot leak into that view.
 const stops=[
   ['Tennis courts',885.3,798.5,2,1959,2012,'courts'],
+  ['Adventure playgrounds',773,741,2,2025,0,'playground'],
   ['Playing field',800,706,0,1939,0,'courts'],
   ['The chapel',676,963,12,1834,1982,'appears'],
   ['Former chapel',676,963,12,1982,0,'appears'],
-  ['Lane’s Farm',625,816,6,1871,1950,'appears'],
+  ['Lane’s Farm',624.6,899.1,6,1871,1950,'appears'],
   ['Addington',780,844,6,1974,2009,'older'],
-  ['Gravel pit',777,121,0,1932,1959,'pit'],
-  ['Windpump',751,14,9,1932,1959,'pit'],
+  ['Gravel pit',758,159,0,1932,1959,'pit'],
+  ['Windpump',706.3,32.6,9,1932,1959,'pit'],
+  ['Tank',757.1,62.7,2,1932,1959,'pit'],
   ['Rivermead Farm',734,-14,6,1965,1974,'name'],
   ['Builder’s yard',779,169,6,1959,1974,'gap'],
   ['Tree symbols',780,109,5,1967,1968,'trees'],
@@ -47,7 +48,8 @@ const stops=[
   ['Changing cubicles',616,-666,3,1942,1959,'tea'],
   ['Railway bridge',634,-361,10,1849,0,'crossings'],
   ['High road',765,-325,14,1974,0,'ramps'],
-  ['Reading Road',804,-587,1,1974,0,'circle'],
+  ['Reading Road',900,-606,1,1974,0,'circle'],
+  ['The Bader Way roundabout',950,-126,1,1995,0,'arrows'],
   ['Winnersh Triangle station',1089,-531,12,1986,0,'ramps'],
   ['The Moor',1039,210,0,1947,0,'pit-or-pond'],
   ['Redwood Lake',1538,549,0,1987,0,'meadow'],
@@ -127,7 +129,15 @@ export function labels(state,scene,f){
     }
     html+=mark;
   }
+  // The inn is a landmark within stop 03. Give its own close view
+  // priority over the smaller labels, without another place number.
   if(!wide){
+    const [u,v]=f.screen(539,-442,g(539,-442)+9);
+    for(const lead of [21,51,81,109]){
+      if(!canPlace(u,v-lead-16,108,32))continue;
+      html+='<button class="pin minor" style="left:'+u+'px;top:'+v+'px;--leader:'+lead+'px" '+act('inn-view')+' title="Look closer at The George">The George</button>';
+      break;
+    }
     for(const [name,e,n,z,from,to,id] of stops){
       if(from>y||(to&&y>=to))continue;
       if(name==='Gravel pit'&&y<1959||name==='Reading Road'&&state.v.span>900)continue;

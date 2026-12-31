@@ -35,11 +35,13 @@ const clearance={
   MarketStore:[25,12],LibraryParade:[14.6,6.6],PrintingWorks:[12,6],SwimmingPool:[14.5,6],
   WestBlock:[5.1,3.5],WestStore:[5.7,3.7],WestRange:[15.8,4.1],WestEnd:[14.5,4.1],
   TwoCourts:[17,17],EastAnnexe:[10,8.21],EastBlock:[9.5,4],CoronationHall:[7,14],
-  GoodCompanions:[14,9],TheGeorge:[8,6],RivermeadFarm:[6.3,6.3],RoadsideCottage:[5.7,4],
+  LanesFarm:[7,7],LanesBarn:[8,4],LanesEast:[12,4],LanesWest:[9,3.65],Chapel:[8,7],
+  PitTank:[2.6,2.5],Windpump:[3,4],LowerHouse:[7,7],LowerSheds:[6,3.6],Plot416:[10,6],PitShed:[9,4],
+  GoodCompanions:[14,9],TheGeorge:[8,5],InnReturn:[7,6],InnNorth:[12,9],RiversideTables:[5,9],GardenWillow:[5,5],RivermeadFarm:[6.3,6.3],RoadsideCottage:[5.7,4],
   EastChequers:[24,12],PrintRow:[28.5,13],WestCorner:[33,11.5],WestArcade:[39,10.5],
   SouthParade:[28,12],SouthArcade:[45,13.2],Market:[5,5],OakwoodCentre:[16.3,21]
 };
-function openSpace(tile,x,y){
+function openSpace(tile,x,y,margin=.93){
   // Do not put trees inside the public site models. Some models have
   // irregular footprints so keep individual ranges and roofless parts open.
   for(const site of tile.sites){
@@ -52,7 +54,7 @@ function openSpace(tile,x,y){
     const dx=h.x-x,dy=h.y-y;
     if(Math.abs(dx)+Math.abs(dy)>h.w+h.d+6)continue;
     const s=Math.sin(h.a),c=Math.cos(h.a);
-    if(Math.abs(dx*c+dy*s)<.5*h.w+.93&&Math.abs(dy*c-dx*s)<.5*h.d+.93)return false;
+    if(Math.abs(dx*c+dy*s)<.5*h.w+margin&&Math.abs(dy*c-dx*s)<.5*h.d+margin)return false;
   }
   return true;
 }
@@ -67,14 +69,18 @@ export function gardens(scene,tree){
   // Trees and small shrubs make garden division and the banks legible.
   if(Y<1965){
     plant(552,852,18,92,26,8.3);plant(499,765,12,99,47,7.65);
-    plant(680,836,18,221,1,9.5);plant(642,579,17,4,152,9.7);
-    plant(661,728,22,167,3,8.1);plant(856,683,15,73,33,7.4);
+    if(Y>=1939){
+      plant(680,836,18,221,1,9.5);
+      plant(661,728,22,167,3,8.1);
+    }
+    plant(642,579,17,4,152,9.7);
+    plant(856,683,15,73,33,7.4);
     plant(664,-97,13,60,57,8.7);plant(704,-24,10,1.2,42,6.2);
     plant(724,-41,8,8,7,6.2);plant(715,25,8,4,80,7.7);
     plant(691,127,12,29,85,7.12);
     plant(799,-12,7,57,9,6.15);
     plant(723,-68,6,36,4,6.9);
-    plant(791,240,25,131,24,7.8);
+    if(Y>=1959)plant(791,240,25,131,24,7.8);
     plant(476,20,35,12,424,9.2);
     plant(25,870,42,101,201,12.2);
   }
@@ -148,6 +154,7 @@ export function gardens(scene,tree){
   }
   const trees=new Set();
   for(const v of scene.trees){
+    if(Y>=2019&&v.x>736&&v.x<820&&v.y>726&&v.y<761)continue;
     const t=tileAt(v.x,v.y);
     if(t&&!roadOrRiver(t,v.x,v.y,.68)&&inland(t,v.x,v.y)&&openSpace(t,v.x,v.y))trees.add(v);
   }
@@ -157,6 +164,8 @@ export function gardens(scene,tree){
     if(!t||roadOrRiver(t,x,y,.26)||!inland(t,x,y))continue;
     if(x>867&&x<904&&y>780&&y<813)continue;
     if(x>752&&x<820&&y>747&&y<802&&Y>=1939)continue;
+    if(!openSpace(t,x,y,.1)||!openSpace(t,.2*x+.8*h.x,.2*y+.8*h.y,0)||
+       !openSpace(t,.2*x+.8*h.x2,.2*y+.8*h.y2,0))continue;
     hedges.add(h);
   }
   scene.trees=Array.from(trees);scene.hedges=Array.from(hedges);

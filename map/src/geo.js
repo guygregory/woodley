@@ -1,4 +1,5 @@
 // Local coordinates in all the flattened arrays are E − 476000 and N − 172000.
+import {roadFurniture,section,pavedWidth} from './junctions.js';
 import {earlierWay,earlierHome,observedStock} from './surveyed.js';
 import {gradeTerrain} from './rail.js';
 import {gardens} from './planting.js';
@@ -38,7 +39,7 @@ export async function dataFiles(){
   for(let i=size;i<values.length;i++)values[i]+=values[i-size];
   return {values,inventory,...Object.fromEntries(labels.map((k,i)=>[k,vectors[i]]))};
 }
-export function levels(values,year){
+export function levels(values,year,weather='normal'){
   const band=year<1849?4:year<1932?3:year<1973?2:year<1995?1:0;
   const offset=band*1025*1025;
   return function ground(e,n){
@@ -63,10 +64,33 @@ export function levels(values,year){
       const w=clamp((e-792)*.1)*clamp((833-e)*.11)*clamp((-374-n)/13)*clamp((448+n)/14);
       z=mix(z,3.62-(n+385)*.008,w);
     }
-    // The two significant early excavations are schematic depressions.
-    if(year>=1932&&year<1965&&e>681&&e<869&&n>0&&n<278){
-      const pit=((e-783)/61)**2+((n-123)/106)**2;
-      z-=clamp(1-pit)*clamp(1.6-pit)* (year<1959?3.4:1.72);
+    // In M05 the worked edge is longer on the west. At M09 the hollow
+    // is remade. The maps give plan extents, not surveyed pit depths.
+    if(year>=1932&&year<1965&&e>582&&e<917&&n>0&&n<603){
+      if(year<1959){
+        const long=((e-758+.19*(n-158))/48)**2+((n-159)/96)**2;
+        const lip=((e-779)/65)**2+((n-193)/42)**2;
+        const small=((e-652)/43)**2+((n-302)/38)**2;
+        const north=((e-821)/64)**2+((n-551)/32)**2;
+        z-=clamp((1-Math.min(long,lip))*1.31)*3.35;
+        z-=clamp(1-small)*1.45+clamp(1-north)*1.65;
+      }else{
+        const pit=((e-783)/61)**2+((n-123)/106)**2;
+        z-=clamp(1-pit)*clamp(1.6-pit)*1.72;
+      }
+    }
+    if(year>=2007&&e>504&&e<598&&n> -479&&n< -382){
+      // The 1 m DTM has been downsampled across the bank. Keep the pub
+      // terrace level. P03 documents water at table height only in the
+      // July scene. The water surface and amount of rise are illustrative.
+      const x=(e-539.1)*.85717-(n+441.5)*.51504,y=(n+441.5)*.85717+(e-539.1)*.51504;
+      const strip=(l,r,b,t)=>clamp((x-l)*.43)*clamp((r-x)*.43)*clamp((y-b)*.43)*clamp((t-y)*.43);
+      z=mix(z,3.455,strip(-1,12.76,1.1,28));
+      z=mix(z,3.673,strip(-13,9.42,-13.71,3.94));
+      if(year===2007&&weather==='flood'){
+        const wet=clamp((x-1.19)*.4)*clamp((39-x)*.19)*clamp((y+19)*.14)*clamp((52-y)*.052);
+        z=mix(z,Math.max(3.89,z),wet);
+      }
     }
     if(year>=1939&&e>704&&e<868&&n>737&&n<817){
       z=mix(z,12.18,clamp((63-Math.abs(e-784))*.12)*clamp((31-Math.abs(n-777))*.21)*.87);
@@ -88,7 +112,7 @@ function chunk(x,y){
   return {x,y,e:x*stride-800,n:2000-y*stride,id:x+y*tiles,lines:[],areas:[],trees:[],homes:[],hedges:[],props:[],sites:[]};
 }
 export function terrain(data,year,weather){
-  const ground=levels(data.values,year);
+  const ground=levels(data.values,year,weather);
   const grid=Array.from({length:tiles*tiles},(_,i)=>chunk(i%tiles,i>>4));
   const columns=e=>Math.floor((e+800)/stride),rows=n=>Math.floor((2000-n)/stride);
   function bin(k,item,l,b,r,t){
@@ -146,11 +170,22 @@ export function terrain(data,year,weather){
     if(i===31680111&&year<1974){addLine('lane',6,p);continue}
     if(k==='rail'&&flag===1&&p[0]>718&&year<1973){addLine(k,w,p,0,i);continue}
     if(k==='service'&&p[0]>560&&p[0]<790&&p[1]<-367&&p[1]>-577&&year<1997)continue;
-    addLine(k,w,p,flag,i);
+    addLine(k,pavedWidth(section(i,year),w),p,flag,i);
   }
   for(const [i,row] of data.buildings.entries()){
     if(row[6]>year&&!observedStock(row,year))continue;
     if(!earlierHome(row[0],row[1],year))continue;
+    // Addington Gardens, OSM way 892742201. The 47 m outline has a
+    // pitched ridge in the elevation returns. The number of bays is an
+    // estimate. Keep the heights and length instead of a flat office roof.
+    if(row[7]==='block'&&Math.hypot(row[0]-893.8,row[1]-770.7)<.4){
+      const [x,y,w,d,a,h,from]=row;
+      for(let j=0;j<8;j++){
+        const u=(j-3.5)*w/8;
+        home([x+u*Math.cos(a),y+u*Math.sin(a),w/8,d,a,h,from,'row',4.05],i+j);
+      }
+      continue;
+    }
     home(row,i);
   }
   for(const [i,[x,y,h,r]] of data.trees.entries()){
@@ -175,6 +210,7 @@ export function terrain(data,year,weather){
   }
   const scene={year,weather,ground,grid,lines,areas,homes,trees,hedges,props,sites,inventory:data.inventory};
   interpret(scene,{addLine,addArea,hedge,prop,tree,home});
+  roadFurniture(year,lines,prop);
   gardens(scene,tree);
   return scene;
 }

@@ -23,11 +23,31 @@ def models(name):
 
 def check():
     sys.path.insert(0,str(ROOT/'tools'/'surveys'))
-    import register
+    import register, county
     sheets=register.solve(data('map/surveys/controls.json'))
     assert sheets==data('map/surveys/sheets.json')
     assert sum(s['checks'] for s in sheets.values())==235
     print('Verified grid calibration of',len(sheets),'Ordnance Survey sheets')
+    older=county.solve(data('map/surveys/anchors.json'),sheets)
+    assert older==data('map/surveys/county.json')
+    assert sum(s['fit'] for s in older.values())==49
+    assert sum(s['checks'] for s in older.values())==36
+    assert set(older).isdisjoint(sheets)
+    assert set(older)|set(sheets)=={a['source'] for a in data('research/data/maps.json')}
+    print('Verified landmark calibration of',len(older),'County Series sheets')
+    details=data('map/surveys/details.json')['regions']
+    assert len(details)>=6
+    for r in details.values():
+        u,v,w,h=r['region_px']
+        width,height=r['size']
+        assert r['source'] in older and r['url'].startswith('https://map-view.nls.uk/iiif/')
+        assert re.fullmatch('[0-9a-f]{64}',r['sha256'])
+        for m in r['readings']:
+            x,y=m['px']
+            assert 0<=x<width and 0<=y<height and m['mark']
+            pos=register.location(older[r['source']],u+x*w/width,v+y*h/height)
+            assert [round(a,1) for a in pos]==m['bng']
+    print('Verified',sum(len(r['readings']) for r in details.values()),'supplementary farm and pit readings')
     assert (ROOT/'CNAME').read_text().strip()=='woodley.guygregory.com'
     assert (ROOT/'.nojekyll').exists()
     index=(ROOT/'index.html').read_text()
@@ -61,7 +81,7 @@ def check():
     assert lib['units']=='metres' and lib['origin']==[476800,172400,35]
     assert lib['offset']==[476000,172000]
     assert 83.5<lib['dimensions']['SeniorSchool'][0]<86
-    assert len(lib['sites'])>=59
+    assert len(lib['sites'])>=66
     for m in lib['sites']:
         assert m['refs'] and not set(m['refs'])-refs,m
         assert m['place'] in addresses and (not m['end'] or m['end']>m['start'])
@@ -71,7 +91,15 @@ def check():
     assert sites=={m['model'] for m in lib['sites']},sites.symmetric_difference(m['model'] for m in lib['sites'])
     assert not sites.intersection(props)
     assert set(lib['dimensions'])==sites|props
-    assert (ROOT/'models/Woodley.blend').stat().st_size>800000
+    for name, minimum in [('Woodley',800000), ('Rivermead-1967',14_000_000), ('Woodley-1967',40_000_000),
+                          ('School-2026',11_000_000), ('Loddon-2026',32_000_000)]:
+        scene = ROOT/'models'/(name+'.blend')
+        with scene.open('rb') as f:
+            assert f.read(4) == bytes.fromhex('28 b5 2f fd')  # Blender with Zstandard
+        assert minimum < scene.stat().st_size < 50*1024*1024
+        if name!='Woodley':
+            assert ('models/'+scene.name) in (ROOT/'map/src/panels.js').read_text()
+    print('Four dated Blender downloads present')
     print(f'Blender library with {len(sites)} site models and {len(props)} reusable models')
     for f in ['THREE','FFLATE','MESHOPT']:
         assert 'Permission is hereby granted' in (ROOT/f'map/{f}-LICENSE.txt').read_text()

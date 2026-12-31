@@ -19,7 +19,7 @@ from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser()
 parser.add_argument('--url')
-parser.add_argument('--suite', choices=['core','registration','flat','small','direct','failure','gallery','all'], default='all')
+parser.add_argument('--suite', choices=['core','registration','flat','small','direct','failure','classroom','gallery','all'], default='all')
 parser.add_argument('--screens', action='store_true')
 args=parser.parse_args()
 SHOTS=ROOT/'.test-output'/'screens'
@@ -141,6 +141,28 @@ def test_core(p,base):
     click(p,'saved');click(p,'remove-view','0');click(p,'delete-view','0')
     assert 'Private test' not in p.locator('dialog').inner_text()
     click(p,'dismiss')
+    click(p,'layers')
+    click(p,'credits')
+    for name in ['Rivermead-1967','Woodley-1967','School-2026','Loddon-2026']:
+        a=p.locator(f'dialog a[href="models/{name}.blend"]')
+        assert a.count()==1 and a.is_visible()
+    click(p,'dismiss')
+    p.goto(base+'#pair=playground');draw(p,2026)
+    assert fragment(p)['place']=='school'
+    assert p.locator('body').get_attribute('data-ready')=='3d'
+    assert 'zigzag' in p.locator('#story').inner_text().lower()
+    shot(p,'school-play')
+    click(p,'pictures')
+    assert p.locator('#answer').is_hidden()
+    assert p.locator('dialog img[src$="playground.webp"]').is_visible()
+    click(p,'answer')
+    assert 'tubes' in p.locator('#answer').inner_text()
+    click(p,'teacher')
+    assert p.locator('dialog a[href$="Rivermead-25_04_24-2.jpg"]').count()>=1
+    assert p.locator('dialog a[href$="Rivermead-25_04_24-5.jpg"]').count()>=1
+    assert p.locator('dialog a[href$="Round-Up_4_September.pdf#page=4"]').count()>=1
+    click(p,'dismiss');click(p,'compare');draw(p,2026)
+    assert fragment(p)['compare']=='1967'
     print('Core camera, two dates, private saved view, 3D and evidence passed',flush=True)
 
 def test_registration(p,base):
@@ -174,8 +196,8 @@ def test_registration(p,base):
     click(p,'flat');draw(p,1967)
     click(p,'class');click(p,'all-surveys')
     lst=p.locator('.map-choice').evaluate_all('a=>a.map(e=>[e.dataset.val,e.dataset.area])')
-    assert len(set(row[0] for row in lst))==36
-    assert len(set(row[1] for row in lst))==11
+    assert len(set(row[0] for row in lst))==56
+    assert len(set(row[1] for row in lst))==10
     click(p,'overlay','farm-1959');draw(p,1959)
     assert fragment(p)['place']=='road'
     click(p,'surveys')
@@ -190,6 +212,15 @@ def test_registration(p,base):
         assert b['x']+b['width']<=p.viewport_size['width']+2,(id,b)
         assert b['y']+b['height']<=p.locator('#timeline').bounding_box()['y']+1,(id,b)
         assert scan.evaluate('e=>e.style.opacity')=='0.73'
+    p.goto(base+'#mode=2d&sheet=school-1938-additions');draw(p,1938)
+    click(p,'registration')
+    assert '6 June 1939' in p.locator('#sheetBody').inner_text()
+    assert 'pairs of landmarks' in p.locator('#sheetBody').inner_text()
+    assert p.locator('dialog a[href*=undefined]').count()==0
+    click(p,'dismiss')
+    click(p,'year','1939');draw(p,1939)
+    assert fragment(p)['sheet']=='school-1938-additions'
+    shot(p,'overlay-1938')
     p.set_viewport_size({'width':320,'height':650})
     p.goto(base+'#mode=2d&sheet=moor-1967-68&fade=66');p.wait_for_timeout(220);draw(p,1968)
     shot(p,'overlay-small')
@@ -197,12 +228,12 @@ def test_registration(p,base):
     assert p.locator('.survey-controls').bounding_box()['x']>=0
     p.locator('#opacity').focus();p.keyboard.press('Escape')
     assert scan.is_hidden()
-    print('Map overlays, history callouts and all 36 extracts at 11 places passed',flush=True)
+    print('Map overlays, history callouts and all 56 extracts at 10 places passed',flush=True)
 
 
 def test_flat(p,base):
     p.goto(base+'#mode=2d');draw(p,1967)
-    for key in ['road','bridge','george','companions','fields','triangle','precinct','crockhamwell','library','oakwood','school']:
+    for key in ['road','bridge','companions','fields','showcase','precinct','crockhamwell','library','oakwood','school']:
         click(p,'places');click(p,'place',key);draw(p)
         assert fragment(p)['place']==key
         assert p.locator('#story .primary').is_visible()
@@ -245,7 +276,7 @@ def test_flat(p,base):
     assert 'One last question'.lower() in p.locator('dialog').inner_text().lower()
     click(p,'end-trail');assert 'trail' not in fragment(p)
     click(p,'class');click(p,'archive','all')
-    assert p.locator('#resultsCount').inner_text()=='183 results'
+    assert p.locator('#resultsCount').inner_text()=='186 results'
     p.locator('#area').select_option('school')
     p.fill('#query','1939')
     assert 'five classes' in p.locator('#results').inner_text()
@@ -324,9 +355,40 @@ def test_failure(p,base):
     assert 'courtyards' in p.locator('#answer').inner_text()
     print('WebGL-disabled fallback passed',flush=True)
 
+def test_classroom(p,base):
+    # Load just the document, then exercise the reader with the network disconnected.
+    url=base.split('?')[0]+'research/classroom/woodley.html'
+    p.goto(url+'#pair=playground')
+    p.context.set_offline(True)
+    assert 'crawl' in p.locator('#question').inner_text()
+    assert p.locator('#tell').get_attribute('aria-pressed')=='false'
+    assert p.locator('#pair .reconstruction img').evaluate('img=>img.naturalWidth>300 && img.src.startsWith("data:")')
+    assert p.locator('#jump option').count()==25
+    shot(p,'classroom-play')
+    p.locator('#tell').click()
+    assert 'six' not in p.locator('#clue').inner_text()
+    assert 'tyres' in p.locator('#clue').inner_text()
+    p.locator('#notes').click()
+    assert 'six tyres' in p.locator('#contents').inner_text()
+    assert p.locator('#contents a[href$="Round-Up_4_September.pdf#page=4"]').count()>=1
+    p.locator('#close').click()
+    p.set_viewport_size({'width':390,'height':844})
+    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    shot(p,'classroom-mobile')
+    p.locator('#back').click()
+    assert p.locator('#picks button').count()==11 # Ten places and All
+    assert 'Showcase Roundabout' in p.locator('#picks').inner_text()
+    p.goto(url+'#records&place=school&q=tunnels')
+    assert '2026' in p.locator('#recordResults').inner_text()
+    p.goto(url+'#records&pictures')
+    p.wait_for_selector('[data-project]')
+    assert p.locator('#recordResults [data-project]').count()==75
+    print('Classroom download, reconstruction, teacher links and mobile width passed',flush=True)
+
+
 def test_gallery(p,base):
     p.goto(base);draw(p)
-    for key in ['school','road','bridge','george','companions','fields','triangle','precinct','crockhamwell','library','oakwood','school']:
+    for key in ['school','road','bridge','companions','fields','showcase','precinct','crockhamwell','library','oakwood','school']:
         click(p,'places');click(p,'place',key)
         draw(p)
         assert p.locator('#world').is_visible() and fragment(p)['place']==key
@@ -334,12 +396,12 @@ def test_gallery(p,base):
         shot(p,'gallery-'+key)
         print(key,fragment(p)['year'],flush=True)
     click(p,'overview');draw(p);shot(p,'wide')
-    print('All eleven 3D views plus the overview passed',flush=True)
+    print('All ten 3D views plus the overview passed',flush=True)
 
 with address() as base,sync_playwright() as api:
     browser=api.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH') or shutil.which('chromium'),
                                 args=['--enable-unsafe-swiftshader','--disable-dev-shm-usage'])
-    for suite in ['core','registration','flat','small','direct','failure','gallery']:
+    for suite in ['core','registration','flat','small','direct','failure','classroom','gallery']:
         if args.suite not in ('all',suite):continue
         w,h=(390,844) if suite=='small' else (1144,751)
         errors=[]

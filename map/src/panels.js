@@ -8,12 +8,12 @@ import {livePlans} from './labels.js';
 
 const topics={
   road:'A farm, a pit and a new street',school:'From older pupils to younger ones',
-  bridge:'Road, rail and river',george:'An inn beside the water',companions:'A call from the corner',
-  fields:'Water on the meadow',triangle:'Roads at different heights',precinct:'From an inn to shops',
+  bridge:'The George, the river and the railway',companions:'A call from the corner',
+  fields:'Water on the meadow',showcase:'A circle on Reading Road',precinct:'From an inn to shops',
   crockhamwell:'A lane for carts and cattle',library:'A building for books and games',oakwood:'Two halls in Woodford Park'
 };
 export function directory(s,keep){
-  return {title:'Explore Woodley',over:'Eleven places · one landscape',style:'directory',body:
+  return {title:'Explore Woodley',over:'Ten places · one landscape',style:'directory',body:
     '<div class="row"><label class="check"><input id="keep" type="checkbox" '+(keep?'checked':'')+'>Keep '+s.v.year+' as I move</label>'+
     bt('overview','See all on map','map','','quiet')+'</div>'+
     '<div class="places">'+places.map(p=>{
@@ -38,7 +38,7 @@ export function viewList(s){
         const a=read(hash);
         return viewRow(title,place.get(a.id).name+' · '+a.v.year+(a.compare?' and '+a.other:''),'recall',i,true);
       }).join(''):'')+
-      '<h3>Look from above</h3><p class="muted">Fourteen views face north so you can compare them with an old map.</p>'+
+      '<h3>Look from above</h3><p class="muted">Fifteen views face north so you can compare them with an old map.</p>'+
       plans.map(p=>viewRow(p.name,place.get(p.place).name+' · '+p.width_m+' m across','preset',p.id)).join('')+
       '<h3>Look closer</h3>'+extraViews.map(([key,n,p,v],i)=>viewRow(n,place.get(key).name+' · '+(v||pairCameras[p])[5],'extra',i)).join('')};
 }
@@ -106,7 +106,7 @@ export function planPage(s){
     '<div class="actions">'+bt('all-plans','Browse plans for all years','file')+bt('layers','Map layers','layers')+'</div>'};
 }
 export function support(s,scene,model){
-  const e=event.get(story(s.id,s.v.year).id);
+  const e=event.get(story(s.id,s.v.year,s.pair).id);
   const entries=(scene?.sites||[]).filter(a=>a.place===s.id&&(!model||a.model===model));
   const references=entries.flatMap(m=>m.refs);
   const area=entries.map(m=>{
@@ -144,6 +144,11 @@ export function credits(){
     '<h3>Geography</h3><p>Map data © '+openLink('https://www.openstreetmap.org/copyright','OpenStreetMap contributors')+' via '+openLink('https://download.geofabrik.de/europe/united-kingdom/england/berkshire.html','Geofabrik')+
     ' under the '+openLink('https://opendatacommons.org/licenses/odbl/1-0/','Open Database Licence 1.0')+'. Local extract and interpretation available in the '+openLink(repo+'map/data/README.md','downloadable data and methods')+'.</p>'+
     '<p>© Environment Agency copyright and/or database right 2025. All rights reserved. LIDAR Composite 1 m terrain and surface models used under the '+openLink('https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/','Open Government Licence v3.0')+'.</p>'+
+    '<h3>Download a Blender scene</h3><p>Explore 2026 at '+openLink('models/School-2026.blend','Rivermead Primary (12 MiB)')+
+    ' or '+openLink('models/Loddon-2026.blend','Loddon Bridge and Showcase Roundabout (37 MiB)')+
+    '.</p><p>Explore 1967 in '+openLink('models/Rivermead-1967.blend','Rivermead (16 MiB)')+
+    ' or the '+openLink('models/Woodley-1967.blend','whole map (48 MiB)')+
+    '. Each file includes the terrain, buildings and cameras. Use the left and right arrow keys to change views. '+openLink(repo+'models/README.md','Blender guide and model library')+'.</p>'+
     '<h3>Built for the web</h3><p>Exterior models built in Blender. Three.js renders the landscape with the Meshopt decoder and fflate. Type set in Fraunces and DM Sans.</p>'+
     '<div class="actions">'+outbound('https://github.com/guygregory/woodley','Project repository','quiet')+
      outbound(repo+'models/evidence.md','Model notes','quiet')+outbound(repo+'map/NOTICE.md','Licences','quiet')+bt('archive','All records','search','all')+'</div>'};
@@ -154,7 +159,7 @@ export function guide(){
     '<div class="intro"><div><h3>Try it at Rivermead</h3><p>Find the school in 1967. Choose Compare years and slide the line. What would you have stood on in 1932?</p></div></div>'+
     '<div class="actions">'+bt('home-compare','Try the comparison','compare','','primary')+bt('class','Teach a lesson','book')+'</div>'+
     '<h3>On the map</h3><p>Drag to move. Pinch or scroll to zoom. Twist with two fingers to turn. Use the turn control to change your angle. Select the compass to put north at the top.</p>'+
-    '<p>Choose Places for an area, or select a number on the map. The small map button shows all eleven places. Tap a building for evidence where available.</p>'+
+    '<p>Choose Places for an area, or select a number on the map. The small map button shows all ten places. Tap a building for evidence where available.</p>'+
     '<h3>Lay the survey over the model</h3><p>Choose Overlay beneath a map or use Layers. The camera looks down. Move the slider to show the original ink, modern ground or a blend. The timeline changes the model year only. The cross closes the overlay and restores your earlier view.</p><h3>Travel through time</h3><p>Choose a date, drag the timeline, or select the large year to type any year. The stops are spaced for teaching, with more in the middle decades. Play shows one still view at a time.</p>'+
     '<p>Compare years keeps the camera still. Change either year at the top. Slide to an edge to see one date alone. Use the central button to swap sides.</p>'+
     '<h3>Keyboard</h3><p>Focus the map to use these controls. Tab moves between buttons. Escape returns from the current panel.</p>'+

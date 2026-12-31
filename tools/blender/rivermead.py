@@ -100,30 +100,49 @@ def school(b):
 def school_later(b):
     # Matches the later south projections and partial court infill, treated
     # as visible by the time of the exterior record, not a build date.
-    block(b,-10.89,-19.53,11.12,11.14,3.62,2.56,'8a4e3c')
-    block(b,14.57,-16.64,16.48,5.7,3.65,2.76,'7d4838')
-    block(b,-.48,-15.87,12.11,4.16,4.15,0)
-    b.box(-.48,-17.85,4.05,12.42,.53,.31,'934937')
-    b.box(-.48,-17.85,4.29,6.2,.52,.33,BUFF)
-    classical_windows(b,-10.89,-25.1,0,10.58,5,width=1.31)
-    classical_windows(b,-16.45,-21.43,-pi/2,7.18,3,width=1.32)
-    classical_windows(b,-5.33,-21.43,pi/2,7.18,3,door=1)
-    classical_windows(b,14.57,-19.49,0,15.78,7,door=2,width=1.28)
-    classical_windows(b,.33,-17.95,0,10.63,5,door=0,width=1.28)
+    # Hipped projections with broad metal caps, seen from over the field
+    # (S44). Compare the roof ridges with the existing plan in S12.
+    def capped(x,y,w,d,h,X,Y,W,D,H,colour,metal):
+        block(b,x,y,w,d,h,0)
+        b.box(x,y,h,w+.42,d+.42,.165,'463932',base=True,top=False)
+        foot=[(*p,h+.16) for p in rectangle(x,y,w+.42,d+.42)]
+        cap=[(*p,H) for p in rectangle(X,Y,W,D)]
+        for j,a in enumerate(foot):
+            i=(j+1)%4
+            b.face([a,foot[i],cap[i],cap[j]],colour,TILE)
+            b.beam(a,cap[j],.108,shade(colour,1.14))
+        b.box(X,Y,H-.041,W+.093,D+.093,.112,metal)
+        n=round(W/.84)
+        for i in range(n+1):b.box(X-W/2+W*i/n,Y,H+.055,.064,D,.074,shade(metal,.79))
+    capped(-10.89,-20.52,11.32,12.36,3.53,-10.89,-20.38,4.55,5.96,6.11,'67483c','8c8883')
+    capped(14.57,-17.37,16.48,7.76,3.65,14.57,-16.58,10.35,3.13,6.27,'77524b','a8acaf')
+    block(b,-.48,-16.91,12.11,5.7,4.15,1.95,'694436')
+    b.box(-.48,-19.78,3.98,12.42,.43,.38,'824d37',BRICK)
+    b.box(-.48,-19.78,4.28,6.2,.45,.31,'844933',BRICK)
+    b.box(-.48,-19.78,4.55,2.11,.45,.29,'764335',BRICK)
+    for x,y,z,w in [(-.48,-19.88,4.34,12.49),(-.48,-19.88,4.561,6.33),(-.48,-19.88,4.802,2.18)]:
+        b.box(x,y,z,w,.44,.08,'a18150')
+    classical_windows(b,-10.89,-26.7,0,10.54,4,sill=.62,h=2.61,width=1.91)
+    classical_windows(b,-16.55,-22.04,-pi/2,7.5,3,width=1.32)
+    classical_windows(b,-5.23,-22.04,pi/2,7.5,3,door=1)
+    for i in range(6):
+        u=7.931+i*2.657
+        if i in (1,4):b.door(u,-21.25,0,1.41,2.83,WOOD)
+        else:b.window(u,-21.25,.84,1.92,2.49,FRAME,1,3)
+    for i,(x,w) in enumerate([(-4.64,1.09),(-1.78,1.83),(.72,1.83),(3.62,1.1)]):
+        b.window(x,-19.76,.85,w,2.62,FRAME,1,3)
     block(b,-13.26,6.89,14.41,9.86,3.38,0)
     classical_windows(b,-13.26,1.96,0,13.98,6,door=2,width=1.45)
-    # A timber shelter and low play rails suggested by the exterior photo.
-    with b.at(-3.8,-24.8):
-        for x,y in rectangle(0,0,3.76,3.76):b.post(x,y,-.23,.116,2.78,WOOD,8)
-        b.hip(0,0,2.58,4.22,4.22,1.35,'746352')
-    for x in [-26,5,18]:
-        b.beam((x-1,-30,.1),(x,-30,1.65),.16,WOOD)
-        b.beam((x+1,-30,.1),(x,-30,1.65),.16,WOOD)
-        b.box(x,-30,.73,1.62,.7,.2,'ab6339')
-    for x in range(-31,35,3):
-        b.post(x,-32.1,-.37,.086,1.35,WOOD,6)
-        if x<31:
-            for z in [.21,.87]:b.box(x+1.5,-32.1,z,3,.11,.135,WOOD)
+    # Outdoor steps, yellow handrails and link to the projecting range.
+    block(b,-4.24,-21.91,1.96,4.5,3.11,0)
+    b.door(-4.24,-24.17,0,1.33,2.63)
+    for i in range(10):b.box(-5.16+i*.203,-21.94,3.13,.042,4.56,.039,IRON)
+    for j in range(3):b.box(18.56,-22.04-j*.4,-.23,1.69,1.3,.74-j*.15,STONE)
+    for x in [14.13,15.82,17.72,19.41]:
+        for y in [-21.46,-23.3]:b.post(x,y,0,.048,1.09,'e2ae28')
+    for z in [.52,1.06]:
+        b.box(15.95,-23.29,z,3.74,.061,.062,'e2ae28')
+        for x in [17.72,19.41]:b.box(x,-22.39,z,.067,1.94,.067,'e2ae28')
 
 def annexe(b):
     block(b,0,0,20.64,7.66,3.28,1.83)
@@ -173,20 +192,3 @@ def west_hut(b,length=30.1,depth=6.81):
                 else:b.window(x,-depth*.5,.86,min(2.18,length/n*.73),1.61,CREAM,3,2)
             for j in (-1,1):
                 b.post((length*.5-.21)*j,-depth*.5-.1,-.4,.087,3.26,IRON,6)
-
-def goal(b):
-    # Illustrative white posts on the shared playing field. No dated proof of
-    # exact pitch dimensions, goal positions or net pattern.
-    for x in (-2.44,2.44):
-        b.post(x,0,-.16,.06,2.29,WHITE,8)
-        b.beam((x,0,.05),(x,1.62,.07),.053,CREAM)
-        b.beam((x,1.62,.07),(x,.43,2.14),.055,CREAM)
-        b.beam((x,.43,2.14),(x,0,2.14),.055,CREAM)
-    b.beam((-2.5,0,2.14),(2.5,0,2.14),.114,WHITE)
-    for i in range(23):
-        x=(i-11)*.22
-        b.beam((x,1.62,.07),(x,.43,2.14),.016,'cdd1ba')
-    for i in range(10):
-        y=1.62-i*.132
-        z=.07+i*.23
-        b.beam((-2.44,y,z),(2.44,y,z),.016,'cdd1ba')

@@ -130,7 +130,7 @@ export class Atlas{
     const y=s.v.year;
     if(!this.light||this.light.basis.year!==y||this.light.basis.weather!==s.weather||(s.traces&&!this.light.full)){
       this.light={full:s.traces,basis:s.traces?terrain(this.data,y,s.weather):{
-        year:y,weather:s.weather,ground:levels(this.data.values,y),
+        year:y,weather:s.weather,ground:levels(this.data.values,y,s.weather),
         sites:this.data.inventory.sites.filter(a=>inPeriod(a,y)),homes:[],inventory:this.data.inventory
       }};
     }

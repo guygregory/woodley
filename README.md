@@ -8,20 +8,24 @@ Which came first, Rivermead Road or the school that now shares its name? Read th
 
 *An interpretation of the school and playing field in 1967. Geography © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · © Environment Agency copyright and/or database right 2025. All rights reserved. [Data and licences](map/NOTICE.md).*
 
+[Find the tunnels at Rivermead](https://woodley.guygregory.com/#pair=playground) · [See The George beside Loddon Bridge](https://woodley.guygregory.com/#place=bridge) · [Explore Showcase Roundabout](https://woodley.guygregory.com/#place=showcase)
+
+[Compare the field in 1967 with a 2026 school letter](https://woodley.guygregory.com/#pair=playground&pictures=on). Children can trace the zigzag with three pencils and count the tyres. The [school investigation](research/rivermead-school.md#play-on-the-grass) links both aerial photographs and explains which details are estimates.
+
 ## Ten minutes with a class
 
 1. Open [From a farm to a school](https://woodley.guygregory.com/#trail=walk&step=1&pictures=on). Read the question. Ask children to point to the same name on two maps. Use **Look closer**, **Help** and **Reveal** in that order if needed.
 2. Move to the next clue. Follow the first visit and opening day in [Two days in June](https://woodley.guygregory.com/#pair=first-day&pictures=on). A teacher can open the original handwritten page from **Teacher & originals**. Check external records privately before projecting them.
 3. Slide between [the fields and the school](https://woodley.guygregory.com/#place=school&year=1967&compare=1932). Choose [Rivermead Road in two stages](https://woodley.guygregory.com/#place=road&year=1967&compare=1959) and ask which view has a gap in the houses.
-4. Use **Classroom** for all seven trails and 24 activities. Search 183 dated findings, 268 source records and 75 included pictures. The [teacher’s guide](research/classroom/README.md) also covers the printable edition.
+4. Use **Classroom** for all seven trails and 25 activities. Search 186 dated findings, 277 source records and 75 included pictures. The [teacher’s guide](research/classroom/README.md) also covers the printable edition.
 
-[Open the offline-capable picture pack](https://woodley.guygregory.com/research/classroom/woodley.html) · [Download it for a classroom computer](https://github.com/guygregory/woodley/raw/refs/heads/main/research/classroom/woodley.html) · [Printable PDF, 52 pages](https://woodley.guygregory.com/research/classroom/woodley.pdf)
+[Open the offline-capable picture pack](https://woodley.guygregory.com/research/classroom/woodley.html) · [Download it for a classroom computer](https://github.com/guygregory/woodley/raw/refs/heads/main/research/classroom/woodley.html) · [Printable PDF, 54 pages](https://woodley.guygregory.com/research/classroom/woodley.pdf)
 
 ## Exploring the landscape
 
-Lay the [1967 OS map over the school](https://woodley.guygregory.com/#sheet=courts-1967). Slide from **Map** to **Model**. Can the class find the two courtyards? Change the model year to 1932, leaving the old ink in place. **Classroom → Historic overlays** includes 36 extracts across every place. Read [how we matched the grid](map/surveys/README.md).
+Lay the [1967 OS map over the school](https://woodley.guygregory.com/#sheet=courts-1967). Slide from **Map** to **Model**. Can the class find the two courtyards? Change the model year to 1932, leaving the old ink in place. **Classroom → Historic overlays** includes 56 extracts across all ten places. Look for the [school symbol added by 1938](https://woodley.guygregory.com/#sheet=school-1938-additions), then change the model to 1939. Read [how we matched the grid and the earlier landmarks](map/surveys/README.md).
 
-The 3.2 km square covers eleven connected places in Woodley and the Loddon valley. Use **Places** for a suggested year or keep the current year. Drag to move, scroll or pinch to zoom, and Shift-drag to turn and tilt. Select the compass for north. **Saved views** includes fourteen overhead frames aligned north and additional close views. Named views stay on the device. **Share** creates a link containing only the public map settings and activity.
+The 3.2 km square covers ten connected places in Woodley and the Loddon valley. Use **Places** for a suggested year or keep the current year. Drag to move, scroll or pinch to zoom, and Shift-drag to turn and tilt. Select the compass for north. **Saved views** includes sixteen overhead frames aligned north and additional close views. Named views stay on the device. **Share** creates a link containing only the public map settings and activity.
 
 Move between 1820 and 2026. Choose the large date to enter any year. Explore [the water at The Moor in 1959](https://woodley.guygregory.com/#pair=pit-or-pond) and [the July 2007 flood by The George](https://woodley.guygregory.com/#place=george&year=2007). Each has a water switch. Earlier history is in the records. A browser without WebGL 2 can use the flat map.
 
@@ -29,9 +33,15 @@ Select a building and choose **Open survey** or **Open photograph**. Its note ex
 
 The scale is metric. The landscape is an evidence-led reconstruction, with approximate early levels, background buildings and appearance. Dated changes are stepped between observations. The **Layers** button distinguishes recorded features, estimates and general areas of proposals. See [how the models were made](models/evidence.md) and [the measurement checks](research/reconstruction.md).
 
+## Open a landscape in Blender
+
+Open [Rivermead Primary School in 2026, 12 MiB](https://woodley.guygregory.com/models/School-2026.blend) and step to camera 2 for the play areas. [The Loddon in 2026, 37 MiB](https://woodley.guygregory.com/models/Loddon-2026.blend) includes the pub, both river banks and Showcase Roundabout.
+
+Download [Rivermead in 1967, high detail, 16 MiB](https://woodley.guygregory.com/models/Rivermead-1967.blend) or [the whole map in 1967, 48 MiB](https://woodley.guygregory.com/models/Woodley-1967.blend). Each file includes the meshes, ground textures and cameras. Use the left and right arrow keys to step between views. See the [Blender guide](models/README.md) for other years, working at scale and editing a single house.
+
 ## Follow the evidence
 
-- [Research overview](research/README.md) · [All eleven places](research/places.md) · [Timeline](research/timeline.md) · [Sources](research/sources.md)
+- [Research overview](research/README.md) · [All ten places](research/places.md) · [Timeline](research/timeline.md) · [Sources](research/sources.md)
 - [Rivermead Road](research/rivermead-road.md) · [Rivermead Primary School](research/rivermead-school.md) · [Bridges, fields and junctions](research/valley.md) · [The centre and park](research/centre.md)
 - [Picture credits and originals](research/media.md) · [Research data](research/data/README.md) · [Remaining archive checks](research/checks.md) · [Project plan](research/plan.md)
 

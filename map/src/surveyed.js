@@ -24,6 +24,14 @@ export function earlierWay(year,i,p,k,w,line){
 }
 
 export function earlierHome(x,y,year){
+  // M01–07 and M26–27. The later frontage estimate included whole
+  // housing rows and a large modern block on the old farm fields.
+  if(year<1959){
+    if(year<1950&&x>356&&x<970&&y>497&&y<1067)return false;
+    if(x>570&&x<929&&y> -140&&y<357)return false;
+    if(year<1950&&x>645&&x<962&&y>=357&&y<=497)return false;
+    if(year<1950&&x>549&&x<625&&y>466&&y<=497)return false;
+  }
   if(year<1974&&x>620&&x<673&&y> -282&&y< -221)return false;
   if(year<1974&&x>479&&x<520&&y> -426&&y< -380)return false;
   if(year<1995&&x>552&&x<707&&y< -517&&y> -718)return false;

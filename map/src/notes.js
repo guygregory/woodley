@@ -1,4 +1,4 @@
-// A clue for each of the eleven locations and a short explanation of each
+// A clue for each of the ten locations and a short explanation of each
 // model. Evidence of a feature and evidence of its exact form are separate.
 import {asset,link} from './collection.js';
 import {overlayLink} from './surveys.js';
@@ -11,6 +11,14 @@ function note(keys,title,body,specimen,record){
 
 note('SeniorSchool','The school with two courtyards','The 1959 map puts two open spaces inside a long building. Its long side measures about 85 m. The model spans 84.7 m. The opening is recorded on 6 June 1939. The later roof drawing helps with the outline. The brick colour and windows are estimates.','courts-1959','S12');
 note('SouthExtensions','The southern additions','Compare the edge facing the field with the existing roof plan. Several small parts project beyond the old wall. The model groups changes into one later phase.','school-1967','S12');
+note('PlayTunnels','The zigzag tunnels','Three pale tubes bend twice in the school photograph. The September 2026 letter calls these tunnels in the KS1 play area. Their joins and height are estimated. Look for the open field on the older map.','school-1967','S44');
+note('TyreSteps','Count the tyres','The high photograph shows six dark rings in two staggered rows next to the zigzag. We have estimated the sizes and carried the last photographed arrangement into 2026.','school-1967','S44');
+note('PlayTower','A little tower','The lower photograph shows a ladder and raised platform. The small roof, slide profile, rungs and colours are interpreted. We cannot date the installation.','school-1967','S44');
+note('ClimbingNet YellowBar','Inside the east fence','Compare the bar and sloping climbing frame in the field-side view from 2019 with the later aerial photograph. The number of rungs and details of the net are estimated.','school-1967','S44');
+note('PlayBoat','A boat on the grass','The school names a boat and a trail play area. A boat shape shows just beyond the play enclosure. We estimate its size, colours and benches. The trail layout is unknown.','school-1967','S46');
+note('FieldShelter','The white roof by the grass','A light roof with rows of narrow posts and yellow wraps stands south of the climbing frame. Its placement is estimated from the photographs and surface heights. It is separate from the proposed nursery canopy.','school-1967','S44');
+note('WestGazebo EastGazebo MiddleGazebo','Shelters beside the playground','Look between the grass and the classrooms. The 2019 view shows a small open shelter. Later views and surface heights suggest three on the edge of the paving. Their timberwork is interpretive.','school-1967','S44');
+note('SchoolPanels','Panels round the courts','Dark rows on the roofs flank the two inner courtyards. Compare the aerial photograph with the 1967 outline. The module count and roof details are estimated.','courts-1967','S44');
 note('EastAnnexe','The L-shaped block','On the 1959 survey, start at the right-hand end of the long school building. Look beyond it for a separate L. Its roof height and room uses are uncertain.','courts-1959');
 note('EastBlock','The short eastern range','Find the short rectangle immediately south of the L on the later survey. Its position is clearer than its purpose.','courts-1967');
 note('TwoCourts','The outside tennis courts','Two rectangles sit side by side beyond the buildings. We used their mapped enclosure and standard line markings. The colour and nets are imagined.','school-1959');
@@ -19,11 +27,15 @@ note('WestRange WestEnd','The new long buildings','Compare the west edge of the 
 note('AddingtonNorth','A second school to the north','The site report describes Addington next door. We represent it with low buildings. The layout and first year shown are approximate.','school-1967','S32');
 note('PoolHall','Addington’s pool','A school inspection mentions a pool. The block is an illustration of a possible enclosure. The location, size and roof are uncertain.','school-1967','S38');
 note('Chapel','The chapel on the lane','Look at the entrance and roof in the photograph. The chapel helps us find the school site even on an earlier map. The model carries some later details back in time.','chapel-2004','L10');
-note('LanesFarm LanesBarn','Lane’s Farm and orchard','The 1938 sale catalogue lists an orchard and outbuildings. The old maps help place the group. We have guessed the buildings’ heights and which one was a barn.','school-fields-1932','A19');
+note('LanesFarm LanesBarn LanesEast LanesWest','A yard behind the road','The early map calls this New Farm. Later sheets say Lane’s Farm. Look for a yard with buildings round it. The 1938 sale catalogue lists an orchard and outbuildings. The open sheds and tree positions are our guesses.','school-fields-1932','A19');
 note('RivermeadFarm','The name before the road','Look for the words Rivermead Farm beside a small group of shapes. The name was there by 1959. The drawing gives a position but little detail about the roof.','farm-1959');
 note('FarmBarn','The outbuildings by the bend','Find the small marks near the top edge. Only parts of this group are clear on the sheet. The model uses low sheds.','farm-clue-1959');
 note('BuildersYard','The yard beside the new houses','Find two long, narrow shapes next to the uneven ground. The yard survives into the survey showing new houses. The map does not tell us what the oval was for.','yard-1959','R02');
-note('Windpump','A windpump near the pit','A map symbol gives us a clue beside the gravel workings. We have estimated the tower, blades and height.','gravel-1932');
+note('Windpump','A windpump near the pit','Trace the thin line up from the word Windpump to a tiny shape by the roadside group. The tower, blades, height and exact position are estimates. The tank is separately marked to the north-east.','gravel-1932');
+note('PitTank','A small square by the track','Look for the word Tank at the foot of the gravel pit. The square gives a location. We do not know the material, height, contents or whether it was connected to the windpump.','gravel-1932');
+note('PitShed','A long mark by the track','A narrow building appears south of the track. We have shown open bays, but cannot tell from the map how the building was used.','gravel-1932');
+note('Plot416','A bend and a small group','A group of shapes is tucked into a bend on plot 416. Follow the same bend on the later map. We cannot tell the number of homes or their uses from the outline.','land-1898','M05');
+note('LowerHouse LowerSheds','Before we see the farm name','Look for the small block and short row just below the windpump. They lie close to shapes by the later Rivermead Farm label. The earlier sheet alone cannot give them that name or prove they are the same buildings.','gravel-1932','M08');
 note('Turnpike','The older road bridge','A sloping top is suggested by an old view. We do not know the exact spans of the road crossing. The railway came later.','bridges-1871-72','B15');
 note('FirstWidening','Work on the bridge','The archive describes a 1917 specification. It gives a clue to the changes being planned. The date shown for this width is provisional.','tea-gardens-1932','B07');
 note('LoddonBridge','A road across the water','Look for the railings in the flood photograph. The bridge works are documented, but the finished width and completion year still need checking.','bridge-water-2007','B08');
@@ -33,9 +45,14 @@ note('SouthCourt','Where was the second court?','The 1939 and 1942 lists both de
 note('TeaRooms','A café by the river','The sale description mentions living rooms above the café. The building chosen, veranda, colours and tables are our interpretation.','tea-gardens-1932','B13');
 note('DanceHall','Room to dance','A 1939 sale description lists a detached club with a dance hall. This building shows one possible location, size and roof.','tea-gardens-1932','B13');
 note('Cubicles','Can you count the doors?','The 1942 catalogue lists thirty bathing cubicles. We show three groups of ten so we can count them. The colours, rows and exact position are guesses.','tea-gardens-1932','B14');
-note('TheGeorge','An inn beside the crossing','Count the windows in the photograph. The listing describes an eighteenth-century core with later changes. The early frontage is an estimate.','george-2016','B01');
+note('TheGeorge','The George at Loddon Bridge','Start at the big chimney. Count three groups of windows facing the road. A fanlight sits above the central door. The listing dates the core to the eighteenth century. The model takes its dimensions from the 2019 elevations. Earlier details are estimates.','george-2016','B27');
+note('InnReturn','Two roofs by the river','The listing and the existing south-east elevation show two hips. The 1959 outline already turns back into the yard. The bay windows have changed. Their earlier shape is uncertain.','crossings-1959','B27');
+note('InnNorth','The range behind the pub','The maps show a separate range. The later wing joins it to the inn. Look for the projecting riverside entrance in the 2019 drawings. The model groups more than one change together.','george-2016','B28');
+note('InnSign','Find the name twice','Look at the gable by the tall chimney and the letters above the door. The street photograph shows the sign and hanging baskets. Letter styles, sign decoration and flower colours are approximations.','george-2016','P04');
+note('GardenWillow','Branches above the water','The photograph shows leaves hanging down beside the tables in July. This tree stands for the riverbank willows. Its location, shape and height are estimates.','tables-2007','P03');
+note('InnDeck','A terrace above the bank','The 2019 survey shows a raised deck. Look at page 7 of the design statement to see the rail, steps, flood wall and tables. The pub roof and timber deck are separate pieces of the model.','george-2016','B05');
 note('Stable','The yard behind the inn','A second range is mapped behind the inn. The open bays, doors and uses of the individual rooms are estimated.','crossings-1959','B01');
-note('RiversideTables','The garden under water','The tables in this picture help us read the height of the flood in July 2007. Furniture can move. The water stripes mark a possible extent.','tables-2007');
+note('RiversideTables','The garden under water','Compare the legs of the tables in July 2007 with the terrace in the later plan. Furniture can move. The row is illustrative. Neither the depth nor the extent of the flood was measured from the photograph.','tables-2007','B28');
 note('BoatHouse RowingBoat','A little boat house','Can you spot the words by the bridge? They tell us there was a boat house. The boat, its colour and exact mooring are imagined.','tea-gardens-1932');
 note('GoodCompanions','The corner by the pub','Find the big building, then the nearby post office. A planning card records completion in July 1956. We have used a later view to estimate the roof and window pattern.','corner-1959','B23');
 note('Parasols','Tables on the corner','The modern view gives clues to the pub garden. The number and colours of the parasols can change.','road-corner-2014','B25');
@@ -74,14 +91,12 @@ const local={
     y>=1932&&y<1959?['tennis-1932-river','Look south of the road on the other bank from the inn. Trace the long enclosure.']:
     y===2007?['bridge-water-2007','Compare the railings with the water. How high has the river risen here?']:
     [y<1974?'crossings-1959':'crossings-1974','Find the railway. Which way could you go under it?'],
-  george:y=>[y===2007?'tables-2007':y<1974?'crossings-1959':'george-2016','Follow the river past the inn. Find the spot where the tables stand today.'],
   companions:y=>[y<1967?'post-1959':'corner-1967','Trace the pavement past the pub and the post office. Can you find the letters TCB?'],
   fields:y=>y===2007?['floodplain-2007','Look for water among the trees. What can you still see sticking out?']:
     y>=1995?['bader-way-2012','Find the road between the trees. Triangle Fields is a local name for this area.']:
     [y<1967?'stud-1959-65':'moor-1967-68','Look for the wet parts of the meadow. Ponds can change even within one year.'],
-  triangle:y=>y===2007?['flyover-2007','Find the arrows. Which half is reflected in the water?']:
-    y<1974?[y<1965?'new-road-1959':'new-road-1965','Find the little row beside the railway. It disappears before the next survey.']:
-    [y<1995?'ramps-1974':'wharfedale-2005','Which way can a car go? Trace a route from the bridge to a roundabout.'],
+  showcase:y=>y<1974?['reading-road-1959','Trace Reading Road between the long gardens. Where could the roundabout fit?']:
+    ['roundabout-1974','Try to follow the road through the middle of the circle. Today you can. What is different on the old survey?'],
   precinct:y=>y<1965?['chequers-1959','Find the inn. What can you see across the road?']:
     y>=2022?['clock-2025','Look for the clock. Can you match its shape to the model?']:
     [y<1974?'shops-1966':'shops-1974','Count the rows of shops. Look for a way to walk between them.'],
@@ -93,15 +108,21 @@ const local={
 };
 export function objectName(key){
   return key.replace(/([a-z])([A-Z])/g,'$1 $2').replace('Builders Yard','Builder’s yard')
-    .replace('Lanes ','Lane’s ');
+    .replace('Lanes ','Lane’s ').replace('Plot416','Plot 416');
 }
 export function evidenceClue(s,model){
   const n=landmarks[model];
   const image=model==='SeniorSchool'&&s.v.year>=1967?'courts-1967':n?.specimen;
-  const [id,body]=n?[image,n.body]:local[s.id](s.v.year);
+  const [id,body]=n?[image,n.body]:
+    s.id==='school'&&s.pair==='playground'?['school-1967','Find the field on the old map. Open the school photo to count the tunnels and tyres. The 2026 letter names the boat and the tunnels. The photograph gives us their shapes.']:
+    s.id==='bridge'&&s.pair==='tables'?[s.v.year===2007?'tables-2007':'george-2016','Find The George beside Loddon Bridge. Where could the water reach?']:
+    s.id==='showcase'&&s.pair==='arrows'?['flyover-2007','Find the arrows reflected in the flood. This is north of the circle.']:
+    s.id==='showcase'&&s.pair==='ramps'?[s.v.year<1974?'new-road-1965':'ramps-1974','Follow the railway north of the roundabout.']:
+    local[s.id](s.v.year);
   const a=asset.get(id),source=link.get(a.source);
   const rec=n?.record&&link.get(n.record);
-  const title=n?.title||'What can we check?';
+  const play=s.id==='school'&&(s.pair==='playground'||['S44','S46'].includes(n?.record));
+  const title=n?.title||(play?'Look along the grass':'What can we check?');
   const date=a.title?a.date.slice(0,4):source.date;
   const caption=(a.title||'Ordnance Survey')+' · '+date;
   const displayTitle=a.kind==='photo'?'Open photograph':'Open survey';
@@ -109,5 +130,7 @@ export function evidenceClue(s,model){
     '<button class="map-choice" '+act('asset',id)+'><img src="research/'+a.file+'" alt="">'+
     '<span>'+label(a.source+' · '+date)+'<b>'+displayTitle+'</b><small>'+esc(a.alt)+'</small></span>'+icon('zoom',18)+'</button>'+
     '<div class="actions">'+overlayLink({asset:id,label:caption})+
-    (rec?outbound(rec.url,rec.id+' · '+(rec.kind.includes('Catalogue')?'Read catalogue':'Check record'),'arrow-text'):'')+'</div></section>';
+    (play?outbound(link.get('S44').url,'S44 · School from above','arrow-text')+
+      outbound(link.get('S44').other_url,'Look from the field','arrow-text')+
+      outbound(link.get('S46').url+'#page=4','S46 · School letter','arrow-text'):rec?outbound(rec.url,rec.id+' · '+(rec.kind.includes('Catalogue')?'Read catalogue':'Check record'),'arrow-text'):'')+'</div></section>';
 }

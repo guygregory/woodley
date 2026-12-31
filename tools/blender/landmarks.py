@@ -10,64 +10,6 @@ def bench(b,x,y,angle=0):
         for off in [-.7,.7]:b.box(0,off,.44,1.98,.34,.089,'96704b',TIMBER)
         for j in range(4):b.box(0,(j-1.5)*.191,.74,1.99,.18,.09,'996c51',TIMBER)
 
-def george(b):
-    # Road front, three bays and an asymmetrical west gable.
-    b.box(0,-2.53,-1,14.19,7.18,6.36,'a25c41',BRICK,top=False)
-    b.box(0,-2.53,-.67,14.29,7.24,1,'765444',BRICK,top=False)
-    b.box(0,-2.53,2.66,14.32,7.24,.11,'86513d')
-    v=[(x,y,5.36) for x,y in rectangle(.02,-2.53,14.67,7.64)]
-    p,q=(-7.315,-2.53,8.49),(3.48,-2.53,8.49)
-    b.face([v[0],v[1],q,p],'a44f31',TILE)
-    b.face([v[1],v[2],q],'98462c',TILE)
-    b.face([v[2],v[3],p,q],'a44f31',TILE)
-    b.face([v[3],v[0],p],RUSSET,BRICK)
-    b.box(.02,-2.53,5.25,14.67,7.64,.12,DARK,top=False)
-    b.box(-1.9,-2.53,8.39,10.82,.16,.2,COPING)
-    for a,q1 in [(v[0],p),(v[3],p),(v[1],q),(v[2],q)]:
-        b.beam(a,q1,.15,DARK if a[0]<0 else COPING)
-    for y in [-4.12,-2.53,-.96]:
-        b.box(-7.34,y,5.31,.16,.11,2.98-abs(y+2.53)*.82,DARK)
-    b.box(-7.34,-2.53,6.32,.16,4.78,.13,DARK)
-    b.stack(-7.01,-3.99,3.42,1.17,1.26,5.64,RED)
-    for x in [-4.45,0,4.45]:
-        b.window(x,-6.12,3.24,1.41 if x else 1.01,1.66,'efe7cd',3 if x else 2,3)
-        if x:b.window(x,-6.12,.56,1.63,1.77,'fff4dc',3,3)
-    b.door(0,-6.12,0,1.02,2.2,'273c35')
-    b.window(0,-6.12,2.21,1.14,.38,CREAM,3,1,False)
-    b.box(0,-6.35,2.57,2.8,.84,.16,CREAM)
-    b.front(0,-6.19,2.78,3.9,.47,'403a32')
-    b.box(0,-6.28,2.94,2.9,.04,.068,CREAM)
-    for x in [-6.7,-2.26,2.26,6.7]:
-        b.post(x,-6.31,-.01,.054,5.44,IRON,6)
-    for s in [-1,1]:
-        with b.at(7.1*s,-2.43,s*pi/2):
-            for x in [-2.21,1.56]:
-                if s<0:continue
-                for j in range(2):b.window(x,0,.61+2.61*j,1.38,1.58,'eee7cd',3,3)
-    # A hanging sign next to the road, oriented across the main frontage.
-    b.post(7.5,-8.44,-1,.115,5.85,IRON,8)
-    b.box(7.5,-8.44,4.64,.16,1.97,.12,IRON)
-    with b.at(7.5,-8.98,pi/2):
-        b.box(0,0,2.76,1.06,.11,1.65,'2c3c39')
-        for a in [0,pi]:
-            with b.at(0,0,a):
-                b.front(0,-.06,2.96,.91,1.19,'dfc995')
-                b.front(0,-.08,3,.84,1.11,'334745')
-                b.front(0,-.09,3.14,.58,.4,CREAM)
-def george_rear(b):
-    b.box(-1.3,4.38,-1,9.24,7.84,5.51,'a86548',BRICK)
-    b.hip(-1.3,4.38,4.62,9.24,7.84,2.22,'844833')
-    b.stack(-.1,4.1,5.58,.81,.8,2.41)
-    for x in [-4.04,1.25]:
-        for z in [.57,2.94]:b.window(x,8.31,z,1.37,1.16,CREAM,3,2)
-    with b.at(-5.93,4.8,-pi/2):
-        for u in [-2.18,1.23]:
-            for h in [.67,2.98]:b.window(u,0,h,1.28,1.12,CREAM,3,2)
-    b.box(-7.08,1.71,2.28,4.23,11.6,.21,IRON)
-    for y in (-3.9,.1,3.9,7.1):b.post(-9.01,y,-.56,.11,3.01,DARK)
-    for x in [10,13.69,17.19]:
-        for y in [-4.32,-1.71,1.1]:bench(b,x,y,pi*.5)
-    for x in (-4.57,4.26):bench(b,x,-7.22)
 def stable(b):
     block(b,0,0,19.33,7.4,3.03,2.65,'784337')
     for i in range(5):
@@ -172,19 +114,6 @@ def barn(b):
     b.box(-3.12,-3.2,.03,2.82,.15,3.82,'826147',TIMBER)
     b.box(3.12,-3.2,.03,2.82,.15,3.82,'826147',TIMBER)
     for s in [-1,1]:b.beam((s*1.78,-3.32,.24),(s*4.48,-3.32,3.56),.13,WOOD)
-def windpump(b):
-    for x,y in rectangle(0,0,3.51,3.51):
-        b.beam((x,y,-.53),(x*.15,y*.15,8.34),.15,IRON)
-    for z in range(4):
-        r=3.45-z*.74
-        b.box(0,0,z*2+.36,r,r,.16,'5a4e3b')
-    b.box(0,0,8.18,.8,.7,1.31,IRON)
-    for i in range(12):
-        a=pi*i/6
-        b.beam((0,-.54,9.26),(2*cos(a),-.54,9.26+2*sin(a)),.067,IRON)
-        b.beam((cos(a),-.53,9.26+sin(a)),(2*cos(a),-.53,9.26+2*sin(a)),.32,STONE,.12)
-    b.post(0,0,0,3.24,1.23,'776652',16)
-    b.flat(0,0,1.24,4.2,4.2,GLAZE)
 def yard(b):
     for i in range(2):
         with b.at((i-.5)*28.4,0,pi*.5):

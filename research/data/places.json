@@ -49,7 +49,10 @@
         "S14",
         "M10",
         "M13",
-        "M22"
+        "M22",
+        "S02",
+        "S44",
+        "S46"
       ],
       "osm": [
         "w109354920"
@@ -63,11 +66,13 @@
       "easting": 476551,
       "northing": 171526,
       "grid100m": "SU 765 715",
-      "role": "Old road crossing, between the two footways. The railway and A3290 are separate.",
+      "role": "Old road bridge over the Loddon beside The George. Includes the inn, boat house and tea gardens as nearby landmarks.",
       "sources": [
         "M22",
         "M08",
-        "B07"
+        "B07",
+        "B01",
+        "M05"
       ],
       "osm": [
         "w443663101",
@@ -75,26 +80,8 @@
       ]
     },
     {
-      "id": "george",
-      "number": 4,
-      "name": "The George",
-      "chapter": "places.md#the-george",
-      "easting": 476543,
-      "northing": 171580,
-      "grid100m": "SU 765 715",
-      "role": "List entry grid reference. The mapped building extends south of this point.",
-      "sources": [
-        "B01",
-        "M22",
-        "M05"
-      ],
-      "osm": [
-        "w80119763"
-      ]
-    },
-    {
       "id": "companions",
-      "number": 5,
+      "number": 4,
       "name": "The Good Companions",
       "chapter": "places.md#the-good-companions",
       "easting": 476576,
@@ -112,7 +99,7 @@
     },
     {
       "id": "fields",
-      "number": 6,
+      "number": 5,
       "name": "Triangle Fields",
       "chapter": "valley.md#triangle-fields",
       "easting": 477263,
@@ -131,26 +118,39 @@
       ]
     },
     {
-      "id": "triangle",
-      "number": 7,
-      "name": "Winnersh Triangle roundabout",
-      "chapter": "valley.md#winnersh-triangle-roundabout",
-      "easting": 476950,
-      "northing": 171874,
-      "grid100m": "SU 769 718",
-      "role": "Northern Bader Way circle on the A3290 approach. Four junctions in the wider view.",
+      "id": "showcase",
+      "number": 6,
+      "name": "Showcase Roundabout",
+      "chapter": "valley.md#showcase-roundabout",
+      "easting": 476765,
+      "northing": 171381,
+      "grid100m": "SU 767 713",
+      "role": "A329 Reading Road, also called Loddon Bridge roundabout in T09. Approximate centre of the 13 mapped arcs. Compare the earlier circle on the 1974 revision.",
       "sources": [
         "M22",
-        "T09"
+        "T09",
+        "M16",
+        "M17"
       ],
       "osm": [
-        "w153237956",
-        "w1051117635"
+        "w231817487",
+        "w231817488",
+        "w231817489",
+        "w443651140",
+        "w443651143",
+        "w443656189",
+        "w1051105525",
+        "w1051105526",
+        "w1051105527",
+        "w1051105529",
+        "w1051105530",
+        "w1051105531",
+        "w1051105532"
       ]
     },
     {
       "id": "precinct",
-      "number": 8,
+      "number": 7,
       "name": "Woodley shopping precinct",
       "chapter": "centre.md#woodley-shopping-precinct",
       "easting": 476135,
@@ -169,7 +169,7 @@
     },
     {
       "id": "crockhamwell",
-      "number": 9,
+      "number": 8,
       "name": "Crockhamwell Road",
       "chapter": "centre.md#crockhamwell-road",
       "easting": 476111,
@@ -188,7 +188,7 @@
     },
     {
       "id": "library",
-      "number": 10,
+      "number": 9,
       "name": "Woodley Library",
       "chapter": "centre.md#woodley-library",
       "easting": 476259,
@@ -206,7 +206,7 @@
     },
     {
       "id": "oakwood",
-      "number": 11,
+      "number": 10,
       "name": "The Oakwood Centre",
       "chapter": "centre.md#the-oakwood-centre-and-woodford-park",
       "easting": 476226,
@@ -236,7 +236,24 @@
       ]
     },
     {
-      "place": "triangle",
+      "place": "bridge",
+      "name": "The George",
+      "easting": 476543,
+      "northing": 171580,
+      "role": "List entry grid reference. The mapped building extends south of this point.",
+      "sources": [
+        "B01",
+        "M22",
+        "M05",
+        "B27",
+        "B28"
+      ],
+      "osm": [
+        "w80119763"
+      ]
+    },
+    {
+      "place": "showcase",
       "name": "Wharfedale Road west",
       "easting": 476863,
       "northing": 171636,
@@ -246,7 +263,7 @@
       ]
     },
     {
-      "place": "triangle",
+      "place": "showcase",
       "name": "Wharfedale Road east",
       "easting": 477174,
       "northing": 171571,
@@ -256,17 +273,21 @@
       ]
     },
     {
-      "place": "triangle",
-      "name": "Reading Road / Loddon Bridge junction",
-      "easting": 476763,
-      "northing": 171381,
+      "place": "showcase",
+      "name": "The Bader Way roundabout",
+      "easting": 476950,
+      "northing": 171874,
       "sources": [
         "T09",
         "M22"
+      ],
+      "osm": [
+        "w153237956",
+        "w1051117635"
       ]
     },
     {
-      "place": "triangle",
+      "place": "showcase",
       "name": "Winnersh Triangle station",
       "easting": 477125,
       "northing": 171445,

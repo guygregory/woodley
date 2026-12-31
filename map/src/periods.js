@@ -1,5 +1,6 @@
 // Local changes missing from a present-day base map. See models/evidence.md
 // for sheet IDs, interpretation dates and limits. All measurements in metres.
+import {farmCountry} from './county.js';
 import {valley} from './crossings.js';
 import {RAD,hash,rng} from './geo.js';
 
@@ -40,12 +41,13 @@ export function interpret({year:Y,weather,ground},{addLine:L,addArea:A,hedge:H,p
   }
   function part(k,l,b,r,t){A(k,[l,b,r,b,r,t,l,t]);}
 
-  // Pre-estate landscape. Field edges near the two Rivermeads follow M01,
-  // M02, M05, M06 and M09 approximately. Distant field divisions are illustrative.
+  farmCountry(Y,{line:L,area:A,tree:T,boundary,row,grove});
   if(Y<1965){
-    boundary([662,902,740,897,842,903,907,823,970,778],1.3,'Hedge',.22);
-    boundary([648,585,719,579,733,672,815,655,917,648],1.36,'Hedge',.12);
-    boundary([352,646,448,646,521,583,610,574],1.15,'Hedge',.24);
+    if(Y>=1939){
+      boundary([662,902,740,897,842,903,907,823,970,778],1.3,'Hedge',.22);
+      boundary([648,585,719,579,733,672,815,655,917,648],1.36,'Hedge',.12);
+    }
+    if(Y>=1950)boundary([352,646,448,646,521,583,610,574],1.15,'Hedge',.24);
     boundary([97,892,185,895,276,923,365,962,512,999,548,1079],1.23,'Hedge',.3);
     boundary([548,1052,633,1046,671,1052],1.21,'Hedge',.14);
     boundary([191,1006,295,1009,304,1159,245,1257,165,1239],1.17,'Hedge',.3);
@@ -55,40 +57,20 @@ export function interpret({year:Y,weather,ground},{addLine:L,addArea:A,hedge:H,p
     grove(-165,513,161,373,183,257);
     grove(120,285,90,342,199,185);
     grove(274,-110,161,98,130,181);
-    L('track',2.5,[362,622,418,701,453,811,477,862,536,942,586,991,654,1007]);
-    if(Y<1950){
-      row(587,503,-12,4,3,168,7.6,6.3,'low',4.8);
-      row(571,483,-9,2,2,171,7.6,6.3,'home',5.8);
-      row(391,688,14,1,2,15,9,6.3,'home',5.8);
-      for(let a=0;a<4;a++)for(let j=0;j<6;j++)T(562+j*8,788+a*9,5+random()*2,2.87,a*76+j*19);
-      boundary([556,780,609,782,623,846,581,855,557,831,556,780],1.17);
-      L('track',3.2,[661,807,642,813,634,815]);
-    }
-    if(Y<1939){
-      A('grass',[664,825,741,829,811,810,833,725,657,725]);
-      boundary([663,704,748,705,761,752,739,827,764,866,813,901],1.31,'Hedge',.24);
-      boundary([661,764,712,765,754,762],1.13,'Hedge',.11);
-      boundary([754,768,844,774,949,732],1.06,'Hedge',.21);
-    }
+    if(Y<1871)L('track',2.5,[341,637,398,705,433,754,456,818,494,878,550,948,594,987,655,1007]);
   }
   if(Y<1932){
     row(165,1318,13,5,3,-4,8,7,'home',5.67);
-    row(598,452,1,-9,3,82,7,7,'low',4.82);
-    boundary([601,286,668,304,727,263,774,239,905,191],1.19,'Hedge',.15);
-    A('hay',[596,307,766,240,807,191,850,50,761,16,701,-5,645,136]);
     boundary([697,-10,744,-19,796,-53],1.1,'Hedge',.07);
   }
   // School. The west approach, courts and playing field precede the later
   // primary school. The boundary to the north changes after Addington moves.
   if(Y>=1939){
     A('school',[729,800,822,810,891,820,939,780,926,679,767,677,729,679]);
-    if(Y>=1959){
-      P('Goal',760,709.16,Math.PI*.5+.02);
-      P('Goal',844,710.84,-Math.PI*.5+.02);
-    }
+    // M10 and M13 show a playing field, without a permanent pitch.
     A('turf',[729,754,836,753,853,774,919,765,909,675,815,669,771,660,732,678]);
     A('yard',[730,800,839,805,845,759,810,757,742,756,730,756]);
-    L('walk',3.2,[734,800,733,753,755,748,789,747,809,751,826,757,825,795]);
+    if(Y<2019)L('walk',3.2,[734,800,733,753,755,748,789,747,809,751,826,757,825,795]);
     L('service',4.3,[662,798,744,799,789,801,853,805]);
     A('pave',[738,799,780,800,786,805,804,804,813,800,830,801,819,795,740,790]);
     A('court',[762,769,778,769,778,791,762,790]);
@@ -114,25 +96,27 @@ export function interpret({year:Y,weather,ground},{addLine:L,addArea:A,hedge:H,p
     }
     if(Y>=2012){
       part('yard',827,762,846,794);
-      L('walk',3.1,[786,746,791,732,808,732]);
-      part('court',786,729,806,736);
-      if(Y>=2014)boundary([786,806,850,809,853,787,917,781],1.5,'Fence',.12);
-      if(Y>=2019)A('play',[746,744,795,744,816,752,821,761,756,762,739,760]);
+      if(Y>=2014){
+        boundary([786,806,848,808,848,765,868,758,925,759],1.5,'Fence',.12);
+        boundary([869,758,869,752,913,754,921,756],1.65,'Hedge',.07);
+      }
+      if(Y>=2019){
+        // S02 and S44. Play areas are on grass beyond the edge of the hard yard.
+        A('play',[730,742,776,742.3,782,749,815,749.5,819,745,838,745,841,793,816,794,813,765,761,763,753,780,731,777]);
+        P('PlayFenceEast',795.9,742.4,1.1*RAD);
+        if(Y>=2025){
+          P('PlayFenceWest',769,735.1,1.1*RAD);
+          for(const [x,y,a] of [[757,751.9,36],[785,751.8,43],[811,752.2,120]])P('PlanterBench',x,y,a*RAD);
+        }
+      }
     }
-    if(Y>=1959)for(let k=0;k<3;k++)P('Bench',752+k*17,751,.055,.96);
+    if(Y>=1959&&Y<2019)for(let k=0;k<3;k++)P('Bench',752+k*17,751,.055,.96);
     if(Y>=1939&&Y<1967)grove(939,757,20,78,28,5412);
   }
   // Southern junction M08/M11. Northern reach M09/M12. The oval symbol is
   // represented only as a sunken rim, with no suggested purpose.
-  if(Y>=1932&&Y<1965){
-    const pit=[729,218,761,226,799,205,832,191,841,145,823,111,821,82,791,48,767,43,741,78,731,137];
-    A(Y<1959?'gravel':'rough',pit);
-    if(Y<1959){
-      A('wet',[754,207,768,216,785,202,813,192,820,175,807,179,783,183,766,178,750,164]);
-      A('wet',oval(774,85,19,10,-.49));
-      L('track',3.31,[697,4,731,1,757,9,767,69]);
-      L('track',3.05,[851,19,795,37,752,33]);
-    }
+  if(Y>=1959&&Y<1965){
+    A('rough',[729,218,761,226,799,205,832,191,841,145,823,111,821,82,791,48,767,43,741,78,731,137]);
   }
   if(Y>=1959&&Y<1974){
     // In 1965 access through the farm edge has changed. Preserve the
@@ -187,10 +171,27 @@ export function interpret({year:Y,weather,ground},{addLine:L,addArea:A,hedge:H,p
   valley(Y,{line:L,area:A,boundary,row,grove,oval});
   if(Y>=1849){P('Signal',538,-328,-.19);P('Signal',748,-393,-.26);}
   if(Y>=1871&&Y<1974)L('track',2.8,[547,-445,554,-429,561,-405,573,-386]);
-  A('yard',[512,-431,536,-399,557,-419,554,-437,537,-453,526,-452]);
+  // The George. The cross-river view and the two courts of the inn use
+  // the same rotation as the existing elevation and plan in B27 and B28.
+  const inn=points=>{
+    const pts=[];
+    for(let i=0;i<points.length;i+=2){
+      const x=points[i],y=points[i+1];
+      pts.push(539.1+x*.85717+y*.51504,-441.5-x*.51504+y*.85717);
+    }
+    return pts;
+  };
+  A('yard',inn([-25,23,-26,13,-23,1,-16,-10,-6,-11,5,-7,6,2,0,15,-1,24,-21,26]));
   if(Y>=1959){
-    L('walk',3.36,[504,-435,533,-454,556,-431,581,-387]);
-    boundary([513,-448,536,-461,555,-431,583,-389],.89,'Fence',.046);
+    L('walk',2.37,inn([-24,-13,-8,-13,6,-12,8,-8,9,5,12,25]));
+    boundary(inn([-25,-11,-11,-11]),.89,'Fence',.04);
+  }
+  if(Y>=2007){
+    A('pave',inn([-4,24,-4,7,4,2,10,2,11,20,11,27,3,27]));
+    A('garden',inn([10,4,15,3,17,34,5,32,3,27,10,27]));
+    if(Y>=2016)A('pave',inn([-12,-11,7,-11,8,-6,9,2,-8,4,-12,-1]));
+    if(Y>=2019)boundary(inn([10,3,11,26,-1,27]),.89,'Fence',0);
+    if(Y===2007&&weather==='flood')A('flood',inn([3.8,-10,6,-14,31,-15,32,38,8,32,3.7,26,3.6,20,4.12,9,5.2,4]));
   }
   if(Y>=1997)part('parking',657,-510,719,-483);
   if(Y>=1991&&Y<2015){

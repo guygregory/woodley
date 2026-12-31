@@ -134,10 +134,13 @@ class Builder:
             if top:edge.append(high[i])
             self.face(edge,col)
         if top:self.face(high,col)
-    def hip(self,x,y,z,w,d,rise,tile=CLAY,hip=1,loft=None,trim=DARK,tex=TILE,over=.21):
+    def hip(self,x,y,z,w,d,rise,tile=CLAY,hip=1,loft=None,trim=DARK,tex=TILE,over=.21,along_x=False):
         # Hip 0 gives vertical gable ends, hip 1 gives equal pitches all round.
-        with self.at(x,y,0 if w>=d else pi*.5):
-            if d>w:w,d=d,w
+        # Joined rows share a street-parallel ridge even when a single
+        # dwelling is deeper than the width of its frontage.
+        turn=d>w and not along_x
+        with self.at(x,y,pi*.5 if turn else 0):
+            if turn:w,d=d,w
             a,b=.5*w+over,.5*d+over
             u=a-min(a,b*hip)
             p,q=(-u,0,z+rise),(u,0,z+rise)

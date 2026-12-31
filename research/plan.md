@@ -4,7 +4,7 @@
 
 **[Open the interactive map](https://woodley.guygregory.com/) · [Start the Rivermead trail](https://woodley.guygregory.com/#trail=walk&step=1&pictures=on) · [Model and evidence notes](../models/evidence.md)**
 
-The map now joins all eleven places on the same terrain. The timeline, classroom viewer, saved cameras, comparison tool, labelled estimates and teacher links below are available in the web edition. The project stages describe the design and the remaining research. Individual building dates, archive drawings, historical heights and classroom testing still need the checks listed at the end.
+The map now joins all ten places on the same terrain. The timeline, classroom viewer, saved cameras, comparison tool, labelled estimates and teacher links below are available in the web edition. [Historic overlays](../map/surveys/README.md) cover all 56 original map extracts. [Ready-to-open 1967 Blender scenes](../models/README.md) include a close study of the Rivermead area and a complete landscape. The project stages describe the design and the remaining research. Individual building dates, archive drawings, historical heights and classroom testing still need the checks listed at the end.
 
 ## Start with a question a child can answer by looking
 
@@ -16,7 +16,7 @@ This sequence can be tried now. Use **From a farm to a school** in the [picture 
 
 ## The evidence belongs in the map
 
-The finished experience is one continuous landscape with detailed areas. A date, viewpoint and the selected picture or record belong together. Keep **Pictures** available at every place, including in the first simplified 3D version. Put the closest well-dated example first. A teacher can still browse the other dates and all eleven places.
+The finished experience is one continuous landscape with detailed areas. A date, viewpoint and the selected picture or record belong together. Keep **Pictures** available at every place, including in the first simplified 3D version. Put the closest well-dated example first. A teacher can still browse the other dates and all ten places.
 
 | In the scene | In the picture viewer | For the teacher |
 |---|---|---|
@@ -29,17 +29,16 @@ The finished experience is one continuous landscape with detailed areas. A date,
 
 ## What to put in front of a class
 
-These are the first choices for the eleven saved viewpoints. The [picture index](classroom/README.md#picture-index) gives the other comparisons and the [projector list](media.md#originals-for-the-projector) links directly to the examples. The numbers below identify pairs.
+These are the first choices for the ten main viewpoints. The [picture index](classroom/README.md#picture-index) gives the other comparisons and the [projector list](media.md#originals-for-the-projector) links directly to the examples. The numbers below identify pairs.
 
 | Place | Begin with | Follow the clue back to the record |
 |---|---|---|
 | Rivermead Road | 01 · Trace the diagonal road and find a word twice. | Open the top edge of each OS sheet. Read the auction description of lot 5. Try 03 to see why the whole road cannot be finished at once. [M08](sources.md#m08) [M11](sources.md#m11) [R02](sources.md#r02) [M12](sources.md#m12) |
-| Rivermead Primary | 06 · Find two dates in the margin of a page. | Read the opening words for 6 June. Try 05 for the new black shape and 07 for the two spaces inside. [S01](sources.md#s01) [M27](sources.md#m27) [M07](sources.md#m07) [M10](sources.md#m10) |
-| Loddon Bridge | 10 · Pack for a day by the river. | Read the 1939 catalogue description. Count the boats in the railway illustration. Ask whether a drawing can tell us exactly how high a bridge was. [B13](sources.md#b13) [B15](sources.md#b15) |
-| The George | 11 · What is happening to the table legs? | Compare the flood photograph with a view of the inn. Find the little boat house on the map. [P03](sources.md#p03) [P04](sources.md#p04) [M05](sources.md#m05) |
+| Rivermead Primary | 06 · Find two dates in the log. 25 · Make a zigzag with three pencils. | Read the opening words for 6 June. Compare the 1967 field with the two play areas on the school photograph. Ask which clues the 2026 letter confirms. [S01](sources.md#s01) [M13](sources.md#m13) [S44](sources.md#s44) [S46](sources.md#s46) |
+| Loddon Bridge | 10 · Pack for a day by the river. 11 · What is happening to the table legs? | Find The George and the little boat house. Compare the 1939 sale, the flood photograph and the inn from the road. [B13](sources.md#b13) [B15](sources.md#b15) [P03](sources.md#p03) [P04](sources.md#p04) [M05](sources.md#m05) |
 | Good Companions | 12 · Find three letters that stood for a telephone box. | Follow the road from the post office to the pub. On p. 19 of the planning file the adult can find the completion month below the boxes. [M09](sources.md#m09) [B23](sources.md#b23) |
 | Triangle Fields | 14 · Could a bird swim here all year? | Read the observations for June and November. Compare the grass in 13. Decide which water might go away. [T21](sources.md#t21) [P06](sources.md#p06) [P07](sources.md#p07) |
-| Winnersh Triangle | 16 · Find the shapes under the road. | Open the flood photographs. Pair 15 shows a loop high above another route. Recreate the levels with two strips of paper. [P05](sources.md#p05) [P19](sources.md#p19) [M15](sources.md#m15) |
+| Showcase Roundabout | 17 · Trace the circle on Reading Road. | Compare the road in 1959 and 1974. Then open the 2026 view. Can you go straight across the middle today? Use pairs 15 and 16 to follow the roads north. [M16](sources.md#m16) [M17](sources.md#m17) [M22](sources.md#m22) [T09](sources.md#t09) |
 | Precinct | 18 · Match the two rows of little boxes. | Find cars in the earlier street photograph and stalls in the later one. Use the printed map dates to order the buildings. [C06](sources.md#c06) [P11](sources.md#p11) [M20](sources.md#m20) [M21](sources.md#m21) |
 | Crockhamwell Road | 20 · Trace the bend with a finger. | Look for the road on the enclosure plan. Give three paper cottages two wells as in the auction description. [E01](sources.md#e01) [M01](sources.md#m01) [C36](sources.md#c36) |
 | Library | 23 · Can we play here as well as read? | Try a word with letter tiles. Look for the broad windows in the drawing. Ask whether a plan gives us their colour. [C16](sources.md#c16) [C12](sources.md#c12) |
@@ -47,9 +46,9 @@ These are the first choices for the eleven saved viewpoints. The [picture index]
 
 ## Project stages and remaining checks
 
-1. **Phase 1 · research and classroom trial material.** Five illustrated histories, a dated register of evidence, geolocated stops, scale checks and named archive leads. An offline interactive viewer and a printable edition demonstrate the 24 pairs, including eight at Rivermead. The teacher index in the viewer also searches the full timeline and register and can project all 75 included pictures. They are ready for a teacher to try. No classroom trial or pupil feedback is claimed.
+1. **Phase 1 · research and classroom trial material.** Five illustrated histories, a dated register of evidence, geolocated stops, scale checks and named archive leads. An offline interactive viewer and a printable edition demonstrate the 25 pairs, including nine at Rivermead. The teacher index in the viewer also searches the full timeline and register and can project all 75 included pictures. They are ready for a teacher to try. No classroom trial or pupil feedback is claimed.
 2. **Phase 2 · one measured landscape.** Establish terrain, bridge levels, coordinate conversion, historical overlays and uncertainty at sheet joins. Give every place a camera. Test the two Rivermead crossings of grid lines first. Obtain the original drawings and permissions listed in [open checks](checks.md) in parallel. Preserve both dates and original image links when registering an overlay.
-3. **Phase 3 · first working 3D release, all places and dates.** Use metre-scale Blender blocks for established buildings, ribbons for roads and paths, terrain and period water. Load them into a static browser viewer. Give all eleven places every time stop and access to all dated entries. Earlier views of a later landmark show the earlier land or a clearly labelled gap. Add the seven trails, saved cameras, comparison, uncertainty key and **Pictures** before detailing any one neighbourhood.
+3. **Phase 3 · first working 3D release, all places and dates.** Use metre-scale Blender blocks for established buildings, ribbons for roads and paths, terrain and period water. Load them into a static browser viewer. Give all ten places every time stop and access to all dated entries. Earlier views of a later landmark show the earlier land or a clearly labelled gap. Add the seven trails, saved cameras, comparison, uncertainty key and **Pictures** before detailing any one neighbourhood.
 4. **Phase 4 · detail and review.** Start with Rivermead Farm, the junction, the developing road and the school. Check the long roof, courtyards and neighbouring grounds against the evidence. Then build the river and transport structures, pubs, meadow, shopping street, library and park frontage. Use realistic materials for observed details. Use a fine hatched edge plus the word **Estimated** for uncertain reconstructions. Leave important unknowns undescribed. Re-test after each area.
 5. **Phase 5 · publish on GitHub Pages at [woodley.guygregory.com](https://woodley.guygregory.com/).** Export reusable meshes from Blender to glTF/GLB and keep editable source assets separate from the web build. Split the landscape into loadable areas with lighter distant versions. Load visible areas first. Use relative paths under the repository prefix, credit each displayed image and test the built project on a school device. The static host needs no pupil accounts or server database. Keep the downloadable pack and PDF beside the map.
 
@@ -63,6 +62,6 @@ These are the first choices for the eleven saved viewpoints. The [picture index]
 
 ### Release tests
 
-For each of the eleven stops, try an early, mid-century and modern view, choose a clue, open the correct original and return to the same view. Repeat with the network disabled using the saved pack. Check that the class sees no answer or external site by default. Run the Rivermead lesson in ten minutes with a teacher, then ask which detail helped pupils order the dates. Record general feedback without pupil data. A useful test of the final map is whether a child can point to evidence for one change and tell the teacher something the picture leaves uncertain.
+For each of the ten stops, try an early, mid-century and modern view, choose a clue, open the correct original and return to the same view. Repeat with the network disabled using the saved pack. Check that the class sees no answer or external site by default. Run the Rivermead lesson in ten minutes with a teacher, then ask which detail helped pupils order the dates. Record general feedback without pupil data. A useful test of the final map is whether a child can point to evidence for one change and tell the teacher something the picture leaves uncertain.
 
 [Explore the research](README.md) · [Reconstruction notes](reconstruction.md) · [Teacher’s guide](classroom/README.md)

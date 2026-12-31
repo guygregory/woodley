@@ -1,0 +1,479 @@
+{
+  "credit": "© OpenStreetMap contributors · ODbL 1.0 · Geofabrik 2026-12-29",
+  "ways": {
+    "32555064": {
+      "lanes": 2,
+      "oneway": true,
+      "ring": false,
+      "arrows": "left|left;through",
+      "fixtures": [
+        [
+          4412090841,
+          "traffic_signals",
+          792.98,
+          -563.45,
+          -1.11168
+        ],
+        [
+          366140499,
+          "crossing",
+          795.39,
+          -567.84,
+          -1.06285
+        ]
+      ]
+    },
+    "32555065": {
+      "lanes": 2,
+      "oneway": true,
+      "ring": false,
+      "arrows": "",
+      "fixtures": [
+        [
+          4412051560,
+          "traffic_signals",
+          847.19,
+          -605.48,
+          -0.31166
+        ],
+        [
+          1310832391,
+          "crossing",
+          851.1,
+          -606.53,
+          -0.22667
+        ]
+      ]
+    },
+    "32555066": {
+      "lanes": 2,
+      "oneway": true,
+      "ring": false,
+      "arrows": "",
+      "fixtures": [
+        [
+          366140508,
+          "traffic_signals",
+          757.24,
+          -688.0,
+          1.92274
+        ],
+        [
+          4412093234,
+          "crossing",
+          752.05,
+          -679.86,
+          2.19613
+        ]
+      ]
+    },
+    "32555069": {
+      "lanes": 2,
+      "oneway": true,
+      "ring": false,
+      "arrows": "",
+      "fixtures": [
+        [
+          4412145540,
+          "traffic_signals",
+          786.2,
+          -683.8,
+          -1.92626
+        ],
+        [
+          4412093229,
+          "crossing",
+          784.53,
+          -688.87,
+          -1.84303
+        ]
+      ]
+    },
+    "38022914": {
+      "lanes": 2,
+      "oneway": true,
+      "ring": false,
+      "arrows": "",
+      "fixtures": [
+        [
+          4412051568,
+          "traffic_signals",
+          830.1,
+          -622.53,
+          -2.80342
+        ],
+        [
+          6217062885,
+          "crossing",
+          826.26,
+          -624.2,
+          -2.72249
+        ]
+      ]
+    },
+    "38022927": {
+      "lanes": 3,
+      "oneway": true,
+      "ring": false,
+      "arrows": "left|left;through|through",
+      "fixtures": [
+        [
+          4412051562,
+          "traffic_signals",
+          704.27,
+          -589.49,
+          0.10374
+        ],
+        [
+          366140514,
+          "crossing",
+          709.04,
+          -588.47,
+          0.2266
+        ]
+      ]
+    },
+    "55338995": {
+      "lanes": 2,
+      "oneway": true,
+      "ring": false,
+      "arrows": "",
+      "fixtures": [
+        [
+          4412051556,
+          "traffic_signals",
+          771.22,
+          -656.08,
+          -1.47912
+        ]
+      ]
+    },
+    "55338999": {
+      "lanes": 2,
+      "oneway": true,
+      "ring": false,
+      "arrows": "",
+      "fixtures": [
+        [
+          6217043672,
+          "traffic_signals",
+          778.16,
+          -551.73,
+          -1.78456
+        ],
+        [
+          862109002,
+          "crossing",
+          776.87,
+          -557.78,
+          -1.75021
+        ]
+      ]
+    },
+    "55339000": {
+      "lanes": 2,
+      "oneway": true,
+      "ring": false,
+      "arrows": "",
+      "fixtures": [
+        [
+          4412090839,
+          "traffic_signals",
+          757.93,
+          -586.74,
+          1.47071
+        ]
+      ]
+    },
+    "55339003": {
+      "lanes": 2,
+      "oneway": true,
+      "ring": false,
+      "arrows": "",
+      "fixtures": [
+        [
+          4412093237,
+          "crossing",
+          774.66,
+          -681.34,
+          -1.41251
+        ]
+      ]
+    },
+    "55339004": {
+      "lanes": 2,
+      "oneway": true,
+      "ring": false,
+      "arrows": "",
+      "fixtures": [
+        [
+          4412051565,
+          "traffic_signals",
+          764.44,
+          -681.57,
+          1.77616
+        ],
+        [
+          4412093231,
+          "crossing",
+          763.4,
+          -676.38,
+          1.7863
+        ]
+      ]
+    },
+    "55339006": {
+      "lanes": 2,
+      "oneway": true,
+      "ring": false,
+      "arrows": "",
+      "fixtures": [
+        [
+          862107943,
+          "crossing",
+          761.59,
+          -561.46,
+          1.34866
+        ]
+      ]
+    },
+    "231817487": {
+      "lanes": 3,
+      "oneway": true,
+      "ring": true,
+      "arrows": "",
+      "fixtures": [
+        [
+          4412088074,
+          "traffic_signals",
+          778.01,
+          -665.35,
+          -2.86482
+        ]
+      ]
+    },
+    "231817488": {
+      "lanes": 3,
+      "oneway": true,
+      "ring": true,
+      "arrows": "",
+      "fixtures": []
+    },
+    "231817489": {
+      "lanes": 2,
+      "oneway": true,
+      "ring": true,
+      "arrows": "through|through;right",
+      "fixtures": []
+    },
+    "443651140": {
+      "lanes": 3,
+      "oneway": true,
+      "ring": true,
+      "arrows": "",
+      "fixtures": [
+        [
+          278559,
+          "traffic_signals",
+          813.51,
+          -615.5,
+          -1.48074
+        ]
+      ]
+    },
+    "443651143": {
+      "lanes": 3,
+      "oneway": true,
+      "ring": true,
+      "arrows": "",
+      "fixtures": []
+    },
+    "443655114": {
+      "lanes": 3,
+      "oneway": true,
+      "ring": false,
+      "arrows": "",
+      "fixtures": [
+        [
+          4412090840,
+          "traffic_signals",
+          748.15,
+          -554.31,
+          0.89115
+        ],
+        [
+          862108493,
+          "crossing",
+          751.15,
+          -550.34,
+          0.88168
+        ]
+      ]
+    },
+    "443656189": {
+      "lanes": 3,
+      "oneway": true,
+      "ring": true,
+      "arrows": "through|through;right|right",
+      "fixtures": [
+        [
+          8124713,
+          "traffic_signals",
+          718.53,
+          -603.23,
+          1.26974
+        ]
+      ]
+    },
+    "443663682": {
+      "lanes": 2,
+      "oneway": true,
+      "ring": false,
+      "arrows": "",
+      "fixtures": [
+        [
+          4412051564,
+          "traffic_signals",
+          683.63,
+          -601.11,
+          2.26426
+        ],
+        [
+          690887291,
+          "crossing",
+          680.55,
+          -597.33,
+          2.23173
+        ]
+      ]
+    },
+    "1033061295": {
+      "lanes": 3,
+      "oneway": false,
+      "ring": false,
+      "arrows": "",
+      "fixtures": [
+        [
+          9517927934,
+          "traffic_signals",
+          481.43,
+          -428.61,
+          -0.50396
+        ]
+      ]
+    },
+    "1033061298": {
+      "lanes": 3,
+      "oneway": false,
+      "ring": false,
+      "arrows": "",
+      "fixtures": [
+        [
+          6632168986,
+          "traffic_signals",
+          524.55,
+          -455.23,
+          2.5934
+        ],
+        [
+          6632110673,
+          "crossing",
+          514.75,
+          -448.7,
+          2.56208
+        ]
+      ]
+    },
+    "1033061300": {
+      "lanes": 3,
+      "oneway": false,
+      "ring": false,
+      "arrows": "",
+      "fixtures": [
+        [
+          6632110656,
+          "crossing",
+          503.14,
+          -427.48,
+          1.09023
+        ],
+        [
+          6632110679,
+          "traffic_signals",
+          507.32,
+          -421.76,
+          3.97153
+        ]
+      ]
+    },
+    "1051105525": {
+      "lanes": 2,
+      "oneway": true,
+      "ring": true,
+      "arrows": "",
+      "fixtures": []
+    },
+    "1051105526": {
+      "lanes": 2,
+      "oneway": true,
+      "ring": true,
+      "arrows": "",
+      "fixtures": []
+    },
+    "1051105527": {
+      "lanes": 2,
+      "oneway": true,
+      "ring": true,
+      "arrows": "",
+      "fixtures": []
+    },
+    "1051105529": {
+      "lanes": 3,
+      "oneway": true,
+      "ring": true,
+      "arrows": "",
+      "fixtures": []
+    },
+    "1051105530": {
+      "lanes": 3,
+      "oneway": true,
+      "ring": true,
+      "arrows": "",
+      "fixtures": []
+    },
+    "1051105531": {
+      "lanes": 2,
+      "oneway": true,
+      "ring": true,
+      "arrows": "",
+      "fixtures": []
+    },
+    "1051105532": {
+      "lanes": 2,
+      "oneway": true,
+      "ring": true,
+      "arrows": "",
+      "fixtures": [
+        [
+          4412051570,
+          "traffic_signals",
+          753.21,
+          -572.89,
+          0.32168
+        ]
+      ]
+    }
+  },
+  "bus": [
+    [
+      508048682,
+      894.93,
+      -603.85
+    ],
+    [
+      508048683,
+      883.46,
+      -627.13
+    ]
+  ]
+}

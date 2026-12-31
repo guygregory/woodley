@@ -517,6 +517,28 @@
     "accessed": "2026-12-30"
   },
   {
+    "id": "B27",
+    "title": "The George · 191180 · existing elevations, 19007-012 A",
+    "by": "ADS Design via Wokingham Borough Council",
+    "date": "April 2019, revised 24 May 2019",
+    "kind": "Planning record",
+    "url": "https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=96F2E7578B5511E9B55C8CA982DCE9F1",
+    "locator": "Four exterior views, with a key plan. Use the 5 m elevation scale, separate from the smaller key plan. Count the three first-floor windows on the south-west front. Compare the tall stack and the two hips in the river view.",
+    "other_url": "https://planning.wokingham.gov.uk/FastWebPL/detail.asp?AltRef=191180",
+    "accessed": "2026-12-31"
+  },
+  {
+    "id": "B28",
+    "title": "The George · 191180 · existing plan, 19007-011",
+    "by": "ADS Design via Wokingham Borough Council",
+    "date": "February 2019",
+    "kind": "Planning record",
+    "url": "https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=96F2E75A8B5511E9B55C8CA982DCE9F1",
+    "locator": "Exterior footprint, parking court, patio, raised deck and riverside steps at 1 to 100 on A1. Use the north arrow. The front facing the A329 is at the right of this sheet. The site plan 015 A is separately labelled as proposed.",
+    "other_url": "https://planning.wokingham.gov.uk/FastWebPL/detail.asp?AltRef=191180",
+    "accessed": "2026-12-31"
+  },
+  {
     "id": "C01",
     "title": "Shops in Woodley",
     "date": "undated",
@@ -2695,6 +2717,83 @@
     "accessed": "2026-12-30"
   },
   {
+    "id": "S43",
+    "title": "Outdoor learning and grounds",
+    "date": "16 July 2025 listing",
+    "by": "Rivermead Primary School",
+    "kind": "Photographs viewed",
+    "url": "https://www.rivermeadprimary.org.uk/News/Galleries/?SSID=1424&ParentCat=1063",
+    "locator": "Gallery listed with 29 photographs. View the buildings and field from the air. The listing dates publication, not installation or the exact day of photography. Some images include pupils. Use the two wide views in S44 for the classroom.",
+    "other_url": "https://www.rivermeadprimary.org.uk/News/Galleries/",
+    "accessed": "2026-12-31"
+  },
+  {
+    "id": "S44",
+    "title": "The two play enclosures seen from the field",
+    "date": "Published by July 2025",
+    "by": "Rivermead Primary School",
+    "kind": "Photographs viewed",
+    "url": "https://www.rivermeadprimary.org.uk/i/photos/Gallery/Galleries/1424-Outdoor-learning-and-grounds/Rivermead-25_04_24-2.jpg",
+    "locator": "The higher view shows the zigzag tunnels, six loose-looking tyres, small raised structure, bar, climbing frame and a long white roof. The lower view shows their relative heights, the yellow posts and the face of the school. Check the spaces between the two fences. Photographs linked at source.",
+    "other_url": "https://www.rivermeadprimary.org.uk/i/photos/Gallery/Galleries/1424-Outdoor-learning-and-grounds/Rivermead-25_04_24-5.jpg",
+    "accessed": "2026-12-31"
+  },
+  {
+    "id": "S45",
+    "title": "The Rivermead Round-Up · Use of school grounds after school",
+    "date": "12 September 2025",
+    "by": "Rivermead Primary School",
+    "kind": "School newsletter",
+    "url": "https://www.rivermeadprimary.org.uk/docs/newsletters/Round-Up_12_September.pdf",
+    "locator": "Page 1, Playground equipment. Mentions adventure playgrounds, the boat, trail play area and KS1 tunnels. A useful cross-check on the photographs.",
+    "other_url": "",
+    "accessed": "2026-12-31"
+  },
+  {
+    "id": "S46",
+    "title": "The Rivermead Round-Up · Playground equipment",
+    "date": "4 September 2026",
+    "by": "Rivermead Primary School",
+    "kind": "School newsletter",
+    "url": "https://www.rivermeadprimary.org.uk/docs/newsletters/Round-Up_4_September.pdf",
+    "locator": "Page 4, Use of school grounds after school. Read the two bullets about the boat and KS1 tunnels. The 18 September issue, page 2, again mentions the adventure playground. These are notices about use. They do not give a construction date.",
+    "other_url": "https://www.rivermeadprimary.org.uk/docs/newsletters/Round_Up_18_September.pdf",
+    "accessed": "2026-12-31"
+  },
+  {
+    "id": "S47",
+    "title": "Physical Education",
+    "date": "Viewed December 2026",
+    "by": "Rivermead Primary School",
+    "kind": "School curriculum",
+    "url": "https://www.rivermeadprimary.org.uk/Physical-Education/",
+    "locator": "The description includes field, court and track sports. A curriculum does not locate painted lines or goalposts.",
+    "other_url": "",
+    "accessed": "2026-12-31"
+  },
+  {
+    "id": "S48",
+    "title": "PE and Sport Premium statement",
+    "date": "2024–25",
+    "by": "Rivermead Primary School",
+    "kind": "Published document",
+    "url": "https://www.rivermeadprimary.org.uk/docs/General/Curriculum_by_year_group/RPS_Pe___Sports_Premium_Statement_2024_25__1_.pdf",
+    "locator": "Read the opening paragraph on the field, the equipment list and the competitions. Football equipment and participation do not establish a marked pitch on this field.",
+    "other_url": "",
+    "accessed": "2026-12-31"
+  },
+  {
+    "id": "S49",
+    "title": "The Rivermead Round-Up · KS1 tunnels and playhouses",
+    "date": "11 September 2026 listing",
+    "by": "Rivermead Primary School",
+    "kind": "School newsletter",
+    "url": "https://www.rivermeadprimary.org.uk/docs/newsletters/Round-Up_11_September.pdf",
+    "locator": "Page 3. The words about use of the KS1 play area include playhouses. The file name, PDF creation date and newsletter index point to 11 September. The July heading conflicts. Use S46 to date continued use of the tunnels. No precise positions for movable playhouses.",
+    "other_url": "https://www.rivermeadprimary.org.uk/News/Newsletters/",
+    "accessed": "2026-12-31"
+  },
+  {
     "id": "T01",
     "title": "C/CL/L2/885/1-9 · B K S Air Survey Ltd · A329 aerial survey contract",
     "date": "1962-1963",
@@ -2789,7 +2888,7 @@
     "by": "Transport statement via Wokingham Borough Council",
     "kind": "Planning record",
     "url": "https://publicaccess.wokingham.gov.uk/PublicAccess_LIVE/Document/ViewDocument?id=F756A686A8B811EBAE20E0DB55E37AEE",
-    "locator": "Sections 2.1, 3.2.5, 3.2.8 and 3.3.1–3.3.7. Distinguishes four junctions, elevated road, pedestrian bridge and routes to the station. Figure 2.1 for the old car park.",
+    "locator": "Section 3.2.3 locates the signalised Loddon Bridge roundabout and staggered crossings by the cinema. See 3.2.11 for the two bus stops. Sections 3.2.5, 3.2.8 and 3.3.1–3.3.7 distinguish the pedestrian bridge, station routes and northern junctions. See figure 2.1 for the old car park.",
     "other_url": "",
     "accessed": "2026-12-30"
   },

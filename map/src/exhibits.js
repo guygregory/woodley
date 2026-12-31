@@ -18,7 +18,8 @@ export function credit(p,full=false){
   const lead=esc(s.id)+(full?' · '+esc(s.title)+' · '+esc(s.date):'');
   const by=a?esc(a.credit)+' · '+openExternal(a.license_url,a.license):esc(s.by)+' · '+esc(p.style);
   const suffix=a?(full?' '+esc(a.change):a.kind==='map'?' · crop':''):'';
-  return '<span class="attribution">'+openExternal(a?.original||s.url,lead)+' · '+by+suffix+'</span>';
+  return '<span class="attribution">'+openExternal(a?.original||s.url+(p.page?'#page='+p.page:''),lead)+' · '+by+suffix+
+    (p.model?' · '+openExternal(repo+'map/NOTICE.md','© OpenStreetMap contributors · © Environment Agency 2025'):'')+'</span>';
 }
 const links=ids=>[...new Set(ids)].map(id=>{
   const s=link.get(id);
@@ -162,14 +163,14 @@ export function teacher(s){
 export function classroom(s){
   return {title:'Classroom',over:'Key Stage 1 · teacher led',style:'classroom',body:
     '<div class="intro">'+icon('chat',27)+'<div><h3>Start with a picture</h3><p>Read the question aloud. Ask the class to point to a clue. Try Help, then Reveal when everyone has had a go.</p></div></div>'+
-    '<div class="actions">'+bt('pictures','Try this question','picture','','primary')+bt('all-pairs','All 24 activities','book')+
+    '<div class="actions">'+bt('pictures','Try this question','picture','','primary')+bt('all-pairs','All '+evidence.length+' activities','book')+
     bt('archive','Find a record','search','all')+bt('all-surveys','Historic overlays','layers')+'</div>'+
     '<h3>Take a short trail</h3><div class="trails">'+trailsList()+'</div>'+
     '<h3>Plan a lesson</h3><p>Each trail sets the map at a useful viewpoint. Choose Teacher & originals to preview the external records. You can return to the map without losing your place.</p>'+
     '<div class="actions">'+bt('gallery','Originals for the projector','picture','all')+bt('basis','How certain are we?','info')+'</div>'+
     '<h3>Away from the internet</h3><p>Save the picture pack on the classroom computer. It includes the local pictures, extracts, questions and source notes. Full archive links and the live map need a connection.</p>'+
     '<div class="actions"><a href="'+pack+'" download="woodley-pictures.html" class="primary">'+icon('download',18)+' Offline pack</a>'+
-    outbound(pdf,'Printable PDF · 52 pages','quiet')+outbound(pack,'Open picture pack','quiet')+'</div>'+
+    outbound(pdf,'Printable PDF · '+(4+2*evidence.length)+' pages','quiet')+outbound(pack,'Open picture pack','quiet')+'</div>'+
     '<p class="muted">No pupil profiles, names or answers are collected. Saved views stay on this device. The public link contains only map settings and clue IDs.</p>'};
 }
 export function trailPage(s,id,finish=false){
@@ -214,8 +215,8 @@ export function factPage(s,id){
 }
 export function archivePage(s,id,query){
   const a=query||{id:id==='all'?'':id,word:'',kind:'events'};
-  return {title:'Search the records',over:'Teacher collection · 183 findings · 268 sources',style:'archive',body:
-    '<div class="search-filters"><label>Place<select id="area">'+option('','All eleven places')+
+  return {title:'Search the records',over:'Teacher collection · '+history.length+' findings · '+catalogue.length+' sources',style:'archive',body:
+    '<div class="search-filters"><label>Place<select id="area">'+option('','All ten places')+
     places.map(p=>option(p.id,p.name,p.id===a.id)).join('')+'</select></label>'+
     '<label>Look in<select id="kind">'+[['events','Dated findings'],['assets','75 pictures'],['sources','Source register'],['proposals','Plans and proposals']].map(([k,n])=>option(k,n,k===a.kind)).join('')+'</select></label>'+
     '<label>Search<input id="query" type="search" placeholder="Year, word or code" value="'+esc(a.word)+'" autocomplete="off"></label></div>'+

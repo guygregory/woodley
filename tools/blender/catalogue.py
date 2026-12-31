@@ -5,11 +5,16 @@ end exclusive. The optional 'fixed' field is a level above the 35 m datum.
 The absolute grid can be recovered even for objects without an OSM counterpart.
 """
 import rivermead as R
+import playground as Q
+import inn as I
+import roadside as D
+from math import radians, cos, sin
 import landmarks as L
 import centre as C
 import gardens as G
 import transport as T
 import streets as H
+import rural as U
 from functools import partial
 
 def collection(create):
@@ -19,6 +24,19 @@ def collection(create):
         entry('school',name,fn,x,y,angle,start,end,refs,seen,fixed)
     school('SeniorSchool',R.school)
     school('SouthExtensions',R.school_later,start=2019,refs='S02 S12',seen=(2019,2026))
+    # Dates of evidence. The school's aerial views were published in 2025.
+    # The newsletter corroborates use but cannot fix dimensions or a build year.
+    school('ClimbingNet',Q.frame,796.3,739.5,start=2019,refs='S02 S43 S44 S46',seen=(2019,2025))
+    school('YellowBar',Q.bar,790.1,739.8,start=2019,refs='S02 S43 S44 S46',seen=(2019,2025))
+    school('MiddleGazebo',Q.gazebo,782.5,749,start=2019,refs='S02 S43 S44',seen=(2019,2025))
+    school('PlayTunnels',Q.tunnels,766,737,start=2025,refs='S43 S44 S45 S46',seen=(2025,2026))
+    school('TyreSteps',Q.stepping,766.8,731.1,start=2025,refs='S43 S44 S45 S46',seen=(2025,))
+    school('PlayTower',Q.tower,776.1,738.1,start=2025,refs='S43 S44 S45 S46',seen=(2025,))
+    school('FieldShelter',Q.shelter,796,732.4,start=2025,refs='S43 S44',seen=(2025,))
+    school('PlayBoat',Q.boat,743.8,736.4,55,start=2025,refs='S43 S44 S45 S46',seen=(2025,2026))
+    school('WestGazebo',Q.gazebo,747.6,748.2,start=2025,refs='S43 S44',seen=(2025,))
+    school('EastGazebo',Q.gazebo,817.2,749.7,start=2025,refs='S43 S44',seen=(2025,))
+    school('SchoolPanels',Q.panels,start=2025,refs='S43 S44 S12',seen=(2025,))
     school('EastAnnexe',R.annexe,855,804,start=1959,end=2012,refs='M10 M13',seen=(1959,1967))
     school('EastBlock',R.portable,858,788,start=1967,end=2012,refs='M13',seen=(1967,))
     school('TwoCourts',R.tennis,885.3,798.5,start=1959,end=2012,refs='M10 M13 S10',seen=(1959,1967))
@@ -30,12 +48,21 @@ def collection(create):
     school('AddingtonNorth',R.annexe,780,844,start=1974,end=2012,refs='S03 S32 S38 S40',seen=())
     school('PoolHall',L.stable,811,835,start=2003,end=2012,refs='S32 S38',seen=())
     school('Chapel',L.chapel,676,963,-89,start=1834,refs='M01 M06 C02 P15 L10',seen=(1871,1872,1898,1932,1959,1967,2004))
-    school('LanesFarm',L.farm,625,816,91,start=1871,end=1950,refs='M01 M06 A19',seen=(1871,1872,1898,1932,1938))
-    school('LanesBarn',L.barn,611,837,-4,start=1871,end=1950,refs='M01 M06 A19',seen=(1932,1938))
+    school('LanesFarm',L.farm,624.6,899.1,1.3,start=1871,end=1950,refs='M01 M06 A19',seen=(1871,1872,1898,1932,1938))
+    school('LanesBarn',L.barn,636.7,854.5,185,start=1871,end=1950,refs='M01 M06 A19',seen=(1932,1938))
+    # Wings of the yard and small buildings before the street. The names
+    # are deliberately separate from the named Rivermead Farm on M08.
+    school('LanesEast',U.long_shed,648,866,-85,start=1898,end=1950,refs='M26 M04 M06 A19',seen=(1910,1932))
+    school('LanesWest',U.short_shed,618.8,865.5,95,start=1910,end=1950,refs='M04 M06 A19',seen=(1910,1932))
+    entry('road','Plot416',U.roadside,694.7,26,-74,1898,1959,'M02 M03 M05',(1898,1910,1932))
+    entry('road','PitTank',U.tank,757.1,62.7,-16,1932,1959,'M05',(1932,))
+    entry('road','PitShed',U.short_shed,723.7,38.5,-17,1932,1959,'M05',(1932,))
+    entry('road','LowerHouse',L.farm,734.7,-9.5,41,1932,1959,'M05 M08',(1932,))
+    entry('road','LowerSheds',L.farm_sheds,720.3,.1,47,1932,1959,'M05 M08',(1932,))
     entry('road','RivermeadFarm',L.farm,734,-14,39,1959,1974,'M08 M11',(1959,1965))
     entry('road','FarmBarn',L.farm_sheds,719.5,-3,42,1959,1974,'M08 M11',(1959,1965))
     entry('road','BuildersYard',L.yard,779,169,-27,1959,1974,'M09 M12 R02',(1959,1967))
-    entry('road','Windpump',L.windpump,751,14,19,1932,1959,'M05',())
+    entry('road','Windpump',U.windpump,706.3,32.6,19,1932,1959,'M05',(1932,))
     entry('bridge','Turnpike',T.old_bridge,552,-473,-32,1820,1918,'E05 B07',(),2.46)
     entry('bridge','FirstWidening',lambda b:T.bridge(b,9.6,False),552,-473,-32,1918,1938,'B07 B08',(),2.55)
     entry('bridge','LoddonBridge',T.bridge,552,-473,-32,1938,None,'B08 M08 P01 M22',(1959,1965,1974,2007,2015),2.55)
@@ -47,15 +74,28 @@ def collection(create):
     entry('bridge','TeaRooms',G.tea_rooms,633,-551,-24,1939,1959,'M05 B13 M16',())
     entry('bridge','DanceHall',G.dance_hall,592,-596,51,1939,1959,'B13 B14 M05 M16',())
     entry('bridge','Cubicles',G.cubicles,616,-667,-79,1942,1959,'B14',())
-    entry('george','TheGeorge',L.george,539.1,-441.5,-31,1820,None,'B01 M08 P04',(1871,1872,1898,1932,1959,1967,2016))
-    entry('george','Stable',L.stable,541,-419,-31,1898,None,'B01 M08 M22',(1959,))
-    entry('george','RiversideTables',L.george_rear,539.1,-441.5,-31,1959,None,'B01 P03 P04',(2007,2016))
-    entry('george','BoatHouse',L.boathouse,563,-398,56,1871,1974,'M01 M05 M08',())
-    entry('george','RowingBoat',L.boat,576,-417,60,1932,1959,'M05',(),2.53)
+    # The George has its own label and subviews at the crossing. Preserve
+    # a single local frame for the facade, the yard and the flood garden.
+    def inn(name,fn,x,y,first,refs,seen,level=3.68):
+        c,s=cos(radians(-31)),sin(radians(-31))
+        def make(b):
+            with b.at(-x,-y):fn(b)
+        entry('bridge',name,make,539.1+c*x-s*y,-441.5+s*x+c*y,-31,first,None,refs,seen,level)
+    inn('TheGeorge',I.frontage,-1.135,-3.45,1820,'B01 M08 P04 B27 B28',(1871,1872,1898,1932,1959,1967,2016,2019))
+    inn('InnReturn',I.return_wing,-.96,3.87,1932,'B01 M05 M08 M15 B27 B28',(1959,1974,2019))
+    entry('bridge','Stable',L.stable,541,-419,-31,1898,2016,'B01 M08 M15 M22',(1959,1974))
+    inn('RiversideTables',I.tables,7.57,12.4,2007,'P03 B05 B28',(2007,2019),3.47)
+    # The willow is drawn around its own trunk rather than the pub origin.
+    entry('bridge','GardenWillow',I.willow,561.78,-430.875,-31,2007,None,'P03 B05',(2007,),2.52)
+    inn('InnNorth',I.car_park,-8.063,16.14,2016,'P04 B01 B05 B27 B28',(2019,),3.74)
+    inn('InnSign',I.exterior,-2.661,-3.094,2016,'P04 B05 B27',(2016,2019))
+    inn('InnDeck',I.decking,2.162,-3.72,2019,'B05 B27 B28',(2019,),3.68)
+    entry('bridge','BoatHouse',L.boathouse,563,-398,56,1871,1974,'M01 M05 M08',())
+    entry('bridge','RowingBoat',L.boat,576,-417,60,1932,1959,'M05',(),2.53)
     entry('companions','GoodCompanions',L.companions,575,458,78,1956,None,'M09 M12 B23 B25',(1959,1967))
     entry('companions','Parasols',L.garden,575,458,78,2014,None,'B25',())
     entry('companions','RedTelephone',L.phone,585.4,431.9,78,1959,1987,'M09 M12',(1959,1967))
-    entry('triangle','TriangleStation',T.station,1089,-537,-27.2,1986,None,'T12 T13 P18 M22',(2005,),8.51)
+    entry('showcase','TriangleStation',T.station,1089,-537,-27.2,1986,None,'T12 T13 P18 M22',(2005,),8.51)
     entry('precinct','Chequers',L.farm,151,1266,-76,1871,1965,'M01 M19 M20',(1871,1872,1932,1959))
     entry('precinct','StJohnBosco',C.old_church,65,1280,-75,1948,1967,'C02 M19 M20',(1959,1966))
     entry('precinct','OldHall',C.coronation,67,1252,-75,1959,1967,'C02 M19 M20',(1959,1966))
@@ -86,10 +126,15 @@ def collection(create):
 def kit(create):
     for group,n,f in [
         ('Furniture','Hedge',H.bush),('Furniture','Fence',H.rail),
-        ('Furniture','Goal',R.goal),('Furniture','Lamp',H.lamp),('Furniture','Signal',T.signal),
+        ('Furniture','Lamp',H.lamp),('Furniture','Signal',T.signal),
         ('Transport','Pier',T.pier),('Transport','Car',T.vehicle),
         ('Transport','Saloon',lambda b:T.vehicle(b,vintage=True)),
         ('Transport','Wagon',T.wagon),('Transport','Engine',T.engine),
+        ('Transport','TrafficLights',D.traffic),('Transport','CrossingRail',D.guardrail),
+        ('Transport','BusStop',D.bus_marker),
+        ('Furniture','PlayFenceWest',lambda b:Q.fence(b,20.5,14.05,2.2,1.42)),
+        ('Furniture','PlayFenceEast',lambda b:Q.fence(b,17.45,13.25,2.9,2.65)),
+        ('Furniture','PlanterBench',Q.planters),
         ('Furniture','Bench',lambda b:L.bench(b,0,0))]:
         create(group,n,f,1)
     for lod in range(3):

@@ -56,7 +56,7 @@
     "change": "Full frame. As downloaded.",
     "sha256": "7ad3f9d26f7598111ee86758973c5403ed1bc16a0a03f8e9de03b73a53a43a9d",
     "places": [
-      "george"
+      "bridge"
     ]
   },
   {
@@ -76,7 +76,7 @@
     "change": "Full frame. Reduced by Wikimedia Commons.",
     "sha256": "19efcb0503752e07a4945bd4d47c6a505866c1cdfc650b29cce653d32ecbaa13",
     "places": [
-      "george"
+      "bridge"
     ]
   },
   {
@@ -96,7 +96,7 @@
     "change": "Full frame. As downloaded.",
     "sha256": "cc84568fc752d514e335e1bea1991a027b82c83aa0d4c41e372a822061dadcac",
     "places": [
-      "triangle"
+      "showcase"
     ]
   },
   {
@@ -322,7 +322,7 @@
     "sha256": "dc0a0148db3a9eb831117f10adfffd5c197fe52c0b0a0a44c686feb5bdc7310a",
     "places": [
       "fields",
-      "triangle"
+      "showcase"
     ]
   },
   {
@@ -342,7 +342,7 @@
     "change": "Full frame. As downloaded.",
     "sha256": "73743d3aa67ab80656a5bb9f8ceaec8055919ae26c9f3ff82e4af5887b2d06c1",
     "places": [
-      "triangle"
+      "showcase"
     ]
   },
   {
@@ -362,7 +362,7 @@
     "change": "Full frame. As downloaded.",
     "sha256": "e6dafd3f6ebb7693e331914408798fe5224f799290937f466219cbdf7641fb96",
     "places": [
-      "triangle"
+      "showcase"
     ]
   },
   {
@@ -382,7 +382,7 @@
     "change": "Full frame. As downloaded.",
     "sha256": "e3cd4b5c2d06d85cff692d621dddeeb07ad94558251b0c7148de277993a4b632",
     "places": [
-      "triangle"
+      "showcase"
     ]
   }
 ]

@@ -1,0 +1,1234 @@
+{
+  "credit": "Ordnance Survey. Reproduced with the permission of the National Library of Scotland, CC BY 4.0. Small regions read and compared by hand.",
+  "features": {
+    "rail": {
+      "detail": "Centre of the railway over Loddon Bridge Road",
+      "later": [
+        "M08cross",
+        142,
+        138
+      ]
+    },
+    "stream": {
+      "detail": "Centre of the railway over the Loddon",
+      "later": [
+        "M08cross",
+        307,
+        180
+      ]
+    },
+    "creep": {
+      "detail": "Small crossing beneath the railway, east of the river",
+      "later": [
+        "M18rail",
+        280,
+        269
+      ]
+    },
+    "east": {
+      "detail": "Junction of the old Wheeler’s Green Lane and Colemans Moor Lane",
+      "later": [
+        "M09bank",
+        412,
+        60
+      ]
+    },
+    "wall": {
+      "detail": "Boundary leaving the east side of Loddon Bridge Road, north of Norton Road",
+      "later": [
+        "M09row",
+        151,
+        172
+      ]
+    },
+    "pub": {
+      "detail": "Headley Road junction by The Chequers, centre of the original three arms",
+      "later": [
+        "M19pub",
+        49,
+        302
+      ]
+    },
+    "lane": {
+      "detail": "Foster’s Lane at Crockhamwell Road",
+      "later": [
+        "M14lane",
+        256,
+        189
+      ]
+    },
+    "chapel": {
+      "detail": "Middle of the small rectangular chapel, ignoring later extensions",
+      "later": [
+        "M10chap",
+        286,
+        92
+      ]
+    },
+    "park": {
+      "detail": "Boundary meeting the drain to the north west of the Memorial Ground",
+      "later": [
+        "M19north",
+        249,
+        37
+      ]
+    },
+    "bridge": {
+      "detail": "Centre of the road bridge over the Loddon",
+      "later": [
+        "M08lower",
+        217,
+        355
+      ]
+    },
+    "turn": {
+      "detail": "First angle of the boundary north of Norton Road, starting from the west",
+      "later": [
+        "M09row",
+        304,
+        166
+      ]
+    },
+    "end": {
+      "detail": "Field edge meeting the west side of Colemans Moor Lane",
+      "later": [
+        "M09bank",
+        281,
+        393
+      ]
+    },
+    "farm": {
+      "detail": "Main building next to the later Rivermead Farm label",
+      "later": [
+        "farm-1959",
+        149,
+        144
+      ]
+    },
+    "green": {
+      "detail": "Meeting of the roads at Wheeler’s Green, north of The Good Companions",
+      "later": [
+        "M10wheel",
+        268,
+        232
+      ]
+    },
+    "hedge": {
+      "detail": "Field edge meeting the west side of Foster’s Lane below the chapel junction",
+      "later": [
+        "M10chapel",
+        101,
+        32
+      ]
+    },
+    "barn": {
+      "detail": "Building at the south-west corner of the later memorial ground",
+      "later": [
+        "M19pub",
+        306,
+        175
+      ]
+    }
+  },
+  "sheets": {
+    "M01": {
+      "year": 1872,
+      "sheet": "XXXVIII",
+      "fit": {
+        "rail": [
+          "M01rail",
+          270,
+          206
+        ],
+        "stream": [
+          "M01rail",
+          322,
+          223
+        ],
+        "pub": [
+          "well-1871-72",
+          303,
+          206
+        ],
+        "chapel": [
+          "M01lane",
+          453,
+          142
+        ],
+        "lane": [
+          "M01lane",
+          233,
+          358
+        ]
+      },
+      "compare": {
+        "bridge": [
+          "M01rail",
+          258,
+          312
+        ],
+        "green": [
+          "M01lane",
+          432,
+          396
+        ],
+        "hedge": [
+          "M01lane",
+          378,
+          138
+        ]
+      }
+    },
+    "M02": {
+      "year": 1898,
+      "sheet": "XXXVIII.5",
+      "fit": {
+        "rail": [
+          "M02rail",
+          191,
+          98
+        ],
+        "stream": [
+          "M02rail",
+          243,
+          112
+        ],
+        "creep": [
+          "M02rail",
+          436,
+          177
+        ],
+        "east": [
+          "M02bend",
+          508,
+          162
+        ],
+        "wall": [
+          "M02bend",
+          43,
+          167
+        ]
+      },
+      "compare": {
+        "bridge": [
+          "M02rail",
+          178,
+          198
+        ],
+        "turn": [
+          "M02bend",
+          132,
+          168
+        ],
+        "end": [
+          "M02bend",
+          436,
+          370
+        ]
+      }
+    },
+    "M03": {
+      "year": 1910,
+      "sheet": "XXXVIII.5",
+      "fit": {
+        "rail": [
+          "M03rail",
+          176,
+          109
+        ],
+        "stream": [
+          "M03rail",
+          227,
+          123
+        ],
+        "creep": [
+          "M03rail",
+          420,
+          189
+        ],
+        "east": [
+          "M03bend",
+          491,
+          181
+        ],
+        "wall": [
+          "M03bend",
+          18,
+          185
+        ]
+      },
+      "compare": {
+        "bridge": [
+          "M03rail",
+          164,
+          210
+        ],
+        "turn": [
+          "M03bend",
+          105,
+          185
+        ],
+        "end": [
+          "M03bend",
+          414,
+          386
+        ]
+      }
+    },
+    "M04": {
+      "year": 1910,
+      "sheet": "XXXVIII.1",
+      "fit": {
+        "pub": [
+          "M04town",
+          248,
+          301
+        ],
+        "park": [
+          "M04town",
+          291,
+          171
+        ],
+        "chapel": [
+          "M04fork",
+          340,
+          359
+        ],
+        "lane": [
+          "M04drain",
+          38,
+          143
+        ]
+      },
+      "compare": {
+        "barn": [
+          "M04town",
+          314,
+          273
+        ],
+        "hedge": [
+          "M04fork",
+          180,
+          345
+        ],
+        "green": [
+          "M04drain",
+          445,
+          228
+        ]
+      }
+    },
+    "M05": {
+      "year": 1932,
+      "sheet": "XXXVIII.5",
+      "fit": {
+        "rail": [
+          "M05rail",
+          176,
+          113
+        ],
+        "stream": [
+          "M05rail",
+          227,
+          126
+        ],
+        "creep": [
+          "M05rail",
+          420,
+          193
+        ],
+        "east": [
+          "M05bend",
+          491,
+          183
+        ],
+        "wall": [
+          "M05bend",
+          18,
+          190
+        ]
+      },
+      "compare": {
+        "bridge": [
+          "M05rail",
+          164,
+          212
+        ],
+        "turn": [
+          "M05bend",
+          105,
+          190
+        ],
+        "end": [
+          "M05bend",
+          410,
+          394
+        ],
+        "farm": [
+          "gravel-1932",
+          217,
+          284
+        ]
+      }
+    },
+    "M06": {
+      "year": 1932,
+      "sheet": "XXXVIII.1",
+      "fit": {
+        "pub": [
+          "M06town",
+          245,
+          299
+        ],
+        "park": [
+          "M06town",
+          286,
+          167
+        ],
+        "chapel": [
+          "M06fork",
+          338,
+          349
+        ],
+        "lane": [
+          "M06drain",
+          35,
+          136
+        ]
+      },
+      "compare": {
+        "barn": [
+          "M06town",
+          312,
+          269
+        ],
+        "hedge": [
+          "M06fork",
+          177,
+          337
+        ],
+        "green": [
+          "M06drain",
+          446,
+          220
+        ]
+      }
+    },
+    "M07": {
+      "year": 1938,
+      "sheet": "XXXVIII.NW",
+      "fit": {
+        "rail": [
+          "M07rail",
+          214,
+          229
+        ],
+        "stream": [
+          "M07rail",
+          248,
+          238
+        ],
+        "pub": [
+          "memorial-1938",
+          343,
+          236
+        ],
+        "lane": [
+          "M07lane",
+          209,
+          377
+        ],
+        "chapel": [
+          "M07lane",
+          465,
+          131
+        ],
+        "east": [
+          "road-1938-additions",
+          337,
+          182
+        ],
+        "wall": [
+          "road-1938-additions",
+          137,
+          183
+        ]
+      },
+      "compare": {
+        "bridge": [
+          "M07rail",
+          208,
+          298
+        ],
+        "hedge": [
+          "M07lane",
+          380,
+          124
+        ],
+        "green": [
+          "M07lane",
+          445,
+          425
+        ],
+        "farm": [
+          "road-1938-additions",
+          205,
+          364
+        ],
+        "turn": [
+          "road-1938-additions",
+          176,
+          183
+        ],
+        "end": [
+          "road-1938-additions",
+          303,
+          268
+        ]
+      }
+    },
+    "M26": {
+      "year": 1898,
+      "sheet": "XXXVIII.NW",
+      "fit": {
+        "rail": [
+          "M26rail",
+          180,
+          219
+        ],
+        "stream": [
+          "M26rail",
+          217,
+          231
+        ],
+        "pub": [
+          "town-1898",
+          316,
+          242
+        ],
+        "lane": [
+          "M26lane",
+          182,
+          424
+        ],
+        "chapel": [
+          "M26lane",
+          444,
+          176
+        ],
+        "east": [
+          "road-1898",
+          346,
+          216
+        ],
+        "wall": [
+          "road-1898",
+          137,
+          217
+        ]
+      },
+      "compare": {
+        "bridge": [
+          "M26rail",
+          174,
+          289
+        ],
+        "hedge": [
+          "M26lane",
+          355,
+          169
+        ],
+        "green": [
+          "M26lane",
+          420,
+          470
+        ],
+        "turn": [
+          "road-1898",
+          177,
+          217
+        ],
+        "end": [
+          "road-1898",
+          311,
+          306
+        ]
+      }
+    },
+    "M27": {
+      "year": 1932,
+      "sheet": "XXXVIII.NW",
+      "fit": {
+        "rail": [
+          "M27rail",
+          206,
+          230
+        ],
+        "stream": [
+          "M27rail",
+          241,
+          239
+        ],
+        "pub": [
+          "town-1932",
+          309,
+          235
+        ],
+        "lane": [
+          "M27lane",
+          199,
+          382
+        ],
+        "chapel": [
+          "M27lane",
+          454,
+          135
+        ],
+        "east": [
+          "road-1932",
+          325,
+          179
+        ],
+        "wall": [
+          "road-1932",
+          127,
+          183
+        ]
+      },
+      "compare": {
+        "bridge": [
+          "M27rail",
+          202,
+          299
+        ],
+        "hedge": [
+          "M27lane",
+          369,
+          128
+        ],
+        "green": [
+          "M27lane",
+          431,
+          429
+        ],
+        "farm": [
+          "road-1932",
+          192,
+          364
+        ],
+        "turn": [
+          "road-1932",
+          164,
+          181
+        ],
+        "end": [
+          "road-1932",
+          292,
+          267
+        ]
+      }
+    }
+  },
+  "regions": {
+    "M01lane": {
+      "source": "M01",
+      "region_px": [
+        2150,
+        1940,
+        1160,
+        1040
+      ],
+      "size": [
+        512,
+        459
+      ],
+      "url": "https://map-view.nls.uk/iiif/2/10233%2F102339995/2150,1940,1160,1040/!512,512/0/default.jpg",
+      "sha256": "6c0c1312483a0da1f6e325b612e3e7c703e73b8a47e2d286f593d79d4e244177"
+    },
+    "M01rail": {
+      "source": "M01",
+      "region_px": [
+        2440,
+        3780,
+        1030,
+        1000
+      ],
+      "size": [
+        512,
+        497
+      ],
+      "url": "https://map-view.nls.uk/iiif/2/10233%2F102339995/2440,3780,1030,1000/!512,512/0/default.jpg",
+      "sha256": "5b069ccb6e962c62b563f4d3c73fed008788ee736bc04f090a0ef390bac6511c"
+    },
+    "M02bend": {
+      "source": "M02",
+      "region_px": [
+        10000,
+        540,
+        2675,
+        2410
+      ],
+      "size": [
+        512,
+        462
+      ],
+      "url": "https://map-view.nls.uk/iiif/2/10419%2F104198023/10000,540,2675,2410/!512,512/0/default.jpg",
+      "sha256": "10af412b637655bbf6e7ce283d7228bb358cd535ba9d86ce2476742cc6454fca"
+    },
+    "M02rail": {
+      "source": "M02",
+      "region_px": [
+        8360,
+        4940,
+        4210,
+        2840
+      ],
+      "size": [
+        512,
+        347
+      ],
+      "url": "https://map-view.nls.uk/iiif/2/10419%2F104198023/8360,4940,4210,2840/!512,512/0/default.jpg",
+      "sha256": "7bcc080ad9fe2816dcf5c076a01e8d65c5199586c723a95a142448b6cd421da0"
+    },
+    "M03bend": {
+      "source": "M03",
+      "region_px": [
+        10000,
+        540,
+        2675,
+        2410
+      ],
+      "size": [
+        512,
+        462
+      ],
+      "url": "https://map-view.nls.uk/iiif/2/10419%2F104198020/10000,540,2675,2410/!512,512/0/default.jpg",
+      "sha256": "90b2d19f2d94c230223cf3e7b34ec05a82e93ae0a42d336bc86f96dbd558642f"
+    },
+    "M03rail": {
+      "source": "M03",
+      "region_px": [
+        8360,
+        4940,
+        4210,
+        2840
+      ],
+      "size": [
+        512,
+        347
+      ],
+      "url": "https://map-view.nls.uk/iiif/2/10419%2F104198020/8360,4940,4210,2840/!512,512/0/default.jpg",
+      "sha256": "0d8aa56e7059d74fb2f0b719e021aef8bc51d69eacb5180fde4a018981abf8eb"
+    },
+    "M04drain": {
+      "source": "M04",
+      "region_px": [
+        8390,
+        9210,
+        2373,
+        1370
+      ],
+      "size": [
+        513,
+        296
+      ],
+      "url": "https://map-view.nls.uk/iiif/2/10419%2F104197993/8390,9210,2373,1370/!512,512/0/default.jpg",
+      "sha256": "3767a6dabe123d97705ed1d7ac995cae9e77ad2c95e1e80fe0e2285f9b5371ae"
+    },
+    "M04fork": {
+      "source": "M04",
+      "region_px": [
+        9190,
+        6250,
+        2250,
+        1800
+      ],
+      "size": [
+        512,
+        410
+      ],
+      "url": "https://map-view.nls.uk/iiif/2/10419%2F104197993/9190,6250,2250,1800/!512,512/0/default.jpg",
+      "sha256": "c20afa8fffbbf4f5869f2a824950d539d6d496b9c24d88deae142414075fd7cc"
+    },
+    "M04town": {
+      "source": "M04",
+      "region_px": [
+        5000,
+        3050,
+        3800,
+        4400
+      ],
+      "size": [
+        442,
+        513
+      ],
+      "url": "https://map-view.nls.uk/iiif/2/10419%2F104197993/5000,3050,3800,4400/!512,512/0/default.jpg",
+      "sha256": "c2db1164dd476f5887d2fe84e95174a8152561f9079feee038766ddfe7a22978"
+    },
+    "M05bend": {
+      "source": "M05",
+      "region_px": [
+        10000,
+        540,
+        2675,
+        2410
+      ],
+      "size": [
+        512,
+        462
+      ],
+      "url": "https://map-view.nls.uk/iiif/2/10419%2F104198017/10000,540,2675,2410/!512,512/0/default.jpg",
+      "sha256": "ef08e08c38738baaf9fba2d012f5d6b4b0b913a334ad54756d1e3aa95b810e05"
+    },
+    "M05rail": {
+      "source": "M05",
+      "region_px": [
+        8360,
+        4940,
+        4210,
+        2840
+      ],
+      "size": [
+        512,
+        347
+      ],
+      "url": "https://map-view.nls.uk/iiif/2/10419%2F104198017/8360,4940,4210,2840/!512,512/0/default.jpg",
+      "sha256": "d1d3d48edba0e9d92bbc046b623c487440ef50e146c43120d1e77c1051faf888"
+    },
+    "M06drain": {
+      "source": "M06",
+      "region_px": [
+        8390,
+        9210,
+        2373,
+        1370
+      ],
+      "size": [
+        513,
+        296
+      ],
+      "url": "https://map-view.nls.uk/iiif/2/10419%2F104197990/8390,9210,2373,1370/!512,512/0/default.jpg",
+      "sha256": "789facb742d84681465b4414c045d9a8e212a86124c9486433dfff1c8a6fb2d7"
+    },
+    "M06fork": {
+      "source": "M06",
+      "region_px": [
+        9190,
+        6250,
+        2250,
+        1800
+      ],
+      "size": [
+        512,
+        410
+      ],
+      "url": "https://map-view.nls.uk/iiif/2/10419%2F104197990/9190,6250,2250,1800/!512,512/0/default.jpg",
+      "sha256": "9050000c652ae4914be90e6f70cb8ab3674abf2cb853ad0587c8bed295e5e62b"
+    },
+    "M06town": {
+      "source": "M06",
+      "region_px": [
+        5000,
+        3050,
+        3800,
+        4400
+      ],
+      "size": [
+        442,
+        513
+      ],
+      "url": "https://map-view.nls.uk/iiif/2/10419%2F104197990/5000,3050,3800,4400/!512,512/0/default.jpg",
+      "sha256": "54bbccd9085c156971ea665eab9af52a3f74e280af49481639743c74293c35ab"
+    },
+    "M07lane": {
+      "source": "M07",
+      "region_px": [
+        2370,
+        1990,
+        975,
+        998
+      ],
+      "size": [
+        500,
+        512
+      ],
+      "url": "https://map-view.nls.uk/iiif/2/9779%2F97792282/2370,1990,975,998/!512,512/0/default.jpg",
+      "sha256": "7f629b014d8314acb4f257c3d03a3f76acd33f24199259e50232c992ffdb3291"
+    },
+    "M07rail": {
+      "source": "M07",
+      "region_px": [
+        2460,
+        3518,
+        1512,
+        1360
+      ],
+      "size": [
+        512,
+        461
+      ],
+      "url": "https://map-view.nls.uk/iiif/2/9779%2F97792282/2460,3518,1512,1360/!512,512/0/default.jpg",
+      "sha256": "1b726d90b4d8ce0d6459b35c8c078070ed07729fec55b6eba528864c8e36ec8f"
+    },
+    "M08cross": {
+      "source": "M08",
+      "region_px": [
+        817,
+        4579,
+        2608,
+        1485
+      ],
+      "size": [
+        513,
+        293
+      ],
+      "url": "https://map-view.nls.uk/iiif/2/14479%2F144796856/817,4579,2608,1485/!512,512/0/default.jpg",
+      "sha256": "b0a3c2bf8075c2a3ac5dfda055acd178ef480b68f2461b85b6fecda2408ace96"
+    },
+    "M08lower": {
+      "source": "M08",
+      "region_px": [
+        879,
+        6111,
+        1184,
+        1171
+      ],
+      "size": [
+        513,
+        507
+      ],
+      "url": "https://map-view.nls.uk/iiif/2/14479%2F144796856/879,6111,1184,1171/!512,512/0/default.jpg",
+      "sha256": "4ae84615f2504043eabd4c3dc570fe33c26e9fadf6f82a63f954095351d1e6a3"
+    },
+    "M09bank": {
+      "source": "M09",
+      "region_px": [
+        4256,
+        2532,
+        2692,
+        3297
+      ],
+      "size": [
+        418,
+        513
+      ],
+      "url": "https://map-view.nls.uk/iiif/2/14479%2F144796901/4256,2532,2692,3297/!512,512/0/default.jpg",
+      "sha256": "2f3ad2e1b364596ce0ecc580b3b090645cef07151fc438b2d1f77a0ca3bc19c7"
+    },
+    "M09row": {
+      "source": "M09",
+      "region_px": [
+        1101,
+        1948,
+        3095,
+        2265
+      ],
+      "size": [
+        512,
+        376
+      ],
+      "url": "https://map-view.nls.uk/iiif/2/14479%2F144796901/1101,1948,3095,2265/!512,512/0/default.jpg",
+      "sha256": "03b82bf2315d901fc7644f6a645c64c5ba498c9187af33283deb6652c4e98a82"
+    },
+    "M10chap": {
+      "source": "M10",
+      "region_px": [
+        1707,
+        1017,
+        2226,
+        1334
+      ],
+      "size": [
+        513,
+        307
+      ],
+      "url": "https://map-view.nls.uk/iiif/2/14479%2F144796886/1707,1017,2226,1334/!512,512/0/default.jpg",
+      "sha256": "205975e75a5eb70dfdda1e0bbc8d0e3cc63d122f088880b32a1be73b19012b6b"
+    },
+    "M10chapel": {
+      "source": "M10",
+      "region_px": [
+        739,
+        1055,
+        3774,
+        4128
+      ],
+      "size": [
+        470,
+        513
+      ],
+      "url": "https://map-view.nls.uk/iiif/2/14479%2F144796886/739,1055,3774,4128/!512,512/0/default.jpg",
+      "sha256": "9d475645bebdf654e49f7f61c9b7b0039d8c4ca74b979448466dfd6a8ab7f144"
+    },
+    "M10wheel": {
+      "source": "M10",
+      "region_px": [
+        1558,
+        5409,
+        1912,
+        1863
+      ],
+      "size": [
+        512,
+        500
+      ],
+      "url": "https://map-view.nls.uk/iiif/2/14479%2F144796886/1558,5409,1912,1863/!512,512/0/default.jpg",
+      "sha256": "56e493715844775a733c9b916fe50d9eb309855f986258fa78f799cccc8edd38"
+    },
+    "M14lane": {
+      "source": "M14",
+      "region_px": [
+        1915,
+        2652,
+        1985,
+        1605
+      ],
+      "size": [
+        512,
+        415
+      ],
+      "url": "https://map-view.nls.uk/iiif/2/18872%2F188724384/1915,2652,1985,1605/!512,512/0/default.jpg",
+      "sha256": "b66c0a8cb18e4ac56cc2ac5279dbfea423142f5529d7bff5d1f36858e6de9ea7"
+    },
+    "M18rail": {
+      "source": "M18",
+      "region_px": [
+        4880,
+        2543,
+        2575,
+        1950
+      ],
+      "size": [
+        513,
+        389
+      ],
+      "url": "https://map-view.nls.uk/iiif/2/18872%2F188724381/4880,2543,2575,1950/!512,512/0/default.jpg",
+      "sha256": "bfc457ec52620aa1a4f6caf90dd2e2e443ea226c2a9170185fdf740ae22ee1f6"
+    },
+    "M19north": {
+      "source": "M19",
+      "region_px": [
+        1416,
+        975,
+        2842,
+        1410
+      ],
+      "size": [
+        513,
+        255
+      ],
+      "url": "https://map-view.nls.uk/iiif/2/14479%2F144796943/1416,975,2842,1410/!512,512/0/default.jpg",
+      "sha256": "37f4369021e620836d17b9220ff90e1524839759177910abf2be0d54c3e4c666"
+    },
+    "M19pub": {
+      "source": "M19",
+      "region_px": [
+        1896,
+        2126,
+        1937,
+        2202
+      ],
+      "size": [
+        451,
+        512
+      ],
+      "url": "https://map-view.nls.uk/iiif/2/14479%2F144796943/1896,2126,1937,2202/!512,512/0/default.jpg",
+      "sha256": "b8668022266d0d065f09a3d5e4cd1fe89fb757fbc430f56c8e23a9d1a7354773"
+    },
+    "M26lane": {
+      "source": "M26",
+      "region_px": [
+        2320,
+        1880,
+        975,
+        998
+      ],
+      "size": [
+        501,
+        512
+      ],
+      "url": "https://map-view.nls.uk/iiif/2/9779%2F97792237/2320,1880,975,998/!512,512/0/default.jpg",
+      "sha256": "2981b2014b7ce22dd8e0fdfcd3b95691c0747b1038c1f43aa74a888bf93a5e3a"
+    },
+    "M26rail": {
+      "source": "M26",
+      "region_px": [
+        2460,
+        3518,
+        1512,
+        1360
+      ],
+      "size": [
+        512,
+        461
+      ],
+      "url": "https://map-view.nls.uk/iiif/2/9779%2F97792237/2460,3518,1512,1360/!512,512/0/default.jpg",
+      "sha256": "7d2fa37e8e184db014a2087d89e661ba845c073d518cd7cabf3bee7e55d8e91c"
+    },
+    "M27lane": {
+      "source": "M27",
+      "region_px": [
+        2370,
+        1990,
+        975,
+        998
+      ],
+      "size": [
+        500,
+        512
+      ],
+      "url": "https://map-view.nls.uk/iiif/2/9779%2F97792267/2370,1990,975,998/!512,512/0/default.jpg",
+      "sha256": "d54e0bb54843550bd11b6147f6fd04fbb3b09730f850433b0e05b00283b177f5"
+    },
+    "M27rail": {
+      "source": "M27",
+      "region_px": [
+        2460,
+        3518,
+        1512,
+        1360
+      ],
+      "size": [
+        512,
+        461
+      ],
+      "url": "https://map-view.nls.uk/iiif/2/9779%2F97792267/2460,3518,1512,1360/!512,512/0/default.jpg",
+      "sha256": "3752fce1729d6f7a81742062001dbe18420bf9612a84700b3ef73a535fba25b2"
+    },
+    "farm-1959": {
+      "source": "M08",
+      "region_px": [
+        2978,
+        454,
+        2507,
+        1907
+      ],
+      "size": [
+        513,
+        391
+      ],
+      "url": "https://map-view.nls.uk/iiif/2/14479%2F144796856/2978,454,2507,1907/!512,512/0/default.jpg",
+      "sha256": "cac54336067352cddac32d4ac927c32614a084e76ef3b12c6424a40144c5bf52"
+    },
+    "gravel-1932": {
+      "source": "M05",
+      "region_px": [
+        9730,
+        2223,
+        2804,
+        2457
+      ],
+      "size": [
+        513,
+        450
+      ],
+      "url": "https://map-view.nls.uk/iiif/2/10419%2F104198017/9730,2223,2804,2457/!512,512/0/default.jpg",
+      "sha256": "43a11053c6fd11f14d272cfe76e7696206b69165b8b8723184b4beb2c9b186fd"
+    },
+    "memorial-1938": {
+      "source": "M07",
+      "region_px": [
+        1132,
+        845,
+        1947,
+        1520
+      ],
+      "size": [
+        512,
+        400
+      ],
+      "url": "https://map-view.nls.uk/iiif/2/9779%2F97792282/1132,845,1947,1520/!512,512/0/default.jpg",
+      "sha256": "bd292460d66c52d933ceb5c6af08145625958d9f4f79ed1f86c3966d65f1bb26"
+    },
+    "road-1898": {
+      "source": "M26",
+      "region_px": [
+        2678,
+        2539,
+        1141,
+        1433
+      ],
+      "size": [
+        408,
+        512
+      ],
+      "url": "https://map-view.nls.uk/iiif/2/9779%2F97792237/2678,2539,1141,1433/!512,512/0/default.jpg",
+      "sha256": "a37ea794fe6d8370dc202819c439b6806da996007d785cf907ed383110f66d19"
+    },
+    "road-1932": {
+      "source": "M27",
+      "region_px": [
+        2771,
+        2643,
+        1181,
+        1490
+      ],
+      "size": [
+        406,
+        513
+      ],
+      "url": "https://map-view.nls.uk/iiif/2/9779%2F97792267/2771,2643,1181,1490/!512,512/0/default.jpg",
+      "sha256": "33357d395ac0b35bf026733a69c59081d7f2f2134f02b9382cdd46eca3a7c75e"
+    },
+    "road-1938-additions": {
+      "source": "M07",
+      "region_px": [
+        2762,
+        2636,
+        1177,
+        1486
+      ],
+      "size": [
+        406,
+        512
+      ],
+      "url": "https://map-view.nls.uk/iiif/2/9779%2F97792282/2762,2636,1177,1486/!512,512/0/default.jpg",
+      "sha256": "67f991fdace9b4cb939a37c05ac906877ed3ae6614ddbd22bc28521824f72752"
+    },
+    "town-1898": {
+      "source": "M26",
+      "region_px": [
+        1185,
+        814,
+        1888,
+        1465
+      ],
+      "size": [
+        513,
+        398
+      ],
+      "url": "https://map-view.nls.uk/iiif/2/9779%2F97792237/1185,814,1888,1465/!512,512/0/default.jpg",
+      "sha256": "0f9236b92dd9ddd063ab1ae476fd84e3af914f9e0b9ecdd9db0875802954d1cd"
+    },
+    "town-1932": {
+      "source": "M27",
+      "region_px": [
+        1226,
+        847,
+        1953,
+        1525
+      ],
+      "size": [
+        512,
+        400
+      ],
+      "url": "https://map-view.nls.uk/iiif/2/9779%2F97792267/1226,847,1953,1525/!512,512/0/default.jpg",
+      "sha256": "17c331186d491b85b47aedc9c2f53e01f0a73aa358adb4ae82cde30d247250da"
+    },
+    "well-1871-72": {
+      "source": "M01",
+      "region_px": [
+        1406,
+        1120,
+        1577,
+        1354
+      ],
+      "size": [
+        512,
+        439
+      ],
+      "url": "https://map-view.nls.uk/iiif/2/10233%2F102339995/1406,1120,1577,1354/!512,512/0/default.jpg",
+      "sha256": "82e0641b9f52eefdf01c609c9225f3d411abc3d0516721a48e83f2db3c33df84"
+    }
+  }
+}

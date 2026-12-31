@@ -2,7 +2,7 @@
 
 **From the Loddon crossing to Rivermead and Woodford Park, Berkshire**
 
-Research edition · 30 December 2026
+Research edition · 31 December 2026
 
 [Classroom pack](classroom/README.md) · [Evidence timeline](timeline.md) · [Maps and photographs](media.md) · [Source register](sources.md) · [3D project plan](plan.md)
 
@@ -32,22 +32,21 @@ The numbers on this present-day map are **places**. The numbers in the last colu
 | Place and history | A clue to look for | Pairs |
 |---|---|---|
 | [1 · Rivermead Road](rivermead-road.md) | An old gravel pit, a farm name, a builder’s yard and two tiny tree symbols. | 01–04 |
-| [2 · Rivermead Primary School](rivermead-school.md) | Two dates in the log, two courtyards, and a school for older pupils becoming a primary. | 05–08 |
-| [3 · Loddon Bridge](places.md#loddon-bridge) | Three crossings at different heights. Tea gardens once had thirty changing cubicles. | 09–10 |
-| [4 · The George](places.md#the-george) | A boat house by an inn and tables with their legs in floodwater. | 11 |
-| [5 · The Good Companions](places.md#the-good-companions) | A line beneath a planning card dates completion to July 1956. | 12 |
-| [6 · Triangle Fields](valley.md#triangle-fields) | A pair of grebes, a drained pit and a later country park. | 13–14 |
-| [7 · Winnersh Triangle roundabout](valley.md#winnersh-triangle-roundabout) | A loop over a railway, a road that vanished and reflections under a flyover. | 15–17 |
-| [8 · Shopping precinct](centre.md#woodley-shopping-precinct) | One row of shops, then two. Find the parked cars before the market stalls. | 18–19 |
-| [9 · Crockhamwell Road](centre.md#crockhamwell-road) | A road for carts, a well by a bend and two cottages sharing water. | 20–21 |
-| [10 · Woodley Library](centre.md#woodley-library) | A library before the present building and a window colour a drawing cannot tell us. | 22–23 |
-| [11 · The Oakwood Centre](centre.md#the-oakwood-centre-and-woodford-park) | A hall that stands further east and a new shelter over outdoor tables. | 24 |
+| [2 · Rivermead Primary School](rivermead-school.md) | The opening log, two courtyards and a [zigzag on the grass](rivermead-school.md#play-on-the-grass). | 05–08, 25 |
+| [3 · Loddon Bridge](places.md#loddon-bridge) | Three crossings, thirty changing cubicles and the flooded garden at [The George](places.md#the-george). | 09–11 |
+| [4 · The Good Companions](places.md#the-good-companions) | A line beneath a planning card dates completion to July 1956. | 12 |
+| [5 · Triangle Fields](valley.md#triangle-fields) | A pair of grebes, a drained pit and a later country park. | 13–14 |
+| [6 · Showcase Roundabout](valley.md#showcase-roundabout) | A circle on Reading Road. Follow the road north to a loop over a railway and a reflection below a flyover. | 15–17 |
+| [7 · Shopping precinct](centre.md#woodley-shopping-precinct) | One row of shops, then two. Find the parked cars before the market stalls. | 18–19 |
+| [8 · Crockhamwell Road](centre.md#crockhamwell-road) | A road for carts, a well by a bend and two cottages sharing water. | 20–21 |
+| [9 · Woodley Library](centre.md#woodley-library) | A library before the present building and a window colour a drawing cannot tell us. | 22–23 |
+| [10 · The Oakwood Centre](centre.md#the-oakwood-centre-and-woodford-park) | A hall that stands further east and a new shelter over outdoor tables. | 24 |
 
-![North-up locator with the river on the east, the railway to the south and eleven numbered places](assets/locator.svg)
+![North-up locator with the river on the east, the railway to the south and ten numbered places](assets/locator.svg)
 
 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · ODbL 1.0 · via Geofabrik. Approximate markers, present-day orientation. [Coordinates, scale and sources](reconstruction.md). [M22](sources.md#m22)
 
-**Two place names need care.** Triangle Fields means the western part of Dinton Pastures on **both sides of The Bader Way**. It is a local name in this project. For Winnersh Triangle, begin at the northern A3290 / The Bader Way roundabout with all four linked junctions in view. The 1974 southern circle on Reading Road, the historical Loddon Bridge and the modern northern stop are three different things. Earlier writers used *Lodden* as well as *Loddon*. Look for *Colemans Moor*, *Colmans Moor*, *Coleman’s Moor* and *Colemansmoor* too. [T19](sources.md#t19) [T09](sources.md#t09) [T21](sources.md#t21) [H04](sources.md#h04) [M17](sources.md#m17)
+**Two place names need care.** Triangle Fields means the western part of Dinton Pastures on **both sides of The Bader Way**. It is a local name in this project. [Showcase Roundabout](https://woodley.guygregory.com/#place=showcase) is the A329 junction on Reading Road, called *Loddon Bridge roundabout* in a 2021 transport statement. The river bridge beside The George is west of this circle. The Bader Way has its own junction further north. Earlier writers used *Lodden* as well as *Loddon*. Look for *Colemans Moor*, *Colmans Moor*, *Coleman’s Moor* and *Colemansmoor* too. [T19](sources.md#t19) [T09](sources.md#t09) [T21](sources.md#t21) [H04](sources.md#h04) [M17](sources.md#m17)
 
 ## How the neighbourhood grew
 
@@ -76,6 +75,6 @@ Use the 2007 flood as an event that temporarily changes several views. A table, 
 - [Evidence timeline](timeline.md) places dated observations, decisions and later accounts side by side. [Classroom guide](classroom/README.md) has the short version, questions and direct links for a class.
 - [Maps, photographs and documents](media.md) identifies what can travel with the project and what to open on the original site. [Source register](sources.md) has reference numbers, page or sheet locators, dates and links. An ID can identify a particular use of a larger file. Two entries can refer to the same document.
 - [Open questions and archive requests](checks.md) distinguishes descriptions inspected online from originals still needed. A missing mark can result from scale, a sheet edge, a different survey date or a later name.
-- [Spatial and modelling notes](reconstruction.md) and the [updated plan](plan.md) carry those distinctions into the future 3D scenes. The [data guide](data/README.md) explains how to connect the records and classroom materials.
+- [Spatial and modelling notes](reconstruction.md) and the [updated plan](plan.md) explain how those distinctions appear in the [interactive scenes](https://woodley.guygregory.com/). The [data guide](data/README.md) explains how to connect the records and classroom materials.
 
 **Scope.** This is desk research using public maps, photographs, published records, planning bundles, archive descriptions and local testimony. No private interviews, archive visits or measured site survey are implied. Recent means documented by the stated source date. Any estimate of the present appearance needs another check before a detailed public reconstruction.
