@@ -284,6 +284,21 @@ function checkGreen(town){
   const built=town.year>=1974;
   assert.deepEqual([spines.length,doors.length,trunks.length,lamps.length],
     built?[1,11,2,1]:[0,0,0,0],town.year+' path and frontages');
+  // A pair on different building lines. Keep the modern colours off the
+  // earlier stages and clear of the other nine front doors.
+  for(const [model,u,v,path] of [
+    ['RedEntry',6.2,7.54,'brickPath'],['CharcoalEntry',3.796,4.54,'doorPath']
+  ]){
+    const entries=town.props.filter(p=>p.model===model);
+    assert.equal(entries.length,town.year===2027?1:0,model+' in '+town.year);
+    for(const entry of entries){
+      const [x,y]=greenPoint(u,v);
+      assert.ok(Math.hypot(x-entry.x,y-entry.y)<.005,model+' must sit on the brick face');
+      assert.equal(entry.z,10.57);
+      assert.ok(doors.some(l=>l.k===path&&Math.hypot(x-l.p[0],y-l.p[1])<.16),
+        model+' needs the matching entrance path');
+    }
+  }
   if(!built)return;
   const [main]=spines;
   // Distance and side of the closest segment, including the kink at the lamp.

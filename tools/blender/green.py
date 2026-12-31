@@ -29,6 +29,50 @@ def doorway(b,x,y,coat):
     b.front(x-.652,y-.131,1.91,.12,.114,'f1e2bc')
 
 
+def glazed_entry(b,red):
+    """Present-day outer frames, fitted over the standard terrace openings.
+
+    Local origin is the doorway centre at the brick face. Keep the two
+    outer frames separate from the older fabric for timeline comparisons.
+    """
+    side=-1 if red else 1
+    paint='ac2331' if red else '303339'
+    trim='eeede6'
+    brass='d2b473'
+    # Return the white jambs to the brickwork, including the narrow side
+    # light on the left of the red leaf and the right of the charcoal one.
+    b.box(side*.198,-.088,.106,1.569,.176,2.197,trim)
+    b.front(side*.759,-.18,1.041,.313,1.198,'819096',GLASS)
+    b.front(side*.759,-.18,.249,.313,.74,'d5d7d2' if red else '65727b',PLAIN if red else GLASS)
+    b.box(0,-.178,.198,.946,.037,2.052,'443735')
+    b.box(0,-.198,.214,.915,.026,2.023,paint)
+    for s in (-1,1):
+        x=s*.192
+        # Two raised bottom panels and two narrow leaded lights.
+        b.front(x,-.215,.339,.329,.649,shade(paint,.63))
+        b.box(x,-.22,.371,.273,.015,.583,shade(paint,1.09))
+        b.front(x,-.215,1.149,.244,.959,shade(paint,.67))
+        b.front(x,-.22,1.164,.209,.928,'617785',GLASS)
+        for z in (1.383,1.852):
+            for a in (-1,1):
+                for c in (-1,1):
+                    b.beam((x,-.227,z+c*.108),(x+a*.073,-.227,z),.009,'a8aba1')
+        b.front(x,-.225,1.164,.009,.928,'a8aba1')
+    b.box(0,-.225,1.028,.336,.034,.077,brass)
+    b.front(0,-.245,1.045,.296,.027,'746040')
+    b.box(side*.389,-.229,1.18,.047,.045,.21,brass)
+    b.box(side*.345,-.266,1.255,.129,.053,.027,brass)
+    # Tiled steps up to the extension. The adjoining door keeps its
+    # original building line, with just a single shallow threshold.
+    for i in range(3 if red else 1):
+        depth=.49+.306*i
+        top=.184-.099*i
+        b.box(side*.151,-depth/2,-.29,1.664,depth,top+.257,'804f43',BRICK)
+        for j in range(-1,2):
+            b.box(side*.151+j*.558,-depth+.151,top-.033,.551,.336,.033,
+                  '826e62' if red else 'aaa59b')
+
+
 def lamp(b):
     # Slim footway column with a short shoe and compact head.
     b.post(0,0,-.52,.104,1.31,'61706e',10,.086)

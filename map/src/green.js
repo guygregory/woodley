@@ -126,7 +126,7 @@ export function common(year,{area:A,line:L,boundary,prop:P,tree:T,sites}){
     const sign=north?-1:1, back=north?48.71:-15.83;
     const blocks=plan.groups[key].plots;
     let index=0;
-    for(const [a,b,,,,w,d,,count] of blocks){
+    for(const [a,b,,level,,w,d,,count] of blocks){
       const step=w/count,front=b+sign*d/2,rear=b-sign*d/2;
       for(let i=0;i<count;i++,index++){
         const left=a-w/2+i*step,mid=left+step/2;
@@ -136,6 +136,16 @@ export function common(year,{area:A,line:L,boundary,prop:P,tree:T,sites}){
         const hand=(north?i:count-i-1)%2?sign:-sign;
         const side=extension?([0,2,3].includes(extension[8])?-sign:sign):flip?-hand:hand;
         const door=mid+side*1.346;
+        // The present-day photograph establishes colours, not installation
+        // dates. Use the actual wall plane of each entrance on the green.
+        if(year===2027&&!north){
+          if(extension?.[8]===2){
+            const [u,v,,z,,,depth]=extension;
+            P('RedEntry',...greenPoint(u-1.35,v+depth/2),angle+Math.PI,1,z);
+          }else if(index===2){
+            P('CharcoalEntry',...greenPoint(door,front),angle+Math.PI,1,level);
+          }
+        }
         const approach=[door,front+(deep+.12)*sign];
         const routes=north?northPaths:southPaths;
         const run=!north&&index===0&&!extension?

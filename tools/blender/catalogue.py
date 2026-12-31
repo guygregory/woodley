@@ -489,6 +489,8 @@ def kit(create):
         ('Trees','GardenBorder',border),
         ('Furniture','PathLight',Green.lamp),('Furniture','GateBrick',Green.pier),
         ('Furniture','GardenEdge',Green.wall),
+        ('Houses','RedEntry',partial(Green.glazed_entry,red=True)),
+        ('Houses','CharcoalEntry',partial(Green.glazed_entry,red=False)),
         ('Furniture','LakeReeds',W.reeds),('Furniture','Cart',U.cart),
         ('Furniture','Hedge',H.bush),('Furniture','Fence',H.rail),
         ('Furniture','ParkLight',H.park_light),('Furniture','Lamp',H.lamp),('Furniture','Signal',T.signal),

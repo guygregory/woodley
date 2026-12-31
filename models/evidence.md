@@ -79,6 +79,8 @@ A local view across the green in December 2026 shows one bending path between th
 
 The bend follows [D77](../research/sources.md#d77). The canopy heights use [D61](../research/sources.md#d61) as a guide. A canopy peak can be several metres from its trunk. The [layout](../map/src/green.js) places both trunks using the sight lines in the local view. The 1.45 m shared width, 0.94 m spurs, individual materials, tree shapes, planting dates and earlier layout are estimates. The map shows summer foliage at all dates.
 
+On the south terrace, a private photograph shows a red door below the rooflights and a dark door beside it on the original building line. Both have two narrow panes, a white surround and a brass letterbox. The 2027 model uses deep red and charcoal. The shades and step dimensions are approximate. The photograph gives no installation date, so the earlier views retain their illustrative colours.
+
 #### Compare the models in class
 
 These are illustrations from the 3D map. Use the [2018 plan](../research/sources.md#d77) for the garage count and the [front elevation](../research/sources.md#d66) for the rooflights. The map uses [OpenStreetMap data and Environment Agency heights](../map/NOTICE.md).
